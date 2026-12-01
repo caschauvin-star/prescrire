@@ -55,6 +55,19 @@ fn write_b64(path: String, data: String) -> Result<(), String> {
     write_atomic(&path, &bytes)
 }
 
+/// Noms des fichiers d'un dossier (sans les sous-dossiers), pour lire toutes les bibliothèques du dossier partagé.
+#[tauri::command]
+fn list_dir(path: String) -> Result<Vec<String>, String> {
+    let mut v: Vec<String> = fs::read_dir(&path)
+        .map_err(|e| e.to_string())?
+        .filter_map(|e| e.ok())
+        .filter(|e| e.path().is_file())
+        .filter_map(|e| e.file_name().to_str().map(|s| s.to_string()))
+        .collect();
+    v.sort();
+    Ok(v)
+}
+
 /// Date de modification en millisecondes, ou rien si le fichier n'existe pas.
 #[tauri::command]
 fn mtime(path: String) -> Option<u64> {
@@ -125,7 +138,7 @@ fn main() {
         .plugin(tauri_plugin_opener::init())
         .manage(Pending(Mutex::new(initial)))
         .invoke_handler(tauri::generate_handler![
-            read_text, write_text, read_b64, write_b64, mtime, remove_file, app_dirs, whoami, take_pending
+            read_text, write_text, read_b64, write_b64, list_dir, mtime, remove_file, app_dirs, whoami, take_pending
         ])
         .build(tauri::generate_context!())
         .expect("Prescrire n'a pas pu démarrer");

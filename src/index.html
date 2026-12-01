@@ -163,6 +163,22 @@ ul.tree ul{list-style:none;margin:0;padding:0}
 .tree-stat button[aria-pressed="true"]{border-color:var(--accent);color:var(--ink);background:var(--accent-soft);font-weight:600}
 .tree-stat button:disabled{opacity:.5;cursor:default}
 .tree-filter{padding:6px 12px;font-size:12px;color:var(--accent);background:var(--accent-soft);border-bottom:1px solid var(--line-soft)}
+body.no-etat #tree .row.st-validee,body.no-etat #tree .row.st-relecture,body.no-etat #tree .row.st-reviser{background:none}
+body.no-etat #tree .row.p .dot{background:var(--line)!important}body.no-etat #tree .row.p.st-reviser .nm{font-weight:inherit}
+body.no-etat #tree .row .amt,body.no-etat #tree .row .num{opacity:1}
+.tree-stat .eye{border:0!important;background:none!important;padding:2px 2px!important;min-width:0!important;box-shadow:none!important}.tree-stat .eye:hover{color:var(--ink)} .trb{list-style:none;margin:0 0 6px}.trb>ul{padding:0;margin:0}
+.trb-h{display:flex;align-items:center;gap:6px;padding:8px 8px 8px 10px;margin:4px 0 4px;border-radius:6px;background:var(--c7);color:var(--c8);font-size:13px;position:sticky;top:0;z-index:2;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.trb.cur>.trb-h{background:var(--c6);color:var(--c1)}.trb-h.on{box-shadow:0 0 0 2px var(--c4)}.trb-h{cursor:pointer}
+.trb-h .trb-t b{font-size:12.5px}.trb-h .trb-t span{color:inherit;opacity:.85}.trb-h .amt{color:inherit;opacity:.9}
+.trb-h .car{color:inherit!important;opacity:.9}.trb-h .trb-b{background:transparent;color:inherit;border:1px solid currentColor;opacity:.85}.trb-h .trb-b:hover{opacity:1;background:rgba(255,255,255,.4)}
+.trb-t{flex:1;min-width:0;display:flex;gap:6px;align-items:baseline;overflow:hidden}.trb-t b{font-family:var(--f-label);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}.trb-t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trb-h .amt{font-variant-numeric:tabular-nums;font-size:12px}.trb-b{padding:0 6px;line-height:18px}
+.trb+.trb{margin-top:10px}
+tr.trhead td{background:var(--soft);font-weight:600;font-family:var(--f-label);text-transform:uppercase;letter-spacing:.04em;font-size:12px;border-top:1px solid var(--line)}tr.trhead td.n{color:var(--accent)}
+tr.trst td{font-weight:600}.c-tr h3{text-transform:uppercase;letter-spacing:.04em}.c-tr .c-n{color:var(--accent)}
+table.rtr th .hint{font-weight:400;text-transform:none;letter-spacing:0;font-size:11px}
+.trb-h .car{border:0;background:none;padding:0 2px;cursor:pointer;color:var(--muted)}
+table.rtr td:nth-child(2){min-width:150px}
 .tree-stat{display:flex;gap:4px 6px;flex-wrap:wrap;align-items:center;padding:6px 12px;border-bottom:1px solid var(--line-soft);font-size:11.5px;color:var(--muted)}
 .tree-stat .stat-sub{margin-left:auto;font-size:11px;color:var(--muted);padding-left:6px;white-space:nowrap}
 .tree-stat span{display:flex;gap:5px;align-items:center;font-variant-numeric:tabular-nums}
@@ -1031,7 +1047,7 @@ table.lieux{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
       <div class="tree-tools">
         <button class="btn primary" id="b-presta">+ Prestation</button>
         <span class="addm"><button class="btn" id="b-add" aria-haspopup="menu" aria-expanded="false" title="Ajouter un lot ou un sous-lot">+ Lot, sous-lot <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-          <span class="addm-l" role="menu" hidden><button class="mi" role="menuitem" id="b-lot">Lot</button><button class="mi" role="menuitem" id="b-slot">Sous-lot</button></span></span>
+          <span class="addm-l" role="menu" hidden><button class="mi" role="menuitem" id="b-lot">Lot</button><button class="mi" role="menuitem" id="b-slot">Sous-lot</button><button class="mi" role="menuitem" id="b-tr">Tranche optionnelle</button></span></span>
         <button class="btn" id="b-implots" title="Importer des lots, sous-lots ou prestations d'un autre projet" aria-label="Importer des lots d'un autre projet" style="display:inline-flex;align-items:center;padding:4px 7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7.5 9.5L12 14l4.5-4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></button>
       </div>
       <div class="tree-stat" id="tree-stat" aria-label="Avancement de la rédaction"></div>
@@ -1092,7 +1108,7 @@ table.lieux{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
    ====================================================================== */
 const CATS_DEF=["Fourniture et pose","Fourniture seule","Pose seule","Dépose / démolition","Préparation de support","Prestation forfaitaire","Essais et contrôles"];
 let CATS=null,CATS_MAJ=0;
-const APP_VERSION="0.18.1",GITHUB_REPO="caschauvin-star/prescrire";
+const APP_VERSION="0.18.2",GITHUB_REPO="caschauvin-star/prescrire";
 const TAUX=[20,10,5.5];
 /* Intitulé complet d'une prestation : nom + précision propre au projet (ex. « 120 x 220 ») */
 const ttl=n=>{const a=(n.nom||"").trim(),b=(n.prec||"").trim();return b?(a?a+" "+b:b):a};
@@ -1620,6 +1636,9 @@ function demoProject(){
 }
 function walkP(arr,fn){arr.forEach(n=>n.kind==="g"?walkP(n.children,fn):fn(n))}
 function migrate(s){
+  s.tranches=Array.isArray(s.tranches)?s.tranches:[];
+  s.tree.forEach(l=>{if(l.kind!=="g")return;if(l.trs===undefined)l.trs=[""];l.children.forEach(c=>{if(c.tr===undefined)c.tr=""})});
+
   s.v=6;
   s.projet=Object.assign({nom:"",moa:"",adresse:"",moe:"",phase:"DCE",indice:"A",dispo:"",tva:s.tva||20,surf:"",surfType:"SHAB"},s.projet||{});delete s.tva;
   s.lieux=(Array.isArray(s.lieux)?s.lieux:[]).map(l=>typeof l==="string"?{nom:l,niv:"",s:"",p:"",h:""}:Object.assign({nom:"",niv:"",s:"",p:"",h:""},l)).filter(l=>l.nom);
@@ -1716,7 +1735,8 @@ function covers(d){const dm=new Map((d.articles||[]).map(a=>[a.id,a.maj||0])),ds
   return BASE.every(a=>dm.has(a.id)&&dm.get(a.id)>=(a.maj||0))&&LOTB.every(L=>dl.has(L.id)&&dl.get(L.id)>=(L.maj||0))&&TOMB.every(t=>ds.has(t.id))}
 async function reloadLib(force){
   if(!T||!LIB_PATH||sbT||FLUSHING||BIB.file)return;
-  try{const mt=await inv("mtime",{path:LIB_PATH});if(!force&&(!mt||mt===LIB_MTIME))return;
+  try{const nx=await libExtras(false);if(nx){resnap();flushBase();if($("#lb-list"))libList();if(typeof bibChanged==="function")bibChanged()}
+    const mt=await inv("mtime",{path:LIB_PATH});if(!force&&(!mt||mt===LIB_MTIME))return;
     const txt=await inv("read_text",{path:LIB_PATH});const d=parseLib(txt);if(!d)return;
     applyMerge(mergeLib(d));LIB_MTIME=mt||0;LIB_ERR="";
     if(!covers(d))flushBase();
@@ -1727,9 +1747,17 @@ async function reloadLib(force){
 /* ======================================================================
    Index de l'arbre et totaux
    ====================================================================== */
+let CURTR="",TRSEL=null;
+const tsTag=n=>"";
 let IDX={};
 function reindex(){
   IDX={};
+  {const ids=trIds(),ok=new Set(ids),cur=ok.has(CURTR)?CURTR:"";if(!ok.has(CURTR))CURTR="";
+    S.tree.forEach(l=>{if(l.kind!=="g")return;if(l.trs===undefined)l.trs=[cur];l.trs=l.trs.filter(k=>ok.has(k));
+      l.children.forEach(c=>{if(c.tr===undefined)c.tr=cur;if(!ok.has(c.tr))c.tr="";if(!l.trs.includes(c.tr))l.trs.push(c.tr);
+        if(c.kind==="g")(function w(a){a.forEach(z=>{delete z.tr;if(z.kind==="g")w(z.children)})})(c.children)});
+      if(!l.trs.length)l.trs=[""];l.trs.sort((a,b)=>ids.indexOf(a)-ids.indexOf(b));
+      if(hasTr()){const o=l.children.map((c,i)=>[ids.indexOf(c.tr),i,c]);o.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);l.children.splice(0,l.children.length,...o.map(z=>z[2]))}})}
   /* variantes : on écarte d'abord les rattachements devenus invalides (prestation déplacée dans un autre lot, variante supprimée) */
   S.tree.forEach(l=>{if(l.kind!=="g")return;const vs=varsOf(l),ids=new Set(vs.map(v=>v.id));
     walkP(l.children,n=>{if(n.vid&&!ids.has(n.vid))delete n.vid;if(n.vid)n.pse=false});
@@ -1765,6 +1793,7 @@ const isDesc=(id,anc)=>{let p=IDX[id]&&IDX[id].parent;while(p){if(p.id===anc)ret
 const countP=n=>n.kind==="p"?1:n.children.reduce((s,c)=>s+countP(c),0);
 const rootOf=id=>{const a=ancestors(id);return a.length?a[0]:IDX[id].n};
 const lotRef=n=>{const l=rootOf(n.id);return "Lot "+IDX[l.id].nr+" — "+l.nom};
+const flatAll=arr=>{const o=[];walkP(arr,n=>o.push(n));return o};
 const flatP=arr=>{const o=[];walkP(arr,n=>o.push(n));return o};
 
 /* ======================================================================
@@ -1840,25 +1869,63 @@ function renderTree(){
   const qm=n=>{const t=norm((IDX[n.id]?IDX[n.id].nr+" ":"")+ttl(n)+" "+(n.desc||"")+" "+(n.note||""));return W.every(w=>t.includes(w))};
   const okF=n=>!F||(n.etat||"redaction")===F;
   /* une prestation est montrée si elle passe le filtre d'état et la recherche (ou si un lot parent correspond) */
-  const keep=(n,par)=>n.kind==="p"?okF(n)&&(!W.length||par||qm(n)):n.children.some(c=>keep(c,par||(W.length&&qm(n))));
+  let BK=null;const kidsOf=n=>BK!==null&&IDX[n.id].depth===0?n.children.filter(c=>(c.tr||"")===BK):n.children;
+  const keep=(n,par)=>n.kind==="p"?okF(n)&&(!W.length||par||qm(n)):kidsOf(n).some(c=>keep(c,par||(W.length&&qm(n))));
   const active=F||W.length;
   const rec=(arr,par)=>arr.filter(n=>!active||keep(n,par)).map(n=>{
-    const x=IDX[n.id],g=n.kind==="g",closed=g&&!active&&S.open[n.id]===false,pm=par||(W.length&&g&&qm(n));
-    const amt=g?baseT(n):lineT(n),gs=g?grpState(n):"";
-    return `<li><div class="row ${g?"g "+(gs?"st-"+gs:""):"p st-"+(n.etat||"redaction")} ${g&&x.depth===0?"g0":""} ${S.sel===n.id?"sel":""} ${MSEL.has(n.id)?"msel":""}" draggable="true" title="${esc(g?(GRP_TITLE[gs]||""):(ETATS.find(e=>e[0]===(n.etat||"redaction"))||ETATS[0])[1]+(n.note&&n.note.trim()?"\nNote : "+n.note.trim():""))}" data-id="${n.id}" style="--d:${x.depth}">`+
+    const x=IDX[n.id],g=n.kind==="g",closed=g&&!active&&S.open[n.id]===false,pm=par||(W.length&&g&&qm(n)),kids=g?kidsOf(n):null;
+    const amt=g?kids.reduce((a,c)=>a+baseT(c),0):lineT(n),gs=g?grpState(n):"";
+    return `<li><div class="row ${!g&&n.suppr?"suppr":""} ${g?"g "+(gs?"st-"+gs:""):"p st-"+(n.etat||"redaction")} ${g&&x.depth===0?"g0":""} ${S.sel===n.id&&(BK===null||!g||x.depth>0||BK===CURTR)?"sel":""} ${MSEL.has(n.id)?"msel":""}" draggable="true" title="${esc(g?(GRP_TITLE[gs]||""):(ETATS.find(e=>e[0]===(n.etat||"redaction"))||ETATS[0])[1]+(n.note&&n.note.trim()?"\nNote : "+n.note.trim():""))}" data-id="${n.id}" style="--d:${x.depth}">`+
       (g?`<button class="car" data-tog="${n.id}" aria-label="${closed?"Déplier":"Replier"}">${closed?"▸":"▾"}</button>`:`<span class="dot"></span>`)+
-      `<span class="num">${x.nr}</span><span class="nm">${W.length?hl((g?n.nom:ttl(n))||"Sans titre",W):esc((g?n.nom:ttl(n))||"Sans titre")}</span>${!g&&n.note&&n.note.trim()?'<span class="note" aria-label="Note interne"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg></span>':""}${!g&&n.pse?'<span class="pse">PSE</span>':""}${!g&&n.vid&&varOfP(n)?`<span class="pse vtag" title="${esc(vLabel(rootOf(n.id),varOfP(n)))}">V${vNum(rootOf(n.id),varOfP(n))}</span>`:""}<span class="amt">${amt?nf.format(amt):""}</span></div>`+
-      (g&&!closed&&n.children.length?`<ul>${rec(n.children,pm)}</ul>`:"")+`</li>`;
+      `<span class="num">${x.nr}</span><span class="nm">${W.length?hl((g?n.nom:ttl(n))||"Sans titre",W):esc((g?n.nom:ttl(n))||"Sans titre")}</span>${!g&&n.note&&n.note.trim()?'<span class="note" aria-label="Note interne"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg></span>':""}${!g&&n.pse?'<span class="pse">PSE</span>':""}${!g&&n.suppr?'<span class="pse tstag nd">retirée</span>':!g?tsTag(n):""}${!g&&n.vid&&varOfP(n)?`<span class="pse vtag" title="${esc(vLabel(rootOf(n.id),varOfP(n)))}">V${vNum(rootOf(n.id),varOfP(n))}</span>`:""}<span class="amt">${amt?nf.format(amt):""}</span></div>`+
+      (g&&!closed&&kids.length?`<ul>${rec(kids,pm)}</ul>`:"")+`</li>`;
   }).join("");
-  $("#tree").innerHTML=rec(S.tree,false)||(active?`<li class="tree-hint">Aucune prestation ne correspond.</li>`:S.tree.length?"":`<li class="tree-empty"><b>Projet vide</b><span>Ajoutez un premier lot avec « + Lot, sous-lot », ou reprenez des lots d'un autre projet avec le bouton d'import.</span><span class="tree-empty-b"><button class="btn primary" data-empty="lot">Ajouter un lot</button><button class="btn" data-empty="imp">Importer des lots…</button></span></li>`);
+  if(hasTr()){
+    $("#tree").innerHTML=trIds().map(k=>{BK=k;const lots=S.tree.filter(l=>l.kind==="g"&&lotTrs(l).includes(k)),cl=S.open["tr:"+k]===false&&!active;
+      const tot=S.tree.reduce((a,l)=>a+trBase(l,k),0),body=cl?"":rec(lots,false);
+      return`<li class="trb ${k===CURTR?"cur":""}" data-band="${k}"><div class="trb-h ${TRSEL===k?"on":""}" title="Cliquer pour ouvrir la fiche de la tranche"><button class="car" data-trtog="${k}" aria-label="${cl?"Déplier":"Replier"} la tranche">${cl?"▸":"▾"}</button><span class="trb-t"><b>${k?trShort(k):"Tranche ferme"}</b>${k?`<span>${esc((TRS().find(t=>t.id===k)||{}).nom||"")}</span>`:""}</span><span class="amt">${tot?nf.format(tot):""}</span><button class="mini trb-b" data-tradd="${k}" title="Ajouter un lot à cette tranche" aria-label="Ajouter un lot à cette tranche">+</button>${k?`<button class="mini trb-b" data-tredit="${k}" title="Renommer ou supprimer la tranche" aria-label="Renommer ou supprimer la tranche">…</button>`:""}</div>
+        ${cl?"":`<ul>${body||(active?`<li class="tree-hint">Aucune prestation ne correspond.</li>`:`<li class="tree-hint">Aucun lot dans cette tranche. Ajoutez-en un avec « + ».</li>`)}</ul>`}</li>`}).join("");BK=null;
+  }else $("#tree").innerHTML=rec(S.tree,false)||(active?`<li class="tree-hint">Aucune prestation ne correspond.</li>`:S.tree.length?"":`<li class="tree-empty"><b>Projet vide</b><span>Ajoutez un premier lot avec « + Lot, sous-lot », ou reprenez des lots d'un autre projet avec le bouton d'import.</span><span class="tree-empty-b"><button class="btn primary" data-empty="lot">Ajouter un lot</button><button class="btn" data-empty="imp">Importer des lots…</button></span></li>`);
   const all=flatP(S.tree),cnt=k=>all.filter(n=>(n.etat||"redaction")===k).length;
   $("#tree-stat").innerHTML=all.length?ETATS.map(([k,l])=>`<button data-filtre="${k}" aria-pressed="${F===k}" ${cnt(k)||F===k?"":"disabled"} title="${cnt(k)} ${{redaction:"en rédaction",relecture:"à relire",validee:"validée"+(cnt(k)>1?"s":""),reviser:"à réviser"}[k]} · ${F===k?"cliquer pour tout afficher":"cliquer pour n'afficher que celles-ci"}" aria-label="${cnt(k)} ${{redaction:"en rédaction",relecture:"à relire",validee:"validée"+(cnt(k)>1?"s":""),reviser:"à réviser"}[k]}"><i class="c-${k}"></i>${cnt(k)}</button>`).join(""):"";
   {const np=all.filter(n=>n.pse&&!n.vid).length,nv=all.filter(n=>n.vid).length;
     if(np||nv)$("#tree-stat").insertAdjacentHTML("beforeend",`<span class="stat-sub">dont ${[np?np+" en PSE":"",nv?nv+" en variante"+(nv>1?"s":""):""].filter(Boolean).join(" · ")}</span>`)}
+  document.body.classList.toggle("no-etat",!!S.noEtat);
+  {const o=$("#b-eye");if(o)o.remove()}
+  if(all.length)$("#tree-stat").insertAdjacentHTML("afterbegin",`<button class="eye" id="b-eye" aria-pressed="${!S.noEtat}" title="${S.noEtat?"Afficher":"Masquer"} les couleurs d'état dans l'arbre" aria-label="${S.noEtat?"Afficher":"Masquer"} les couleurs d'état dans l'arbre">${S.noEtat?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3.2 3.9M6.6 6.6C3.9 8.4 2 12 2 12s4 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>':'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'}</button>`);
   $("#tree-filter").hidden=!F;
   if(F)$("#tree-filter").innerHTML=`Filtre : ${esc((ETATS.find(e=>e[0]===F)||["",""])[1].toLowerCase())} · <button class="link" data-filtre="${F}">tout afficher</button>`;
 }
 $("#tq").addEventListener("input",e=>{TQ=e.target.value;renderTree()});
+["click","drop","dragstart"].forEach(ev=>$("#tree").addEventListener(ev,e=>{const b=e.target.closest(".trb");if(b){CURTR=b.dataset.band;document.querySelectorAll("#tree .trb").forEach(x=>x.classList.toggle("cur",x===b))}},true));
+$("#tree").addEventListener("click",e=>{const t=e.target.closest("[data-trtog]");if(t){e.stopPropagation();const k="tr:"+t.dataset.trtog;S.open[k]=S.open[k]===false;persist();renderTree();return}
+  const a=e.target.closest("[data-tradd]");if(a){e.stopPropagation();openTrAddLot(a.dataset.tradd);return}
+  const d=e.target.closest("[data-tredit]");if(d){e.stopPropagation();openTrEdit(d.dataset.tredit);return}
+  const h=e.target.closest(".trb-h");if(h){e.stopPropagation();TRSEL=h.parentNode.dataset.band;MSEL.clear();renderTree();renderFiche()}},true);
+$("#b-tr").onclick=()=>{const t={id:uid(),nom:""};TRS().push(t);CURTR=t.id;S.open["tr:"+t.id]=true;save();renderTree();renderOut();openTrEdit(t.id,true)};
+function openTrEdit(k,isNew){const t=TRS().find(z=>z.id===k);if(!t)return;
+  const n=S.tree.reduce((a,l)=>a+l.children.filter(c=>(c.tr||"")===k).reduce((x,c)=>x+countP(c),0),0);
+  openModal(isNew?"Nouvelle tranche optionnelle":trLabel(k),`<div class="f"><label for="tr-nom">Intitulé de la ${trShort(k)}</label><input type="text" id="tr-nom" value="${esc(t.nom||"")}" placeholder="Ex. Aménagement des combles"></div>
+    <p class="hint" style="margin:6px 0 0">Elle apparaît sous la tranche ferme dans la colonne des lots. Travaillez-y comme dans la tranche ferme : ajoutez-y des lots, des sous-lots et des prestations. Un lot présent dans plusieurs tranches garde son numéro et reste un seul lot (une DPGF, un marché).</p>
+    ${isNew?"":`<fieldset style="margin-top:12px"><legend>Supprimer la tranche</legend><p class="hint" style="margin:0 0 8px">${n?`Elle contient ${n} prestation${n>1?"s":""}.`:"Elle est vide."}</p><div style="display:flex;gap:8px;flex-wrap:wrap">${n?`<button class="btn" id="tr-merge">Verser son contenu dans la tranche ferme</button>`:""}<button class="btn danger" id="tr-del">${n?"Supprimer avec son contenu":"Supprimer la tranche"}</button></div></fieldset>`}`,
+    `<button class="btn" data-m="cancel">${isNew?"Plus tard":"Annuler"}</button><button class="btn primary" id="tr-ok">Enregistrer</button>`);
+  const ok=()=>{t.nom=$("#tr-nom").value.trim();closeModal();commit();renderFiche()};$("#tr-ok").onclick=ok;$("#tr-nom").onkeydown=e=>{if(e.key==="Enter")ok()};
+  const drop=keep=>{S.tree.forEach(l=>{if(keep)l.children.forEach(c=>{if(c.tr===k)c.tr=""});else l.children=l.children.filter(c=>c.tr!==k);
+      const had=(l.trs||[]).includes(k);l.trs=(l.trs||[]).filter(z=>z!==k);if(had&&keep&&!l.trs.includes(""))l.trs.unshift("")});
+    S.tree=S.tree.filter(l=>l.kind!=="g"||l.trs.length||l.children.length);
+    S.tranches=TRS().filter(z=>z.id!==k);CURTR="";if(S.sel&&!flatAll(S.tree).concat(S.tree).some(z=>z.id===S.sel))S.sel=null;closeModal();commit();renderFiche();
+    toast(keep?"Tranche supprimée : son contenu a rejoint la tranche ferme.":"Tranche supprimée.",3500)};
+  const m=$("#tr-merge");if(m)m.onclick=()=>drop(true);
+  let armed=false;const d=$("#tr-del");if(d)d.onclick=()=>{if(n&&!armed){armed=true;d.classList.add("armed");d.textContent=`Confirmer : supprimer ${n} prestation${n>1?"s":""}`;return}drop(false)}}
+function openTrAddLot(k){const ex=S.tree.filter(l=>l.kind==="g"&&!lotTrs(l).includes(k));
+  const go=id=>{CURTR=k;if(id){const l=IDX[id].n;l.trs=[...lotTrs(l),k];S.open["tr:"+k]=true;closeModal();select(l.id,true);toast(`Lot ${IDX[l.id].nr} ajouté à la ${k?trShort(k):"tranche ferme"} : ajoutez-y ses sous-lots et prestations.`,3500)}
+    else{closeModal();$("#b-lot").click()}};
+  if(!ex.length)return go(null);
+  openModal("Ajouter un lot à la "+(k?trLabel(k).replace("Tranche","tranche"):"tranche ferme"),`<p style="margin:0 0 8px">Un lot déjà présent dans une autre tranche garde son numéro et son entreprise : il aura une seule DPGF, avec un sous-total par tranche.</p>
+    <div class="optrow" style="flex-direction:column">${ex.map(l=>`<button class="btn" style="justify-content:flex-start" data-trl="${l.id}">Lot ${IDX[l.id].nr} · ${esc(l.nom)} <span class="hint">&nbsp;${lotTrs(l).map(trShort).join(", ")}</span></button>`).join("")}<button class="btn primary" style="justify-content:flex-start" data-trl="">+ Nouveau lot</button></div>`,
+    `<button class="btn" data-m="cancel">Annuler</button>`);
+  $("#m-body").querySelectorAll("[data-trl]").forEach(b=>b.onclick=()=>go(b.dataset.trl))}
+document.addEventListener("click",e=>{if(!e.target.closest("#b-eye"))return;S.noEtat=!S.noEtat;persist();renderTree()});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-filtre]");if(!b||!b.closest("#tree-stat,#tree-filter"))return;
   S.filtre=S.filtre===b.dataset.filtre?null:b.dataset.filtre;persist();renderTree()});
 $("#tree").addEventListener("click",e=>{
@@ -1907,7 +1974,7 @@ treeEl.addEventListener("drop",e=>{
   e.preventDefault();const tid=r.dataset.id,z=zone(e,r);clearDrop();
   if(!validDrop(tid,z))return;
   const ds=dragSet(),nodes=ds?flatP(S.tree).filter(n=>ds.includes(n.id)):[IDX[dragId].n];
-  nodes.forEach(n=>{const x=IDX[n.id];x.arr.splice(x.arr.indexOf(n),1)});reindex();
+  nodes.forEach(n=>{const x=IDX[n.id];x.arr.splice(x.arr.indexOf(n),1);if(n.kind!=="g"||x.depth>0)delete n.tr});reindex();
   const t=IDX[tid];
   if(z==="in"){t.n.children.push(...nodes);S.open[t.n.id]=true}
   else t.arr.splice(t.arr.indexOf(t.n)+(z==="after"?1:0),0,...nodes);
@@ -1940,8 +2007,8 @@ function openImportLots(text,fname){
   $("#il-go").onclick=()=>{
     const on=id=>{const b=box(id);return b&&(b.checked||b.indeterminate)};
     const pick=arr=>arr.filter(n=>on(n.id)).map(n=>{
-      if(n.kind==="g"){const g=Object.assign({},n,{id:uid(),children:pick(n.children)});delete g.vars;return g}
-      const c=JSON.parse(JSON.stringify(n));c.id=uid();Object.assign(c,{qte:"",qx:"",ql:{},qlx:{},lieux:[],etat:"redaction"});["vid","etatPar","etatLe","note","nm","prixOrig","coef"].forEach(k=>delete c[k]);return c});
+      if(n.kind==="g"){const g=Object.assign({},n,{id:uid(),children:pick(n.children)});delete g.vars;delete g.tr;delete g.trs;return g}
+      const c=JSON.parse(JSON.stringify(n));c.id=uid();delete c.tr;Object.assign(c,{qte:"",qx:"",ql:{},qlx:{},lieux:[],etat:"redaction"});["vid","etatPar","etatLe","note","nm","prixOrig","coef"].forEach(k=>delete c[k]);return c});
     const nodes=pick(src.tree);if(!nodes.length)return;
     const inLot=(document.querySelector('input[name="il-dest"]:checked')||{}).value==="in"&&lot;
     if(inLot){lot.children.push(...nodes);S.open[lot.id]=true}else S.tree.push(...nodes);
@@ -1957,7 +2024,10 @@ function targetGroup(){if(!S.sel||!IDX[S.sel])return null;const x=IDX[S.sel];ret
   ml.addEventListener("click",close);document.addEventListener("mousedown",e=>{if(!e.target.closest(".addm"))close()});
   $("#tree").addEventListener("click",e=>{const b=e.target.closest("[data-empty]");if(!b)return;e.stopPropagation();if(b.dataset.empty==="lot")$("#b-lot").click();else $("#b-implots").click()})}
 $("#b-lot").onclick=()=>{const g=grp("Nouveau lot",[]);S.tree.push(g);select(g.id,true);setTimeout(()=>{const i=$("#g-nom");if(i){i.focus();i.select()}},0)};
-$("#b-slot").onclick=()=>{const t=targetGroup();if(!t)return toast("Sélectionnez d'abord un lot.");const g=grp("Nouveau sous-lot",[]);t.children.push(g);S.open[t.id]=true;select(g.id,true);setTimeout(()=>{const i=$("#g-nom");if(i){i.focus();i.select()}},0)};
+$("#b-slot").onclick=()=>{let t=targetGroup(),top=null;if(!t)return toast("Sélectionnez d'abord un lot.");
+  /* le sous-lot se range toujours dans le lot, juste après le sous-lot où l'on travaille (pas de cascade) */
+  while(IDX[t.id]&&IDX[t.id].parent){top=t;t=IDX[t.id].parent}
+  const g=grp("Nouveau sous-lot",[]),at=top?t.children.indexOf(top):-1;if(at>=0)t.children.splice(at+1,0,g);else t.children.push(g);S.open[t.id]=true;select(g.id,true);setTimeout(()=>{const i=$("#g-nom");if(i){i.focus();i.select()}},0)};
 $("#b-presta").onclick=()=>{
   const p=newPresta();
   const x=S.sel&&IDX[S.sel];
@@ -1965,7 +2035,7 @@ $("#b-presta").onclick=()=>{
   else{const t=targetGroup();if(!t)return toast("Créez ou sélectionnez d'abord un lot.");t.children.push(p);S.open[t.id]=true}
   select(p.id,true);setTimeout(()=>{const i=$("#f-nom");i&&i.focus()},0);
 };
-function select(id,changed){if(S.sel!==id){LIVE=null;const f=$("#fiche");if(f)f.scrollTop=0;const L=lotOfId(id);if(L&&S.lot!==L.id&&S.view!=="lieux")S.lot=L.id;if(L&&S.olot&&S.olot!=="synth"&&S.olot!==L.id)S.olot=L.id}S.sel=id;if(changed)commit();else{persist();renderTree();renderOut()}renderFiche()}
+function select(id,changed){TRSEL=null;{const z=IDX[id]&&IDX[id].n;if(z&&hasTr()){const k=trOf(z);if(k===null){if(!lotTrs(z).includes(CURTR))CURTR=lotTrs(z)[0]}else CURTR=k}}if(S.sel!==id){LIVE=null;const f=$("#fiche");if(f)f.scrollTop=0;const L=lotOfId(id);if(L&&S.lot!==L.id&&S.view!=="lieux")S.lot=L.id;if(L&&S.olot&&S.olot!=="synth"&&S.olot!==L.id)S.olot=L.id}S.sel=id;if(changed)commit();else{persist();renderTree();renderOut()}renderFiche()}
 function commit(){save();renderTree();renderOut()}
 
 /* ======================================================================
@@ -2096,7 +2166,24 @@ function qresHTML(n){
   if(n.lieux.length===1)h+=qBtns(n.lieux[0],"f-qte");
   return h;
 }
-function renderFiche(){
+function renderTrFiche(){const k=TRSEL,el=$("#fiche"),t=k?TRS().find(z=>z.id===k):(S.trf||(S.trf={}));if(!t){TRSEL=null;return renderFiche()}
+  const lots=S.tree.filter(l=>l.kind==="g"&&lotTrs(l).includes(k)),b=lots.reduce((a,l)=>a+trBase(l,k),0),ps=lots.reduce((a,l)=>a+trPse(l,k),0),np=lots.reduce((a,l)=>a+l.children.filter(c=>(c.tr||"")===k).reduce((x,c)=>x+countP(c),0),0);
+  $("#fiche-h").textContent="Fiche tranche";
+  el.innerHTML=tabBand("Fiche tranche")+`<div class="fiche">
+    <div class="fiche-title"><span class="num">${k?trShort(k):"TF"}</span><h3>${esc(trLabel(k))}</h3></div>
+    <dl class="ro"><dt>Contenu</dt><dd>${lots.length} lot${lots.length>1?"s":""} · ${np} prestation${np>1?"s":""}</dd><dt>Montant HT</dt><dd>${eur(b)}${ps?` <span class="hint">+ ${eur(ps)} en PSE</span>`:""}</dd></dl>
+    ${k?`<div class="f"><label for="tf-nom">Intitulé</label><input type="text" id="tf-nom" value="${esc(t.nom||"")}" placeholder="Ex. Aménagement des combles"></div>`:""}
+    <div class="f"><label for="tf-desc">Objet de la tranche</label><textarea id="tf-desc" rows="4" placeholder="${k?"Ex. Aménagement des combles en deux chambres et une salle d'eau, sous réserve du financement.":"Ex. Réhabilitation du rez-de-chaussée et de l'étage."}">${esc(t.desc||"")}</textarea></div>
+    ${k?`<div class="f"><label for="tf-lim">Date limite d'affermissement</label><input type="date" id="tf-lim" value="${esc(t.lim||"")}" style="max-width:180px"></div>
+    <div class="f"><label for="tf-cond">Conditions d'affermissement</label><textarea id="tf-cond" rows="2" placeholder="Ex. Obtention de la subvention ; décision du maître d'ouvrage notifiée par ordre de service.">${esc(t.cond||"")}</textarea></div>`:""}
+    <h4 style="margin:14px 0 6px">Lots de la tranche</h4>
+    ${lots.length?`<table class="db-t"><tbody>${lots.map(l=>`<tr class="art" data-trlot="${l.id}" style="cursor:pointer"><td class="n">${IDX[l.id].nr}</td><td>${esc(l.nom)}${lotTrs(l).length>1?` <span class="hint">· aussi en ${lotTrs(l).filter(z=>z!==k).map(z=>z?trShort(z):"TF").join(", ")}</span>`:""}</td><td class="r">${eur(trBase(l,k))}</td></tr>`).join("")}<tr class="st"><td></td><td><b>Total HT</b></td><td class="r"><b>${eur(b)}</b></td></tr></tbody></table>`:`<p class="hint">Aucun lot. Ajoutez-en avec le bouton « + » du bandeau.</p>`}
+    <div class="actions" style="margin-top:14px"><button class="btn" id="tf-add">Ajouter un lot…</button><span style="flex:1"></span>${k?`<button class="btn danger" id="tf-del">Supprimer la tranche…</button>`:""}</div></div>`;
+  const on=(id,f)=>{const i=$("#"+id);if(i)i.onchange=()=>{f(i.value.trim());save();renderTree();renderOut()}};
+  on("tf-nom",v=>t.nom=v);on("tf-desc",v=>t.desc=v);on("tf-lim",v=>t.lim=v);on("tf-cond",v=>t.cond=v);
+  const nm=$("#tf-nom");if(nm)nm.oninput=()=>{t.nom=nm.value;const h=el.querySelector(".fiche-title h3");if(h)h.textContent=trLabel(k)};
+  el.querySelectorAll("[data-trlot]").forEach(r=>r.onclick=()=>{CURTR=k;select(r.dataset.trlot)});
+  $("#tf-add").onclick=()=>openTrAddLot(k);const dl=$("#tf-del");if(dl)dl.onclick=()=>openTrEdit(k)}function renderFiche(){if(TRSEL!==null&&hasTr())return renderTrFiche();TRSEL=null;
   armedDel=false;
   [...MSEL].forEach(id=>{if(!IDX[id]||IDX[id].n.kind!=="p")MSEL.delete(id)});
   if(MSEL.size>1)return renderMulti();
@@ -2119,7 +2206,7 @@ function renderFiche(){
       <div class="f"><span class="lab">Clauses communes</span><div id="g-clx">${clEdHTML(Array.isArray(n.cls)?n.cls:[],{empty:LOT_CLX_EMPTY})}</div></div>
       <p class="hint" style="margin:-6px 0 0">Ces champs s'impriment une seule fois, dans l'encadré de généralités ${isLot?"du lot":"du sous-lot"}, au lieu d'être répétés dans chaque article.</p>
       ${isLot?varsHTML(n):""}
-      <div class="actions" style="border-top:1px solid var(--line);padding-top:14px"><button class="btn" id="g-dup">Dupliquer ${isLot?"le lot":"le sous-lot"}</button><button class="btn" id="g-coef">Coefficient sur les prix…</button><span style="flex:1"></span><button class="btn danger" id="f-del">Supprimer ${isLot?"le lot":"le sous-lot"}</button></div></div>`;
+      <div class="actions" style="border-top:1px solid var(--line);padding-top:14px"><button class="btn" id="g-dup">Dupliquer ${isLot?"le lot":"le sous-lot"}</button><button class="btn" id="g-coef">Coefficient sur les prix…</button><span style="flex:1"></span><button class="btn danger" id="f-del">${isLot&&hasTr()&&lotTrs(n).length>1?"Retirer de la "+(lotTrs(n).includes(CURTR)&&CURTR?trShort(CURTR):lotTrs(n).includes(CURTR)?"tranche ferme":trShort(lotTrs(n).slice(-1)[0])):"Supprimer "+(isLot?"le lot":"le sous-lot")}</button></div></div>`;
     $("#g-coef").onclick=()=>openCoef(n);
     $("#g-dup").onclick=()=>{const map={},c=JSON.parse(JSON.stringify(n));
       walkAll(c,z=>{const o=z.id;z.id=uid();map[o]=z.id});
@@ -2310,9 +2397,11 @@ function renderMulti(){
   el.querySelectorAll("[data-goto1]").forEach(li=>li.onclick=()=>{MSEL.clear();select(li.dataset.goto1)});
 }
 function bindDel(n,cnt){
-  const b=$("#f-del");
+  const b=$("#f-del");if(!b)return;
   b.onclick=()=>{
-    if(!armedDel){armedDel=true;b.classList.add("armed");b.textContent=n.kind==="g"&&cnt?`Confirmer : supprimer avec ${cnt} prestation${cnt>1?"s":""}`:"Confirmer la suppression";return}
+    if(!armedDel){armedDel=true;b.classList.add("armed");b.textContent=n.kind==="g"&&IDX[n.id].depth===0&&hasTr()&&lotTrs(n).length>1?"Confirmer le retrait de cette tranche":n.kind==="g"&&cnt?`Confirmer : supprimer avec ${cnt} prestation${cnt>1?"s":""}`:"Confirmer la suppression";return}
+    if(n.kind==="g"&&IDX[n.id].depth===0&&hasTr()&&lotTrs(n).length>1){const k=lotTrs(n).includes(CURTR)?CURTR:lotTrs(n)[lotTrs(n).length-1];
+      n.children=n.children.filter(c=>(c.tr||"")!==k);n.trs=lotTrs(n).filter(z=>z!==k);CURTR=n.trs[0];commit();renderFiche();toast(`Lot retiré de la ${k?trShort(k):"tranche ferme"} ; il reste dans ${n.trs.map(z=>z?trShort(z):"la tranche ferme").join(", ")}.`,4000);return}
     const x=IDX[n.id];x.arr.splice(x.i,1);
     S.sel=x.arr[x.i]?x.arr[x.i].id:x.arr[x.i-1]?x.arr[x.i-1].id:x.parent?x.parent.id:(S.tree[0]&&S.tree[0].id)||null;
     commit();renderFiche();toast("Supprimé.");
@@ -2514,8 +2603,8 @@ document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&!e.altKey&&e.
 /* ======================================================================
    Analyse des offres (module libre depuis la 0.17)
    ====================================================================== */
-/* tranches : absentes de la version libre, les fonctions restent neutres */
-const TRS=()=>S.tranches||[];
+/* tranches de travaux (libres depuis la 0.18.2) */
+const TRS=()=>S.tranches||(S.tranches=[]);
 const trIds=()=>["",...TRS().map(t=>t.id)];
 const hasTr=()=>TRS().length>0;
 const trNum=k=>TRS().findIndex(t=>t.id===k)+1;
@@ -2868,7 +2957,7 @@ function cctpLieuxHTML(){
 }
 function cctpHTML(){
   const P=S.projet;
-  const art=n=>{const nr=IDX[n.id].nr,meta=[];
+  const art=n=>{if(n.suppr)return"";const nr=IDX[n.id].nr,meta=[];
     if(n.lieux.length)meta.push(`<b>Localisation :</b> ${esc(locTxt(n))}`);
     if(n.finOn&&n.fin)meta.push(`<b>Finition :</b> ${esc(n.fin)}`);
     meta.push(`<b>Unité de compte :</b> ${esc(n.u)}`);
@@ -2878,7 +2967,7 @@ function cctpHTML(){
     return`<div class="c-h c-sl"><span class="c-n">${IDX[l.id].nr}.V${k+1}</span><h3>${esc(vLabel(l,v))}</h3></div><div class="c-body"><p class="c-meta">${rm.length?"Cette variante remplace les prestations : "+rm.map(n=>esc(IDX[n.id].nr+" "+ttl(n))).join(" ; ")+".":"Variante chiffrée à part."}</p></div>${it.map(art).join("")}`}).join("");
   return cctpHead("Cahier des clauses techniques particulières")+
     (P.dispo?`<div class="c-h c-lot"><span class="c-n"></span><h2>Dispositions générales</h2></div><div class="c-body"><p>${esc(P.dispo)}</p></div>`:"")+
-    S.tree.map(l=>`<div class="c-h c-lot"><span class="c-n">${IDX[l.id].nr}</span><h2>${esc(l.nom)}</h2></div>${genHTML(l,true)}${rec(l.children)}${vars(l)}`).join("");
+    S.tree.map(l=>{const G=trGroups(l);return`<div class="c-h c-lot"><span class="c-n">${IDX[l.id].nr}</span><h2>${esc(l.nom)}</h2></div>${genHTML(l,true)}${G.multi?G.map(g=>`<div class="c-h c-sl c-tr"><span class="c-n">${trShort(g.k)}</span><h3>${esc(trLabel(g.k))}</h3></div>${rec(g.ch)}`).join(""):rec(l.children)}${vars(l)}`}).join("");
 }
 const grpT=(g,pse)=>flatP([g]).reduce((s,n)=>s+(!!n.pse===pse&&!n.vid?lineT(n):0),0);
 function dpgfRows(arr,pse,d=1){let z=0;const pl=`style="padding-left:${8+16*d}px"`;
@@ -2950,23 +3039,25 @@ function dpgfLots(){
     const ht=S.tree.reduce((s,l)=>s+baseT(l),0),pt=S.tree.reduce((s,l)=>s+pseT(l),0);
     const bb=tvaBreak(S.tree,false),bp=tvaBreak(S.tree,true),tv=tvaSum(bb),tp=tvaSum(bp),P=S.projet,surf=num(P.surf);
     const rates=TAUX.filter(t=>bb.some(x=>x[0]===t)||bp.some(x=>x[0]===t)),g=(br,t)=>(br.find(x=>x[0]===t)||[0,0])[1];
-    body=`<table class="dpgf"><thead><tr><th>Lot</th><th>Désignation</th><th class="r">Base HT</th>${pt?'<th class="r">PSE HT</th>':""}</tr></thead><tbody>`+
-      S.tree.map(l=>`<tr class="art" data-lot="${l.id}"><td class="n">${IDX[l.id].nr}</td><td>${esc(l.nom)}</td><td class="r">${eur(baseT(l))}</td>${pt?`<td class="r">${pseT(l)?eur(pseT(l)):""}</td>`:""}</tr>`).join("")+
-      `<tr class="tot st"><td></td><td>Total HT</td><td class="r">${eur(ht)}</td>${pt?`<td class="r">${eur(pt)}</td>`:""}</tr>`+
-      rates.map(t=>`<tr class="tvr"><td></td><td>TVA ${fmtT(t)} sur ${nf.format(g(bb,t))} € HT${pt&&g(bp,t)?` (PSE : ${nf.format(g(bp,t))} €)`:""}</td><td class="r">${eur(g(bb,t)*t/100)}</td>${pt?`<td class="r">${g(bp,t)?eur(g(bp,t)*t/100):""}</td>`:""}</tr>`).join("")+
-      `<tr class="tot"><td></td><td>Total TVA</td><td class="r">${eur(tv)}</td>${pt?`<td class="r">${eur(tp)}</td>`:""}</tr>
-       <tr class="ttc"><td></td><td>Total TTC</td><td class="r">${eur(ht+tv)}</td>${pt?`<td class="r">${eur(pt+tp)}</td>`:""}</tr>
-       ${pt?`<tr class="tot"><td></td><td>Total base + PSE TTC</td><td class="r" colspan="2">${eur(ht+tv+pt+tp)}</td></tr>`:""}
-       ${surf?`<tr class="ratio"><td></td><td>Ratio sur ${qf.format(surf)} m² ${esc(P.surfType||"SHAB")}</td><td class="r">${nf.format(ht/surf)} € HT/m²</td>${pt?`<td></td>`:""}</tr>`:`<tr class="ratio"><td></td><td colspan="${pt?3:2}">Renseignez une surface de référence dans la fenêtre Projet pour afficher le coût au m².</td></tr>`}
+    const tc=hasTr()?trIds():[],pad=tc.map(()=>"<td></td>").join(""),TC=tc.length;
+    body=`<table class="dpgf ${TC?"rtr":""}"><thead><tr><th>Lot</th><th>Désignation</th>${tc.map(k=>`<th class="r" title="${esc(trLabel(k))}">${k?trShort(k):"Tranche ferme"}${k&&(TRS().find(t=>t.id===k)||{}).nom?`<div class="hint">${esc(TRS().find(t=>t.id===k).nom)}</div>`:""}</th>`).join("")}<th class="r">${TC?"Total base HT":"Base HT"}</th>${pt?'<th class="r">PSE HT</th>':""}</tr></thead><tbody>`+
+      S.tree.map(l=>`<tr class="art" data-lot="${l.id}"><td class="n">${IDX[l.id].nr}</td><td>${esc(l.nom)}</td>${tc.map(k=>`<td class="r ${lotTrs(l).includes(k)?"":"hint"}">${lotTrs(l).includes(k)?eur(trBase(l,k)):"—"}</td>`).join("")}<td class="r">${eur(baseT(l))}</td>${pt?`<td class="r">${pseT(l)?eur(pseT(l)):""}</td>`:""}</tr>`).join("")+
+      `<tr class="tot st"><td></td><td>Total HT</td>${tc.map(k=>`<td class="r">${eur(S.tree.reduce((a,l)=>a+trBase(l,k),0))}</td>`).join("")}<td class="r">${eur(ht)}</td>${pt?`<td class="r">${eur(pt)}</td>`:""}</tr>`+
+      rates.map(t=>`<tr class="tvr"><td></td><td colspan="${1+TC}">TVA ${fmtT(t)} sur ${nf.format(g(bb,t))} € HT${pt&&g(bp,t)?` (PSE : ${nf.format(g(bp,t))} €)`:""}</td><td class="r">${eur(g(bb,t)*t/100)}</td>${pt?`<td class="r">${g(bp,t)?eur(g(bp,t)*t/100):""}</td>`:""}</tr>`).join("")+
+      `<tr class="tot"><td></td><td colspan="${1+TC}">Total TVA</td><td class="r">${eur(tv)}</td>${pt?`<td class="r">${eur(tp)}</td>`:""}</tr>
+       <tr class="ttc"><td></td><td colspan="${1+TC}">Total TTC</td><td class="r">${eur(ht+tv)}</td>${pt?`<td class="r">${eur(pt+tp)}</td>`:""}</tr>
+       ${pt?`<tr class="tot"><td></td><td colspan="${1+TC}">Total base + PSE TTC</td><td class="r" colspan="2">${eur(ht+tv+pt+tp)}</td></tr>`:""}
+       ${surf?`<tr class="ratio"><td></td><td colspan="${1+TC}">Ratio sur ${qf.format(surf)} m² ${esc(P.surfType||"SHAB")}</td><td class="r">${nf.format(ht/surf)} € HT/m²</td>${pt?`<td></td>`:""}</tr>`:`<tr class="ratio"><td></td><td colspan="${(pt?3:2)+TC}">Renseignez une surface de référence dans la fenêtre Projet pour afficher le coût au m².</td></tr>`}
        ${(()=>{const V=S.tree.flatMap(l=>varsOf(l).map(v=>[l,v]));if(!V.length)return"";
-         return`<tr class="vhead"><td></td><td colspan="${pt?3:2}">Variantes exigées (hors montant de base)</td></tr>`+V.map(([l,v])=>{const d=varT(l,v)-varRemplT(l,v);
-           return`<tr class="art" data-lot="${l.id}"><td class="n">${IDX[l.id].nr}</td><td>${esc(vLabel(l,v))}<div class="hint">Base avec cette variante : ${eur(ht+d)} HT</div></td><td class="r">${d>=0?"+":"−"}${eur(Math.abs(d))}</td>${pt?"<td></td>":""}</tr>`}).join("")})()}
-       <tr class="ratio"><td></td><td colspan="${pt?3:2}">TVA par défaut du projet : <select id="tva" aria-label="TVA par défaut du projet">${TAUX.map(v=>`<option value="${v}" ${v===projTva()?"selected":""}>${fmtT(v)}</option>`).join("")}</select> · les prestations réglées sur un autre taux le gardent.</td></tr></tbody></table>`;
+         return`<tr class="vhead"><td></td><td colspan="${(pt?3:2)+TC}">Variantes exigées (hors montant de base)</td></tr>`+V.map(([l,v])=>{const d=varT(l,v)-varRemplT(l,v);
+           return`<tr class="art" data-lot="${l.id}"><td class="n">${IDX[l.id].nr}</td><td colspan="${1+TC}">${esc(vLabel(l,v))}<div class="hint">Base avec cette variante : ${eur(ht+d)} HT</div></td><td class="r">${d>=0?"+":"−"}${eur(Math.abs(d))}</td>${pt?"<td></td>":""}</tr>`}).join("")})()}
+       <tr class="ratio"><td></td><td colspan="${(pt?3:2)+TC}">TVA par défaut du projet : <select id="tva" aria-label="TVA par défaut du projet">${TAUX.map(v=>`<option value="${v}" ${v===projTva()?"selected":""}>${fmtT(v)}</option>`).join("")}</select> · les prestations réglées sur un autre taux le gardent.</td></tr></tbody></table>`;
   }else{
-    const l=IDX[S.lot].n,pse=hasMode(l,true);
-    body=`<table class="dpgf hier">${head}<tbody><tr class="lot"><td class="n">${IDX[l.id].nr}</td><td colspan="6">${esc(l.nom)}</td></tr>${dpgfRows(l.children,false)}
-      ${tvaRowsHTML(l.children,false,"Sous-total lot "+IDX[l.id].nr)}
-      ${pse?`<tr class="psehead"><td></td><td colspan="6">Prestations supplémentaires éventuelles</td></tr>${dpgfRows(l.children,true)}${tvaRowsHTML(l.children,true,"Sous-total PSE lot "+IDX[l.id].nr)}`:""}
+    const l=IDX[S.lot].n,pse=hasMode(l,true),G=trGroups(l),nr=IDX[l.id].nr;
+    const trH=g=>`<tr class="trhead"><td class="n">${trShort(g.k)}</td><td colspan="6">${esc(trLabel(g.k))}</td></tr>`,trS=(g,ps)=>`<tr class="gst trst"><td></td><td colspan="4">Sous-total ${esc(g.k?trShort(g.k):"tranche ferme")}${ps?" · PSE":""} HT</td><td class="r">${nf.format(g.ch.reduce((a,c)=>a+(ps?pseT(c):baseT(c)),0))}</td><td></td></tr>`;
+    body=`<table class="dpgf hier">${head}<tbody><tr class="lot"><td class="n">${nr}</td><td colspan="6">${esc(l.nom)}</td></tr>${G.multi?G.map(g=>trH(g)+dpgfRows(g.ch,false)+trS(g,false)).join(""):dpgfRows(l.children,false)}
+      ${tvaRowsHTML(l.children,false,G.multi?"Total lot "+nr+" (toutes tranches)":"Sous-total lot "+nr)}
+      ${pse?`<tr class="psehead"><td></td><td colspan="6">Prestations supplémentaires éventuelles</td></tr>${G.multi?G.filter(g=>g.ch.some(c=>hasMode(c,true))).map(g=>trH(g)+dpgfRows(g.ch,true)+trS(g,true)).join(""):dpgfRows(l.children,true)}${tvaRowsHTML(l.children,true,"Sous-total PSE lot "+nr)}`:""}
       ${varsOf(l).map(v=>dpgfVarHTML(l,v)).join("")}</tbody></table>`;
   }
   return bar+`<div class="tblwrap">${body}</div>`;
@@ -3654,11 +3745,31 @@ async function setLibDir(dir,mode){
   await loadSharedLib(mode);openLib();
   toast(dir?"Bibliothèque partagée : "+dir:"Bibliothèque de ce poste.",4000);
 }
+/* Autres bibliothèques du même dossier (.cazb ou .json, par exemple des fiches partagées ou produites ailleurs) :
+   elles sont lues et réunies à la bibliothèque partagée. Les fiches sans identifiant en reçoivent un stable,
+   tiré du nom du fichier, du lot et du nom de la fiche, pour ne pas être dupliquées à chaque lecture. */
+let EXTRA_MT={},EXTRA_N=0;
+const libHash=t=>{let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
+async function libExtras(force){
+  if(!T||!LIB_PATH)return 0;const dir=CFG.libDir||DIRS.data;let names;
+  try{names=await inv("list_dir",{path:dir})}catch(e){return 0}
+  const main=LIB_PATH.split(/[\\/]/).pop().toLowerCase();let n=0,cnt=0;
+  for(const nm of names||[]){
+    if(!/\.(cazb|json)$/i.test(nm)||nm.toLowerCase()===main||/^\./.test(nm)||/^(reglages|config)/i.test(nm))continue;
+    const p=pjoin(dir,nm),mt=await inv("mtime",{path:p}).catch(()=>0)||0;
+    const txt=force||EXTRA_MT[p]!==mt?await inv("read_text",{path:p}).catch(()=>null):null;
+    if(txt===null){if(EXTRA_MT[p]===mt&&EXTRA_MT[p+"#n"])cnt++;continue}
+    EXTRA_MT[p]=mt;const d=parseLib(txt);if(!d||!(d.articles||[]).length&&!(d.lots||[]).length){EXTRA_MT[p+"#n"]=0;continue}
+    const A=(d.articles||[]).filter(a=>a&&a.nom).map(a=>a.id?a:Object.assign({},a,{id:"b"+libHash(nm+"|"+(a.lot||"")+"|"+a.nom)}));
+    const L=(d.lots||[]).filter(l=>l&&l.nom).map(l=>l.id?l:Object.assign({},l,{id:"l"+libHash(nm+"|"+l.nom)}));
+    applyMerge(mergeLib({articles:A,lots:L}));EXTRA_MT[p+"#n"]=1;n++;cnt++}
+  EXTRA_N=cnt;return n}
 async function loadSharedLib(mode){
   LIB_PATH=pjoin(CFG.libDir||DIRS.data,"bibliotheque-prescrire.json");
   const txt=await inv("read_text",{path:LIB_PATH}).catch(()=>null);
   const d=txt?parseLib(txt):null;
-  if(d&&mode!=="push"&&mode!=="merge"){BASE=normBase(d.articles);LOTB=normLots(d.lots);if(Array.isArray(d.categories)&&d.categories.length){CATS=d.categories;CATS_MAJ=d.catsMaj||0}TOMB=[];resnap();LIB_MTIME=await inv("mtime",{path:LIB_PATH}).catch(()=>0)||0;LIB_ERR="";return}
+  if(d&&mode!=="push"&&mode!=="merge"){BASE=normBase(d.articles);LOTB=normLots(d.lots);if(Array.isArray(d.categories)&&d.categories.length){CATS=d.categories;CATS_MAJ=d.catsMaj||0}TOMB=[];resnap();LIB_MTIME=await inv("mtime",{path:LIB_PATH}).catch(()=>0)||0;LIB_ERR="";
+    if(await libExtras(true)){resnap();if(!covers(d))await flushBase()}return}
   if(d&&mode==="merge"){BASE.forEach(a=>{a.maj=a.maj||Date.now();a.par=a.par||ME})}
   resnap();await flushBase();
 }
@@ -3789,7 +3900,7 @@ async function exportXlsx(mode,lotIds,withRecap,recapIds){
     H.eachCell(c=>{c.border={bottom:{style:"medium",color:{argb:ink}}};c.alignment={vertical:"middle",horizontal:c.col>=4?"center":"left"}});
     let r=8;
     const zebra="FFF3F4F6",muted="FF5B6674";
-    const rec=(arr,pse,d=0)=>{let z=0;arr.forEach(n=>{
+    const rec=(arr,pse,d=0)=>{let z=0;arr.forEach(n=>{if(n.suppr)return;
       if(n.kind==="g"){if(VONLY?false:hasMode(n,pse)){const g=put(r,[IDX[n.id].nr,n.nom],{bold:true});[1,2].forEach(i=>g.getCell(i).alignment={vertical:"top",indent:d});g.getCell(2).border={bottom:{style:"thin",color:{argb:"FF9AA3AE"}}};r++;
           const gs=r;rec(n.children,pse,d+1);
           const st=put(r,[null,"Sous-total "+n.nom],{italic:true});st.getCell(2).alignment={vertical:"top",indent:d};
@@ -3822,11 +3933,19 @@ async function exportXlsx(mode,lotIds,withRecap,recapIds){
       const tc=put(r,[null,label+" TTC"],{bold:true});tc.getCell(7).value={formula:`G${o.ht}+G${o.tva}`,result:cons?0:ht+tvaSum(br)};tc.getCell(7).numFmt=MONEY;
       for(let i=1;i<=8;i++)tc.getCell(i).border={top:{style:"thin",color:{argb:ink}},bottom:{style:"thin",color:{argb:ink}}};
       o.ttc=r;r++;return o};
-    const start=r;rec(l.children,false);
-    const link={l,name,base:totals(start,r,"Sous-total lot "+nr,false),pse:null};
+    const G=trGroups(l),TRR={};
+    /* une tranche : bandeau, prestations, sous-total (les lignes sans référence sont ignorées par les totaux du lot) */
+    const trBlock=(pse)=>G.forEach(g=>{if(pse&&!g.ch.some(c=>hasMode(c,true)))return;
+      const h=put(r,[g.k?trShort(g.k):"TF",trLabel(g.k).toUpperCase()],{bold:true,fill:"FFEDEFF8"});for(let i=1;i<=8;i++)h.getCell(i).fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFEDEFF8"}};r++;
+      const a=r;rec(g.ch,pse);const v=g.ch.reduce((x,c)=>x+(pse?pseT(c):baseT(c)),0);
+      const st=put(r,[null,"Sous-total "+(g.k?trShort(g.k):"tranche ferme")+(pse?" · PSE":"")+" HT"],{bold:true});
+      st.getCell(7).value={formula:r>a?`SUMIF(I${a}:I${r-1},"<>",G${a}:G${r-1})`:"0",result:cons?0:v};st.getCell(7).numFmt=MONEY;
+      for(let i=1;i<=8;i++)st.getCell(i).border={top:{style:"thin",color:{argb:"FF9AA3AE"}}};if(!pse)TRR[g.k]=r;r+=2});
+    const start=r;if(G.multi)trBlock(false);else rec(l.children,false);
+    const link={l,name,base:totals(start,r,G.multi?"Total lot "+nr+" (toutes tranches)":"Sous-total lot "+nr,false),pse:null,trs:TRR};
     if(hasMode(l,true)){
       r++;put(r,[null,"PRESTATIONS SUPPLÉMENTAIRES ÉVENTUELLES (PSE)"],{bold:true,fill:pseFill});r++;
-      const ps=r;rec(l.children,true);
+      const ps=r;if(G.multi)trBlock(true);else rec(l.children,true);
       link.pse=totals(ps,r,"Sous-total PSE lot "+nr,true);
     }
     /* Variantes exigées : prestations, total, base remplacée (formule sur les lignes de base), plus ou moins-value */
@@ -3884,6 +4003,11 @@ async function exportXlsx(mode,lotIds,withRecap,recapIds){
         V.forEach(({z,v,k})=>{const lv=z.vars&&z.vars.find(x=>x.v===v),d=varT(z.l,v)-varRemplT(z.l,v);
           const x=put(nr,[IDX[z.l.id].nr,"Variante n° "+(k+1)+(v.nom?" — "+v.nom:"")]);const c=x.getCell(3);
           if(lv)c.value={formula:ref(z.name,lv.row),result:cons?0:d};else if(!cons)c.value=r2(d);c.numFmt='+#,##0.00 "€";-#,##0.00 "€"';nr++});nr++}}
+    if(hasTr()){const tc=trIds();put(nr,[null,"Répartition par tranche (base HT, hors PSE)"],{bold:true});nr++;
+      const h=put(nr,["Lot","Désignation",...tc.map(k=>k?trShort(k)+((TRS().find(t=>t.id===k)||{}).nom?" — "+TRS().find(t=>t.id===k).nom:""):"Tranche ferme")],{bold:true,fill:band});h.eachCell(c=>{c.border={bottom:{style:"medium",color:{argb:ink}}};c.alignment={wrapText:true,vertical:"middle"}});nr++;
+      const f0=nr;src.forEach(z=>{const x=put(nr,[IDX[z.l.id].nr,z.l.nom]);tc.forEach((k,i)=>{const c=x.getCell(3+i);if(!lotTrs(z.l).includes(k))return;const v=trBase(z.l,k),row=z.trs&&(z.trs[k]||(trGroups(z.l).multi?null:z.base&&z.base.ht));
+        if(z.name&&row)c.value={formula:ref(z.name,row),result:cons?0:v};else if(!cons)c.value=r2(v);c.numFmt=MONEY});nr++});
+      const t=put(nr,[null,"Total"],{bold:true});tc.forEach((k,i)=>{const L=String.fromCharCode(67+i),c=t.getCell(3+i);c.value={formula:`SUM(${L}${f0}:${L}${nr-1})`,result:cons?0:src.reduce((a,z)=>a+trBase(z.l,k),0)};c.numFmt=MONEY;c.border={top:{style:"medium",color:{argb:ink}}}});nr+=2}
     if(links.length&&links.length<S.tree.length){const n=rc.getCell(`B${nr}`);n.value="Récapitulatif limité aux lots inclus dans ce classeur.";n.font={name:FONT,size:9,italic:true,color:{argb:"FF5B6674"}};nr++}
     if(pse){const n=rc.getCell(`B${nr}`);n.value="Les PSE sont chiffrées à part et ne sont pas comprises dans le montant de base.";n.font={name:FONT,size:9,italic:true,color:{argb:"FF5B6674"}};nr++}
     if(cons)put(nr+2,[null,"Cachet et signature de l'entreprise :"]);
@@ -3939,7 +4063,7 @@ async function exportDocx(lotIds,o={}){
       (clCount(g)?wP(wRun("Clauses communes à toutes les prestations du "+k),{style:"GenSousTitre"})+clW(g,false,true):"")};
   if(P.dispo){b+=hd("","Dispositions générales","Heading1",{br:true});b+=wParas(P.dispo,{style:"Corps"});first=false}
   const iDispo=b.length;
-  const rec=arr=>arr.map(n=>{const nr=IDX[n.id].nr;
+  const rec=arr=>arr.filter(n=>!n.suppr).map(n=>{const nr=IDX[n.id].nr;
     if(n.kind==="g")return hasNonVar(n)||!n.children.length?hd(nr,n.nom,"Heading2")+genW(n,false)+rec(n.children):"";
     if(n.vid)return"";
     return artW(n)}).join("");
@@ -3956,7 +4080,7 @@ async function exportDocx(lotIds,o={}){
   };
   const varsW=l=>varsOf(l).map((v,k)=>{const it=varItems(l,v),rm=varRempl(l,v);if(!it.length)return"";
     return hd(IDX[l.id].nr+".V"+(k+1),vLabel(l,v),"Heading2")+wP(wRun(rm.length?"Cette variante remplace les prestations : "+rm.map(n=>IDX[n.id].nr+" "+ttl(n)).join(" ; ")+".":"Variante chiffrée à part.",{i:true}),{style:"Corps"})+it.map(artW).join("")}).join("");
-  lots.forEach(l=>{b+=hd(IDX[l.id].nr,l.nom,"Heading1",{br:true});first=false;b+=genW(l,true);b+=rec(l.children);b+=varsW(l)});
+  lots.forEach(l=>{b+=hd(IDX[l.id].nr,l.nom,"Heading1",{br:true});first=false;b+=genW(l,true);const G=trGroups(l);b+=G.multi?G.map(g=>hd(trShort(g.k),trLabel(g.k).toUpperCase(),"Heading2")+rec(g.ch)).join(""):rec(l.children);b+=varsW(l)});
   const fileName=`${slug(P.nom)} - CCTP${cctpScope(lots)} - ind ${P.indice||"A"}.docx`;
   const TPL=o.starter?null:(o.tpl!==undefined?o.tpl:getAg().tpl);
   const PARTS={toc:b.slice(iCover,iToc),tocField:b.slice(iCover,iToc).replace(/^<w:p>.*?<\/w:p>/,""),dispo:b.slice(iToc,iDispo),dispoTxt:P.dispo?wParas(P.dispo,{style:"Corps"}):"",body:b.slice(iDispo),lots};
@@ -4102,7 +4226,7 @@ async function exportPdf(lotIds){
     const inner=[{text:"GÉNÉRALITÉS DU "+k.toUpperCase(),bold:true,fontSize:8,color:MUT,characterSpacing:0.6,margin:[0,0,0,3]},
       ...((g.dtu||"").trim()?[{text:[{text:"DTU et normes de référence : ",bold:true},g.dtu.trim().replace(/\n+/g," ; ")],margin:[0,0,0,3]}]:[]),
       ...String(g.intro||"").split(/\n+/).filter(x=>x.trim()).map(x=>({text:x,italics:true,margin:[0,0,0,3]})),
-      ...(clCount(g)?[{text:"Clauses communes à toutes les prestations du "+k,bold:true,fontSize:9,margin:[0,2,0,2]},...clauses(g,false).map(x=>(x.columns[0].width=0,x))]:[])];
+      ...(clCount(g)?[{text:"Clauses communes à toutes les prestations du "+k,bold:true,fontSize:9,margin:[0,2,0,2]},...clauses(g,false).map(x=>x.columns?(x.columns[0].width=0,x):Object.assign(x,{margin:[0,5,0,1]}))]:[])];
     return[{columns:[{width:NW,text:""},{width:"*",table:{widths:["*"],body:[[{stack:inner,fillColor:GEN,margin:[8,6,8,6]}]]},layout:"noBorders"}],columnGap:0,margin:[0,2,0,8]}]};
   const art=n=>{const nr=IDX[n.id].nr,o=[head(nr,ttl(n)||"Prestation sans nom",3,{pse:n.pse})];
     o.push(...paras(n.desc,"corps"));o.push(...clauses(n,false));
@@ -4112,7 +4236,7 @@ async function exportPdf(lotIds){
     meta.push({text:"Unité de compte : ",bold:true},n.u||"");
     if(n.pse)meta.push(" · Prestation supplémentaire éventuelle, chiffrée à part.");
     o.push({text:meta,fontSize:8.5,color:"#4a5563",margin:[NW,4,0,2]});return o};
-  const rec=arr=>arr.flatMap(n=>n.kind==="g"?(hasNonVar(n)||!n.children.length?[head(IDX[n.id].nr,n.nom,2),...gen(n,false),...rec(n.children)]:[]):(n.vid?[]:art(n)));
+  const rec=arr=>arr.filter(n=>!n.suppr).flatMap(n=>n.kind==="g"?(hasNonVar(n)||!n.children.length?[head(IDX[n.id].nr,n.nom,2),...gen(n,false),...rec(n.children)]:[]):(n.vid?[]:art(n)));
   const varsP=l=>varsOf(l).flatMap((v,k)=>{const it=varItems(l,v),rm=varRempl(l,v);if(!it.length)return[];
     return[head(IDX[l.id].nr+".V"+(k+1),vLabel(l,v),2),{text:rm.length?"Cette variante remplace les prestations : "+rm.map(n=>IDX[n.id].nr+" "+ttl(n)).join(" ; ")+".":"Variante chiffrée à part.",italics:true,style:"corps"},...it.flatMap(art)]});
   const content=[
@@ -4127,7 +4251,7 @@ async function exportPdf(lotIds){
     ...(()=>{const ag=getAg(),l=agLines(ag);return l.length?[{text:l.join("\n"),fontSize:9,color:"#5b6674",alignment:"center",margin:[0,4,0,0]}]:[]})(),
     {toc:{title:{text:"Sommaire",fontSize:14,bold:true,margin:[0,0,0,12]},numberStyle:{fontSize:9.5},textStyle:{fontSize:9.5}},pageBreak:"before"}];
   if(P.dispo)content.push(head("","Dispositions générales",1,{br:true}),...paras(P.dispo,"corps"));
-  lots.forEach(l=>{content.push(head(IDX[l.id].nr,l.nom,1,{br:true}),...gen(l,true),...rec(l.children),...varsP(l))});
+  lots.forEach(l=>{const G=trGroups(l);content.push(head(IDX[l.id].nr,l.nom,1,{br:true}),...gen(l,true),...(G.multi?G.flatMap(g=>[head(trShort(g.k),trLabel(g.k).toUpperCase(),2),...rec(g.ch)]):rec(l.children)),...varsP(l))});
   const dd={pageSize:"A4",pageMargins:[40,56,40,52],info:{title:"CCTP — "+(P.nom||""),author:P.moe||"Prescrire"},
     defaultStyle:{fontSize:9.5,lineHeight:1.18,color:INK},styles:{corps:{alignment:"justify",margin:[NW,0,0,3]}},
     header:p=>p===1?null:{columns:[{text:(P.nom||"")+" — CCTP",width:"*"},{text:indTxt(),width:"auto"}],fontSize:7.5,color:MUT,margin:[40,24,40,0]},
@@ -4317,6 +4441,7 @@ function aboutHTML(){
       <button class="link" id="ab-more" aria-expanded="false" aria-controls="ab-clip">Lire plus</button></section></div>`;
 }
 const CHANGES=[
+ ["0.18.2","2 décembre 2026",["Tranches de travaux dans la version libre : « + Lot, sous-lot » › « Tranche optionnelle ». Chaque tranche a son bandeau dans la colonne des lots ; un lot peut appartenir à plusieurs tranches ; le CCTP, la DPGF, les exports Excel, Word et PDF et l'analyse des offres présentent les tranches.","Bibliothèque : Prescrire lit toutes les bibliothèques (.cazb ou .json) du dossier de la bibliothèque partagée et les réunit ; les fiches produites ailleurs, même sans identifiant, ne sont pas dupliquées.","Un nouveau sous-lot se range dans le lot, juste après le sous-lot sélectionné, au lieu de se créer à l'intérieur de celui-ci.","L'œil de la colonne des lots, qui affiche ou masque les couleurs d'état des prestations dans l'arbre, est rétabli.","Correction : l'export PDF du CCTP échouait quand un lot avait des clauses communes avec intertitres."]],
  ["0.18.1","27 novembre 2026",["Fichiers de bibliothèque au format .cazb, avec leur propre icône : un double-clic les ouvre dans Prescrire BIB. Les fiches, recueils et bibliothèques partagés s'enregistrent désormais en .cazb ; les anciens fichiers .json s'ouvrent toujours.","Prescrire BIB : colonnes réglables et masquables (liste, fiche, aperçu du CCTP), glisser-déposer pour réordonner les articles ou les changer de lot, tri du plus complet au moins complet, aperçu du CCTP à droite de la fiche, zones de texte affichées en entier.","Prescrire BIB : l'icône a le même aspect que celle de Prescrire dans le Dock et la barre des tâches."]],
  ["0.18.0","26 novembre 2026",["Descriptif détaillé personnalisable : chaque paragraphe de clauses se renomme, se déplace, se supprime ou s'ajoute, sous des intertitres eux aussi modifiables. La structure type reste proposée par défaut ; vos projets et bibliothèques existants sont convertis automatiquement à l'ouverture, sans perte.","Fiches lot dans la bibliothèque : DTU et normes de référence, clauses générales et clauses communes d'un lot, tenues à jour une seule fois et appliquées aux lots de vos projets. Un écart avec la bibliothèque est signalé dans la fiche du lot.","Clauses communes d'un lot ou d'un sous-lot : paragraphes titrés, imprimés dans l'encadré de généralités.","Prescrire BIB : nouvelle application gratuite pour entretenir la bibliothèque sans projet ouvert (lots et sous-lots, état de rédaction, articles incomplets, fiches lot, doublons, exports Excel et JSON).","Exports Excel de la bibliothèque : colonne « Autres clauses » pour les paragraphes ajoutés, colonnes Sous-lot et État reconnues à l'import."]],
  ["0.17.0","26 novembre 2026",["Phases et indices : la phase se change d'un clic sur l'étiquette en haut à gauche (de l'esquisse à la réception). En changeant de phase, l'indice en cours est figé avec sa phase et la nouvelle phase repart à l'indice A ; l'historique se lit ESQ A → APS A → … → DCE B.","Comparer deux indices : nouveau bouton dans la barre au-dessus du CCTP et de la DPGF, pour voir les prestations ajoutées, supprimées et modifiées entre deux dossiers, avec l'écart de prix.","Recherche (Cmd+K) : retrouvez une prestation, un lot ou une commande au clavier.","Un nouveau projet commence en phase esquisse.","Le tableau de bord revient dans la version libre et s'ouvre au lancement : chiffres clés, état de la rédaction, répartition de l'estimation, consultation, et la liste « À faire » (aussi sous la cloche). Il n'affiche que les cartes utiles à la phase du projet.","L'analyse des offres revient elle aussi dans la version libre : import des DPGF remplies par les entreprises, comparaison à l'estimation lot par lot, export Excel.","Barre d'outils : icône du Descriptif, et les outils dans le même ordre que la version complète. Le planning, le suivi financier du chantier (icône €), les comptes rendus et la réception sont en cours de développement."]],
