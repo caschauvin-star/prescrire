@@ -849,6 +849,111 @@ table.lieux{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
 .db-tlab{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .db-ents{list-style:none;margin:0 0 10px;padding:0;font-size:13px}.db-ents li{display:flex;gap:8px;align-items:baseline;padding:3px 0;border-top:1px solid var(--line-soft)}
 .db-ents small{color:var(--muted);margin-left:auto;text-align:right}
+/* ---------- Comptes rendus et notes (pilotage du projet) : graphisme registre ---------- */
+.pil{--rg-ink:#0050c8;--rg-frame:#6f9ad8;--rg-line:#b9d3ee;--rg-paper:#f4f9fe;--rg-card:#fafcff;--rg-sel:#e8eefb;--rg-red:#c8323c;
+  display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:center;padding:4px 2px 24px;color:var(--ink)}
+.pil.nt{--rg-ink:#6b5300;--rg-frame:#cfae45;--rg-line:#eadb8c;--rg-paper:#fff8d6;--rg-card:#fffcea;--rg-sel:#fbefb8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pil{--rg-ink:#6ea0ff;--rg-frame:#3d5f93;--rg-line:#26354b;--rg-paper:#161d27;--rg-card:#1b2330;--rg-sel:#17243c}
+  :root:not([data-theme="light"]) .pil.nt{--rg-ink:#e2c96a;--rg-frame:#7a6a2c;--rg-line:#4a4222;--rg-paper:#2c2815;--rg-card:#332e19;--rg-sel:#423a1c}}
+:root[data-theme="dark"] .pil{--rg-ink:#6ea0ff;--rg-frame:#3d5f93;--rg-line:#26354b;--rg-paper:#161d27;--rg-card:#1b2330;--rg-sel:#17243c}
+:root[data-theme="dark"] .pil.nt{--rg-ink:#e2c96a;--rg-frame:#7a6a2c;--rg-line:#4a4222;--rg-paper:#2c2815;--rg-card:#332e19;--rg-sel:#423a1c}
+.pil-col{background:var(--rg-paper);border:1.5px solid var(--rg-frame);border-radius:2px}
+.pil-l{flex:1 1 260px;max-width:300px;min-width:230px}
+.pil-r{flex:1 1 260px;max-width:310px;min-width:230px}
+.pil-c{flex:1 1 520px;max-width:20cm;min-width:0;background:var(--rg-paper);border-left:7px solid var(--rg-red);border-radius:3px;box-shadow:0 2px 4px rgba(20,40,80,.08),0 14px 32px rgba(20,40,80,.10);padding:16px 22px 26px;display:flex;flex-direction:column;gap:12px}
+.pil-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1.5px solid var(--rg-frame)}
+.pil-tabs button{min-height:42px;border:0;background:transparent;color:var(--rg-ink);font-family:var(--f-label);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.pil-tabs button+button{border-left:1px solid var(--rg-frame)}
+.pil-tabs button[aria-selected=true]{background:var(--rg-ink);color:var(--rg-paper)}
+.pil-in{padding:12px;display:flex;flex-direction:column;gap:10px}
+.pil-srch{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--rg-frame);border-radius:2px;padding:0 10px;min-height:36px}
+.pil-srch input{border:0;outline:0;background:transparent;font:inherit;font-size:13px;width:100%;color:var(--ink)}
+.pil-gh{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;padding-bottom:3px;border-bottom:1.5px solid var(--rg-frame);font-family:var(--f-label);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--rg-ink)}
+.pil-gh span+span{letter-spacing:.04em;font-weight:600;color:var(--muted)}
+.pil-card{display:flex;flex-direction:column;text-align:left;width:100%;padding:0;border:1px solid var(--rg-frame);border-radius:1px;background:var(--rg-card);cursor:pointer;font:inherit;color:inherit}
+.pil-card[aria-current=true]{background:var(--rg-sel);outline:1.5px solid var(--rg-ink);outline-offset:-1px}
+.pil-ch{display:grid;grid-template-columns:auto minmax(0,1fr) auto;border-bottom:1px solid var(--rg-frame);font-family:var(--f-label);font-size:11.5px;color:var(--rg-ink)}
+.pil-ch span{padding:3px 6px}.pil-ch span+span{border-left:1px solid var(--rg-frame)}
+.pil-cb{display:flex;flex-direction:column;padding:0 8px 1px;line-height:22px;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 21px,var(--rg-line) 21px,var(--rg-line) 22px)}
+.pil-cb b{font-size:14px;font-weight:600}.pil-cb span{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pil-new{min-height:38px;border:1px dashed var(--rg-frame);border-radius:2px;background:transparent;color:var(--rg-ink);font-size:13.5px;cursor:pointer}
+.pil-empty{color:var(--muted);font-size:13px;padding:8px 2px}
+.pil-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pil-top h2{margin:0;font-family:var(--f-label);font-size:16px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--rg-ink)}
+.pil-top .no{font-size:18px;font-weight:800}
+.pil-top .ph{font-size:13px;color:var(--muted)}
+.pil-box{border:1.5px solid var(--rg-frame);background:var(--rg-card)}
+.pil-cells{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));border-bottom:1px solid var(--rg-frame)}
+.pil-cells label{display:flex;flex-direction:column;align-items:center;padding:5px 4px;border-right:1px solid var(--rg-frame);min-width:0}
+.pil-cells label:last-child{border-right:0}
+.pil-k{font-family:var(--f-label);font-size:10.5px;font-weight:600;color:var(--rg-ink)}
+.pil input.f,.pil select.f,.pil textarea.f{border:0;background:transparent;font:inherit;color:var(--ink);width:100%;min-width:0;padding:2px 4px;border-radius:2px;outline:none}
+.pil input.f:focus,.pil select.f:focus,.pil textarea.f:focus{background:var(--paper);box-shadow:0 0 0 1px var(--rg-frame)}
+.pil-cells input.f,.pil-cells select.f{text-align:center;font-weight:600}
+.pil-row2{display:grid;grid-template-columns:120px minmax(0,1fr)}
+.pil-row2+.pil-row2{border-top:1px solid var(--rg-frame)}
+.pil-row2>.pil-k{border-right:1px solid var(--rg-frame);padding:8px;display:flex;align-items:center}
+.pil-row2 input.f{font-size:16px;font-weight:700;padding:6px 10px}
+.pil-lab{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pil-lab>span{font-family:var(--f-label);font-size:12px;font-weight:600;color:var(--rg-ink);text-decoration:underline;text-underline-offset:3px}
+.pil-mini{min-height:30px;padding:0 10px;border:1px dashed var(--rg-frame);border-radius:2px;background:transparent;color:var(--rg-ink);font-size:12.5px;cursor:pointer}
+.pil select.pil-mini{border-style:dashed}
+.pil-tw{border:1.5px solid var(--rg-frame);overflow-x:auto;background:var(--rg-card)}
+.pil-t{width:100%;border-collapse:collapse;font-size:13.5px}
+.pil-t th{border:1px solid var(--rg-frame);padding:4px 8px;font-family:var(--f-label);font-size:10.5px;font-weight:600;color:var(--rg-ink);text-align:left}
+.pil-t td{border-right:1px solid var(--rg-frame);border-bottom:1px solid var(--rg-line);height:30px;padding:0 4px}
+.pil-t td:last-child{border-right:0}
+.pil-t tr.sep td{border-top:1px solid var(--rg-frame);border-bottom:1px solid var(--rg-frame);text-align:center;font-family:var(--f-label);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rg-ink);height:24px}
+.pil-t td.n{text-align:center;color:var(--rg-ink);font-weight:700;width:34px}
+.pil-x{border:0;background:none;color:var(--muted);cursor:pointer;font-size:12px;padding:4px 6px;border-radius:2px}
+.pil-x:hover{color:var(--danger);background:var(--danger-soft)}
+.pil-ruled{border:1.5px solid var(--rg-frame);line-height:32px;font-size:15px}
+.pil-li{display:grid;grid-template-columns:44px minmax(0,1fr)}
+.pil-li>.num{border-right:1px solid var(--rg-frame);text-align:center;color:var(--rg-ink);font-weight:700}
+.pil-li>.txt,.pil-lines{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,var(--rg-line) 31px,var(--rg-line) 32px);background-attachment:local}
+.pil textarea.f.lined{display:block;resize:none;overflow:hidden;line-height:32px;padding:0 12px;min-height:32px;background:transparent}
+.pil textarea.f.lined:focus{background:transparent;box-shadow:none}
+.pil input.f.lined{line-height:31px;height:32px;padding:0 12px}
+.pil input.f.lined:focus{background:transparent;box-shadow:none}
+.pil-foot{align-self:flex-end;font-family:var(--f-label);font-size:10.5px;color:var(--muted);letter-spacing:.06em}
+.pil-sec{border:1.5px solid var(--rg-frame);background:var(--rg-paper);border-radius:2px}
+.pil-sec h3{margin:0;padding:7px 12px;border-bottom:1px solid var(--rg-frame);font-family:var(--f-label);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--rg-ink);text-align:center}
+.pil-act{border:1px solid var(--rg-frame);background:var(--rg-card)}
+.pil-act .ah{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid var(--rg-frame);font-family:var(--f-label);font-size:11.5px}
+.pil-act .ah span{padding:3px 8px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--rg-ink)}
+.pil-act .ah button{border:0;border-left:1px solid var(--rg-frame);background:transparent;font:inherit;font-weight:700;padding:3px 8px;cursor:pointer}
+.pil-act .ab{padding:0 8px 1px;line-height:22px;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 21px,var(--rg-line) 21px,var(--rg-line) 22px)}
+.pil-act .ab b{display:block;font-size:13.5px;font-weight:600}.pil-act .ab span{display:block;font-size:12px;color:var(--muted)}
+.st-af{color:#a8325a}.st-ec{color:var(--rg-ink)}.st-ok{color:var(--ok)}
+.pil-btn{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 12px;border:1px solid var(--rg-frame);border-radius:2px;background:var(--paper);color:var(--ink);font-size:13.5px;text-align:left;cursor:pointer;width:100%}
+.pil-btn svg{flex:none;color:var(--rg-ink)}
+.pil-mail .rcp{display:flex;flex-wrap:wrap;gap:6px}
+.pil-mail .rcp span{border:1px solid var(--line);border-radius:3px;padding:2px 8px;font-size:12.5px;background:var(--soft)}
+.pil-mail .rcp span i{font-style:normal;color:var(--muted)}
+.pil-modes{display:flex;flex-wrap:wrap;gap:8px}
+.pil-modes button{flex:1 1 150px;min-height:40px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
+.pil-modes button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+/* champs éditables avec mentions @ */
+.pil .f.ce{display:block;line-height:32px;padding:0 12px;min-height:32px;outline:none;white-space:pre-wrap;overflow-wrap:anywhere;cursor:text}
+.pil .f.ce:empty::before{content:attr(data-ph);color:var(--muted);opacity:.8}
+.pil .f.ce:focus{background:transparent;box-shadow:none}
+.pil-at{border-radius:3px;padding:1px 5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.pil-at.k-p{background:var(--accent-soft);color:var(--accent)}
+.pil-at.k-l{background:var(--ok-soft);color:var(--ok)}
+.pil-at.k-s{background:#f3ecfb;color:#6b3fa0}
+.pil-at.k-i{background:var(--warn-soft);color:var(--warn)}
+.pil-at.k-c,.pil-at.k-n{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+:root[data-theme="dark"] .pil-at.k-s{background:#2a2038;color:#c9a6f0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pil-at.k-s{background:#2a2038;color:#c9a6f0}}
+.pil-atpop{position:fixed;z-index:60;width:330px;max-height:340px;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.18);font-size:13.5px}
+.pil-atg{padding:7px 12px 3px;font-family:var(--f-label);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pil-ato{display:flex;justify-content:space-between;gap:8px;padding:6px 12px;cursor:pointer}
+.pil-ato small{color:var(--muted);white-space:nowrap}
+.pil-ato.on,.pil-ato:hover{background:var(--accent-soft)}
+.pil-atf{padding:6px 12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+.pil input.f.pil-dt{font-weight:700;font-size:15px}
+.pil-dd{display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;color:var(--rg-ink);font-weight:600;font-size:13px;white-space:nowrap}
+.pil-dd input.f{font-weight:600;font-size:14px;height:30px}
 .ws-mode #col2,.ws-mode [data-split="2"]{visibility:hidden;overflow:hidden;min-width:0;padding:0;border:0}
 .ws-mode #col3 .tabs,.ws-mode #col3 .otb,.ws-mode #col3 [data-fold="3"]{display:none!important}
 .ws-h{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
@@ -1071,6 +1176,7 @@ table.lieux{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
       <button class="btn ib wsb" id="b-ws-dash" title="Tableau de bord" aria-label="Tableau de bord"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="9" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="15.5" width="7" height="5" rx="1.5"/></svg></button>
       <button class="btn ib wsb" id="b-ws-red" title="Descriptif : CCTP et DPGF" aria-label="Descriptif : CCTP et DPGF" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/><path d="M8.5 12.5h7"/><path d="M8.5 15.5h7"/><path d="M8.5 18.5h4"/></svg></button>
       <button class="btn ib wsb" id="b-ws-off" title="Analyse des offres" aria-label="Analyse des offres"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17"/><path d="M8 20.5h8"/><path d="M4.5 7h15"/><path d="M12 5.2a1.3 1.3 0 1 0 0-.01"/><path d="M6.5 7L3.5 13.5a3 3 0 0 0 6 0z"/><path d="M17.5 7l-3 6.5a3 3 0 0 0 6 0z"/></svg></button>
+      <button class="btn ib wsb" id="b-ws-pil" title="Comptes rendus et notes" aria-label="Comptes rendus et notes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h11l3 3V20.5H5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4.5"/></svg></button>
       <button class="btn ib wsb" id="b-ws-plan" title="Planning" aria-label="Planning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17"/><path d="M8 3v4"/><path d="M16 3v4"/><text x="12" y="19" text-anchor="middle" font-size="10" font-weight="700" font-family="system-ui,-apple-system,Segoe UI,sans-serif" fill="currentColor" stroke="none">17</text></svg></button>
       <button class="btn ib wsb" id="b-ws-ch" title="Suivi financier du chantier" aria-label="Suivi financier du chantier"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 5.5A7.8 7.8 0 1 0 18.5 18.5"/><path d="M3.5 10h10.5"/><path d="M3.5 14h10.5"/></svg></button>
       <button class="btn ib wsb" id="b-ws-cr" title="Comptes rendus de chantier" aria-label="Comptes rendus de chantier"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 21H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M8.5 4V2.8h5V4"/><path d="M7.5 9.5l1.3 1.3 2.2-2.2"/><path d="M13 10h2"/><path d="M7.5 14.5h5"/><circle cx="18" cy="17.8" r="3.9"/><circle cx="18" cy="17.8" r="1.7"/></svg></button>
@@ -1729,6 +1835,7 @@ function migrate(s){
   s.projet=Object.assign({nom:"",moa:"",adresse:"",moe:"",phase:"DCE",indice:"A",dispo:"",tva:s.tva||20,surf:"",surfType:"SHAB"},s.projet||{});delete s.tva;
   s.lieux=normLieux((Array.isArray(s.lieux)?s.lieux:[]).map(l=>typeof l==="string"?{nom:l,niv:"",s:"",p:"",h:""}:l));
   s.tree=Array.isArray(s.tree)?s.tree:[];
+  pilMig(s);
   Object.assign(s,{offres:s.offres||[],indices:s.indices||[],open:s.open||{},tab:s.tab||"cctp",view:s.view||"lots",lot:s.lot||"recap",clot:s.clot||"all",olot:s.olot||"synth",docTab:s.docTab||(s.tab==="dpgf"?"dpgf":"cctp")});
   if(!["cctp","dpgf"].includes(s.tab))s.tab=s.docTab;
   s.plan=Object.assign({debut:"",fin:"",conges:[],echelle:"sem"},s.plan||{});if(!Array.isArray(s.plan.conges))s.plan.conges=[];
@@ -2692,7 +2799,7 @@ function acPick(k){
    Colonne de droite : CCTP, DPGF
    ====================================================================== */
 function setTab(t){if(t==="cctp"||t==="dpgf")S.docTab=t;S.tab=t;wsSync();["cctp","dpgf"].forEach(k=>$("#t-"+k).setAttribute("aria-selected",k===t));
-  const nd=t==="off"||t==="dash";$("#seg").hidden=nd;$("#otb-sep").hidden=nd;const cp=$("#b-copy"),lb=t==="dpgf"?"Copier pour Excel":"Copier pour Word";cp.title=lb;cp.setAttribute("aria-label",lb);cp.hidden=nd;$("#o-fin").hidden=t!=="dpgf";persist();renderOut()}
+  const nd=t==="off"||t==="dash"||t==="pil";$("#seg").hidden=nd;$("#otb-sep").hidden=nd;const cp=$("#b-copy"),lb=t==="dpgf"?"Copier pour Excel":"Copier pour Word";cp.title=lb;cp.setAttribute("aria-label",lb);cp.hidden=nd;$("#o-fin").hidden=t!=="dpgf";persist();renderOut()}
 $("#b-ws-red").onclick=()=>setTab(S.docTab||"cctp");$("#t-cctp").onclick=()=>setTab("cctp");$("#t-dpgf").onclick=()=>setTab("dpgf");
 /* ======================================================================
    Phases et indices : chaque phase repart à l'indice A ; en changeant de
@@ -3058,17 +3165,373 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-td]");if(b
   if(e.target.closest("[data-tdall]")){todoPop()}});
 
 /* ---------- espaces de travail : tableau de bord et analyse des offres ---------- */
-const WS={dash:"Tableau de bord",off:"Analyse des offres"};
+const WS={dash:"Tableau de bord",off:"Analyse des offres",pil:"Comptes rendus et notes"};
 const isWS=()=>!!WS[S.tab];
 function wsSync(){const w=isWS();if(!w)document.body.classList.remove("ws-full");document.body.classList.toggle("ws-mode",w);$("#ws-h").hidden=!w;if(w)$("#ws-t").textContent=WS[S.tab];
   document.querySelectorAll(".wsb").forEach(b=>b.setAttribute("aria-pressed",b.id==="b-ws-"+S.tab||(b.id==="b-ws-red"&&!w)));if(typeof layoutCols==="function")layoutCols()}
-["dash","off"].forEach(k=>{$("#b-ws-"+k).onclick=()=>setTab(S.tab===k?(S.docTab||"cctp"):k)});
+["dash","off","pil"].forEach(k=>{$("#b-ws-"+k).onclick=()=>setTab(S.tab===k?(S.docTab||"cctp"):k)});
 let WSX=[];
 function wsExp(list){WSX=list||[];const b=$("#ws-exp");if(!b)return;const XI='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M4 9h16M4 14.5h16M10 9v11.5"/></svg>',PI='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>';
-  b.innerHTML=WSX.map((x,i)=>`<button class="btn" data-wsx="${i}" title="${esc(x.t||"")}">${x.k==="pdf"?PI:XI}${esc(x.lbl)}</button>`).join("")}
+  const MI='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>';
+  b.innerHTML=WSX.map((x,i)=>`<button class="btn" data-wsx="${i}" title="${esc(x.t||"")}">${x.k==="pdf"?PI:x.k==="mail"?MI:XI}${esc(x.lbl)}</button>`).join("")}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-wsx]");if(!b)return;const x=WSX[+b.dataset.wsx];if(!x)return;
   Promise.resolve().then(()=>x.fn()).then(f=>f&&f.blob&&saveMany([f])).catch(er=>toast("Export impossible : "+(er&&er.message||er),5000))});
-function wsExpFor(){if(S.tab==="off")return S.offres&&S.offres.length?[{k:"xlsx",lbl:"Excel",t:"Exporter l'analyse des offres (Excel)",fn:()=>exportAnalyse()}]:[];return[]}
+function wsExpFor(){if(S.tab==="pil"&&S.pilTab!=="nt"){const c=pilCur();return c?[{k:"mail",lbl:"Envoyer",t:"Préparer un e-mail aux destinataires du compte rendu",fn:()=>{pilMail(c)}},{k:"pdf",lbl:"PDF",t:"Exporter le compte rendu en PDF",fn:()=>pilPdf(c)}]:[]}
+  if(S.tab==="off")return S.offres&&S.offres.length?[{k:"xlsx",lbl:"Excel",t:"Exporter l'analyse des offres (Excel)",fn:()=>exportAnalyse()}]:[];return[]}
+/* ======================================================================
+   Comptes rendus de réunion et notes datées (pilotage du projet, toutes phases)
+   S.contacts : annuaire de l'opération [{id,nom,org,qual,email,tel}]
+   Mentions dans les textes : @[Libellé](k:id), k = p personne, l lot, s prestation, i lieu, c compte rendu, n note
+   S.crs : [{id,num,phase,date,h1,h2,lieu,redac,objet,part:[{c,p}],diff:[c],odj:[txt],dev:[{t,x,d}] (titre, texte, décision),act:[{id,x,side,resp,ech,etat}],prox,clo}]
+   S.pnotes : [{id,num,phase,date,h,nat,titre,avec,auteur,x,suites:[{id,x,w,done}]}]
+   Les comptes rendus de chantier restent un module à part (Prescrire Pro).
+   ====================================================================== */
+const PIL_NAT=["Appel","Visite","E-mail","Idée","Décision","Réunion"];
+const PIL_ET=[["af","À faire"],["ec","En cours"],["ok","Faite"]];
+const PIL_PRES=[["present","Présent"],["excuse","Excusé"],["absent","Absent"]];
+const isoToday=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const nowHM=()=>{const d=new Date();return d.getHours()+" h "+String(d.getMinutes()).padStart(2,"0")};
+const pilDate=(iso,long)=>{if(!iso)return"";const d=new Date(iso+"T12:00:00");if(isNaN(d))return iso;return d.toLocaleDateString("fr-FR",long?{weekday:"long",day:"numeric",month:"long",year:"numeric"}:{day:"2-digit",month:"2-digit",year:"numeric"})};
+const crCode=c=>"CR-"+String(c.num).padStart(2,"0");
+const ctOf=id=>(S.contacts||[]).find(c=>c.id===id);
+const ctName=k=>k?(k.nom||k.org||""):"";
+/* ---------- mentions @ ---------- */
+const AT_RE=/@\[([^\]]*)\]\(([a-z]):([^)]*)\)/g;
+const atPlain=t=>String(t||"").replace(AT_RE,"$1");
+const AT_K={p:"Personne",l:"Lot",s:"Prestation",i:"Lieu",c:"Compte rendu",n:"Note"};
+function atRender(t){let h="",last=0,m;const src=String(t||"");AT_RE.lastIndex=0;
+  while((m=AT_RE.exec(src))){h+=esc(src.slice(last,m.index)).replace(/\n/g,"<br>");h+=`<span class="pil-at k-${m[2]}" contenteditable="false" data-k="${m[2]}" data-id="${esc(m[3])}" title="${esc(AT_K[m[2]]||"")} · cliquer pour ouvrir">@${esc(m[1])}</span>`;last=m.index+m[0].length}
+  h+=esc(src.slice(last)).replace(/\n/g,"<br>");return h}
+function atSerial(el){let o="";const walk=n=>{n.childNodes.forEach(c=>{if(c.nodeType===3)o+=c.nodeValue;else if(c.nodeType===1){
+  if(c.classList.contains("pil-at"))o+=`@[${(c.textContent||"").replace(/^@/,"").replace(/[\[\]]/g,"")}](${c.dataset.k}:${c.dataset.id})`;
+  else if(c.tagName==="BR")o+="\n";else{if((c.tagName==="DIV"||c.tagName==="P")&&o&&!o.endsWith("\n"))o+="\n";walk(c)}}})};walk(el);return o.replace(/\u00a0/g," ").replace(/\n+$/,"")}
+function atItems(q){q=norm(q);const out=[],add=(k,id,lab,sub)=>{if(!q||norm(lab+" "+(sub||"")).includes(q))out.push({k,id,lab,sub})};
+  (S.contacts||[]).forEach(c=>add("p",c.id,ctName(c),[c.org&&c.nom?c.org:"",c.qual].filter(Boolean).join(" · ")));
+  reindex();(function w(a){a.forEach(n=>{if(n.kind==="g"){add("l",n.id,IDX[n.id].nr+" "+(n.nom||""),IDX[n.id].depth?"Sous-lot":"Lot");w(n.children)}else add("s",n.id,IDX[n.id].nr+" "+(ttl(n)||"Prestation"),"Prestation")})})(S.tree);
+  (S.lieux||[]).forEach(l=>add("i",encodeURIComponent(l.nom),lieuLbl(l.nom),l.lv?"Niveau":"Lieu"));
+  (S.crs||[]).forEach(c=>add("c",c.id,crCode(c)+(c.objet?" "+atPlain(c.objet):""),pilDate(c.date)));
+  (S.pnotes||[]).forEach(n=>add("n",n.id,"Note n° "+n.num+(n.titre?" "+n.titre:""),pilDate(n.date)));
+  const ord="plsicn";return out.sort((a,b)=>ord.indexOf(a.k)-ord.indexOf(b.k)).slice(0,10)}
+function atGo(k,id){
+  if(k==="s"||k==="l"){reindex();if(!IDX[id])return toast("Cet élément n'existe plus.");setTab(S.docTab||"cctp");select(id);return}
+  if(k==="i"){openLieux();return}
+  if(k==="p"){pilAnnu(null,id);return}
+  if(k==="c"){if(!S.crs.some(c=>c.id===id))return toast("Ce compte rendu n'existe plus.");S.pilTab="cr";S.pilSel=id;persist();renderOut();return}
+  if(k==="n"){if(!S.pnotes.some(n=>n.id===id))return toast("Cette note n'existe plus.");S.pilTab="nt";S.pilNt=id;persist();renderOut()}}
+function pilMig(s){
+  s.contacts=Array.isArray(s.contacts)?s.contacts.filter(c=>c&&c.id):[];
+  s.crs=Array.isArray(s.crs)?s.crs.filter(c=>c&&c.id).map(c=>Object.assign({num:1,phase:"",date:"",h1:"",h2:"",lieu:"",redac:"",objet:"",part:[],diff:[],odj:[],dev:[],act:[],prox:"",clo:""},c)).map(c=>{c.dev=c.dev.map(d=>typeof d==="string"?{t:"",x:d,d:""}:Object.assign({t:"",x:"",d:""},d));return c}):[];
+  s.pnotes=Array.isArray(s.pnotes)?s.pnotes.filter(n=>n&&n.id).map(n=>Object.assign({num:1,phase:"",date:"",h:"",nat:"Appel",titre:"",avec:"",auteur:"",x:"",suites:[]},n)):[];
+}
+function pilCur(){const L=S.crs||[];return L.find(c=>c.id===S.pilSel)||L[L.length-1]||null}
+function pilNote(){const L=S.pnotes||[];return L.find(n=>n.id===S.pilNt)||L[L.length-1]||null}
+function pilNewCr(){
+  const L=S.crs,prev=L[L.length-1],num=L.reduce((m,c)=>Math.max(m,c.num||0),0)+1;
+  const c={id:uid(),num,phase:S.projet.phase||"",date:isoToday(),h1:"",h2:"",lieu:prev?prev.lieu:"",redac:prev?prev.redac:(ME||""),objet:"",
+    part:prev?prev.part.map(p=>({c:p.c,p:"present"})):[],diff:prev?[...prev.diff]:[],odj:[""],dev:[{t:"",x:"",d:""}],act:[],prox:"",clo:""};
+  L.push(c);S.pilSel=c.id;save();renderOut()}
+function pilNewNote(){
+  const L=S.pnotes,num=L.reduce((m,n)=>Math.max(m,n.num||0),0)+1;
+  const n={id:uid(),num,phase:S.projet.phase||"",date:isoToday(),h:nowHM(),nat:"Appel",titre:"",avec:"",auteur:ME||"",x:"",suites:[]};
+  L.push(n);S.pilNt=n.id;save();renderOut()}
+const pilQ=()=>norm(S.pilQ||"");
+function pilListHTML(nt){
+  const q=pilQ(),items=nt?S.pnotes:S.crs;
+  const hit=x=>!q||norm(atPlain(nt?[x.titre,x.x,x.avec,x.nat].join(" "):[crCode(x),x.objet,x.lieu,x.odj.join(" "),x.dev.map(d=>d.t+" "+d.x+" "+d.d).join(" ")].join(" "))).includes(q);
+  const cur=nt?pilNote():pilCur();
+  const ph=[...PHASES].reverse().concat([""]).filter((p,i,a)=>a.indexOf(p)===i);
+  let h="";
+  ph.forEach(p=>{const L=items.filter(x=>(x.phase||"")===p&&hit(x)).sort((a,b)=>(b.num||0)-(a.num||0));if(!L.length)return;
+    h+=`<div class="pil-gh"><span>${p?"Phase "+esc(p):"Sans phase"}</span><span>${L.length}</span></div>`;
+    h+=L.map(x=>nt
+      ?`<button class="pil-card" data-pick="${x.id}" aria-current="${cur&&cur.id===x.id}"><span class="pil-ch"><span>N° ${x.num}</span><span>${esc(pilDate(x.date))}</span><span style="font-weight:700;letter-spacing:.06em;text-transform:uppercase">${esc(x.nat)}</span></span><span class="pil-cb"><b>${esc(x.titre||"Note sans titre")}</b><span>${esc(atPlain(x.x||"").split("\n")[0]||"—")}</span><span>${esc(x.auteur||"")}</span></span></button>`
+      :`<button class="pil-card" data-pick="${x.id}" aria-current="${cur&&cur.id===x.id}"><span class="pil-ch"><span style="font-weight:700">${crCode(x)}</span><span>${esc(pilDate(x.date))}</span><span style="font-weight:700">${esc(x.phase||"")}</span></span><span class="pil-cb"><b>${esc(x.objet||"Réunion")}</b><span>${esc(atPlain(x.odj.filter(Boolean).join(" · "))||"—")}</span><span>${esc(x.lieu||"")}</span></span></button>`).join("")});
+  return h||`<p class="pil-empty">${items.length?"Aucun résultat.":nt?"Aucune note pour l'instant.":"Aucun compte rendu pour l'instant."}</p>`;
+}
+const pilTa=(f,v,ph,extra)=>`<div class="f lined ce" contenteditable="true" role="textbox" aria-multiline="true" data-f="${f}" data-ph="${esc(ph||"")}" ${extra||""}>${atRender(v)}</div>`;
+const pilPhaseSel=(f,v)=>`<select class="f" data-f="${f}">${["",...PHASES].map(p=>`<option value="${p}" ${p===(v||"")?"selected":""}>${p||"—"}</option>`).join("")}</select>`;
+function pilCrHTML(c){
+  if(!c)return`<div class="pil-c"><p class="pil-empty">Créez un premier compte rendu avec « + Nouveau compte rendu ».</p></div>`;
+  const addSel=(kind,lab)=>`<button class="pil-mini" data-annu="${kind}">${lab}</button>`;
+  const row=(k,i,kind,p)=>`<tr data-ci="${i}" data-kind="${kind}"><td><input class="f" data-ct="nom" value="${esc(ctName(k))}" placeholder="Nom, prénom ou organisme" style="font-weight:600"></td><td><input class="f" data-ct="qual" value="${esc(k.qual)}" placeholder="Qualité"></td><td><input class="f" data-ct="email" type="email" value="${esc(k.email)}" placeholder="adresse@…"></td><td><input class="f" data-ct="tel" value="${esc(k.tel)}" placeholder="Téléphone" style="font-variant-numeric:tabular-nums"></td>`+
+    (kind==="part"?`<td><select class="f" data-pres="${i}">${PIL_PRES.map(([v,l])=>`<option value="${v}" ${p.p===v?"selected":""}>${l}</option>`).join("")}</select></td>`:`<td style="text-align:center;font-family:var(--f-label);font-weight:700;color:var(--muted)">Pour info.</td>`)+
+    `<td style="width:30px"><button class="pil-x" data-rmc="${i}" title="Retirer de ce compte rendu" aria-label="Retirer">✕</button></td></tr>`;
+  const parts=c.part.map((p,i)=>{const k=ctOf(p.c);return k?row(k,i,"part",p):""}).join(""),diffs=c.diff.map((id,i)=>{const k=ctOf(id);return k?row(k,i,"diff"):""}).join("");
+  const li=(arr,key,ph)=>arr.map((t,i)=>`<div class="pil-li"><div class="num">${i+1}</div><div class="txt">${pilTa(key+"."+i,t,ph)}</div></div>`).join("");
+  return`<div class="pil-c">
+  <div class="pil-top"><span class="ph">${esc(c.phase?"Phase "+c.phase:"")}</span><h2>Compte rendu de réunion</h2><span class="no">N° ${String(c.num).padStart(2,"0")}</span></div>
+  <div class="pil-box">
+    <div class="pil-cells">
+      <label><span class="pil-k">Date</span><input class="f" type="date" data-f="date" value="${esc(c.date)}"></label>
+      <label><span class="pil-k">Début</span><input class="f" data-f="h1" value="${esc(c.h1)}" placeholder="10 h 00"></label>
+      <label><span class="pil-k">Fin</span><input class="f" data-f="h2" value="${esc(c.h2)}" placeholder="11 h 30"></label>
+      <label><span class="pil-k">Lieu</span><input class="f" data-f="lieu" value="${esc(c.lieu)}" placeholder="Sur site"></label>
+      <label><span class="pil-k">Rédigé par</span><input class="f" data-f="redac" value="${esc(c.redac)}"></label>
+      <label><span class="pil-k">Phase</span>${pilPhaseSel("phase",c.phase)}</label>
+    </div>
+    <div class="pil-row2"><span class="pil-k">Objet</span><input class="f" data-f="objet" value="${esc(c.objet)}" placeholder="Objet de la réunion"></div>
+  </div>
+  <div class="pil-lab"><span>Participants :</span><span style="display:flex;gap:8px;flex-wrap:wrap;text-decoration:none">${addSel("part","+ Participants depuis l'annuaire")}${addSel("diff","+ Contacts en diffusion")}</span></div>
+  <div class="pil-tw"><table class="pil-t" style="min-width:680px"><thead><tr><th>Nom, prénom ou organisme</th><th>Qualité</th><th>E-mail</th><th>Téléphone</th><th style="width:96px">Présence</th><th style="width:30px"></th></tr></thead><tbody>
+    ${parts||`<tr><td colspan="6" class="pil-empty" style="padding:6px 8px">Aucun participant.</td></tr>`}
+    <tr class="sep"><td colspan="6">Diffusion seule · non participants</td></tr>
+    ${diffs||`<tr><td colspan="6" class="pil-empty" style="padding:6px 8px">Aucun contact en diffusion.</td></tr>`}
+  </tbody></table></div>
+  <div class="pil-lab"><span>Ordre du jour :</span><button class="pil-mini" data-addl="odj">+ Point</button></div>
+  <div class="pil-ruled">${li(c.odj,"odj","Point à l'ordre du jour")}</div>
+  <div class="pil-lab"><span>Développement :</span><button class="pil-mini" data-addl="dev">+ Point</button></div>
+  <div class="pil-ruled">${c.dev.map((d,i)=>`<div class="pil-li"><div class="num">${i+1}<button class="pil-x" data-rmd="${i}" title="Supprimer ce point" aria-label="Supprimer le point ${i+1}" style="display:block;margin:0 auto">✕</button></div><div class="txt"><input class="f lined pil-dt" data-dv="${i}:t" value="${esc(d.t)}" placeholder="Titre du point" aria-label="Titre du point ${i+1}">${pilTa("dev."+i,d.x,"Compte rendu du point… (tapez @ pour un lien)")}<label class="pil-dd"><span>→ Décision</span><input class="f" data-dv="${i}:d" value="${esc(d.d)}" placeholder="facultatif"></label></div></div>`).join("")}</div>
+  <div class="pil-lab"><span>Actions :</span><button class="pil-mini" data-adda>+ Action</button></div>
+  <div class="pil-tw"><table class="pil-t" style="min-width:600px"><thead><tr><th style="width:34px">N°</th><th>Action</th><th style="width:84px">MOE / MOA</th><th style="width:150px">Responsable</th><th style="width:96px">Échéance</th><th style="width:96px">État</th><th style="width:30px"></th></tr></thead><tbody>
+    ${c.act.map((a,i)=>`<tr data-ai="${i}"><td class="n">${i+1}</td><td><input class="f" data-a="x" value="${esc(a.x)}" placeholder="Action à mener"></td><td><select class="f" data-a="side"><option value="moe" ${a.side==="moe"?"selected":""}>MOE</option><option value="moa" ${a.side==="moa"?"selected":""}>MOA</option></select></td><td><input class="f" data-a="resp" value="${esc(a.resp)}" placeholder="Nom"></td><td><input class="f" data-a="ech" value="${esc(a.ech)}" placeholder="jj/mm"></td><td><select class="f" data-a="etat">${PIL_ET.map(([v,l])=>`<option value="${v}" ${a.etat===v?"selected":""}>${l}</option>`).join("")}</select></td><td><button class="pil-x" data-rma="${i}" aria-label="Supprimer l'action">✕</button></td></tr>`).join("")||`<tr><td colspan="7" class="pil-empty" style="padding:6px 8px">Aucune action.</td></tr>`}
+  </tbody></table></div>
+  <div class="pil-lab"><span>Clôture :</span></div>
+  <div class="pil-box"><div class="pil-row2"><span class="pil-k">Prochaine réunion</span><input class="f" data-f="prox" value="${esc(c.prox)}" placeholder="Jeudi 18 décembre 2026 à 10 h 00, à l'agence" style="font-size:14px"></div></div>
+  <div class="pil-ruled pil-lines">${pilTa("clo",c.clo,"Heure de fin de séance, observations…")}</div>
+  <div class="pil-foot">PRESCRIRE · REGISTRE DES COMPTES RENDUS · ${esc(S.projet.nom||"")}</div>
+</div>`}
+function pilNoteHTML(n){
+  if(!n)return`<div class="pil-c"><p class="pil-empty">Créez une première note avec « + Nouvelle note ».</p></div>`;
+  return`<div class="pil-c">
+  <div class="pil-top"><span class="ph">Note n° ${n.num}</span><h2>Note</h2><span class="ph">non diffusée</span></div>
+  <div class="pil-box">
+    <div class="pil-cells" style="--n:5">
+      <label><span class="pil-k">Date</span><input class="f" type="date" data-n="date" value="${esc(n.date)}"></label>
+      <label><span class="pil-k">Heure</span><input class="f" data-n="h" value="${esc(n.h)}"></label>
+      <label><span class="pil-k">Nature</span><select class="f" data-n="nat">${PIL_NAT.map(v=>`<option ${n.nat===v?"selected":""}>${v}</option>`).join("")}</select></label>
+      <label><span class="pil-k">Phase</span>${pilPhaseSel("n:phase",n.phase)}</label>
+      <label><span class="pil-k">Auteur</span><input class="f" data-n="auteur" value="${esc(n.auteur)}"></label>
+    </div>
+    <div class="pil-row2"><span class="pil-k">Intitulé</span><input class="f" data-n="titre" value="${esc(n.titre)}" placeholder="Intitulé de la note"></div>
+    <div class="pil-row2"><span class="pil-k" style="line-height:1.2">Avec : nom, prénom ou organisme</span><input class="f" data-n="avec" value="${esc(n.avec)}" style="font-size:14px;font-weight:400" list="pil-ct"></div>
+  </div>
+  <datalist id="pil-ct">${(S.contacts||[]).map(k=>`<option value="${esc(ctName(k))}">`).join("")}</datalist>
+  <div class="pil-lab"><span>Contenu de la note :</span></div>
+  <div class="pil-ruled pil-lines" style="min-height:256px">${pilTa("n:x",n.x,"Ce qui a été dit, vu ou décidé…",'style="min-height:256px"')}</div>
+  <div class="pil-lab"><span>Suites à donner :</span><button class="pil-mini" data-adds>+ Suite</button></div>
+  <div class="pil-tw"><table class="pil-t" style="min-width:460px"><thead><tr><th style="width:34px">N°</th><th>Suite</th><th style="width:150px">Reportée dans</th><th style="width:48px">Fait</th><th style="width:30px"></th></tr></thead><tbody>
+    ${n.suites.map((s,i)=>`<tr data-si="${i}"><td class="n">${i+1}</td><td><input class="f" data-s="x" value="${esc(s.x)}" placeholder="Suite à donner"></td><td><input class="f" data-s="w" value="${esc(s.w)}" placeholder="—"></td><td style="text-align:center"><input type="checkbox" data-s="done" ${s.done?"checked":""} aria-label="Fait" style="width:16px;height:16px;accent-color:var(--rg-ink)"></td><td><button class="pil-x" data-rms="${i}" aria-label="Supprimer la suite">✕</button></td></tr>`).join("")||`<tr><td colspan="5" class="pil-empty" style="padding:6px 8px">Aucune suite.</td></tr>`}
+  </tbody></table></div>
+  <div class="pil-foot">PRESCRIRE · REGISTRE DES NOTES · ${esc(S.projet.nom||"")}</div>
+</div>`}
+const PIL_I={act:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>',
+  odj:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
+  mail:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>',
+  pdf:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>'};
+function pilRightHTML(nt){
+  if(nt){const n=pilNote(),last=(S.crs||[])[S.crs.length-1];
+    return`<aside class="pil-r" style="display:flex;flex-direction:column;gap:14px"><section class="pil-sec"><h3>Donner suite</h3><div class="pil-in">
+      <button class="pil-btn" data-nact="moe" ${n?"":"disabled"}>${PIL_I.act}Créer une action MOE${last?" dans le "+crCode(last):""}</button>
+      <button class="pil-btn" data-nact="moa" ${n?"":"disabled"}>${PIL_I.act}Créer une action MOA${last?" dans le "+crCode(last):""}</button>
+      <button class="pil-btn" data-nodj ${n?"":"disabled"}>${PIL_I.odj}Mettre à l'ordre du jour${last?" du "+crCode(last):" d'un nouveau CR"}</button>
+    </div></section>
+    <section class="pil-sec"><h3>Registre</h3><div class="pil-in" style="font-size:13px;color:var(--muted)">${S.pnotes.length} note${S.pnotes.length>1?"s":""} dans le projet. Les notes ne sont jamais diffusées ni imprimées avec les comptes rendus.</div></section></aside>`}
+  const side=S.pilSide==="moa"?"moa":"moe",all=[];(S.crs||[]).forEach(c=>c.act.forEach((a,i)=>{if((a.side||"moe")===side)all.push({c,a,i})}));
+  all.sort((x,y)=>(x.a.etat==="ok")-(y.a.etat==="ok")||(y.c.num-x.c.num));
+  const open=all.filter(x=>x.a.etat!=="ok").length;
+  return`<aside class="pil-r pil-col"><h3 style="margin:0;padding:7px 12px;border-bottom:1px solid var(--rg-frame);font-family:var(--f-label);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--rg-ink);text-align:center">Suivi des actions · ${open} en cours</h3>
+    <div class="pil-tabs" role="tablist"><button role="tab" data-side="moe" aria-selected="${side==="moe"}">MOE</button><button role="tab" data-side="moa" aria-selected="${side==="moa"}">MOA</button></div>
+    <div class="pil-in">${all.map(({c,a,i})=>{const et=PIL_ET.find(e=>e[0]===a.etat)||PIL_ET[0];return`<article class="pil-act"><div class="ah"><span>Action ${i+1} · ${crCode(c)}</span><button class="st-${et[0]}" data-cyc="${c.id}:${i}" title="Changer l'état">${et[1]}</button></div><div class="ab"><b>${esc(a.x||"Action sans intitulé")}</b><span>${esc([side.toUpperCase(),a.resp].filter(Boolean).join(" · "))}</span><span>${a.ech?"Échéance "+esc(a.ech):"Sans échéance"}</span></div></article>`}).join("")||`<p class="pil-empty">Aucune action ${side==="moe"?"du maître d'œuvre":"du maître d'ouvrage"}.</p>`}</div></aside>`}
+function pilHTML(){
+  if(!Array.isArray(S.crs)||!Array.isArray(S.pnotes)||!Array.isArray(S.contacts))pilMig(S);
+  const nt=S.pilTab==="nt";
+  return`<div class="pil${nt?" nt":""}">
+  <aside class="pil-l pil-col">
+    <div class="pil-tabs" role="tablist" aria-label="Comptes rendus ou notes"><button role="tab" data-ptab="cr" aria-selected="${!nt}">Comptes rendus</button><button role="tab" data-ptab="nt" aria-selected="${nt}">Notes</button></div>
+    <div class="pil-in">
+      <button class="pil-new" data-pnew>${nt?"+ Nouvelle note":"+ Nouveau compte rendu"}</button>
+      <button class="pil-new" data-annu="" style="border-style:solid">Annuaire de l'opération · ${(S.contacts||[]).length} contact${(S.contacts||[]).length>1?"s":""}</button>
+      <label class="pil-srch"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="color:var(--rg-ink)"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="pil-q" value="${esc(S.pilQ||"")}" placeholder="${nt?"Rechercher dans les notes…":"Rechercher un compte rendu…"}" aria-label="Rechercher"></label>
+      <div id="pil-list" style="display:flex;flex-direction:column;gap:8px">${pilListHTML(nt)}</div>
+    </div>
+  </aside>
+  ${nt?pilNoteHTML(pilNote()):pilCrHTML(pilCur())}
+  ${pilRightHTML(nt)}
+</div>`}
+function pilFit(t){t.style.height="auto";t.style.height=Math.max(32,Math.ceil(t.scrollHeight/32)*32)+"px"}
+function bindPil(o){
+  const c=pilCur(),n=pilNote();
+  /* la liste de gauche et le suivi des actions suivent la frappe, sans redessiner la feuille (le curseur reste en place) */
+  let rT=null;const side=()=>{clearTimeout(rT);rT=setTimeout(()=>{const r=o.querySelector(".pil-r");if(r)r.outerHTML=pilRightHTML(S.pilTab==="nt");const l=o.querySelector("#pil-list");if(l)l.innerHTML=pilListHTML(S.pilTab==="nt")},250)};
+  o.oninput=e=>{const t=e.target;if(t.id!=="pil-q")side();
+    if(t.id==="pil-q"){S.pilQ=t.value;persist();o.querySelector("#pil-list").innerHTML=pilListHTML(S.pilTab==="nt");return}
+    const ce=t.closest&&t.closest(".ce");if(ce){pilCe(ce,c,n);atPop(ce);return}
+    if(t.dataset.dv&&c){const[i,k]=t.dataset.dv.split(":");c.dev[+i][k]=t.value;save();return}
+    const f=t.dataset.f;
+    if(f&&c&&S.pilTab!=="nt"){const m=f.match(/^(odj|dev)\.(\d+)$/);if(m)c[m[1]][+m[2]]=t.value;else if(f!=="phase")c[f]=t.value;save();return}
+    if(f&&n&&f.startsWith("n:")){n[f.slice(2)]=t.value;save();return}
+    if(t.dataset.n&&n){n[t.dataset.n]=t.value;save();return}
+    const ct=t.dataset.ct;if(ct&&c){const tr=t.closest("tr"),k=ctOf(tr.dataset.kind==="part"?c.part[+tr.dataset.ci].c:c.diff[+tr.dataset.ci]);if(k){k[ct]=t.value;save()}return}
+    const a=t.dataset.a;if(a&&c&&a!=="side"&&a!=="etat"){c.act[+t.closest("tr").dataset.ai][a]=t.value;save();return}
+    const s=t.dataset.s;if(s&&n&&s!=="done"){n.suites[+t.closest("tr").dataset.si][s]=t.value;save()}
+  };
+  o.onchange=e=>{const t=e.target;
+    if(t.dataset.f==="phase"&&c){c.phase=t.value;save();renderOut();return}
+    if(t.dataset.f==="n:phase"&&n){n.phase=t.value;save();renderOut();return}
+    if(t.dataset.n==="nat"&&n){n.nat=t.value;save();renderOut();return}
+    if(t.dataset.pres!==undefined&&c){c.part[+t.dataset.pres].p=t.value;save();return}
+    if(t.dataset.a&&c&&(t.dataset.a==="side"||t.dataset.a==="etat")){c.act[+t.closest("tr").dataset.ai][t.dataset.a]=t.value;save();renderOut();return}
+    if(t.dataset.s==="done"&&n){n.suites[+t.closest("tr").dataset.si].done=t.checked;save();return}
+  };
+  /* point vidé : il disparaît en quittant le champ */
+  o.onfocusout=e=>{const t=e.target;if(!t.classList||!t.classList.contains("ce")||!c)return;const m=(t.dataset.f||"").match(/^(odj)\.(\d+)$/);
+    if(m&&!atSerial(t).trim()&&c[m[1]].length>1){c[m[1]].splice(+m[2],1);save();setTimeout(renderOut,0)}};
+  o.onkeydown=e=>{if(AT.open)atKey(e)};
+  o.onmousedown=e=>{const a=e.target.closest(".pil-at");if(a){e.preventDefault();atClose();atGo(a.dataset.k,a.dataset.k==="i"?decodeURIComponent(a.dataset.id):a.dataset.id)}};
+  o.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.ptab){S.pilTab=b.dataset.ptab;S.pilQ="";persist();renderOut();return}
+    if(b.dataset.annu!==undefined){pilAnnu(b.dataset.annu||null);return}
+    if(b.dataset.pnew!==undefined){S.pilTab==="nt"?pilNewNote():pilNewCr();return}
+    if(b.dataset.pick){if(S.pilTab==="nt")S.pilNt=b.dataset.pick;else S.pilSel=b.dataset.pick;persist();renderOut();return}
+    if(b.dataset.side){S.pilSide=b.dataset.side;persist();renderOut();return}
+    if(b.dataset.addl&&c){const dv=b.dataset.addl==="dev";c[b.dataset.addl].push(dv?{t:"",x:"",d:""}:"");save();renderOut();const L=$("#out").querySelectorAll(dv?'[data-dv$=":t"]':`[data-f^="${b.dataset.addl}."]`);const l=L[L.length-1];if(l)l.focus();return}
+    if(b.dataset.adda!==undefined&&c){c.act.push({id:uid(),x:"",side:"moe",resp:"",ech:"",etat:"af"});save();renderOut();const L=o.querySelectorAll('[data-a="x"]');const l=L[L.length-1];if(l)l.focus();return}
+    if(b.dataset.rmd&&c){c.dev.splice(+b.dataset.rmd,1);if(!c.dev.length)c.dev.push({t:"",x:"",d:""});save();renderOut();return}
+    if(b.dataset.rma&&c){c.act.splice(+b.dataset.rma,1);save();renderOut();return}
+    if(b.dataset.rmc&&c){const tr=b.closest("tr");if(tr.dataset.kind==="part")c.part.splice(+b.dataset.rmc,1);else c.diff.splice(+b.dataset.rmc,1);save();renderOut();return}
+    if(b.dataset.adds!==undefined&&n){n.suites.push({id:uid(),x:"",w:"",done:false});save();renderOut();const L=o.querySelectorAll('[data-s="x"]');const l=L[L.length-1];if(l)l.focus();return}
+    if(b.dataset.rms&&n){n.suites.splice(+b.dataset.rms,1);save();renderOut();return}
+    if(b.dataset.cyc){const[id,i]=b.dataset.cyc.split(":"),cr=S.crs.find(x=>x.id===id),a=cr&&cr.act[+i];if(!a)return;const k=PIL_ET.findIndex(e=>e[0]===a.etat);a.etat=PIL_ET[(k+1)%PIL_ET.length][0];save();renderOut();return}
+    if((b.dataset.nact||b.dataset.nodj!==undefined)&&n){
+      if(!S.crs.length)pilNewCr();const last=S.crs[S.crs.length-1],lbl=n.titre||atPlain(n.x||"").split("\n")[0]||"Note n° "+n.num;
+      if(b.dataset.nact){last.act.push({id:uid(),x:lbl,side:b.dataset.nact,resp:"",ech:"",etat:"af"});n.suites.push({id:uid(),x:lbl,w:"Action "+b.dataset.nact.toUpperCase()+" · "+crCode(last),done:false});toast(`Action ajoutée au ${crCode(last)}.`)}
+      else{if(last.odj.length===1&&!last.odj[0])last.odj[0]=lbl;else last.odj.push(lbl);n.suites.push({id:uid(),x:"Point à l'ordre du jour",w:crCode(last),done:false});toast(`Ajouté à l'ordre du jour du ${crCode(last)}.`)}
+      save();renderOut()}
+  };
+}
+/* ---------- envoi par e-mail (bouton enveloppe) et export PDF ---------- */
+function pilRecips(c){return[...c.part.map(p=>p.c),...c.diff].map(ctOf).filter(k=>k&&ctName(k))}
+function pilText(c0){const P=S.projet,L=[],c=pilPlain(c0);
+  const pres=c.part.filter(p=>p.p==="present").map(p=>ctOf(p.c)).filter(Boolean).map(ctName),exc=c.part.filter(p=>p.p!=="present").map(p=>ctOf(p.c)).filter(Boolean).map(ctName);
+  L.push(`Compte rendu n° ${String(c.num).padStart(2,"0")} — ${P.nom||""}`,`${pilDate(c.date,true)}${c.h1?", "+c.h1+(c.h2?" – "+c.h2:""):""}${c.lieu?", "+c.lieu:""}`);
+  if(c.objet)L.push("Objet : "+c.objet);L.push("");
+  if(pres.length)L.push("Présents : "+pres.join(", "));if(exc.length)L.push("Excusés : "+exc.join(", "));L.push("");
+  const odj=c.odj.filter(t=>t.trim());if(odj.length){L.push("ORDRE DU JOUR");odj.forEach((t,i)=>L.push(`${i+1}. ${t}`));L.push("")}
+  const dev=c.dev.filter(d=>(d.t+d.x+d.d).trim());if(dev.length){L.push("DÉVELOPPEMENT");dev.forEach((d,i)=>{L.push(`${i+1}. ${d.t||""}`.trim());if(d.x.trim())L.push(d.x.trim());if(d.d.trim())L.push("→ Décision : "+d.d.trim());L.push("")})}
+  if(c.act.length){L.push("ACTIONS");c.act.forEach((a,i)=>L.push(`${i+1}. ${a.x} — ${(a.side||"moe").toUpperCase()}${a.resp?", "+a.resp:""}${a.ech?", échéance "+a.ech:""}`));L.push("")}
+  if(c.clo.trim()||c.prox.trim()){L.push("CLÔTURE");if(c.clo.trim())L.push(c.clo.trim());if(c.prox.trim())L.push("Prochaine réunion : "+c.prox.trim())}
+  return L.join("\n")}
+function pilPlain(c){return Object.assign({},c,{odj:c.odj.map(atPlain),dev:c.dev.map(d=>({t:d.t||"",x:atPlain(d.x),d:d.d||""})),clo:atPlain(c.clo)})}
+/* Export PDF du compte rendu : document sobre sur fond bleu très léger (maquette validée) */
+async function pilPdf(c0){const c=pilPlain(c0);
+  if(!needLib("pdfMake"))return null;
+  const P=S.projet,A=typeof getAg==="function"?getAg():{},INK="#0050c8",MUT="#5b6674",SOFT="#3d4754",HEAD="#e2edfa",RULE="#c9dcf0",LINE="#d6e4f3",BG="#f3f8fe",RED="#a8325a";
+  const no=String(c.num);
+  const sec=t=>({text:t.toUpperCase(),fontSize:7.5,bold:true,color:INK,characterSpacing:.8,margin:[0,13,0,4]});
+  const th=t=>({text:t,fontSize:8,color:SOFT,fillColor:HEAD});
+  const tbl=(widths,body)=>({table:{headerRows:1,widths,body},fontSize:8.5,layout:{hLineColor:i=>i<=1?RULE:LINE,vLineWidth:()=>0,hLineWidth:()=>0.6,paddingLeft:()=>5,paddingRight:()=>5,paddingTop:()=>3,paddingBottom:()=>3}});
+  const lbl=t=>({text:t.toUpperCase(),fontSize:7.5,bold:true,color:MUT,characterSpacing:.6});
+  const presTxt=p=>(PIL_PRES.find(e=>e[0]===p)||PIL_PRES[0])[1];
+  const ppl=[[th("Participant"),th("Rôle"),th("Présence")]];
+  c.part.forEach(p=>{const x=ctOf(p.c);if(!x)return;const nm=[x.nom,x.org].filter(Boolean).join(", ");
+    ppl.push([{text:nm,bold:true},{text:x.qual||"",color:MUT},{text:presTxt(p.p),color:p.p==="present"?"#1b2430":RED}])});
+  c.diff.forEach(id=>{const x=ctOf(id);if(!x)return;ppl.push([{text:[x.nom,x.org].filter(Boolean).join(", ")},{text:x.qual||"",color:MUT},{text:"Diffusion",color:MUT}])});
+  const ET={af:["À faire",RED],ec:["En cours",INK],ok:["Faite","#2c6e3f"]};
+  const acts=[[th("N°"),th("Action"),th("À la charge de"),th("Échéance"),th("État")],...c.act.map((a,i)=>{const e=ET[a.etat]||ET.af;
+    return[{text:String(i+1),color:INK,bold:true},a.x||"",{text:[a.resp||"",{text:` (${(a.side||"moe").toUpperCase()})`,color:MUT}]},{text:a.ech||"",bold:true},{text:e[0],color:e[1],bold:true}]})];
+  const odj=c.odj.filter(t=>t.trim()),dev=c.dev.filter(d=>(d.t+d.x+d.d).trim());
+  const horaires=[c.h1,c.h2].filter(Boolean).join(" – ");
+  const content=[
+    {columns:[{stack:[{text:A.nom||P.moe||"",fontSize:10,bold:true},{text:"Maîtrise d'œuvre",fontSize:7.5,color:MUT}]},
+      {stack:[{text:P.nom||"",fontSize:10,bold:true,alignment:"right"},{text:[P.moa,P.adresse].filter(Boolean).join(" · "),fontSize:7.5,color:MUT,alignment:"right"}]}]},
+    {text:"COMPTE RENDU DE RÉUNION N° "+no,fontSize:16,bold:true,color:INK,margin:[0,20,0,1]},
+    {text:[pilDate(c.date,true),horaires,c.lieu,c.phase?"phase "+c.phase:""].filter(Boolean).join(" · "),fontSize:9,color:SOFT},
+    {canvas:[{type:"line",x1:0,y1:6,x2:515,y2:6,lineWidth:1.2,lineColor:INK}],margin:[0,0,0,8]},
+    ...(c.objet?[{columns:[{...lbl("Objet"),width:70},{text:c.objet,fontSize:10.5,bold:true}],columnGap:8,margin:[0,0,0,2]}]:[]),
+    ...(c.redac?[{columns:[{...lbl("Rédigé par"),width:70},{text:c.redac,fontSize:9}],columnGap:8}]:[]),
+    sec("Participants"),ppl.length>1?tbl(["*","*",60],ppl):{text:"—",color:MUT},
+    sec("Ordre du jour"),odj.length?{ol:odj,fontSize:9.5,markerColor:INK}:{text:"—",color:MUT},
+    sec("Développement"),dev.length?{stack:dev.map((d,i)=>({stack:[
+        {text:[{text:(i+1)+". ",color:INK,bold:true},{text:d.t||"",bold:true}],fontSize:10},
+        ...(d.x.trim()?[{text:d.x,fontSize:9.5,margin:[11,1,0,0]}]:[]),
+        ...(d.d.trim()?[{text:[{text:"» Décision : ",bold:true,color:INK},d.d],fontSize:9,margin:[11,2,0,0]}]:[])],margin:[0,0,0,7]}))}:{text:"—",color:MUT},
+    sec("Actions"),c.act.length?tbl([16,"*",120,50,44],acts):{text:"—",color:MUT},
+    sec("Clôture"),
+    ...(c.clo.trim()?[{text:c.clo,fontSize:9.5}]:[]),
+    ...(c.prox.trim()?[{table:{widths:["auto"],body:[[{text:[{text:"PROCHAINE RÉUNION   ",fontSize:7.5,bold:true,color:INK,characterSpacing:.6},{text:c.prox,bold:true,fontSize:9.5}],fillColor:HEAD,margin:[6,3,8,3]}]]},
+      layout:{hLineWidth:()=>0,vLineWidth:i=>i===0?1.5:0,vLineColor:()=>INK},margin:[0,5,0,0]}]:[]),
+    ...(!c.clo.trim()&&!c.prox.trim()?[{text:"—",color:MUT}]:[]),
+    {text:"Sans observation écrite dans un délai de 8 jours après sa diffusion, le présent compte rendu est réputé accepté par tous les intervenants.",italics:true,fontSize:7.5,color:MUT,margin:[0,14,0,0]}];
+  const dd={pageSize:"A4",pageMargins:[40,38,40,44],content,defaultStyle:{fontSize:9.5,color:"#1b2430",lineHeight:1.2},
+    background:()=>({canvas:[{type:"rect",x:0,y:0,w:595.28,h:841.89,color:BG}]}),
+    footer:(p,n)=>({columns:[{text:`${P.nom||""} · réunion n° ${no} · ${pilDate(c.date)}`,fontSize:7,color:MUT},{text:`${p} / ${n}`,fontSize:7,color:MUT,alignment:"right"}],margin:[40,14,40,0]})};
+  const blob=await new Promise((ok,ko)=>{try{pdfMake.createPdf(dd).getBlob(ok)}catch(e){ko(e)}});
+  return{name:`${P.nom?P.nom.replace(/[\\/:*?"<>|]/g,"")+" - ":""}réunion n° ${no} du ${pilDate(c.date).replace(/\//g,"-")}.pdf`,blob}}
+function pilMail(c){
+  let mode="both";const R=pilRecips(c),subj=`${S.projet.nom||"Projet"} – Compte rendu n° ${String(c.num).padStart(2,"0")} du ${pilDate(c.date,true)}`;
+  const draw=()=>{$("#m-body").innerHTML=`<div class="pil-mail" style="display:flex;flex-direction:column;gap:12px">
+    <div><div class="hint" style="margin-bottom:4px">Destinataires (participants et contacts en diffusion) :</div><div class="rcp">${R.map(k=>`<span title="${esc(k.email||"sans adresse")}"><b>${esc(ctName(k))}</b> <i>${esc(k.email||"pas d'e-mail")}</i></span>`).join("")||'<span class="hint">Aucun destinataire : ajoutez des participants.</span>'}</div></div>
+    <div><div class="hint" style="margin-bottom:4px">Objet :</div><div>${esc(subj)}</div></div>
+    <div class="pil-modes" role="group" aria-label="Contenu de l'e-mail">${[["pdf","PDF joint"],["text","Texte dans le message"],["both","Les deux"]].map(([v,l])=>`<button data-mode="${v}" aria-pressed="${mode===v}">${l}</button>`).join("")}</div>
+    <p class="hint" style="margin:0">${mode==="text"?"Le compte rendu est écrit dans le corps du message.":"Le PDF est enregistré sur votre ordinateur : joignez-le au message qui s'ouvre."}</p></div>`};
+  openModal("Envoyer le compte rendu "+crCode(c),"",`<button class="btn" data-m="close">Annuler</button><button class="btn primary" id="pil-send">Ouvrir dans ma messagerie</button>`,{focus:false});
+  draw();$("#m-body").onclick=e=>{const b=e.target.closest("[data-mode]");if(b){mode=b.dataset.mode;draw()}};
+  $("#pil-send").onclick=async()=>{
+    const to=R.map(k=>k.email).filter(Boolean).join(",");
+    if(mode!=="text"){try{const f=await pilPdf(c);if(f)await saveMany([f])}catch(er){toast("PDF impossible : "+(er&&er.message||er),5000)}}
+    const body=mode==="pdf"?`Madame, Monsieur,\n\nVeuillez trouver ci-joint le compte rendu de la réunion du ${pilDate(c.date,true)}.\n\nSans observation de votre part sous huit jours, il sera réputé accepté.\n\nBien cordialement,\n${c.redac||""}`
+      :`Madame, Monsieur,\n\nVeuillez trouver ci-dessous${mode==="both"?" (et en pièce jointe)":""} le compte rendu de la réunion du ${pilDate(c.date,true)}.\n\n${pilText(c)}\n\nSans observation de votre part sous huit jours, il sera réputé accepté.\n\nBien cordialement,\n${c.redac||""}`;
+    const url=`mailto:${encodeURIComponent(to).replace(/%2C/g,",").replace(/%40/g,"@")}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    const op=T&&T.opener;if(op&&op.openUrl)op.openUrl(url).catch(()=>{location.href=url});else location.href=url;
+    closeModal()}}
+/* champ éditable : texte et mentions enregistrés au fil de la frappe */
+function pilCe(el,c,n){const v=atSerial(el),f=el.dataset.f;
+  if(f.startsWith("n:")){if(n){n[f.slice(2)]=v;save()}return}
+  if(!c)return;const m=f.match(/^(odj|dev)\.(\d+)$/);if(m){if(m[1]==="dev")c.dev[+m[2]].x=v;else c.odj[+m[2]]=v}else c[f]=v;save()}
+/* fenêtre des mentions : « @ » suivi de quelques lettres */
+const AT={open:false,el:null,node:null,start:0,end:0,items:[],act:0};
+function atClose(){AT.open=false;const p=$("#pil-atpop");if(p)p.remove()}
+function atPop(el){const sel=getSelection();if(!sel.rangeCount)return atClose();const r=sel.getRangeAt(0),nd=r.startContainer;
+  if(nd.nodeType!==3||!el.contains(nd))return atClose();const before=nd.nodeValue.slice(0,r.startOffset),m=before.match(/(^|[\s(«"' ])@([^\s@ ]{0,30})$/);
+  if(!m)return atClose();AT.el=el;AT.node=nd;AT.end=r.startOffset;AT.start=r.startOffset-m[2].length-1;AT.items=atItems(m[2]);AT.act=0;AT.open=true;
+  let p=$("#pil-atpop");if(!p){p=document.createElement("div");p.id="pil-atpop";p.className="pil-atpop";p.setAttribute("role","listbox");document.body.appendChild(p);
+    p.addEventListener("mousedown",e=>{e.preventDefault();const it=e.target.closest("[data-ai]");if(it)atPick(+it.dataset.ai)})}
+  const rc=r.getBoundingClientRect();p.style.left=Math.max(8,Math.min(rc.left,innerWidth-340))+"px";p.style.top=Math.min(rc.bottom+6,innerHeight-200)+"px";atDraw()}
+function atDraw(){const p=$("#pil-atpop");if(!p)return;let last="";
+  p.innerHTML=(AT.items.map((x,i)=>{const h=x.k!==last?`<div class="pil-atg">${esc({p:"Personnes",l:"Lots",s:"Prestations",i:"Lieux",c:"Comptes rendus",n:"Notes"}[x.k])}</div>`:"";last=x.k;
+    return h+`<div class="pil-ato ${i===AT.act?"on":""}" role="option" aria-selected="${i===AT.act}" data-ai="${i}"><span>${esc(x.lab)}</span><small>${esc(x.sub||"")}</small></div>`}).join("")||'<div class="pil-atg" style="text-transform:none;letter-spacing:0">Aucun résultat</div>')+
+    '<div class="pil-atf">↑↓ pour choisir · Entrée pour insérer le lien · Échap</div>'}
+function atKey(e){if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();AT.act=(AT.act+(e.key==="ArrowDown"?1:-1)+AT.items.length)%Math.max(1,AT.items.length);atDraw();return true}
+  if((e.key==="Enter"||e.key==="Tab")&&AT.items.length){e.preventDefault();atPick(AT.act);return true}
+  if(e.key==="Escape"){e.preventDefault();atClose();return true}return false}
+function atPick(i){const x=AT.items[i];if(!x||!AT.node)return atClose();const nd=AT.node,el=AT.el;
+  const after=nd.splitText(AT.start);after.nodeValue=after.nodeValue.slice(AT.end-AT.start);
+  const sp=document.createElement("span");sp.className="pil-at k-"+x.k;sp.contentEditable="false";sp.dataset.k=x.k;sp.dataset.id=x.id;sp.title=(AT_K[x.k]||"")+" · cliquer pour ouvrir";sp.textContent="@"+x.lab.replace(/[\[\]]/g,"");
+  const space=document.createTextNode(" ");nd.parentNode.insertBefore(sp,after);nd.parentNode.insertBefore(space,after);
+  const r=document.createRange();r.setStart(space,1);r.collapse(true);const s=getSelection();s.removeAllRanges();s.addRange(r);
+  atClose();pilCe(el,pilCur(),pilNote())}
+document.addEventListener("mousedown",e=>{if(AT.open&&!e.target.closest("#pil-atpop"))atClose()});
+/* ---------- annuaire de l'opération ---------- */
+function pilSeed(){const P=S.projet,A=typeof getAg==="function"?getAg():{},have=x=>S.contacts.some(k=>norm(ctName(k))===norm(x)||norm(k.org||"")===norm(x));let n=0;
+  if(P.moa&&!have(P.moa)){S.contacts.push({id:uid(),nom:P.moa,org:"",qual:"Maître d'ouvrage",email:"",tel:""});n++}
+  const moe=P.moe||A.nom||"";if(moe&&!have(moe)){S.contacts.push({id:uid(),nom:ME||"",org:moe,qual:"Maître d'œuvre",email:A.mail||"",tel:A.tel||""});n++}
+  return n}
+function pilAnnu(mode,focusId){
+  const c=mode?pilCur():null;if(mode&&!c)return;const already=id=>c&&(c.part.some(p=>p.c===id)||c.diff.includes(id));
+  const pick=new Set();let q="";
+  const cnt=()=>{const f=$("#m-foot-n");if(f)f.textContent=pick.size?`Ajouter ${pick.size} contact${pick.size>1?"s":""}`:"Ajouter"};
+  const draw=()=>{const L=S.contacts.filter(k=>!q||norm([k.nom,k.org,k.qual,k.email].join(" ")).includes(norm(q)));
+    $("#m-body").innerHTML=`<p class="hint" style="margin:0">L'annuaire de l'opération rassemble les intervenants du projet. ${mode?"Cochez ceux à ajouter "+(mode==="part"?"aux participants":"aux contacts en diffusion")+" du "+crCode(c)+".":"Les modifications valent pour tous les comptes rendus."}</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input type="search" id="an-q" value="${esc(q)}" placeholder="Rechercher un contact…" aria-label="Rechercher un contact" style="flex:1 1 220px;min-height:34px;border:1px solid var(--line);border-radius:4px;padding:0 10px;background:var(--paper);color:var(--ink);font:inherit"><button class="btn" id="an-new">+ Nouveau contact</button><button class="btn" id="an-seed" title="Ajoute le maître d'ouvrage et le maître d'œuvre du projet">Reprendre le projet</button></div>
+    <div style="overflow:auto;max-height:52vh;border:1px solid var(--line);border-radius:4px"><table class="lieux" style="min-width:720px"><thead><tr>${mode?'<th style="width:34px"></th>':""}<th>Nom, prénom</th><th>Organisme</th><th>Qualité</th><th>E-mail</th><th style="width:130px">Téléphone</th><th style="width:40px"></th></tr></thead><tbody>
+    ${L.map(k=>{const dis=already(k.id);return`<tr data-k="${k.id}">${mode?`<td><input type="checkbox" data-pk ${dis||pick.has(k.id)?"checked":""} ${dis?'disabled title="Déjà dans ce compte rendu"':""} aria-label="Choisir ${esc(ctName(k))}"></td>`:""}
+      <td><input type="text" data-kf="nom" value="${esc(k.nom)}" aria-label="Nom"></td><td><input type="text" data-kf="org" value="${esc(k.org)}" aria-label="Organisme"></td><td><input type="text" data-kf="qual" value="${esc(k.qual)}" aria-label="Qualité"></td><td><input type="email" data-kf="email" value="${esc(k.email)}" aria-label="E-mail"></td><td><input type="text" data-kf="tel" value="${esc(k.tel)}" aria-label="Téléphone"></td>
+      <td class="act"><button class="mini" data-kdel title="${S.crs.some(r=>r.part.some(p=>p.c===k.id)||r.diff.includes(k.id))?"Cité dans un compte rendu : il en sera retiré":"Supprimer"}">✕</button></td></tr>`}).join("")||`<tr><td colspan="7" class="hint" style="padding:10px">${S.contacts.length?"Aucun contact ne correspond.":"L'annuaire est vide : « Reprendre le projet » ou « + Nouveau contact »."}</td></tr>`}
+    </tbody></table></div>`;
+    cnt();
+    if(focusId){const i=$("#m-body").querySelector(`tr[data-k="${focusId}"] [data-kf="nom"]`);if(i){i.focus();i.scrollIntoView({block:"nearest"})}focusId=null}};
+  openModal(mode?(mode==="part"?"Ajouter des participants":"Ajouter des contacts en diffusion"):"Annuaire de l'opération","",
+    mode?`<button class="btn" data-m="close">Annuler</button><button class="btn primary" id="m-foot-n">Ajouter</button>`:`<button class="btn primary" data-m="close">Fermer</button>`,{wide:true,focus:false,onClose:()=>renderOut()});
+  draw();const body=$("#m-body");
+  body.oninput=e=>{const t=e.target;if(t.id==="an-q"){q=t.value;const p=t.selectionStart;draw();const i=$("#an-q");i.focus();i.setSelectionRange(p,p);return}
+    const tr=t.closest("tr[data-k]");if(!tr)return;const k=ctOf(tr.dataset.k);if(k&&t.dataset.kf){k[t.dataset.kf]=t.value;save()}};
+  body.onchange=e=>{const t=e.target;if(t.dataset.pk!==undefined){const id=t.closest("tr").dataset.k;t.checked?pick.add(id):pick.delete(id);cnt()}};
+  body.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+    if(b.id==="an-new"){const k={id:uid(),nom:"",org:"",qual:"",email:"",tel:""};S.contacts.push(k);if(mode)pick.add(k.id);q="";focusId=k.id;save();draw();return}
+    if(b.id==="an-seed"){const n=pilSeed();save();draw();toast(n?`${n} contact${n>1?"s":""} repris du projet.`:"Le maître d'ouvrage et le maître d'œuvre sont déjà dans l'annuaire.");return}
+    if(b.dataset.kdel!==undefined){const id=b.closest("tr").dataset.k;S.contacts=S.contacts.filter(k=>k.id!==id);S.crs.forEach(r=>{r.part=r.part.filter(p=>p.c!==id);r.diff=r.diff.filter(x=>x!==id)});pick.delete(id);save();draw()}};
+  if(mode)$("#m-foot-n").onclick=()=>{[...pick].forEach(id=>{if(already(id))return;if(mode==="part")c.part.push({c:id,p:"present"});else c.diff.push(id)});save();closeModal()};
+}
 /* modules complémentaires : annoncés, pas encore livrés */
 const SOON={plan:["Planning","Calculer le planning des travaux à partir des durées et des enchaînements entre lots, en sautant week-ends, jours fériés et congés de chantier."],
   ch:["Suivi financier du chantier","Figer les marchés, suivre les avenants, l'avancement et les situations de travaux, et établir le décompte général, lot par lot."],
@@ -3219,6 +3682,7 @@ function renderOut(){try{wsExp(wsExpFor())}catch(e){}clearTimeout(renderOut.td);
   const o=$("#out");
   if(S.tab==="off"){o.innerHTML=offresHTML();bindOffres();return}
   if(S.tab==="dash"){const st=o.scrollTop;o.innerHTML=dashHTML();o.scrollTop=st;bindDash(o);return}
+  if(S.tab==="pil"){const st=o.scrollTop,ae=document.activeElement,fid=ae&&o.contains(ae)&&ae.id;o.innerHTML=pilHTML();o.scrollTop=st;bindPil(o);if(fid){const x=o.querySelector("#"+fid);if(x){x.focus();try{x.setSelectionRange(x.value.length,x.value.length)}catch(e){}}}return}
   if(!S.tree.length){o.innerHTML=`<div class="empty">Le CCTP et la DPGF apparaîtront ici dès le premier lot.</div>`;return}
   if(S.tab==="cctp"){const st=o.scrollTop;o.innerHTML=`<article class="cctp" id="cctp">${S.view==="lieux"?cctpLieuxHTML():cctpHTML()}</article>`;const cb=o.querySelector("#cctp>.lotbar");if(cb){o.prepend(cb);navify(o)}o.scrollTop=st;
     if(S.sel&&S.sel!==CCTP_SEEN){CCTP_SEEN=S.sel;const a=o.querySelector(`[data-id="${S.sel}"]`);if(a){const r=a.getBoundingClientRect(),q=o.getBoundingClientRect();if(r.top<q.top||r.bottom>q.bottom)a.scrollIntoView({block:"nearest"})}}return}
@@ -4737,7 +5201,7 @@ function openCoef(scope){
 }
 
 /* Annuler / rétablir : instantanés du projet (hors réglages d'affichage) */
-const UIK=["sel","tab","view","lot","clot","lieu","olot","open","filtre","dirty","fichier","chemin","finOnly"];
+const UIK=["sel","tab","view","lot","clot","pilTab","pilSel","pilNt","pilSide","pilQ","lieu","olot","open","filtre","dirty","fichier","chemin","finOnly"];
 let HIST=[],HPOS=-1,hT=null;
 function snap(){const o=Object.assign({},S);UIK.forEach(k=>delete o[k]);return JSON.stringify(o)}
 function hReset(){HIST=[snap()];HPOS=0;hBtns()}
@@ -4866,7 +5330,7 @@ function layoutCols(){
   const ws=document.body.classList.contains("ws-mode");
   const f=k=>ws?(k===2?true:k===3?false:UI.fold.includes(k)):UI.fold.includes(k)||(k===3&&autoFold3()),cols=$("#cols");
   if(ws&&!narrow()){[1,3].forEach(k=>$("#col"+k).classList.toggle("folded",f(k)));$("#col2").classList.remove("folded");
-    const full=S.tab==="dash";document.body.classList.toggle("ws-full",full);
+    const full=S.tab==="dash"||S.tab==="pil";document.body.classList.toggle("ws-full",full);
     cols.style.gridTemplateColumns=full?"0px 0px 0px 0px minmax(0,1fr)":`${f(1)?"36px":UI.w1+"px"} 10px 0px 0px minmax(0,1fr)`;
     document.querySelector('[data-split="1"]').classList.toggle("off",f(1));document.querySelector('[data-split="2"]').classList.add("off");return}
   [1,2,3].forEach(k=>$("#col"+k).classList.toggle("folded",f(k)));
