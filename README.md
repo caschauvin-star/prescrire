@@ -23,7 +23,7 @@ Prescrire réunit en un seul outil la bibliothèque de prescriptions, le CCTP et
 
 **Documents**
 
-- **CCTP et DPGF** affichés en direct, par lots ou par lieux, avec un récapitulatif HT / TVA / TTC et des PSE chiffrées à part.
+- **CCTP et DPGF** affichés en direct, en entier ou lot par lot, par lots ou par lieux ; les prestations qui ne diffèrent que par la précision sont regroupées dans le CCTP sous un seul descriptif, avec un récapitulatif HT / TVA / TTC et des PSE chiffrées à part.
 - **Exports** : CCTP en Word ou en PDF ; DPGF en Excel, version maître d'ouvrage avec prix ou version entreprises avec prix unitaires vides et totaux par formules.
 - **Modèle Word de l'agence** : votre page de garde, vos en-têtes et vos styles, avec des champs `{projet}`, `{moa}`, `{phase}`… remplis automatiquement.
 - **Phases et indices** : de l'esquisse à la réception ; chaque changement de phase fige l'indice en cours, et deux indices se comparent prestation par prestation.

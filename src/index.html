@@ -619,6 +619,12 @@ kbd{font-family:var(--f-body);font-size:11.5px;border:1px solid var(--line);bord
 .c-gen .gst{font-weight:700;font-size:12.5px;margin:6px 0 2px}
 .cctp .c-meta{font-size:12px;color:var(--muted);margin:6px 0 0}
 .cctp .c-meta b{color:var(--ink);font-weight:600}
+.cctp .c-gl{font-family:var(--f-label);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:8px 0 2px}
+.cctp .c-gi{display:flex;gap:10px;font-size:12.5px;padding:2px 4px;border-radius:3px;margin-left:-4px}
+.cctp .c-gi:hover{background:var(--line-soft)}
+.cctp .c-gi.sel{background:var(--paper);box-shadow:inset 0 0 0 1px var(--accent)}
+.cctp .c-gn{font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap;min-width:44px}
+.cctp .c-gi .c-meta{font-size:12px;margin:0}
 .cctp .cll{display:inline-block;width:24px;text-indent:0}
 .cctp h1{font-size:18px;margin:0 0 2px;text-wrap:balance}
 .cctp .sub{color:var(--muted);margin:0 0 20px;font-size:13px}
@@ -1161,6 +1167,18 @@ function clPrint(x){const out=[];let cur=null;
   return out.filter(g=>g.items.length)}
 const clCount=x=>clPrint(x).reduce((s,g)=>s+g.items.length,0);
 const clSig=x=>JSON.stringify(clPrint(x).map(g=>[g.h,g.items.map(i=>[i.t,i.x])]));
+/* CCTP : des prestations qui se suivent dans le même lot ou sous-lot, avec le même nom, le même descriptif
+   et les mêmes clauses (seule la précision change : menuiseries, poutres…), s'impriment une seule fois,
+   suivies de la liste des articles avec leur localisation. Renvoie les nœuds, un groupe étant {grp:[…]}. */
+const artSig=n=>JSON.stringify([(n.nom||"").trim(),(n.desc||"").trim(),clSig(n),!!n.pse]);
+function artRuns(arr){const out=[];let run=null;
+  arr.forEach(n=>{if(n.suppr||n.vid){out.push(n);return}
+    if(n.kind==="g"||!(n.nom||"").trim()){run=null;out.push(n);return}
+    const sg=artSig(n);if(run&&run.sig===sg){run.list.push(n);return}
+    run={sig:sg,list:[n]};out.push(run)});
+  return out.map(x=>x.list?(x.list.length>1?{grp:x.list}:x.list[0]):x)}
+/* Ligne d'un article dans un groupe : précision, localisation, finition, unité */
+const grpItem=x=>({lab:(x.prec||"").trim()||ttl(x)||"Prestation sans nom",meta:[x.lieux.length?["Localisation",locTxt(x)]:null,x.finOn&&x.fin?["Finition",x.fin]:null,["Unité de compte",x.u||""]].filter(Boolean)});
 /* texte d'un paragraphe type (exports Excel) et paragraphes libres */
 const clStdText=(x,k)=>clsOf(x).filter(p=>!p.h&&p.k===k&&p.x.trim()).map(p=>p.x.trim()).join("\n");
 const clFree=x=>clsOf(x).filter(p=>!p.h&&!p.k&&p.x.trim());
@@ -1674,7 +1692,7 @@ function migrate(s){
   s.projet=Object.assign({nom:"",moa:"",adresse:"",moe:"",phase:"DCE",indice:"A",dispo:"",tva:s.tva||20,surf:"",surfType:"SHAB"},s.projet||{});delete s.tva;
   s.lieux=normLieux((Array.isArray(s.lieux)?s.lieux:[]).map(l=>typeof l==="string"?{nom:l,niv:"",s:"",p:"",h:""}:l));
   s.tree=Array.isArray(s.tree)?s.tree:[];
-  Object.assign(s,{offres:s.offres||[],indices:s.indices||[],open:s.open||{},tab:s.tab||"cctp",view:s.view||"lots",lot:s.lot||"recap",olot:s.olot||"synth",docTab:s.docTab||(s.tab==="dpgf"?"dpgf":"cctp")});
+  Object.assign(s,{offres:s.offres||[],indices:s.indices||[],open:s.open||{},tab:s.tab||"cctp",view:s.view||"lots",lot:s.lot||"recap",clot:s.clot||"all",olot:s.olot||"synth",docTab:s.docTab||(s.tab==="dpgf"?"dpgf":"cctp")});
   if(!["cctp","dpgf"].includes(s.tab))s.tab=s.docTab;
   s.plan=Object.assign({debut:"",fin:"",conges:[],echelle:"sem"},s.plan||{});if(!Array.isArray(s.plan.conges))s.plan.conges=[];
   (function gw(a){a.forEach(n=>{if(n.kind!=="g")return;if(n.dtu==null)n.dtu="";const c=clOld(n),ks=Object.keys(c);
@@ -2072,7 +2090,7 @@ $("#b-presta").onclick=()=>{
   else{const t=targetGroup();if(!t)return toast("Créez ou sélectionnez d'abord un lot.");t.children.push(p);S.open[t.id]=true}
   select(p.id,true);setTimeout(()=>{const i=$("#f-nom");i&&i.focus()},0);
 };
-function select(id,changed){TRSEL=null;{const z=IDX[id]&&IDX[id].n;if(z&&hasTr()){const k=trOf(z);if(k===null){if(!lotTrs(z).includes(CURTR))CURTR=lotTrs(z)[0]}else CURTR=k}}if(S.sel!==id){LIVE=null;const f=$("#fiche");if(f)f.scrollTop=0;const L=lotOfId(id);if(L&&S.lot!==L.id&&S.view!=="lieux")S.lot=L.id;if(L&&S.olot&&S.olot!=="synth"&&S.olot!==L.id)S.olot=L.id}S.sel=id;if(changed)commit();else{persist();renderTree();renderOut()}renderFiche()}
+function select(id,changed){TRSEL=null;{const z=IDX[id]&&IDX[id].n;if(z&&hasTr()){const k=trOf(z);if(k===null){if(!lotTrs(z).includes(CURTR))CURTR=lotTrs(z)[0]}else CURTR=k}}if(S.sel!==id){LIVE=null;const f=$("#fiche");if(f)f.scrollTop=0;const L=lotOfId(id);if(L&&S.lot!==L.id&&S.view!=="lieux")S.lot=L.id;if(L&&S.clot&&S.clot!=="all"&&S.clot!==L.id)S.clot=L.id;if(L&&S.olot&&S.olot!=="synth"&&S.olot!==L.id)S.olot=L.id}S.sel=id;if(changed)commit();else{persist();renderTree();renderOut()}renderFiche()}
 function commit(){save();renderTree();renderOut()}
 
 /* ======================================================================
@@ -3000,12 +3018,17 @@ function cctpHTML(){
     if(n.finOn&&n.fin)meta.push(`<b>Finition :</b> ${esc(n.fin)}`);
     meta.push(`<b>Unité de compte :</b> ${esc(n.u)}`);
     return`<div class="c-art ${S.sel===n.id?"sel":""}" data-id="${n.id}"><div class="c-h"><span class="c-n">${nr}</span><h4>${esc(ttl(n)||"Prestation sans nom")}${n.pse?'<span class="pse">PSE</span>':""}</h4></div><div class="c-body">${n.desc?`<p>${esc(n.desc)}</p>`:""}${clHTML(n)}<p class="c-meta">${meta.join(" · ")}</p></div></div>`};
-  const rec=arr=>arr.map(n=>n.kind==="g"?(hasNonVar(n)||!n.children.length?`<div class="c-h c-sl ${IDX[n.id].depth>1?"d2":""}"><span class="c-n">${IDX[n.id].nr}</span><h3>${esc(n.nom)}</h3></div>${genHTML(n,false)}${rec(n.children)}`:""):(n.vid?"":art(n))).join("");
+  const grp=L=>{const n=L[0];
+    return`<div class="c-art c-grp ${L.some(x=>x.id===S.sel)?"sel":""}" data-id="${n.id}"><div class="c-h"><span class="c-n"></span><h4>${esc(n.nom.trim())}${n.pse?'<span class="pse">PSE</span>':""}</h4></div><div class="c-body">${n.desc?`<p>${esc(n.desc)}</p>`:""}${clHTML(n)}<p class="c-gl">Articles</p>${L.map(x=>{const it=grpItem(x);return`<div class="c-gi ${S.sel===x.id?"sel":""}" data-id="${x.id}"><span class="c-gn">${IDX[x.id].nr}</span><span><b>${esc(it.lab)}</b><span class="c-meta"> — ${it.meta.map(([k,v])=>`<b>${k} :</b> ${esc(v)}`).join(" · ")}</span></span></div>`}).join("")}</div></div>`};
+  const rec=arr=>artRuns(arr).map(n=>n.grp?grp(n.grp):n.kind==="g"?(hasNonVar(n)||!n.children.length?`<div class="c-h c-sl ${IDX[n.id].depth>1?"d2":""}"><span class="c-n">${IDX[n.id].nr}</span><h3>${esc(n.nom)}</h3></div>${genHTML(n,false)}${rec(n.children)}`:""):(n.vid?"":art(n))).join("");
   const vars=l=>varsOf(l).map((v,k)=>{const it=varItems(l,v),rm=varRempl(l,v);if(!it.length)return"";
     return`<div class="c-h c-sl"><span class="c-n">${IDX[l.id].nr}.V${k+1}</span><h3>${esc(vLabel(l,v))}</h3></div><div class="c-body"><p class="c-meta">${rm.length?"Cette variante remplace les prestations : "+rm.map(n=>esc(IDX[n.id].nr+" "+ttl(n))).join(" ; ")+".":"Variante chiffrée à part."}</p></div>${it.map(art).join("")}`}).join("");
-  return cctpHead("Cahier des clauses techniques particulières")+
-    (P.dispo?`<div class="c-h c-lot"><span class="c-n"></span><h2>Dispositions générales</h2></div><div class="c-body"><p>${esc(P.dispo)}</p></div>`:"")+
-    S.tree.map(l=>{const G=trGroups(l);return`<div class="c-h c-lot"><span class="c-n">${IDX[l.id].nr}</span><h2>${esc(l.nom)}</h2></div>${genHTML(l,true)}${G.multi?G.map(g=>`<div class="c-h c-sl c-tr"><span class="c-n">${trShort(g.k)}</span><h3>${esc(trLabel(g.k))}</h3></div>${rec(g.ch)}`).join(""):rec(l.children)}${vars(l)}`}).join("");
+  if(S.clot!=="all"&&!(IDX[S.clot]&&S.tree.includes(IDX[S.clot].n)))S.clot="all";
+  const one=S.clot!=="all",lots=one?[IDX[S.clot].n]:S.tree;
+  const bar=`<div class="lotbar">${S.tree.map(l=>`<button class="chip" data-clot="${l.id}" aria-pressed="${S.clot===l.id}">${IDX[l.id].nr} ${esc(l.nom)}</button>`).join("")}<button class="chip" data-clot="all" aria-pressed="${!one}">CCTP complet</button></div>`;
+  return bar+cctpHead("Cahier des clauses techniques particulières"+(one?" — extrait du lot "+IDX[S.clot].nr:""))+
+    (P.dispo&&!one?`<div class="c-h c-lot"><span class="c-n"></span><h2>Dispositions générales</h2></div><div class="c-body"><p>${esc(P.dispo)}</p></div>`:"")+
+    lots.map(l=>{const G=trGroups(l);return`<div class="c-h c-lot"><span class="c-n">${IDX[l.id].nr}</span><h2>${esc(l.nom)}</h2></div>${genHTML(l,true)}${G.multi?G.map(g=>`<div class="c-h c-sl c-tr"><span class="c-n">${trShort(g.k)}</span><h3>${esc(trLabel(g.k))}</h3></div>${rec(g.ch)}`).join(""):rec(l.children)}${vars(l)}`}).join("");
 }
 const grpT=(g,pse)=>flatP([g]).reduce((s,n)=>s+(!!n.pse===pse&&!n.vid?lineT(n):0),0);
 function dpgfRows(arr,pse,d=1){let z=0;const pl=`style="padding-left:${8+16*d}px"`;
@@ -3107,8 +3130,8 @@ function renderOut(){try{wsExp(wsExpFor())}catch(e){}clearTimeout(renderOut.td);
   if(S.tab==="off"){o.innerHTML=offresHTML();bindOffres();return}
   if(S.tab==="dash"){const st=o.scrollTop;o.innerHTML=dashHTML();o.scrollTop=st;bindDash(o);return}
   if(!S.tree.length){o.innerHTML=`<div class="empty">Le CCTP et la DPGF apparaîtront ici dès le premier lot.</div>`;return}
-  if(S.tab==="cctp"){const st=o.scrollTop;o.innerHTML=`<article class="cctp" id="cctp">${S.view==="lieux"?cctpLieuxHTML():cctpHTML()}</article>`;o.scrollTop=st;
-    if(S.sel&&S.sel!==CCTP_SEEN){CCTP_SEEN=S.sel;const a=o.querySelector(`.c-art[data-id="${S.sel}"]`);if(a){const r=a.getBoundingClientRect(),q=o.getBoundingClientRect();if(r.top<q.top||r.bottom>q.bottom)a.scrollIntoView({block:"nearest"})}}return}
+  if(S.tab==="cctp"){const st=o.scrollTop;o.innerHTML=`<article class="cctp" id="cctp">${S.view==="lieux"?cctpLieuxHTML():cctpHTML()}</article>`;const cb=o.querySelector("#cctp>.lotbar");if(cb){o.prepend(cb);navify(o)}o.scrollTop=st;
+    if(S.sel&&S.sel!==CCTP_SEEN){CCTP_SEEN=S.sel;const a=o.querySelector(`[data-id="${S.sel}"]`);if(a){const r=a.getBoundingClientRect(),q=o.getBoundingClientRect();if(r.top<q.top||r.bottom>q.bottom)a.scrollIntoView({block:"nearest"})}}return}
   $("#o-fin").setAttribute("aria-pressed",!!S.finOnly);
   o.innerHTML=S.finOnly?dpgfFin():S.view==="lieux"?dpgfLieux():dpgfLots();
   navify(o);
@@ -3118,12 +3141,12 @@ function renderOut(){try{wsExp(wsExpFor())}catch(e){}clearTimeout(renderOut.td);
 function navify(o){
   const bar=o.querySelector(".lotbar");if(!bar)return;
   const ch=[...bar.querySelectorAll(".chip")];if(!ch.length)return;
-  const key=c=>c.dataset.lot||c.dataset.lieu||c.dataset.olot;
-  const isAll=c=>/^(recap|__recap|synth)$/.test(key(c));
+  const key=c=>c.dataset.lot||c.dataset.lieu||c.dataset.olot||c.dataset.clot;
+  const isAll=c=>/^(recap|__recap|synth|all)$/.test(key(c));
   const items=[...ch.filter(isAll),...ch.filter(c=>!isAll(c))];
   let cur=items.findIndex(c=>c.getAttribute("aria-pressed")==="true");if(cur<0)cur=0;
   const kind=ch[0].dataset.lieu!==undefined?"Lieu":ch[0].dataset.olot!==undefined?"Vue":"Lot";
-  const amt=c=>{const id=c.dataset.lot||c.dataset.olot;const l=id&&S.tree.find(x=>x.id===id);return l?eur(baseT(l)):""};
+  const amt=c=>{const id=c.dataset.lot||c.dataset.olot||c.dataset.clot;const l=id&&S.tree.find(x=>x.id===id);return l?eur(baseT(l)):""};
   const lab=c=>esc(c.childNodes[0]?c.childNodes[0].textContent.trim():c.textContent.trim());
   const reals=items.filter(c=>!isAll(c)).length,pos=isAll(items[cur])?"":`${items.slice(0,cur+1).filter(c=>!isAll(c)).length} / ${reals}`;
   bar.hidden=true;
@@ -3151,6 +3174,8 @@ $("#out").addEventListener("click",e=>{
   if(cl){S.lieu=cl.dataset.lieu;persist();renderOut();return}
   const c=e.target.closest("[data-lot]");
   if(c){S.lot=c.dataset.lot;persist();renderOut();return}
+  const cc=e.target.closest("[data-clot]");
+  if(cc){S.clot=cc.dataset.clot;$("#out").scrollTop=0;persist();renderOut();return}
   const a=e.target.closest("[data-id]");if(a)select(a.dataset.id);
 });
 
@@ -4140,10 +4165,17 @@ async function exportDocx(lotIds,o={}){
       (clCount(g)?wP(wRun("Clauses communes à toutes les prestations du "+k),{style:"GenSousTitre"})+clW(g,false,true):"")};
   if(P.dispo){b+=hd("","Dispositions générales","Heading1",{br:true});b+=wParas(P.dispo,{style:"Corps"});first=false}
   const iDispo=b.length;
-  const rec=arr=>arr.filter(n=>!n.suppr).map(n=>{const nr=IDX[n.id].nr;
+  const rec=arr=>artRuns(arr.filter(n=>!n.suppr)).map(n=>{if(n.grp)return grpW(n.grp);const nr=IDX[n.id].nr;
     if(n.kind==="g")return hasNonVar(n)||!n.children.length?hd(nr,n.nom,"Heading2")+genW(n,false)+rec(n.children):"";
     if(n.vid)return"";
     return artW(n)}).join("");
+  const grpW=L=>{const n=L[0];let h=hd("",n.nom.trim(),"Heading3",{pse:n.pse});
+    if(n.desc)h+=wParas(n.desc,{style:"Corps"});
+    h+=clW(n,false,false);
+    h+=wP(wRun("Articles :",{b:true}),{style:"Meta"});
+    L.forEach(x=>{const it=grpItem(x);h+=wP(wRun(IDX[x.id].nr)+TAB+wRun(it.lab,{b:true})+wRun(" — ")+it.meta.map(([k,v])=>wRun(k+" : ",{b:true})+wRun(v)).join(wRun(" · ")),{style:"Meta"})});
+    if(n.pse)h+=wP(wRun("Prestations supplémentaires éventuelles, chiffrées à part."),{style:"Meta"});
+    return h};
   const artW=n=>{const nr=IDX[n.id].nr;
     let h=hd(nr,ttl(n)||"Prestation sans nom","Heading3",{pse:n.pse});
     if(n.desc)h+=wParas(n.desc,{style:"Corps"});
@@ -4313,7 +4345,13 @@ async function exportPdf(lotIds){
     meta.push({text:"Unité de compte : ",bold:true},n.u||"");
     if(n.pse)meta.push(" · Prestation supplémentaire éventuelle, chiffrée à part.");
     o.push({text:meta,fontSize:8.5,color:"#4a5563",margin:[NW,4,0,2]});return o};
-  const rec=arr=>arr.filter(n=>!n.suppr).flatMap(n=>n.kind==="g"?(hasNonVar(n)||!n.children.length?[head(IDX[n.id].nr,n.nom,2),...gen(n,false),...rec(n.children)]:[]):(n.vid?[]:art(n)));
+  const grpP=L=>{const n=L[0],o=[head("",n.nom.trim(),3,{pse:n.pse})];
+    o.push(...paras(n.desc,"corps"));o.push(...clauses(n,false));
+    o.push({text:"Articles :",bold:true,fontSize:8.5,color:"#4a5563",margin:[NW,4,0,1]});
+    L.forEach(x=>{const it=grpItem(x);o.push({columns:[{width:NW,text:""},{width:42,text:IDX[x.id].nr,fontSize:8.5,color:"#4a5563"},{width:"*",fontSize:8.5,color:"#4a5563",text:[{text:it.lab,bold:true,color:"#1a1f29"}," — ",...it.meta.flatMap(([k,v],i)=>[i?" · ":"",{text:k+" : ",bold:true},v])]}],columnGap:0,margin:[0,0,0,2]})});
+    if(n.pse)o.push({text:"Prestations supplémentaires éventuelles, chiffrées à part.",fontSize:8.5,color:"#4a5563",margin:[NW,2,0,2]});
+    return o};
+  const rec=arr=>artRuns(arr.filter(n=>!n.suppr)).flatMap(n=>n.grp?grpP(n.grp):n.kind==="g"?(hasNonVar(n)||!n.children.length?[head(IDX[n.id].nr,n.nom,2),...gen(n,false),...rec(n.children)]:[]):(n.vid?[]:art(n)));
   const varsP=l=>varsOf(l).flatMap((v,k)=>{const it=varItems(l,v),rm=varRempl(l,v);if(!it.length)return[];
     return[head(IDX[l.id].nr+".V"+(k+1),vLabel(l,v),2),{text:rm.length?"Cette variante remplace les prestations : "+rm.map(n=>IDX[n.id].nr+" "+ttl(n)).join(" ; ")+".":"Variante chiffrée à part.",italics:true,style:"corps"},...it.flatMap(art)]});
   const content=[
@@ -4518,7 +4556,7 @@ function aboutHTML(){
       <button class="link" id="ab-more" aria-expanded="false" aria-controls="ab-clip">Lire plus</button></section></div>`;
 }
 const CHANGES=[
- ["0.18.3","2 décembre 2026",["Lieux en arborescence : chaque niveau regroupe ses pièces, et le glisser-déposer range une pièce dans un autre niveau ou réordonne niveaux et pièces.","Les niveaux sont des lieux à part entière : surface, périmètre et hauteur (surface des pièces additionnée si elle n'est pas saisie), sélection dans la fiche prestation, CCTP et DPGF par lieux.","Les documents impriment la pièce avec son niveau, par exemple « Cuisine (RDC) ». Les projets existants sont convertis à l'ouverture."]],
+ ["0.18.3","2 décembre 2026",["Lieux en arborescence : chaque niveau regroupe ses pièces, et le glisser-déposer range une pièce dans un autre niveau ou réordonne niveaux et pièces.","Les niveaux sont des lieux à part entière : surface, périmètre et hauteur (surface des pièces additionnée si elle n'est pas saisie), sélection dans la fiche prestation, CCTP et DPGF par lieux.","Les documents impriment la pièce avec son niveau, par exemple « Cuisine (RDC) ». Les projets existants sont convertis à l'ouverture.","CCTP : des prestations qui se suivent avec le même nom, le même descriptif et les mêmes clauses, et ne diffèrent que par la précision (menuiseries, poutres…), s'impriment une seule fois, suivies de la liste des articles avec leur précision, leur localisation et leur unité ; à l'écran comme dans les exports Word et PDF.","Aperçu du CCTP : le menu Lot, au-dessus du document, n'affiche que le CCTP d'un lot ; « CCTP complet » revient au document entier."]],
  ["0.18.2","2 décembre 2026",["Tranches de travaux dans la version libre : « + Lot, sous-lot » › « Tranche optionnelle ». Chaque tranche a son bandeau dans la colonne des lots ; un lot peut appartenir à plusieurs tranches ; le CCTP, la DPGF, les exports Excel, Word et PDF et l'analyse des offres présentent les tranches.","Bibliothèque : Prescrire lit toutes les bibliothèques (.cazb ou .json) du dossier de la bibliothèque partagée et les réunit ; les fiches produites ailleurs, même sans identifiant, ne sont pas dupliquées.","Un nouveau sous-lot se range dans le lot, juste après le sous-lot sélectionné, au lieu de se créer à l'intérieur de celui-ci.","L'œil de la colonne des lots, qui affiche ou masque les couleurs d'état des prestations dans l'arbre, est rétabli.","Correction : l'export PDF du CCTP échouait quand un lot avait des clauses communes avec intertitres."]],
  ["0.18.1","27 novembre 2026",["Fichiers de bibliothèque au format .cazb, avec leur propre icône : un double-clic les ouvre dans Prescrire BIB. Les fiches, recueils et bibliothèques partagés s'enregistrent désormais en .cazb ; les anciens fichiers .json s'ouvrent toujours.","Prescrire BIB : colonnes réglables et masquables (liste, fiche, aperçu du CCTP), glisser-déposer pour réordonner les articles ou les changer de lot, tri du plus complet au moins complet, aperçu du CCTP à droite de la fiche, zones de texte affichées en entier.","Prescrire BIB : l'icône a le même aspect que celle de Prescrire dans le Dock et la barre des tâches."]],
  ["0.18.0","26 novembre 2026",["Descriptif détaillé personnalisable : chaque paragraphe de clauses se renomme, se déplace, se supprime ou s'ajoute, sous des intertitres eux aussi modifiables. La structure type reste proposée par défaut ; vos projets et bibliothèques existants sont convertis automatiquement à l'ouverture, sans perte.","Fiches lot dans la bibliothèque : DTU et normes de référence, clauses générales et clauses communes d'un lot, tenues à jour une seule fois et appliquées aux lots de vos projets. Un écart avec la bibliothèque est signalé dans la fiche du lot.","Clauses communes d'un lot ou d'un sous-lot : paragraphes titrés, imprimés dans l'encadré de généralités.","Prescrire BIB : nouvelle application gratuite pour entretenir la bibliothèque sans projet ouvert (lots et sous-lots, état de rédaction, articles incomplets, fiches lot, doublons, exports Excel et JSON).","Exports Excel de la bibliothèque : colonne « Autres clauses » pour les paragraphes ajoutés, colonnes Sous-lot et État reconnues à l'import."]],
@@ -4584,7 +4622,7 @@ function openCoef(scope){
 }
 
 /* Annuler / rétablir : instantanés du projet (hors réglages d'affichage) */
-const UIK=["sel","tab","view","lot","lieu","olot","open","filtre","dirty","fichier","chemin","finOnly"];
+const UIK=["sel","tab","view","lot","clot","lieu","olot","open","filtre","dirty","fichier","chemin","finOnly"];
 let HIST=[],HPOS=-1,hT=null;
 function snap(){const o=Object.assign({},S);UIK.forEach(k=>delete o[k]);return JSON.stringify(o)}
 function hReset(){HIST=[snap()];HPOS=0;hBtns()}
