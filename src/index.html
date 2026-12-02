@@ -197,6 +197,8 @@ table.rtr td:nth-child(2){min-width:150px}
 .et-reviser[aria-checked="true"]{background:var(--danger-soft);border-color:var(--danger);color:var(--danger)}
 .phr{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:2px}
 .phr .mini{font-family:var(--f-body);font-size:11.5px;line-height:20px;padding:0 8px}
+.phr .link{font-size:11.5px}
+.phr-t textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:4px;padding:4px 6px;background:var(--paper);font:inherit;font-size:12.5px;resize:vertical}
 .phr select{border:1px solid var(--line);border-radius:3px;background:var(--paper);font-size:11.5px;padding:1px 4px;max-width:220px}
 .vtag{color:var(--accent)!important;background:var(--accent-soft)!important}
 .pse{font-family:var(--f-label);font-size:10.5px;font-weight:600;letter-spacing:.05em;color:var(--warn);background:var(--warn-soft);border-radius:3px;padding:0 4px;flex:none}
@@ -1021,6 +1023,7 @@ table.lieux{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
 .bib-t .ck{width:44px;white-space:nowrap}
 .bib-sc{display:inline-flex;align-items:center;gap:6px}
 .bib-sc .bib-bar{width:46px;height:5px;display:inline-block}
+.bib-old{display:inline-block;margin-left:5px;font-size:10px;padding:0 5px;border-radius:8px;background:var(--warn-soft,#fbeed5);color:var(--warn);vertical-align:1px}
 .bib-sc small{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:30px}
 .bib-t th{white-space:nowrap}
 /* colonnes de BIB : comme dans Prescrire */
@@ -1149,7 +1152,10 @@ table.lieux{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
    ====================================================================== */
 const CATS_DEF=["Fourniture et pose","Fourniture seule","Pose seule","Dépose / démolition","Préparation de support","Prestation forfaitaire","Essais et contrôles"];
 let CATS=null,CATS_MAJ=0;
-const APP_VERSION="0.18.4",GITHUB_REPO="caschauvin-star/prescrire";
+/* Phrases types du paragraphe « Limites de prestation » : modifiables, gardées dans la bibliothèque (#43) */
+let PHR=null,PHR_MAJ=0;
+const phrList=()=>Array.isArray(PHR)?PHR:PHRASES_DEF;
+const APP_VERSION="0.18.5",GITHUB_REPO="caschauvin-star/prescrire";
 const TAUX=[20,10,5.5];
 /* Intitulé complet d'une prestation : nom + précision propre au projet (ex. « 120 x 220 ») */
 const ttl=n=>{const a=(n.nom||"").trim(),b=(n.prec||"").trim();return b?(a?a+" "+b:b):a};
@@ -1330,8 +1336,15 @@ function bindLotbTab(){const q=$("#lb-lq");if(!q)return;q.value=LIB.lq||"";
    fichiers, même format, mêmes fonctions de bibliothèque que Prescrire.
    ====================================================================== */
 const BIB={on:false,lot:"*",sl:"",q:"",et:"",inc:false,sel:null,kind:"",tab:"fic",chk:new Set(),col:new Set(),file:null,sort:"man",prev:true,pvSel:null};
-/* complétude d'un article, sur 100 : descriptif 30, prix 20 (10 s'il est ancien), clauses 20, état de rédaction 30 */
-function bibScore(a){let s=0;if((a.desc||"").trim())s+=30;if(num(a.prix))s+=prixAge(a)?10:20;s+=Math.min(clCount(a),4)*5;s+={validee:30,relecture:20,redaction:8,reviser:0}[bibEt(a)];return s}
+/* Complétude d'un article, sur 100 : ce qui est rempli, et seulement cela (#37).
+   Descriptif 30, prix 20, unité 10, paragraphes du descriptif détaillé 40 (répartis entre ceux de la fiche,
+   structure type par défaut). L'état de rédaction et l'ancienneté du prix sont signalés à part. */
+function bibMiss(a){const m=[];if(!(a.desc||"").trim())m.push("Descriptif vide");if(!num(a.prix))m.push("Prix manquant");if(!(a.u||"").trim())m.push("Unité manquante");
+  const P=(Array.isArray(a.cls)?clsOf(a):clTpl()).filter(p=>!p.h);
+  P.forEach(p=>{if(!String(p.x||"").trim()){const st=p.k&&CL_STD.get(p.k);m.push(`Paragraphe « ${(p.t||"").trim()||(st&&st.l)||"sans titre"} » vide`)}});
+  return{m,np:P.length,nv:P.filter(p=>!String(p.x||"").trim()).length}}
+function bibScore(a){const r=bibMiss(a);let s=0;if((a.desc||"").trim())s+=30;if(num(a.prix))s+=20;if((a.u||"").trim())s+=10;
+  s+=r.np?40*(r.np-r.nv)/r.np:40;return Math.round(s)}
 const bibCmpMan=(a,b)=>(a.o??1e9)-(b.o??1e9)||a.nom.localeCompare(b.nom,"fr");
 function bibCmp(a,b){const g=(a.lot||"~").localeCompare(b.lot||"~","fr")||(a.sl||"").localeCompare(b.sl||"","fr");if(g)return g;
   if(BIB.sort==="az")return a.nom.localeCompare(b.nom,"fr");
@@ -1414,7 +1427,7 @@ function bibColsInit(){const g=$("#bib-fic");
     sp.addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;e.preventDefault();bibSplitMove(which,e.key==="ArrowRight"?16:-16,BUI.wr,BUI.wp);saveBUI();bibLayout()})});
   window.addEventListener("resize",()=>{if(BIB.on){bibClamp();bibLayout()}});
   bibClamp();bibLayout()}
-const bibDoc=()=>JSON.stringify({format:"prescrire-bibliotheque",version:10,categories:catList(),articles:BASE,lots:LOTB},null,1);
+const bibDoc=()=>JSON.stringify({format:"prescrire-bibliotheque",version:10,categories:catList(),...(Array.isArray(PHR)?{phrases:PHR,phrMaj:PHR_MAJ}:{}),articles:BASE,lots:LOTB},null,1);
 let bibT=null;function bibChanged(){if(!BIB.on)return;if(BIB.file){BIB.file.dirty=true}clearTimeout(bibT);bibT=setTimeout(()=>bibRender(true),250)}
 function bibRender(keepEdit){if(!BIB.on)return;
   $("#bib-src").innerHTML=bibSrc();$("#bib-save").hidden=!BIB.file;$("#bib-home").hidden=!BIB.file;
@@ -1459,7 +1472,7 @@ function bibCenterHTML(){
     <datalist id="bib-lots">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist><datalist id="bib-sls">${[...new Set(BASE.map(a=>a.sl).filter(Boolean))].sort().map(n=>`<option value="${esc(n)}">`).join("")}</datalist>`;
   const groups=BIB.lot==="*"?[...names,...(BASE.some(a=>!a.lot)?["__none"]:[])]:[BIB.lot];
   const dr=BIB.sort==="man";
-  const row=a=>{const inc=bibInc(a),nc=clCount(a),sc=bibScore(a);return`<tr class="${BIB.kind==="art"&&BIB.sel===a.id?"on":""}" data-ba="${a.id}" draggable="${dr}"><td class="ck">${dr?'<span class="bib-grip" aria-hidden="true">⠿</span>':""}<input type="checkbox" data-bck="${a.id}" ${BIB.chk.has(a.id)?"checked":""} aria-label="Sélectionner ${esc(a.nom)}"></td><td>${esc(a.nom)}<div class="hint">${esc(a.cat||"")}</div></td><td>${esc(a.u)}</td><td class="r nw">${num(a.prix)?nf.format(num(a.prix)):"—"}</td><td><span class="bib-et e-${bibEt(a)}">${esc(ETATS.find(e=>e[0]===bibEt(a))[1])}</span></td><td class="c">${nc||"—"}</td><td><span class="bib-sc" title="Complétude ${sc} %"><span class="bib-bar"><i style="width:${sc}%;background:${sc>=80?"var(--ok)":sc>=50?"var(--accent)":"var(--warn)"}"></i></span><small>${sc} %</small></span></td><td>${inc.length?`<span class="bib-inc">${inc.join(", ")}</span>`:""}</td></tr>`};
+  const row=a=>{const inc=bibInc(a),nc=clCount(a),sc=bibScore(a);return`<tr class="${BIB.kind==="art"&&BIB.sel===a.id?"on":""}" data-ba="${a.id}" draggable="${dr}"><td class="ck">${dr?'<span class="bib-grip" aria-hidden="true">⠿</span>':""}<input type="checkbox" data-bck="${a.id}" ${BIB.chk.has(a.id)?"checked":""} aria-label="Sélectionner ${esc(a.nom)}"></td><td>${esc(a.nom)}<div class="hint">${esc(a.cat||"")}</div></td><td>${esc(a.u)}</td><td class="r nw">${num(a.prix)?nf.format(num(a.prix)):"—"}${num(a.prix)&&prixAge(a)?`<span class="bib-old" title="Prix mis à jour il y a ${prixAge(a)} mois">ancien</span>`:""}</td><td><span class="bib-et e-${bibEt(a)}">${esc(ETATS.find(e=>e[0]===bibEt(a))[1])}</span></td><td class="c">${nc||"—"}</td><td><span class="bib-sc" title="${esc(sc>=100?"Fiche complète":"Complétude "+sc+" % · "+bibMiss(a).m.join(" · "))}"><span class="bib-bar"><i style="width:${sc}%;background:${sc>=80?"var(--ok)":sc>=50?"var(--accent)":"var(--warn)"}"></i></span><small>${sc} %</small></span></td><td>${inc.length?`<span class="bib-inc">${inc.join(", ")}</span>`:""}</td></tr>`};
   let body="";
   groups.forEach(nm=>{const arts=list.filter(a=>nm==="__none"?!a.lot:norm(a.lot)===norm(nm));if(filt&&!arts.length)return;
     const all=bibArts(nm),s=bibStats(all),L=nm==="__none"?null:lotbByName(nm),open=filt||!BIB.col.has(nm),on=BIB.kind==="lot"&&L&&LIB.lsel===L.id;
@@ -1539,7 +1552,7 @@ function bibEdit(){const box=$("#bib-r");
 /* ---------- fichier ouvert à part (autre bibliothèque) ---------- */
 let BIB_HOME=null;
 function bibLoad(txt,name,path,mtime){const d=parseLib(txt);if(!d||(!d.articles.length&&!(d.lots||[]).length))return toast("Ce fichier n'est pas une bibliothèque Prescrire.");
-    if(!BIB_HOME)BIB_HOME={base:BASE,lots:LOTB,cats:CATS,catsMaj:CATS_MAJ};
+    if(!BIB_HOME)BIB_HOME={base:BASE,lots:LOTB,cats:CATS,catsMaj:CATS_MAJ,phr:PHR,phrMaj:PHR_MAJ};
     BIB.file={name,path:path||null,mtime:mtime||0,dirty:false};BASE=normBase(d.articles);LOTB=normLots(d.lots);if(Array.isArray(d.categories)&&d.categories.length){CATS=d.categories}TOMB=[];resnap();
     BIB.lot="*";BIB.sl="";BIB.kind="";BIB.sel=null;BIB.chk.clear();bibRender();toast(`Fichier ouvert : ${name}. La bibliothèque du poste n'est pas touchée.`,4000)}
 /* double-clic sur un fichier .cazb : ouverture dans BIB */
@@ -1559,7 +1572,7 @@ async function bibSaveFile(force){const F=BIB.file;if(!F)return;
       $("#bs-merge").onclick=async()=>{closeModal();const d=parseLib(await inv("read_text",{path:F.path}));if(d)applyMerge(mergeLib(d));bibSaveFile(true)};return}
     await inv("write_text",{path:F.path,content:bibDoc()});F.mtime=await inv("mtime",{path:F.path}).catch(()=>0);F.dirty=false;bibRender(true);return toast("Bibliothèque enregistrée.")}
   const ok=await saveFile(F.name,new Blob([bibDoc()],{type:"application/json"}));if(ok){F.dirty=false;bibRender(true)}}
-function bibHome(){const back=()=>{BIB.file=null;if(BIB_HOME){BASE=BIB_HOME.base;LOTB=BIB_HOME.lots;CATS=BIB_HOME.cats;CATS_MAJ=BIB_HOME.catsMaj;BIB_HOME=null}TOMB=[];resnap();BIB.lot="*";BIB.sl="";BIB.kind="";BIB.sel=null;bibRender()};
+function bibHome(){const back=()=>{BIB.file=null;if(BIB_HOME){BASE=BIB_HOME.base;LOTB=BIB_HOME.lots;CATS=BIB_HOME.cats;CATS_MAJ=BIB_HOME.catsMaj;PHR=BIB_HOME.phr;PHR_MAJ=BIB_HOME.phrMaj;BIB_HOME=null}TOMB=[];resnap();BIB.lot="*";BIB.sl="";BIB.kind="";BIB.sel=null;bibRender()};
   if(BIB.file&&BIB.file.dirty){openModal("Modifications non enregistrées",`<p>Les modifications de « ${esc(BIB.file.name)} » ne sont pas enregistrées.</p>`,`<button class="btn" data-m="cancel">Annuler</button><button class="btn" id="bh-drop">Abandonner les modifications</button><button class="btn primary" id="bh-save">Enregistrer</button>`);
     $("#bh-drop").onclick=()=>{closeModal();back()};$("#bh-save").onclick=async()=>{closeModal();await bibSaveFile();if(!BIB.file||!BIB.file.dirty)back()};return}
   back()}
@@ -1742,6 +1755,7 @@ function loadAll(){
   if(!b&&old&&old.db)b=old.db;
   const arts=b?(Array.isArray(b)?b:b.articles):null;
   if(b&&!Array.isArray(b)&&Array.isArray(b.categories)&&b.categories.length){CATS=b.categories;CATS_MAJ=b.catsMaj||0}
+  if(b&&!Array.isArray(b)&&Array.isArray(b.phrases)){PHR=b.phrases;PHR_MAJ=b.phrMaj||0}
   LOTB=b&&!Array.isArray(b)&&Array.isArray(b.lots)?normLots(b.lots):(arts&&arts.length?[]:lotbDef());
   BASE=arts&&arts.length?normBase(arts):baseDef();resnap();
   const src=p||old;
@@ -1769,14 +1783,16 @@ function mergeLib(disk){
   const lmap=new Map();[...normLots(disk.lots||[]),...LOTB].forEach(L=>{const c=lmap.get(L.id);if(!c||(L.maj||0)>=(c.maj||0))lmap.set(L.id,L)});
   const cutoff=Date.now()-120*864e5;
   const dc=Array.isArray(disk.categories)&&disk.categories.length&&(disk.catsMaj||0)>CATS_MAJ;
-  return{categories:dc?disk.categories:catList(),catsMaj:dc?disk.catsMaj:CATS_MAJ,articles:[...map.values()].filter(a=>!(tomb.has(a.id)&&tomb.get(a.id)>=(a.maj||0))),lots:[...lmap.values()].filter(L=>!(tomb.has(L.id)&&tomb.get(L.id)>=(L.maj||0))),suppr:[...tomb].filter(([,m])=>m>cutoff).map(([id,maj])=>({id,maj}))};
+  const dp=Array.isArray(disk.phrases)&&(disk.phrMaj||0)>PHR_MAJ;
+  return{phrases:dp?disk.phrases:PHR,phrMaj:dp?disk.phrMaj:PHR_MAJ,categories:dc?disk.categories:catList(),catsMaj:dc?disk.catsMaj:CATS_MAJ,articles:[...map.values()].filter(a=>!(tomb.has(a.id)&&tomb.get(a.id)>=(a.maj||0))),lots:[...lmap.values()].filter(L=>!(tomb.has(L.id)&&tomb.get(L.id)>=(L.maj||0))),suppr:[...tomb].filter(([,m])=>m>cutoff).map(([id,maj])=>({id,maj}))};
 }
 function applyMerge(m){const byId=new Map(BASE.map(a=>[a.id,a]));
   if(m.categories&&m.categories.length){CATS=m.categories;CATS_MAJ=m.catsMaj||0}
+  if(Array.isArray(m.phrases)){PHR=m.phrases;PHR_MAJ=m.phrMaj||0}
   BASE=m.articles.map(a=>{const l=byId.get(a.id);if(l){if(l!==a)Object.assign(l,a);return l}return a});
   if(m.lots){const lb=new Map(LOTB.map(L=>[L.id,L]));LOTB=m.lots.map(L=>{const l=lb.get(L.id);if(l){if(l!==L)Object.assign(l,L);return l}return L})}resnap()}
-const libDoc=m=>JSON.stringify({format:"prescrire-bibliotheque",version:10,categories:m.categories||catList(),catsMaj:m.catsMaj||CATS_MAJ,articles:m.articles,lots:m.lots||LOTB,suppr:m.suppr});
-function parseLib(txt){try{const d=JSON.parse(txt);return Array.isArray(d)?{articles:d,suppr:[]}:{articles:d.articles||[],lots:d.lots||[],suppr:d.suppr||[],categories:d.categories,catsMaj:d.catsMaj||0}}catch(e){return null}}
+const libDoc=m=>JSON.stringify({format:"prescrire-bibliotheque",version:10,categories:m.categories||catList(),catsMaj:m.catsMaj||CATS_MAJ,...(Array.isArray(m.phrases)?{phrases:m.phrases,phrMaj:m.phrMaj||PHR_MAJ}:{}),articles:m.articles,lots:m.lots||LOTB,suppr:m.suppr});
+function parseLib(txt){try{const d=JSON.parse(txt);return Array.isArray(d)?{articles:d,suppr:[]}:{articles:d.articles||[],lots:d.lots||[],suppr:d.suppr||[],categories:d.categories,catsMaj:d.catsMaj||0,phrases:Array.isArray(d.phrases)?d.phrases:undefined,phrMaj:d.phrMaj||0}}catch(e){return null}}
 let sbT=null;
 function saveBase(){stamp();bibChanged();if(BIB.file)return;clearTimeout(sbT);sbT=setTimeout(flushBase,T?400:50)}
 async function flushBase(){
@@ -1924,8 +1940,12 @@ function toggleLieu(n,l){
     else if(before===0&&n.qx)recalc(n);
   }
 }
-function locTxt(n){const multi=n.lieux.length>1;
-  return n.lieux.map(l=>{const li=LO(l),x=[li&&!li.lv&&li.niv?li.niv:"",multi?qf.format(qOf(n,l))+" "+n.u:""].filter(Boolean).join(", ");return x?`${l} (${x})`:l}).join(", ")}
+/* Localisation imprimée (CCTP, Word, PDF) : pièces d'un même niveau regroupées, niveau mentionné une fois,
+   sans quantité : « Palier, Escalier (R+1), Cuisine (RDC) ». Avec q (DPGF), chaque lieu garde sa quantité. */
+function locTxt(n,q){
+  if(q&&n.lieux.length>1)return n.lieux.map(l=>{const li=LO(l),x=[li&&!li.lv&&li.niv?li.niv:"",qf.format(qOf(n,l))+" "+n.u].filter(Boolean).join(", ");return`${l} (${x})`}).join(", ");
+  const G=[];n.lieux.forEach(l=>{const li=LO(l),v=li&&!li.lv&&li.niv?li.niv:"";const g=v&&G.find(z=>z.v===v);if(g)g.L.push(l);else G.push({v,L:[l]})});
+  return G.map(g=>g.L.join(", ")+(g.v?` (${g.v})`:"")).join(", ")}
 function dimTxt(li){if(!li)return"";const a=[];if(dimV(li,"s"))a.push("S "+qf.format(dimV(li,"s")));if(num(li.p))a.push("P "+qf.format(num(li.p)));if(num(li.h))a.push("H "+qf.format(num(li.h)));return a.join(" · ")}
 function qBtns(lieu,target){const li=LO(lieu);if(!li)return"";let h="";
   if(dimV(li,"s"))h+=`<button class="mini" data-qins="S" data-qt="${esc(target)}" title="Surface au sol">sol</button>`;
@@ -2162,14 +2182,15 @@ let armedDel=false,FTAB="fiche";
 const FOLD2=`<button class="colhide" data-fold="2" aria-label="Masquer la colonne Fiche" title="Masquer la colonne" style="align-self:center;margin-bottom:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>`;
 const tabBand=label=>`<div class="fx-tabs" role="tablist"><button class="fx-tab" role="tab" aria-selected="true" style="background:var(--panel);border-bottom-color:var(--panel)">${label}</button>${FOLD2}</div>`;
 /* Champs du descriptif détaillé (prestations, lots et sous-lots) */
-const PHRASES=[["Hors fourniture","Hors fourniture : matériel fourni par le maître d'ouvrage."],["Reprises comprises","Les reprises et raccords sur les ouvrages existants sont compris."],["Raccordements","Compris toutes sujétions de raccordement aux ouvrages existants."],["Réservations","Les réservations et calfeutrements relèvent des lots concernés."],["Essais","Les essais et la mise en service sont à la charge du présent lot."]];
+const PHRASES_DEF=[["Hors fourniture","Hors fourniture : matériel fourni par le maître d'ouvrage."],["Reprises comprises","Les reprises et raccords sur les ouvrages existants sont compris."],["Raccordements","Compris toutes sujétions de raccordement aux ouvrages existants."],["Réservations","Les réservations et calfeutrements relèvent des lots concernés."],["Essais","Les essais et la mise en service sont à la charge du présent lot."]];
 function clPhr(n){const me=IDX[n.id]?rootOf(n.id).id:null;
-  return`<div class="phr"><span class="hint">Phrases types :</span><select data-phlot aria-label="Insérer : relève du lot…"><option value="">Relève du lot…</option>${S.tree.filter(l=>l.id!==me).map(l=>`<option value="${esc("Relève du lot "+IDX[l.id].nr+" "+l.nom+".")}">${esc(IDX[l.id].nr+" "+l.nom)}</option>`).join("")}</select>${PHRASES.map(([lb,t],i)=>`<button class="mini" data-ph="${i}" title="${esc(t)}">${esc(lb)}</button>`).join("")}</div>`}
+  return`<div class="phr"><span class="hint">Phrases types :</span><select data-phlot aria-label="Insérer : relève du lot…"><option value="">Relève du lot…</option>${S.tree.filter(l=>l.id!==me).map(l=>`<option value="${esc("Relève du lot "+IDX[l.id].nr+" "+l.nom+".")}">${esc(IDX[l.id].nr+" "+l.nom)}</option>`).join("")}</select>${phrList().map(([lb,t],i)=>`<button class="mini" data-ph="${i}" title="${esc(t)}">${esc(lb)}</button>`).join("")}<button class="link" data-phedit title="Modifier les phrases types">Modifier…</button></div>`}
 const clFieldsIn=n=>clEdHTML(clList(n),{phr:clPhr(n),tpl:true,empty:"Aucun paragraphe : ajoutez-en un, ou reprenez la structure type."});
 function clFields(n){return`<div id="clx-host">${clFieldsIn(n)}</div>`}
 function bindCl(el,n,after){const host=el.querySelector("#clx-host");if(!host)return;
   const put=(t,txt)=>{t.value=t.value.trim()?t.value.replace(/\s+$/,"")+"\n"+txt:txt;t.dispatchEvent(new Event("input"));t.focus()};
-  host.querySelectorAll("[data-ph]").forEach(b=>b.onclick=()=>put(b.closest(".clx-p").querySelector("textarea"),PHRASES[+b.dataset.ph][1]));
+  host.querySelectorAll("[data-ph]").forEach(b=>b.onclick=()=>put(b.closest(".clx-p").querySelector("textarea"),phrList()[+b.dataset.ph][1]));
+  host.querySelectorAll("[data-phedit]").forEach(b=>b.onclick=e=>{e.preventDefault();openPhrases()});
   host.querySelectorAll("[data-phlot]").forEach(sl=>sl.onchange=()=>{if(sl.value)put(sl.closest(".clx-p").querySelector("textarea"),sl.value);sl.value=""});
   clEdBind(host,{get:()=>clList(n),set:L=>{n.cls=L},after:()=>{if(after)after();save();renderOut()},struct:()=>{if(after)after();commit()},redraw:()=>{host.innerHTML=clFieldsIn(n);bindCl(el,n,after)}})}
 /* Nom de l'utilisateur : session de l'ordinateur dans l'application, demandé une fois dans le navigateur */
@@ -3104,7 +3125,7 @@ function dpgfRows(arr,pse,d=1){let z=0;const pl=`style="padding-left:${8+16*d}px
   return arr.map(n=>{const nr=IDX[n.id].nr;
     if(n.kind==="g")return hasMode(n,pse)?`<tr class="grp"><td class="n" ${pl}>${nr}</td><td colspan="6" ${pl}>${esc(n.nom)}</td></tr>${dpgfRows(n.children,pse,d+1)}<tr class="gst"><td></td><td colspan="4" ${pl}>Sous-total ${esc(n.nom)}</td><td class="r">${nf.format(grpT(n,pse))}</td><td></td></tr>`:"";
     if(!!n.pse!==pse||n.vid)return"";
-    return`<tr class="art ${z++%2?"z":""} ${S.sel===n.id?"sel":""}" data-id="${n.id}"><td class="n" ${pl}>${nr}</td><td ${pl}>${esc(ttl(n)||"Prestation sans nom")}${n.lieux.length?`<div class="hint">${esc(locTxt(n))}</div>`:""}</td><td class="c">${esc(n.u)}</td><td class="r">${n.qte===""?"":qf.format(num(n.qte))}</td><td class="r ${num(n.prix)?"":"zero"}">${nf.format(num(n.prix))}</td><td class="r">${nf.format(lineT(n))}</td><td class="tv ${n.tva!=null&&n.tva!==""?"x":""}" title="${n.tva!=null&&n.tva!==""?"Taux propre à cette prestation":"TVA du projet"}">${fmtT(tvaOf(n))}</td></tr>`;
+    return`<tr class="art ${z++%2?"z":""} ${S.sel===n.id?"sel":""}" data-id="${n.id}"><td class="n" ${pl}>${nr}</td><td ${pl}>${esc(ttl(n)||"Prestation sans nom")}${n.lieux.length?`<div class="hint">${esc(locTxt(n,true))}</div>`:""}</td><td class="c">${esc(n.u)}</td><td class="r">${n.qte===""?"":qf.format(num(n.qte))}</td><td class="r ${num(n.prix)?"":"zero"}">${nf.format(num(n.prix))}</td><td class="r">${nf.format(lineT(n))}</td><td class="tv ${n.tva!=null&&n.tva!==""?"x":""}" title="${n.tva!=null&&n.tva!==""?"Taux propre à cette prestation":"TVA du projet"}">${fmtT(tvaOf(n))}</td></tr>`;
   }).join("");
 }
 /* Lignes de sous-total HT, TVA par taux et TTC */
@@ -3116,7 +3137,7 @@ function tvaRowsHTML(arr,pse,label){
 }
 function dpgfVarHTML(l,v){
   const it=varItems(l,v),rm=varRempl(l,v),t=varT(l,v),r=varRemplT(l,v),d=t-r;
-  const row=n=>`<tr class="art ${S.sel===n.id?"sel":""}" data-id="${n.id}"><td class="n">${IDX[n.id].nr}</td><td>${esc(ttl(n)||"Prestation sans nom")}${n.lieux.length?`<div class="hint">${esc(locTxt(n))}</div>`:""}</td><td class="c">${esc(n.u)}</td><td class="r">${n.qte===""?"":qf.format(num(n.qte))}</td><td class="r ${num(n.prix)?"":"zero"}">${nf.format(num(n.prix))}</td><td class="r">${nf.format(lineT(n))}</td><td class="tv">${fmtT(tvaOf(n))}</td></tr>`;
+  const row=n=>`<tr class="art ${S.sel===n.id?"sel":""}" data-id="${n.id}"><td class="n">${IDX[n.id].nr}</td><td>${esc(ttl(n)||"Prestation sans nom")}${n.lieux.length?`<div class="hint">${esc(locTxt(n,true))}</div>`:""}</td><td class="c">${esc(n.u)}</td><td class="r">${n.qte===""?"":qf.format(num(n.qte))}</td><td class="r ${num(n.prix)?"":"zero"}">${nf.format(num(n.prix))}</td><td class="r">${nf.format(lineT(n))}</td><td class="tv">${fmtT(tvaOf(n))}</td></tr>`;
   return`<tr class="vhead"><td></td><td colspan="6">${esc(vLabel(l,v))}</td></tr>${it.map(row).join("")||'<tr><td></td><td colspan="6" class="hint">Aucune prestation dans cette variante.</td></tr>'}
     <tr class="st"><td></td><td colspan="4">Total variante HT</td><td class="r">${nf.format(t)}</td><td></td></tr>
     <tr class="vrem"><td></td><td colspan="4">Prestations de base remplacées${rm.length?" ("+rm.map(n=>IDX[n.id].nr).join(", ")+")":" : aucune indiquée"}</td><td class="r">${nf.format(-r)}</td><td></td></tr>
@@ -3148,7 +3169,7 @@ function finRows(arr){
   return arr.map(n=>{const nr=IDX[n.id].nr;
     if(n.kind==="g")return hasFin(n)?`<tr class="grp"><td class="n">${nr}</td><td colspan="4">${esc(n.nom)}</td></tr>${finRows(n.children)}`:"";
     if(!hasFin(n))return"";
-    return`<tr class="art ${S.sel===n.id?"sel":""}" data-id="${n.id}"><td class="n">${nr}</td><td>${esc(ttl(n)||"Prestation sans nom")}${n.pse?' <span class="pse">PSE</span>':""}${n.lieux.length?`<div class="hint">${esc(locTxt(n))}</div>`:""}</td><td class="fin">${esc(n.fin.trim())}</td><td class="c">${esc(n.u)}</td><td class="r">${n.qte===""?"":qf.format(num(n.qte))}</td></tr>`;
+    return`<tr class="art ${S.sel===n.id?"sel":""}" data-id="${n.id}"><td class="n">${nr}</td><td>${esc(ttl(n)||"Prestation sans nom")}${n.pse?' <span class="pse">PSE</span>':""}${n.lieux.length?`<div class="hint">${esc(locTxt(n,true))}</div>`:""}</td><td class="fin">${esc(n.fin.trim())}</td><td class="c">${esc(n.u)}</td><td class="r">${n.qte===""?"":qf.format(num(n.qte))}</td></tr>`;
   }).join("");
 }
 function dpgfFin(){
@@ -3862,6 +3883,29 @@ function dblUndo(){
 }
 function catUse(c){return flatP(S.tree).filter(n=>n.cat===c).length+BASE.filter(a=>a.cat===c).length}
 function saveCats(){CATS_MAJ=Date.now();saveBase();save()}
+function savePhr(){PHR_MAJ=Date.now();saveBase()}
+function openPhrases(){
+  const draw=()=>{const L=phrList();
+    $("#m-body").innerHTML=`<p class="hint" style="margin:0">Les phrases types s'insèrent d'un clic dans le paragraphe « Limites de prestation ». Elles sont gardées dans la bibliothèque${T&&CFG.libDir?", donc partagées avec les autres postes de l'agence":""}. Le libellé est le texte du bouton.</p>
+    <table class="cats phr-t"><thead><tr><th style="width:170px">Libellé du bouton</th><th>Phrase insérée</th><th style="width:96px"></th></tr></thead><tbody>
+    ${L.map(([lb,t],i)=>`<tr data-i="${i}"><td><input type="text" data-pk="0" value="${esc(lb)}" aria-label="Libellé du bouton"></td><td><textarea data-pk="1" rows="2" aria-label="Phrase insérée">${esc(t)}</textarea></td>
+      <td class="act"><button class="mini" data-mv="-1" title="Monter">↑</button> <button class="mini" data-mv="1" title="Descendre">↓</button> <button class="mini" data-del title="Supprimer">✕</button></td></tr>`).join("")||'<tr><td colspan="3" class="hint">Aucune phrase type.</td></tr>'}
+    </tbody></table>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="ph-add">+ Ajouter une phrase</button><button class="btn" id="ph-def">Rétablir les phrases d'origine</button></div>`};
+  const cur=()=>{if(!Array.isArray(PHR))PHR=PHRASES_DEF.map(x=>[...x]);return PHR};
+  openModal("Phrases types","",`<button class="btn primary" data-m="close">Fermer</button>`,{wide:true,focus:false,onClose:()=>{renderFiche()}});
+  draw();
+  const body=$("#m-body");
+  body.addEventListener("change",e=>{const t=e.target;if(!t.dataset.pk)return;const i=+t.closest("tr").dataset.i,L=cur();
+    const v=t.value.trim();if(!v&&t.dataset.pk==="0"){t.value=L[i][0];return}L[i][+t.dataset.pk]=v;savePhr()});
+  body.onclick=e=>{
+    if(e.target.id==="ph-add"){cur().push(["Nouvelle phrase",""]);savePhr();draw();const ins=body.querySelectorAll('[data-pk="0"]');const l=ins[ins.length-1];l.focus();l.select();return}
+    if(e.target.id==="ph-def"){PHR=null;savePhr();draw();toast("Phrases types d'origine rétablies.");return}
+    const tr=e.target.closest("tr[data-i]");if(!tr)return;const i=+tr.dataset.i,L=cur();
+    const mv=e.target.closest("[data-mv]");if(mv){const j=i+ +mv.dataset.mv;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];savePhr();draw();return}
+    if(e.target.closest("[data-del]")){L.splice(i,1);savePhr();draw()}
+  };
+}
 function openCats(){
   if(!CATS)CATS=[...CATS_DEF];
   const draw=()=>{
@@ -3939,7 +3983,7 @@ async function loadSharedLib(mode){
   LIB_PATH=pjoin(CFG.libDir||DIRS.data,"bibliotheque-prescrire.json");
   const txt=await inv("read_text",{path:LIB_PATH}).catch(()=>null);
   const d=txt?parseLib(txt):null;
-  if(d&&mode!=="push"&&mode!=="merge"){BASE=normBase(d.articles);LOTB=normLots(d.lots);if(Array.isArray(d.categories)&&d.categories.length){CATS=d.categories;CATS_MAJ=d.catsMaj||0}TOMB=[];resnap();LIB_MTIME=await inv("mtime",{path:LIB_PATH}).catch(()=>0)||0;LIB_ERR="";
+  if(d&&mode!=="push"&&mode!=="merge"){BASE=normBase(d.articles);LOTB=normLots(d.lots);if(Array.isArray(d.categories)&&d.categories.length){CATS=d.categories;CATS_MAJ=d.catsMaj||0}if(Array.isArray(d.phrases)){PHR=d.phrases;PHR_MAJ=d.phrMaj||0}TOMB=[];resnap();LIB_MTIME=await inv("mtime",{path:LIB_PATH}).catch(()=>0)||0;LIB_ERR="";
     if(await libExtras(true)){resnap();if(!covers(d))await flushBase()}return}
   if(d&&mode==="merge"){BASE.forEach(a=>{a.maj=a.maj||Date.now();a.par=a.par||ME})}
   resnap();await flushBase();
@@ -4081,7 +4125,7 @@ async function exportXlsx(mode,lotIds,withRecap,recapIds){
       if(!!n.pse!==pse||(n.vid?n.vid!==VONLY:VONLY))return;
       const zz=z++%2===1;
       ROWOF[n.id]=r;
-      const row=put(r,[IDX[n.id].nr,ttl(n)||"Prestation sans nom",locTxt(n),n.u,n.qte===""?null:num(n.qte),null,null,tvaOf(n)/100,n.id]);
+      const row=put(r,[IDX[n.id].nr,ttl(n)||"Prestation sans nom",locTxt(n,true),n.u,n.qte===""?null:num(n.qte),null,null,tvaOf(n)/100,n.id]);
       const pu=row.getCell(6),t=row.getCell(7),tv=row.getCell(8);tv.numFmt=PCT;tv.alignment={horizontal:"center",vertical:"top"};
       if(cons){pu.value=null;pu.fill={type:"pattern",pattern:"solid",fgColor:{argb:input}}}else pu.value=num(n.prix);
       t.value={formula:`IF(F${r}="","",E${r}*F${r})`,result:cons?"":lineT(n)};
@@ -4625,6 +4669,7 @@ function aboutHTML(){
       <button class="link" id="ab-more" aria-expanded="false" aria-controls="ab-clip">Lire plus</button></section></div>`;
 }
 const CHANGES=[
+ ["0.18.5","2 décembre 2026",["CCTP : la localisation regroupe les pièces d'un même niveau et ne nomme le niveau qu'une fois (« Palier, Escalier (R+1) »), sans quantité ; la DPGF garde les quantités par lieu.","Phrases types du paragraphe « Limites de prestation » modifiables : bouton « Modifier… » sous les phrases ; ajout, renommage, ordre, suppression, retour aux phrases d'origine. Elles sont gardées dans la bibliothèque, donc partagées avec l'agence.","Prescrire BIB : la jauge mesure seulement ce qui est rempli (descriptif, prix, unité, paragraphes du descriptif détaillé) et atteint 100 % pour une fiche complète ; au survol, elle indique ce qui manque. L'état de rédaction reste indiqué par sa couleur, un prix ancien par sa pastille."]],
  ["0.18.4","2 décembre 2026",["Fiche prestation : choix des lieux plus clair. Les lieux retenus s'affichent en étiquettes, retirées d'un clic ; « + Choisir… » ouvre la liste des lieux rangés par niveau, avec recherche au clavier (Entrée pour cocher), niveaux repliables indiquant le nombre de lieux cochés, ligne « Niveau entier » distincte des pièces et surface de chaque lieu."]],
  ["0.18.3","2 décembre 2026",["Lieux en arborescence : chaque niveau regroupe ses pièces, et le glisser-déposer range une pièce dans un autre niveau ou réordonne niveaux et pièces.","Les niveaux sont des lieux à part entière : surface, périmètre et hauteur (surface des pièces additionnée si elle n'est pas saisie), sélection dans la fiche prestation, CCTP et DPGF par lieux.","Les documents impriment la pièce avec son niveau, par exemple « Cuisine (RDC) ». Les projets existants sont convertis à l'ouverture.","CCTP : des prestations qui se suivent avec le même nom, le même descriptif et les mêmes clauses, et ne diffèrent que par la précision (menuiseries, poutres…), s'impriment une seule fois, suivies de la liste des articles avec leur précision, leur localisation et leur unité ; à l'écran comme dans les exports Word et PDF.","Aperçu du CCTP : le menu Lot, au-dessus du document, n'affiche que le CCTP d'un lot ; « CCTP complet » revient au document entier."]],
  ["0.18.2","2 décembre 2026",["Tranches de travaux dans la version libre : « + Lot, sous-lot » › « Tranche optionnelle ». Chaque tranche a son bandeau dans la colonne des lots ; un lot peut appartenir à plusieurs tranches ; le CCTP, la DPGF, les exports Excel, Word et PDF et l'analyse des offres présentent les tranches.","Bibliothèque : Prescrire lit toutes les bibliothèques (.cazb ou .json) du dossier de la bibliothèque partagée et les réunit ; les fiches produites ailleurs, même sans identifiant, ne sont pas dupliquées.","Un nouveau sous-lot se range dans le lot, juste après le sous-lot sélectionné, au lieu de se créer à l'intérieur de celui-ci.","L'œil de la colonne des lots, qui affiche ou masque les couleurs d'état des prestations dans l'arbre, est rétabli.","Correction : l'export PDF du CCTP échouait quand un lot avait des clauses communes avec intertitres."]],
