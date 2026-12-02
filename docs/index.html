@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prescrire — CCTP, DPGF et suivi de chantier pour maîtres d'œuvre</title>
   <meta name="description" content="Prescrire est un logiciel libre (GPL v3) conçu par un architecte maître d'œuvre : rédaction de CCTP, DPGF et suivi de chantier.">
+  <link rel="icon" type="image/png" sizes="32x32" href="icone-32.png">
+  <link rel="icon" type="image/png" sizes="128x128" href="icone-128.png">
+  <link rel="apple-touch-icon" href="icone-128.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Archivo:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -79,10 +82,7 @@
     header.haut { background: rgba(243,245,247,.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--bord); position: sticky; top: 0; z-index: 10; }
     header.haut .conteneur { display: flex; align-items: center; justify-content: space-between; height: 68px; }
     .marque { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--encre); }
-    .marque .ico {
-      width: 36px; height: 36px; border-radius: 8px; background: var(--bleu);
-      display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-family: "Archivo Narrow", sans-serif; font-size: 18px;
-    }
+    .marque .ico { width: 36px; height: 36px; display: block; flex: none; }
     .marque b { font-family: "Archivo Narrow", sans-serif; font-size: 1.35rem; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
     .marque small { display: block; font-size: 11px; color: var(--gris); font-weight: 400; letter-spacing: .03em; margin-top: -4px; }
     nav.menu a { color: var(--gris); text-decoration: none; font-weight: 500; margin-left: 26px; font-size: .95rem; }
@@ -160,13 +160,18 @@
 
     /* Cycle MOP */
     .mop { background: #fff; border: 1px solid var(--bord); border-radius: 12px; padding: 28px; }
-    .mop-onglets { display: grid; grid-template-columns: repeat(9, 1fr); gap: 8px; margin-bottom: 22px; }
+    .mop-onglets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
     .mop-btn {
-      font-family: "JetBrains Mono", monospace; font-weight: 600; font-size: 13px; padding: 12px 4px;
+      font-family: "Archivo", sans-serif; font-weight: 600; font-size: 15px; padding: 14px 8px; line-height: 1.25;
       border-radius: 8px; border: 1px solid var(--bord); background: #fff; color: var(--encre); cursor: pointer;
     }
     .mop-btn:hover { border-color: var(--bleu); }
     .mop-btn.actif { background: var(--bleu); color: #fff; border-color: var(--bleu); box-shadow: 0 2px 6px rgba(0, 80, 200, .25); }
+    .mop-btn small { display: block; font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 500; opacity: .75; margin-top: 3px; }
+    .livrables + .livrables { margin-top: 14px; }
+    .livrables.avenir { background: #f7f8fa; border-style: dashed; }
+    .livrables.avenir li { color: var(--gris); font-weight: 400; }
+    .livrables[hidden] { display: none; }
     .mop-detail { display: grid; grid-template-columns: 1.6fr 1fr; gap: 26px; background: var(--surface); border-radius: 10px; padding: 26px; }
     .mop-detail h3 { font-size: 1.5rem; margin-top: 10px; }
     .mop-detail p { color: var(--gris); margin: 0; }
@@ -176,7 +181,7 @@
     .livrables li { padding: 7px 0; border-bottom: 1px solid var(--bord); font-weight: 500; }
     .livrables li:last-child { border-bottom: 0; }
     @media (max-width: 900px) {
-      .mop-onglets { grid-template-columns: repeat(5, 1fr); }
+      .mop-onglets { grid-template-columns: repeat(2, 1fr); }
       .mop-detail { grid-template-columns: 1fr; }
     }
 
@@ -258,7 +263,7 @@
   <header class="haut">
     <div class="conteneur">
       <a class="marque" href="#accueil">
-        <span class="ico">OK</span>
+        <img class="ico" src="icone-128.png" alt="" width="36" height="36">
         <span>
           <b>Prescrire</b>
           <small>Économie &amp; maîtrise d'œuvre</small>
@@ -266,7 +271,7 @@
       </a>
       <nav class="menu">
         <a href="#piliers">Fonctionnalités</a>
-        <a href="#cycle">Cycle ESQ → AOR</a>
+        <a href="#cycle">Phases</a>
         <a href="#apercu">Aperçu</a>
         <a href="#bib">Prescrire BIB</a>
         <a href="#tarifs">Licence</a>
@@ -4969,33 +4974,30 @@ if(T)initApp();
         <div class="entete">
           <span class="etiquette">Continuité de la donnée · Loi MOP</span>
           <h2>Chaque phase d'opération, dans Prescrire</h2>
-          <p class="lead">Cliquez sur une étape pour voir les livrables produits.</p>
+          <p class="lead">Choisissez une phase pour voir ce que Prescrire vous apporte, dans la version libre publiée et dans la version complète en préparation.</p>
         </div>
         <div class="mop">
-          <div class="mop-onglets" id="mopOnglets" role="tablist">
-            <button class="mop-btn actif" data-phase="ESQ" type="button">ESQ</button>
-            <button class="mop-btn" data-phase="APS" type="button">APS</button>
-            <button class="mop-btn" data-phase="APD" type="button">APD</button>
-            <button class="mop-btn" data-phase="PRO" type="button">PRO</button>
-            <button class="mop-btn" data-phase="DCE" type="button">DCE</button>
-            <button class="mop-btn" data-phase="ACT" type="button">ACT</button>
-            <button class="mop-btn" data-phase="EXE" type="button">EXE</button>
-            <button class="mop-btn" data-phase="DET" type="button">DET</button>
-            <button class="mop-btn" data-phase="AOR" type="button">AOR</button>
+          <div class="mop-onglets" id="mopOnglets">
+            <button class="mop-btn actif" data-phase="conception" type="button" aria-pressed="true">Conception<small>ESQ · APS · APD · PRO</small></button>
+            <button class="mop-btn" data-phase="consultation" type="button" aria-pressed="false">Consultation<small>DCE · ACT</small></button>
+            <button class="mop-btn" data-phase="chantier" type="button" aria-pressed="false">Chantier<small>EXE · DET</small></button>
+            <button class="mop-btn" data-phase="reception" type="button" aria-pressed="false">Réception<small>AOR</small></button>
           </div>
-          <div class="mop-detail">
+          <div class="mop-detail" aria-live="polite">
             <div>
-              <span class="tag" id="mopTag">PHASE ESQ</span>
-              <h3 id="mopTitre">Esquisse et faisabilité programmatique</h3>
-              <p id="mopTexte">Structuration initiale des surfaces par entité fonctionnelle et ratios au m². Pré-estimation par grands macro-lots pour valider l'enveloppe avec le maître d'ouvrage.</p>
+              <span class="tag" id="mopTag">ESQ · APS · APD · PRO</span>
+              <h3 id="mopTitre"></h3>
+              <p id="mopTexte"></p>
             </div>
-            <div class="livrables">
-              <span class="etiquette">Livrables produits</span>
-              <ul id="mopLivrables">
-                <li>Tableau des surfaces programmatiques</li>
-                <li>Notice architecturale sommaire</li>
-                <li>Enveloppe prévisionnelle par ratios</li>
-              </ul>
+            <div>
+              <div class="livrables" id="mopLibre">
+                <span class="tag vert">Version libre 0.18.2</span>
+                <ul id="mopLibreListe"></ul>
+              </div>
+              <div class="livrables avenir" id="mopAvenir">
+                <span class="tag gris">Version complète, à venir</span>
+                <ul id="mopAvenirListe"></ul>
+              </div>
             </div>
           </div>
         </div>
@@ -9853,30 +9855,39 @@ if(T)initApp();
   </script>
 
   <script>
-    // Cycle MOP : chaque phase affiche son titre, son texte et ses livrables
+    // Phases : chaque bouton affiche les fonctions utiles à la phase, version libre publiée et version complète à venir
     const phases = {
-      ESQ: { titre: "Esquisse et faisabilité programmatique", texte: "Structuration initiale des surfaces par entité fonctionnelle et ratios au m². Pré-estimation par grands macro-lots pour valider l'enveloppe avec le maître d'ouvrage.", items: ["Tableau des surfaces programmatiques", "Notice architecturale sommaire", "Enveloppe prévisionnelle par ratios"] },
-      APS: { titre: "Avant-projet sommaire", texte: "Décomposition par corps d'état principaux et premiers partis constructifs. Comparaison de scénarios et ajustement de l'estimation provisoire.", items: ["Notice descriptive sommaire par lots", "Estimation provisoire APS", "Comparatif des variantes structurelles"] },
-      APD: { titre: "Avant-projet définitif", texte: "Arrêt des surfaces pièce par pièce (S, P, H), choix des matériaux et engagement sur le coût prévisionnel des travaux.", items: ["Carnet de surfaces et périmètres détaillé", "Descriptif technique arrêté par lot", "Estimation définitive APD par ouvrages"] },
-      PRO: { titre: "Études de projet", texte: "Rédaction approfondie des prescriptions techniques, clauses d'exécution, normes DTU et limites de prestation entre lots.", items: ["CCTP complet structuré par lots", "Quantitatif détaillé issu des métrés", "Carnet d'arbitrage des finitions"] },
-      DCE: { titre: "Dossier de consultation des entreprises", texte: "Génération des pièces écrites de consultation : CCTP, cadres de DPGF vierges, découpage en tranches fermes et optionnelles, PSE.", items: ["CCTP DCE prêt à publier (PDF / Word)", "Cadres de DPGF vierges (.xlsx)", "Grille de décomposition des options et PSE"] },
-      ACT: { titre: "Assistance aux contrats de travaux", texte: "Importation des offres remises par les candidats. Détection des anomalies de calcul, des prix manquants et des écarts à l'estimation.", items: ["Tableau comparatif des offres", "Rapport d'analyse des offres", "Détection des erreurs de chiffrage"] },
-      EXE: { titre: "Études d'exécution et synthèse", texte: "Mise à jour des quantitatifs et des spécifications après les visas des plans d'exécution des entreprises.", items: ["CCTP et DPGF mis à jour", "Suivi des visas techniques par lot", "Planning prévisionnel calé"] },
-      DET: { titre: "Direction de l'exécution des travaux", texte: "Pilotage financier et temporel du chantier : ordres de service, avenants, travaux supplémentaires, situations et comptes rendus.", items: ["Comptes rendus de chantier structurés", "Certificats de paiement et situations", "Bilan financier actualisé"] },
-      AOR: { titre: "Assistance aux opérations de réception", texte: "Organisation des opérations préalables à la réception, procès-verbaux par lot, suivi de la levée des réserves et décompte général définitif.", items: ["Listes de réserves par entreprise", "Procès-verbaux de réception", "Décompte général définitif (DGD)"] }
+      conception: { tag: "ESQ · APS · APD · PRO", titre: "Concevoir, décrire et estimer",
+        texte: "De l'esquisse au projet, le même fichier s'enrichit : lots et prestations se structurent, le descriptif se rédige à partir de la bibliothèque de l'agence et l'estimation se met à jour à chaque saisie.",
+        libre: ["Lots, sous-lots et prestations rangés par glisser-déposer, numérotation automatique", "Fiche prestation reliée à la bibliothèque de l'agence, descriptif en clauses et DTU de référence", "Lieux par niveau avec surface, périmètre et hauteur ; quantités par formules, ventilées par pièce", "Estimation HT, TVA et TTC ; tableau de bord avec ratio au m² et état de la rédaction", "Phases et indices : chaque changement de phase fige l'indice en cours, et deux indices se comparent prestation par prestation"],
+        avenir: [] },
+      consultation: { tag: "DCE · ACT", titre: "Consulter les entreprises et analyser les offres",
+        texte: "Le CCTP et la DPGF viennent de la même source et restent cohérents. Les offres remises par les entreprises se comparent ensuite à l'estimation, lot par lot.",
+        libre: ["CCTP en Word ou en PDF, avec le modèle Word de l'agence (page de garde, en-têtes, styles)", "DPGF en Excel : version maître d'ouvrage avec prix, version entreprises à prix unitaires vides et totaux par formules", "Tranche ferme et tranches optionnelles, PSE chiffrées à part, variantes", "Check-list à valider avant publication", "Analyse des offres : import des DPGF remplies, moins-disant, écarts à l'estimation et prix manquants signalés, export Excel"],
+        avenir: [] },
+      chantier: { tag: "EXE · DET", titre: "Suivre le chantier",
+        texte: "La version libre fait vivre le CCTP et la DPGF pendant le chantier, par phases et indices. Le pilotage du chantier lui-même (délais, argent, réunions) relève de la version complète, en préparation.",
+        libre: ["Phases EXE et DET, avec un nouvel indice à chaque mise à jour du dossier", "Comparaison de deux indices : prestations ajoutées, supprimées ou modifiées, avec l'écart de prix"],
+        avenir: ["Planning : durées en jours ouvrés, enchaînements entre lots, jours fériés et congés de chantier ; export Excel et PDF", "Suivi financier : marchés figés par lot, avenants, situations de travaux et états d'acompte", "Comptes rendus de chantier"] },
+      reception: { tag: "AOR", titre: "Réceptionner les travaux",
+        texte: "La version libre conserve l'historique complet des dossiers de l'opération, jusqu'à la phase AOR. La réception elle-même et le décompte final relèvent de la version complète, en préparation.",
+        libre: ["Phase AOR et historique des indices de l'opération, de l'esquisse à la réception"],
+        avenir: ["Réserves relevées lot par lot, suivi de leur levée jusqu'à la fin de la garantie de parfait achèvement", "Procès-verbaux de réception et de levée des réserves", "Décompte général"] }
     };
     const boutons = document.querySelectorAll('.mop-btn');
-    boutons.forEach(function (b) {
-      b.addEventListener('click', function () {
-        boutons.forEach(function (x) { x.classList.remove('actif'); });
-        b.classList.add('actif');
-        const p = phases[b.dataset.phase];
-        document.getElementById('mopTag').textContent = 'PHASE ' + b.dataset.phase;
-        document.getElementById('mopTitre').textContent = p.titre;
-        document.getElementById('mopTexte').textContent = p.texte;
-        document.getElementById('mopLivrables').innerHTML = p.items.map(function (i) { return '<li>' + i + '</li>'; }).join('');
-      });
-    });
+    const liste = function (id, items) { document.getElementById(id).innerHTML = items.map(function (i) { return '<li>' + i + '</li>'; }).join(''); };
+    function afficherPhase(cle) {
+      const p = phases[cle];
+      boutons.forEach(function (x) { const on = x.dataset.phase === cle; x.classList.toggle('actif', on); x.setAttribute('aria-pressed', on); });
+      document.getElementById('mopTag').textContent = p.tag;
+      document.getElementById('mopTitre').textContent = p.titre;
+      document.getElementById('mopTexte').textContent = p.texte;
+      liste('mopLibreListe', p.libre);
+      liste('mopAvenirListe', p.avenir);
+      document.getElementById('mopAvenir').hidden = !p.avenir.length;
+    }
+    boutons.forEach(function (b) { b.addEventListener('click', function () { afficherPhase(b.dataset.phase); }); });
+    afficherPhase('conception');
   </script>
 </body>
 </html>

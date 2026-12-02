@@ -16,14 +16,14 @@ Prescrire réunit en un seul outil la bibliothèque de prescriptions, le CCTP et
 - **Descriptif détaillé** en clauses (préalables, exécution, limites de prestation), imprimées en alinéas a), b), c)… ; pour chaque lot ou sous-lot, les DTU de référence et des clauses générales imprimées une seule fois.
 - **Notes internes** datées et signées, jamais imprimées.
 - **État de rédaction** de chaque prestation (en rédaction, à relire, validée, à réviser), visible en couleur dans l'arborescence et reporté sur les lots.
-- **Lieux** par niveau, avec surface, périmètre et hauteur. Les quantités acceptent des formules (`P*H-4` pour les murs d'une pièce, ouvertures déduites) et se ventilent par pièce.
+- **Lieux** en arborescence (niveaux et pièces, réorganisés par glisser-déposer), avec surface, périmètre et hauteur ; un niveau entier se sélectionne comme une pièce, et les pièces s'impriment avec leur niveau : « Cuisine (RDC) ». Les quantités acceptent des formules (`P*H-4` pour les murs d'une pièce, ouvertures déduites) et se ventilent par pièce.
 - **Bibliothèque partagée** par l'agence, avec repérage et fusion des doublons ; partage d'une fiche ou de la rédaction d'un lot entier. Toutes les bibliothèques `.cazb` ou `.json` déposées dans le dossier partagé sont lues et réunies.
 - **Descriptif détaillé personnalisable** : paragraphes de clauses et intertitres à renommer, déplacer, supprimer ou ajouter.
 - **Fiches lot** : DTU et normes de référence, clauses générales et communes d'un lot, tenues à jour dans la bibliothèque et appliquées aux lots des projets.
 
 **Documents**
 
-- **CCTP et DPGF** affichés en direct, par lots ou par lieux, avec un récapitulatif HT / TVA / TTC et des PSE chiffrées à part.
+- **CCTP et DPGF** affichés en direct, en entier ou lot par lot, par lots ou par lieux ; les prestations qui ne diffèrent que par la précision sont regroupées dans le CCTP sous un seul descriptif, avec un récapitulatif HT / TVA / TTC et des PSE chiffrées à part.
 - **Exports** : CCTP en Word ou en PDF ; DPGF en Excel, version maître d'ouvrage avec prix ou version entreprises avec prix unitaires vides et totaux par formules.
 - **Modèle Word de l'agence** : votre page de garde, vos en-têtes et vos styles, avec des champs `{projet}`, `{moa}`, `{phase}`… remplis automatiquement.
 - **Phases et indices** : de l'esquisse à la réception ; chaque changement de phase fige l'indice en cours, et deux indices se comparent prestation par prestation.
