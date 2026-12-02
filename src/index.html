@@ -251,6 +251,8 @@ table.rtr td:nth-child(2){min-width:150px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .chips .niv{font-family:var(--f-label);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);width:100%;margin-top:4px}
 .chips .niv:first-child{margin-top:0}
+.chips .niv-br{width:100%;height:0}
+.chip.lv{font-family:var(--f-label);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
 .chip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px;background:var(--paper);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .chip[aria-pressed="true"] .hint{color:inherit;opacity:.8}
@@ -729,6 +731,15 @@ table.lieux{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
 .lieux input.numin{font-family:var(--f-mono);text-align:right}
 .lieux td.calc{font-family:var(--f-mono);text-align:right;color:var(--muted);white-space:nowrap}
 .lieux td.act{white-space:nowrap}
+.lieux td.lx-nom{display:flex;align-items:center;gap:4px}
+.lieux tr.lx-in td.lx-nom{padding-left:28px}
+.lieux tr.lx-lv td{background:var(--accent-soft);border-top:1px solid var(--line)}
+.lieux tr.lx-lv input[data-k="nom"]{font-weight:600}
+.lieux .lx-grip{cursor:grab;color:var(--muted);padding:0 4px;user-select:none;font-size:14px;line-height:1}
+.lieux tr.drag{opacity:.4}
+.lieux tr.drop-b td{box-shadow:inset 0 2px 0 var(--accent)}
+.lieux tr.drop-a td{box-shadow:inset 0 -2px 0 var(--accent)}
+.lieux tr.drop-in td{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
 .difflist{display:flex;flex-direction:column;gap:4px;font-size:13px}
 .difflist h4{margin:10px 0 4px;font-family:var(--f-label);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .difflist .d{display:grid;grid-template-columns:70px 1fr;gap:8px;padding:4px 0;border-bottom:1px solid var(--line-soft)}
@@ -1108,7 +1119,7 @@ table.lieux{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
    ====================================================================== */
 const CATS_DEF=["Fourniture et pose","Fourniture seule","Pose seule","Dépose / démolition","Préparation de support","Prestation forfaitaire","Essais et contrôles"];
 let CATS=null,CATS_MAJ=0;
-const APP_VERSION="0.18.2",GITHUB_REPO="caschauvin-star/prescrire";
+const APP_VERSION="0.18.3",GITHUB_REPO="caschauvin-star/prescrire";
 const TAUX=[20,10,5.5];
 /* Intitulé complet d'une prestation : nom + précision propre au projet (ex. « 120 x 220 ») */
 const ttl=n=>{const a=(n.nom||"").trim(),b=(n.prec||"").trim();return b?(a?a+" "+b:b):a};
@@ -1602,7 +1613,27 @@ const DEMO_CL={
  "Cloison plaque de plâtre 72/48":{support:"Sols finis ou ravoirés, tolérance de planéité de 5 mm sous la règle de 2 m.",entrepreneur:"Fiches techniques des plaques et des isolants soumises avant commande.",realisation:"Rails fixés au sol et au plafond, montants tous les 60 cm, joints décalés d'une face à l'autre.",finalisation:"Enduit des joints en trois passes, finition prête à peindre.",limites:"Les huisseries sont fournies et posées par le lot Menuiseries intérieures."},
  "Chape de ravoirage":{support:"Dalle support débarrassée de tout résidu, réseaux encastrés posés et réceptionnés par le maître d'œuvre.",realisation:"Pose de bandes de désolidarisation en périphérie ; tolérance de planéité de 7 mm sous la règle de 2 m.",interruption:"Joints de fractionnement aux seuils et tous les 40 m².",limites:"Le revêtement de sol fini relève du lot Revêtements de sols et murs."}};
 const baseDef=()=>normBase(DB_DEF.map(([lot,nom,cat,u,prix,desc])=>({lot,nom,cat,u,prix,desc,cl:DEMO_CL[nom]||{}})));
-const lieuxDef=withDims=>LIEUX_DEF.map(([niv,nom,s,p,h])=>({nom,niv,s:withDims&&s?s:"",p:withDims&&p?p:"",h:withDims&&h?h:(s?2.5:"")}));
+const lieuxDef=withDims=>normLieux(LIEUX_DEF.map(([niv,nom,s,p,h])=>({nom,niv,s:withDims&&s?s:"",p:withDims&&p?p:"",h:withDims&&h?h:(s?2.5:"")})));
+/* Lieux en arborescence : les niveaux (lv: true) sont des lieux à part entière (dimensions, sélection
+   dans les prestations), suivis de leurs pièces (niv = nom du niveau) ; les lieux sans niveau sont à la racine.
+   Les anciens projets, où le niveau n'était qu'une étiquette, sont convertis : une pièce qui porte
+   le nom de son niveau (« Combles » dans « Combles ») devient le niveau lui-même. */
+function normLieux(arr){
+  const L=[],seen=new Set();
+  arr.forEach(l=>{const o=Object.assign({nom:"",niv:"",s:"",p:"",h:""},l);o.nom=String(o.nom||"").trim();o.niv=String(o.niv||"").trim();
+    if(!o.nom||seen.has(o.nom))return;seen.add(o.nom);if(o.lv){o.lv=true;o.niv=""}else delete o.lv;L.push(o)});
+  const ren={};
+  [...new Set(L.filter(l=>!l.lv&&l.niv).map(l=>l.niv))].forEach(v=>{const e=L.find(z=>z.nom===v);
+    if(e&&e.lv)return;
+    if(e&&(!e.niv||e.niv===v)){e.lv=true;e.niv="";return}
+    let k=v;if(e){k=v+" (niveau)";let i=2;while(L.some(z=>z.nom===k))k=v+" (niveau "+(i++)+")";ren[v]=k}
+    L.push({nom:k,niv:"",s:"",p:"",h:"",lv:true})});
+  L.forEach(l=>{if(!l.lv&&ren[l.niv])l.niv=ren[l.niv]});
+  const out=[],done=new Set();
+  L.forEach(l=>{const k=l.lv?l.nom:l.niv;if(!k){out.push(l);return}
+    if(done.has(k))return;done.add(k);out.push(L.find(z=>z.lv&&z.nom===k),...L.filter(z=>!z.lv&&z.niv===k))});
+  return out;
+}
 const grp=(nom,children,intro)=>({id:uid(),kind:"g",nom,intro:intro||"",children});
 function newPresta(o={}){return Object.assign({id:uid(),kind:"p",nom:"",prec:"",cat:catList()[0],u:"U",desc:"",qte:1,qx:"",prix:0,prixBase:null,bid:null,lieux:[],ql:{},qlx:{},cl:{},etat:"redaction",finOn:false,fin:"",pse:false},o)}
 function presta(nom,q,o={}){
@@ -1641,7 +1672,7 @@ function migrate(s){
 
   s.v=6;
   s.projet=Object.assign({nom:"",moa:"",adresse:"",moe:"",phase:"DCE",indice:"A",dispo:"",tva:s.tva||20,surf:"",surfType:"SHAB"},s.projet||{});delete s.tva;
-  s.lieux=(Array.isArray(s.lieux)?s.lieux:[]).map(l=>typeof l==="string"?{nom:l,niv:"",s:"",p:"",h:""}:Object.assign({nom:"",niv:"",s:"",p:"",h:""},l)).filter(l=>l.nom);
+  s.lieux=normLieux((Array.isArray(s.lieux)?s.lieux:[]).map(l=>typeof l==="string"?{nom:l,niv:"",s:"",p:"",h:""}:l));
   s.tree=Array.isArray(s.tree)?s.tree:[];
   Object.assign(s,{offres:s.offres||[],indices:s.indices||[],open:s.open||{},tab:s.tab||"cctp",view:s.view||"lots",lot:s.lot||"recap",olot:s.olot||"synth",docTab:s.docTab||(s.tab==="dpgf"?"dpgf":"cctp")});
   if(!["cctp","dpgf"].includes(s.tab))s.tab=s.docTab;
@@ -1800,6 +1831,11 @@ const flatP=arr=>{const o=[];walkP(arr,n=>o.push(n));return o};
    Lieux et quantités (formules : S surface, P périmètre, H hauteur)
    ====================================================================== */
 const LO=name=>S.lieux.find(l=>l.nom===name);
+/* Surface des pièces d'un niveau ; sert de surface au niveau tant qu'elle n'est pas saisie */
+const lvSum=nom=>r2(S.lieux.filter(z=>!z.lv&&z.niv===nom).reduce((a,z)=>a+num(z.s),0));
+function dimV(li,k){if(!li)return 0;const v=num(li[k]);return v||!li.lv||k!=="s"?v:lvSum(li.nom)}
+/* Nom imprimé d'un lieu : « Cuisine (RDC) » pour une pièce rangée dans un niveau */
+const lieuLbl=nom=>{const li=LO(nom);return li&&!li.lv&&li.niv?`${nom} (${li.niv})`:nom};
 const isExpr=s=>/[^\d.,\s]/.test(String(s??""));
 function evalQ(expr,lieu){
   let e=String(expr??"").replace(/\s+/g,"");if(!e)return{v:0};
@@ -1808,7 +1844,7 @@ function evalQ(expr,lieu){
   try{
     e=e.replace(/[SPH]/gi,m=>{const k=m.toLowerCase();
       if(!lieu)throw new Error("S, P et H ne s'utilisent qu'avec un lieu précis");
-      const li=LO(lieu),v=li?num(li[k]):0;
+      const li=LO(lieu),v=dimV(li,k);
       if(!v)throw new Error(`Renseignez ${names[k]} de « ${lieu} » (bouton Lieux)`);
       return "("+v+")"});
   }catch(err){return{v:0,err:err.message}}
@@ -1846,10 +1882,11 @@ function toggleLieu(n,l){
     else if(before===0&&n.qx)recalc(n);
   }
 }
-function locTxt(n){return n.lieux.length>1?n.lieux.map(l=>`${l} (${qf.format(qOf(n,l))} ${n.u})`).join(", "):n.lieux.join(", ")}
-function dimTxt(li){if(!li)return"";const a=[];if(num(li.s))a.push("S "+qf.format(num(li.s)));if(num(li.p))a.push("P "+qf.format(num(li.p)));if(num(li.h))a.push("H "+qf.format(num(li.h)));return a.join(" · ")}
+function locTxt(n){const multi=n.lieux.length>1;
+  return n.lieux.map(l=>{const li=LO(l),x=[li&&!li.lv&&li.niv?li.niv:"",multi?qf.format(qOf(n,l))+" "+n.u:""].filter(Boolean).join(", ");return x?`${l} (${x})`:l}).join(", ")}
+function dimTxt(li){if(!li)return"";const a=[];if(dimV(li,"s"))a.push("S "+qf.format(dimV(li,"s")));if(num(li.p))a.push("P "+qf.format(num(li.p)));if(num(li.h))a.push("H "+qf.format(num(li.h)));return a.join(" · ")}
 function qBtns(lieu,target){const li=LO(lieu);if(!li)return"";let h="";
-  if(num(li.s))h+=`<button class="mini" data-qins="S" data-qt="${esc(target)}" title="Surface au sol">sol</button>`;
+  if(dimV(li,"s"))h+=`<button class="mini" data-qins="S" data-qt="${esc(target)}" title="Surface au sol">sol</button>`;
   if(num(li.p)&&num(li.h))h+=`<button class="mini" data-qins="P*H" data-qt="${esc(target)}" title="Périmètre × hauteur">murs</button>`;
   if(num(li.p))h+=`<button class="mini" data-qins="P" data-qt="${esc(target)}" title="Périmètre (plinthes…)">pér.</button>`;
   return h}
@@ -2143,9 +2180,10 @@ const tvaOf=n=>n.tva!=null&&n.tva!==""&&TAUX.includes(num(n.tva))?num(n.tva):pro
 function tvaBreak(arr,pse){const m=new Map();walkP(arr,n=>{if(!!n.pse!==pse||n.vid)return;const t=tvaOf(n);m.set(t,(m.get(t)||0)+lineT(n))});return TAUX.filter(t=>m.has(t)).map(t=>[t,m.get(t)])}
 const tvaSum=br=>br.reduce((s,[t,b])=>s+b*t/100,0);
 function lieuChips(n){
-  let h="",last=null;
-  S.lieux.forEach(l=>{if(l.niv!==last){last=l.niv;h+=`<span class="niv">${esc(l.niv||"Général")}</span>`}
-    h+=`<button class="chip" aria-pressed="${n.lieux.includes(l.nom)}" data-l="${esc(l.nom)}" title="${esc(dimTxt(l))}">${esc(l.nom)}</button>`});
+  let h="",grp=null;
+  S.lieux.forEach(l=>{const g=l.lv?l.nom:(l.niv||"");
+    if(g!==grp){grp=g;h+=l.lv?`<span class="niv-br"></span>`:`<span class="niv">Hors niveau</span>`}
+    h+=`<button class="chip${l.lv?" lv":""}" aria-pressed="${n.lieux.includes(l.nom)}" data-l="${esc(l.nom)}" title="${esc((l.lv?"Niveau entier":l.niv?"Niveau "+l.niv:"")+(dimTxt(l)?" · "+dimTxt(l):""))}">${esc(l.nom)}</button>`});
   return h;
 }
 function qlHTML(n){
@@ -2153,7 +2191,7 @@ function qlHTML(n){
   const open=QLOPEN!==null?QLOPEN:n.lieux.length<=3;
   return`<details class="ql" ${open?"open":""}><summary class="ql-h"><span class="lab">Quantités par lieu</span><span class="hint ql-sumh">${n.lieux.length} lieux · ${qf.format(num(n.qte))} ${esc(n.u)}</span><span class="hint ql-tip">La quantité totale en est la somme</span></summary>`+
     n.lieux.map((l,i)=>{const ex=n.qlx[l],r=ex?evalQ(ex,l):null,li=LO(l);
-      return`<div class="ql-row"><label class="ln" for="ql-${i}">${esc(l)}<small>${esc(dimTxt(li))}</small></label><input type="text" inputmode="decimal" id="ql-${i}" data-ql="${esc(l)}" value="${esc(ex||fmtIn(n.ql[l]))}" placeholder="0" class="${r&&r.err?"bad":""}" title="${esc(r&&r.err||"")}"><span class="u" data-qlr="${esc(l)}">${ex?(r.err?'<span class="err">erreur</span>':"= "+qf.format(r.v)+" "+esc(n.u)):esc(n.u)}</span><span class="qm">${qBtns(l,"ql-"+i)}</span></div>`}).join("")+
+      return`<div class="ql-row"><label class="ln" for="ql-${i}">${esc(lieuLbl(l))}<small>${esc(dimTxt(li))}</small></label><input type="text" inputmode="decimal" id="ql-${i}" data-ql="${esc(l)}" value="${esc(ex||fmtIn(n.ql[l]))}" placeholder="0" class="${r&&r.err?"bad":""}" title="${esc(r&&r.err||"")}"><span class="u" data-qlr="${esc(l)}">${ex?(r.err?'<span class="err">erreur</span>':"= "+qf.format(r.v)+" "+esc(n.u)):esc(n.u)}</span><span class="qm">${qBtns(l,"ql-"+i)}</span></div>`}).join("")+
     `<div class="ql-row ql-sum"><span>Total</span><b id="ql-sum">${qf.format(num(n.qte))}</b><span class="u">${esc(n.u)}</span><span></span></div>
     <p class="hint">Saisissez un nombre ou une formule : 3,2*2,5 · S = surface au sol, P = périmètre, H = hauteur du lieu.</p></details>`;
 }
@@ -2833,7 +2871,7 @@ function dashData(){
   return d}
 let DBC={by:"lots",kind:"pie"};
 function dashSeries(){reindex();
-  if(DBC.by==="lieux"){const B=byLieu(),qL=(n,l)=>l==="Non localisé"?num(n.qte):qOf(n,l);return B.map(([l,a])=>({id:null,nr:"",nom:l,v:a.reduce((s,n)=>s+(n.pse||n.vid?0:qL(n,l)*num(n.prix)),0)}))}
+  if(DBC.by==="lieux"){const B=byLieu(),qL=(n,l)=>l==="Non localisé"?num(n.qte):qOf(n,l);return B.map(([l,a])=>({id:null,nr:"",nom:lieuLbl(l),v:a.reduce((s,n)=>s+(n.pse||n.vid?0:qL(n,l)*num(n.prix)),0)}))}
   if(DBC.by==="slots"){const out=[];S.tree.forEach(l=>{const g=l.children.filter(c=>c.kind==="g");if(!g.length){out.push({id:l.id,nr:IDX[l.id].nr,nom:l.nom,v:baseT(l)});return}
     g.forEach(c=>out.push({id:c.id,nr:IDX[c.id].nr,nom:c.nom,v:baseT(c)}));const rest=baseT(l)-g.reduce((s,c)=>s+baseT(c),0);if(Math.abs(rest)>0.004)out.push({id:l.id,nr:IDX[l.id].nr,nom:l.nom+" (hors sous-lots)",v:rest})});return out}
   return S.tree.map(l=>({id:l.id,nr:IDX[l.id].nr,nom:l.nom,v:baseT(l)}))}
@@ -2950,9 +2988,9 @@ function genHTML(g,isLot){
   const k=isLot?"lot":"sous-lot";if(!(g.intro||"").trim()&&!(g.dtu||"").trim()&&!clCount(g))return"";
   return`<div class="c-gen"><p class="gt">Généralités du ${k}</p>${(g.dtu||"").trim()?`<p class="intro"><b>DTU et normes de référence :</b> ${esc(g.dtu.trim())}</p>`:""}${(g.intro||"").trim()?`<p class="intro">${esc(g.intro)}</p>`:""}${clCount(g)?`<p class="gst">Clauses communes à toutes les prestations du ${k}</p>${clHTML(g,false)}`:""}</div>`}
 function cctpLieuxHTML(){
-  return cctpHead("Prestations classées par lieu")+byLieu().map(([l,arr])=>`<h2>${esc(l)}</h2>`+arr.map(n=>{
+  return cctpHead("Prestations classées par lieu")+byLieu().map(([l,arr])=>`<h2>${esc(lieuLbl(l))}</h2>`+arr.map(n=>{
       const autres=n.lieux.filter(z=>z!==l);
-      return`<div class="art ${S.sel===n.id?"sel":""}" data-id="${n.id}"><h4><span class="nr">${IDX[n.id].nr}</span>${esc(ttl(n)||"Prestation sans nom")}${n.pse?'<span class="pse">PSE</span>':""}</h4><p class="lotref">${esc(lotRef(n))}</p>${n.desc?`<p>${esc(n.desc)}</p>`:""}${clHTML(n)}${n.finOn&&n.fin?`<p class="meta"><b>Finition :</b> ${esc(n.fin)}</p>`:""}<p class="meta"><b>Quantité dans ce lieu :</b> ${l==="Non localisé"?qf.format(num(n.qte)):qf.format(qOf(n,l))} ${esc(n.u)}${autres.length&&l!=="Non localisé"?` sur ${qf.format(num(n.qte))} au total (également : ${esc(autres.join(", "))})`:""}</p></div>`;
+      return`<div class="art ${S.sel===n.id?"sel":""}" data-id="${n.id}"><h4><span class="nr">${IDX[n.id].nr}</span>${esc(ttl(n)||"Prestation sans nom")}${n.pse?'<span class="pse">PSE</span>':""}</h4><p class="lotref">${esc(lotRef(n))}</p>${n.desc?`<p>${esc(n.desc)}</p>`:""}${clHTML(n)}${n.finOn&&n.fin?`<p class="meta"><b>Finition :</b> ${esc(n.fin)}</p>`:""}<p class="meta"><b>Quantité dans ce lieu :</b> ${l==="Non localisé"?qf.format(num(n.qte)):qf.format(qOf(n,l))} ${esc(n.u)}${autres.length&&l!=="Non localisé"?` sur ${qf.format(num(n.qte))} au total (également : ${esc(autres.map(lieuLbl).join(", "))})`:""}</p></div>`;
     }).join("")).join("");
 }
 function cctpHTML(){
@@ -2998,19 +3036,19 @@ function dpgfLieux(){
   if(S.lieu!=="__recap"&&!L.some(([l])=>l===S.lieu))S.lieu=L[0][0];
   const qL=(n,l)=>l==="Non localisé"?num(n.qte):qOf(n,l);
   const amt=(l,arr)=>arr.reduce((s,n)=>s+(n.pse||n.vid?0:qL(n,l)*num(n.prix)),0);
-  const bar=`<div class="lotbar">${L.map(([l,a])=>`<button class="chip" data-lieu="${esc(l)}" aria-pressed="${l===S.lieu}">${esc(l)} <span class="hint">${a.length}</span></button>`).join("")}<button class="chip" data-lieu="__recap" aria-pressed="${S.lieu==="__recap"}">Récapitulatif</button></div>`;
+  const bar=`<div class="lotbar">${L.map(([l,a])=>`<button class="chip" data-lieu="${esc(l)}" aria-pressed="${l===S.lieu}">${esc(lieuLbl(l))} <span class="hint">${a.length}</span></button>`).join("")}<button class="chip" data-lieu="__recap" aria-pressed="${S.lieu==="__recap"}">Récapitulatif</button></div>`;
   if(S.lieu==="__recap"){
     const tot=L.reduce((s,[l,a])=>s+amt(l,a),0);
     return bar+`<div class="tblwrap"><table class="dpgf"><thead><tr><th>Lieu</th><th>Niveau</th><th class="r">Surface</th><th class="r">Montant HT</th><th class="r">€/m²</th></tr></thead><tbody>`+
-      L.map(([l,a])=>{const li=LO(l),s=li?num(li.s):0,m=amt(l,a);return`<tr class="art" data-lieu="${esc(l)}"><td>${esc(l)}</td><td class="tag">${esc(li?li.niv:"")}</td><td class="r">${s?qf.format(s)+" m²":""}</td><td class="r">${eur(m)}</td><td class="r">${s?nf.format(m/s):""}</td></tr>`}).join("")+
+      L.map(([l,a])=>{const li=LO(l),s=dimV(li,"s"),m=amt(l,a);return`<tr class="art" data-lieu="${esc(l)}"><td>${li&&li.lv?`<b>${esc(l)}</b>`:esc(l)}</td><td class="tag">${esc(li?(li.lv?"Niveau entier":li.niv):"")}</td><td class="r">${s?qf.format(s)+" m²":""}</td><td class="r">${eur(m)}</td><td class="r">${s?nf.format(m/s):""}</td></tr>`}).join("")+
       `<tr class="tot st"><td>Total HT (hors PSE)</td><td></td><td></td><td class="r">${eur(tot)}</td><td></td></tr></tbody></table></div>`;
   }
   const arr=L.find(([l])=>l===S.lieu)[1];
   const rows=arr.map(n=>{const q=qL(n,S.lieu),t=q*num(n.prix),multi=n.lieux.length>1&&S.lieu!=="Non localisé";
     return`<tr class="art ${S.sel===n.id?"sel":""}" data-id="${n.id}"><td class="n">${IDX[n.id].nr}</td><td>${esc(ttl(n)||"Prestation sans nom")} ${n.pse?'<span class="pse">PSE</span>':""}<div class="tag">${esc(lotRef(n))}</div>${multi?`<div class="hint">Part de ${qf.format(num(n.qte))} ${esc(n.u)} au total</div>`:""}</td><td class="c">${esc(n.u)}</td><td class="r ${q?"":"zero"}">${qf.format(q)}</td><td class="r">${nf.format(num(n.prix))}</td><td class="r">${nf.format(t)}</td></tr>`}).join("");
   return bar+`<div class="tblwrap"><table class="dpgf"><thead><tr><th>N°</th><th>Désignation</th><th class="c">U</th><th class="r">Qté</th><th class="r">PU HT</th><th class="r">Total HT</th></tr></thead><tbody>
-  <tr class="lot"><td></td><td colspan="5">${esc(S.lieu)}</td></tr>${rows}
-  <tr class="st"><td></td><td colspan="4">Total ${esc(S.lieu)} (hors PSE)</td><td class="r">${nf.format(amt(S.lieu,arr))}</td></tr></tbody></table></div>`;
+  <tr class="lot"><td></td><td colspan="5">${esc(lieuLbl(S.lieu))}</td></tr>${rows}
+  <tr class="st"><td></td><td colspan="4">Total ${esc(lieuLbl(S.lieu))} (hors PSE)</td><td class="r">${nf.format(amt(S.lieu,arr))}</td></tr></tbody></table></div>`;
 }
 const hasFin=n=>n.kind==="p"?!!(n.finOn&&(n.fin||"").trim()):n.children.some(hasFin);
 /* Liste des finitions (arbitrage MOA) : toutes les prestations dont la finition est renseignée */
@@ -3363,7 +3401,8 @@ const HELP=[
   <li><b>Notes</b> : vos remarques internes, datées et signées de vos initiales à chaque ligne. Elles ne sont <b>jamais</b> imprimées ni exportées.</li></ul>
   <h4>Les états de rédaction</h4><p>Gris : en cours · orange : à relire · vert : validée · rouge : à réviser. Les compteurs en haut de l'arbre montrent où en est le dossier.</p>
   <h4>La fiche lot ou sous-lot</h4><p>Intitulé, <b>DTU et normes de référence</b>, <b>clauses générales</b> (imprimées une seule fois dans l'encadré de généralités) et variantes exigées. L'icône en haut à droite partage la rédaction du lot.</p>`],
- ["quantites","Lieux et quantités",`<p>Les <b>lieux</b> (pièces, niveaux, façades…) se gèrent avec le bouton en forme d'épingle de la barre du haut : nom, niveau, surface au sol, périmètre, hauteur.</p>
+ ["quantites","Lieux et quantités",`<p>Les <b>lieux</b> (pièces, niveaux, façades…) se gèrent avec le bouton en forme d'épingle de la barre du haut, en arborescence : chaque <b>niveau</b> (RDC, R+1…) regroupe ses pièces. Glissez une ligne par sa poignée ⠿ pour la déplacer ou ranger une pièce dans un autre niveau. Chaque lieu a une surface au sol, un périmètre et une hauteur ; laissée vide, la surface d'un niveau est la somme de celles de ses pièces.</p>
+  <p>Un niveau est un lieu comme un autre : il se sélectionne dans une prestation pour un ouvrage qui concerne tout l'étage. Une pièce s'imprime avec son niveau, par exemple « Cuisine (RDC) ».</p>
   <p>Dans une prestation, cochez les lieux concernés et saisissez une quantité par lieu : un nombre ou une formule, par exemple <code>3,2*2,5</code>. Trois lettres reprennent les dimensions du lieu : <b>S</b> la surface au sol, <b>P</b> le périmètre, <b>H</b> la hauteur. Ainsi <code>P*H-8</code> donne la surface des murs moins 8 m² d'ouvertures.</p>
   <p>La quantité de la prestation est la somme des lieux. Le CCTP et la DPGF peuvent aussi s'afficher <b>par lieux</b> (bouton épingle de la colonne de droite).</p>`],
  ["prix","Prix, TVA, PSE et variantes",`<ul><li>Le <b>prix unitaire</b> vient de la bibliothèque et peut être changé dans le projet. Un prix qui n'a pas été révisé depuis longtemps est signalé.</li>
@@ -3517,45 +3556,83 @@ function openCompare(){if(!S.indices.length)return toast("Aucun indice figé pou
 /* ======================================================================
    Lieux : niveaux et dimensions
    ====================================================================== */
+/* Arborescence des lieux : racine (niveaux et lieux hors niveau), puis pièces de chaque niveau */
+function lxTree(){const R=[];S.lieux.forEach(l=>{if(l.lv)R.push({l,k:[]});else{const p=l.niv&&R.find(r=>r.k&&r.l.nom===l.niv);if(p)p.k.push({l});else R.push({l})}});return R}
+function lxFind(R,l){for(const r of R){if(r.l===l)return{arr:R,node:r};if(r.k){const c=r.k.find(c=>c.l===l);if(c)return{arr:r.k,node:c,par:r}}}return null}
+function lxSet(R){
+  S.lieux=R.flatMap(r=>{r.l.niv="";return r.k?[r.l,...r.k.map(c=>{c.l.niv=r.l.nom;return c.l})]:[r.l]});
+  const o=S.lieux.map(z=>z.nom);walkP(S.tree,n=>{if(n.lieux.length>1)n.lieux.sort((a,b)=>o.indexOf(a)-o.indexOf(b))});
+}
+/* Déplace D par rapport à X : z = "b" avant, "a" après, "in" dans le niveau X */
+function lxDrop(D,X,z){
+  const R=lxTree(),fd=lxFind(R,D);if(!fd||D===X)return false;
+  fd.arr.splice(fd.arr.indexOf(fd.node),1);
+  const fx=lxFind(R,X);if(!fx)return false;
+  if(D.lv){const anc=fx.par||fx.node,i=R.indexOf(anc);R.splice(z==="b"?i:i+1,0,fd.node)}
+  else if(X.lv&&z==="in")fx.node.k.push(fd.node);
+  else if(X.lv&&z==="a")fx.node.k.unshift(fd.node);
+  else{const i=fx.arr.indexOf(fx.node);fx.arr.splice(z==="b"?i:i+1,0,fd.node)}
+  lxSet(R);return true;
+}
+const lxUniq=b=>{let k=b,i=2;while(S.lieux.some(z=>z.nom===k))k=b+" "+(i++);return k};
 function openLieux(){
-  const draw=()=>{
-    $("#m-body").innerHTML=`<p class="hint" style="margin:0">Les dimensions servent aux formules de quantité : <b>S</b> surface au sol, <b>P</b> périmètre, <b>H</b> hauteur sous plafond. Exemple pour des murs : P*H-4 (ouvertures déduites).</p>
-    <div style="overflow-x:auto"><table class="lieux"><thead><tr><th style="width:110px">Niveau</th><th>Nom</th><th style="width:96px">Surface m²</th><th style="width:96px">Périmètre ml</th><th style="width:84px">Hauteur m</th><th style="width:96px" class="r">Murs m²</th><th style="width:120px"></th></tr></thead><tbody>
-    ${S.lieux.map((l,i)=>{const used=flatP(S.tree).filter(n=>n.lieux.includes(l.nom)).length;return`<tr data-i="${i}">
-      <td><input type="text" data-k="niv" value="${esc(l.niv)}" list="niv-list" aria-label="Niveau"></td>
-      <td><input type="text" data-k="nom" value="${esc(l.nom)}" aria-label="Nom du lieu"></td>
-      <td><input type="text" inputmode="decimal" class="numin" data-k="s" value="${esc(fmtIn(l.s))}" aria-label="Surface"></td>
+  const murs=l=>num(l.p)&&num(l.h)?qf.format(r2(num(l.p)*num(l.h))):"";
+  const row=(l,i)=>{const used=flatP(S.tree).filter(n=>n.lieux.includes(l.nom)).length,lv=!!l.lv,sum=lv?lvSum(l.nom):0,nk=lv?S.lieux.filter(z=>!z.lv&&z.niv===l.nom).length:0;
+    return`<tr data-i="${i}" class="${lv?"lx-lv":l.niv?"lx-in":""}">
+      <td class="lx-nom"><span class="lx-grip" title="Glisser pour déplacer${lv?" le niveau et ses pièces":""}">⠿</span><input type="text" data-k="nom" value="${esc(l.nom)}" aria-label="${lv?"Nom du niveau":"Nom du lieu"}"></td>
+      <td><input type="text" inputmode="decimal" class="numin" data-k="s" value="${esc(fmtIn(l.s))}" aria-label="Surface"${lv?` placeholder="${sum?"Σ "+esc(qf.format(sum)):""}" title="Laissé vide, la surface du niveau est la somme de celles de ses pièces"`:""}></td>
       <td><input type="text" inputmode="decimal" class="numin" data-k="p" value="${esc(fmtIn(l.p))}" aria-label="Périmètre"></td>
       <td><input type="text" inputmode="decimal" class="numin" data-k="h" value="${esc(fmtIn(l.h))}" aria-label="Hauteur"></td>
-      <td class="calc" data-murs>${num(l.p)&&num(l.h)?qf.format(r2(num(l.p)*num(l.h))):""}</td>
-      <td class="act"><button class="mini" data-mv="-1" title="Monter">↑</button> <button class="mini" data-mv="1" title="Descendre">↓</button> <button class="mini" data-del title="${used?`Utilisé par ${used} prestation(s)`:"Supprimer"}">✕${used?" "+used:""}</button></td></tr>`}).join("")}
+      <td class="calc" data-murs>${murs(l)}</td>
+      <td class="act">${lv?`<button class="mini" data-addin title="Ajouter une pièce à ce niveau">+ pièce</button> `:""}<button class="mini" data-mv="-1" title="Monter">↑</button> <button class="mini" data-mv="1" title="Descendre">↓</button> <button class="mini" data-del data-nk="${nk}" title="${used?`Utilisé par ${used} prestation(s)`:"Supprimer"}">✕${used?" "+used:""}</button></td></tr>`};
+  const draw=()=>{
+    $("#m-body").innerHTML=`<p class="hint" style="margin:0">Les niveaux regroupent leurs pièces et se sélectionnent eux aussi dans les prestations. Glissez une ligne par sa poignée ⠿ : au-dessus ou en dessous d'une ligne pour la placer avant ou après, au milieu d'un niveau pour y ranger une pièce.</p>
+    <p class="hint" style="margin:0">Les dimensions servent aux formules de quantité : <b>S</b> surface au sol, <b>P</b> périmètre, <b>H</b> hauteur sous plafond. Exemple pour des murs : P*H-4 (ouvertures déduites).</p>
+    <div style="overflow-x:auto"><table class="lieux"><thead><tr><th>Niveau / pièce</th><th style="width:96px">Surface m²</th><th style="width:96px">Périmètre ml</th><th style="width:84px">Hauteur m</th><th style="width:96px" class="r">Murs m²</th><th style="width:170px"></th></tr></thead><tbody>
+    ${S.lieux.map(row).join("")}
     </tbody></table></div>
-    <datalist id="niv-list">${[...new Set(["Sous-sol","RDC","R+1","R+2","Combles","Extérieur",...S.lieux.map(l=>l.niv).filter(Boolean)])].map(v=>`<option value="${esc(v)}">`).join("")}</datalist>
-    <div><button class="btn" id="lx-add">+ Ajouter un lieu</button></div>`;
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="lx-addlv">+ Ajouter un niveau</button><button class="btn" id="lx-add">+ Ajouter un lieu hors niveau</button></div>`;
   };
+  const focusOn=l=>{const i=S.lieux.indexOf(l),inp=$("#m-body").querySelector(`tr[data-i="${i}"] [data-k="nom"]`);if(inp){inp.focus();inp.select()}};
   openModal("Lieux du projet","",`<span class="x-sum">Les quantités calculées par formule se mettent à jour automatiquement.</span><button class="btn primary" data-m="close">Fermer</button>`,{wide:true,focus:false,onClose:()=>{recalcAll();commit();renderFiche()}});
   draw();
   const body=$("#m-body");
   body.oninput=e=>{const t=e.target,tr=t.closest("tr[data-i]");if(!tr)return;const l=S.lieux[+tr.dataset.i],k=t.dataset.k;
     if(k==="nom")return;
-    l[k]=k==="niv"?t.value:(t.value.trim()===""?"":num(t.value));
-    tr.querySelector("[data-murs]").textContent=num(l.p)&&num(l.h)?qf.format(r2(num(l.p)*num(l.h))):"";recalcAll();save()};
+    l[k]=t.value.trim()===""?"":num(t.value);
+    tr.querySelector("[data-murs]").textContent=murs(l);
+    if(k==="s"&&!l.lv&&l.niv){const p=S.lieux.indexOf(LO(l.niv)),inp=body.querySelector(`tr[data-i="${p}"] [data-k="s"]`),sum=lvSum(l.niv);if(inp)inp.placeholder=sum?"Σ "+qf.format(sum):""}
+    recalcAll();save()};
   body.addEventListener("change",e=>{const t=e.target,tr=t.closest("tr[data-i]");if(!tr||t.dataset.k!=="nom")return;
     const l=S.lieux[+tr.dataset.i],old=l.nom,nw=t.value.trim();
     if(!nw||nw===old){t.value=old;return}
     if(S.lieux.some(z=>z!==l&&z.nom===nw)){toast("Ce nom de lieu existe déjà.");t.value=old;return}
-    l.nom=nw;walkP(S.tree,n=>{const i=n.lieux.indexOf(old);if(i<0)return;n.lieux[i]=nw;if(old in n.ql){n.ql[nw]=n.ql[old];delete n.ql[old]}if(old in n.qlx){n.qlx[nw]=n.qlx[old];delete n.qlx[old]}});
+    l.nom=nw;if(l.lv)S.lieux.forEach(z=>{if(!z.lv&&z.niv===old)z.niv=nw});
+    walkP(S.tree,n=>{const i=n.lieux.indexOf(old);if(i<0)return;n.lieux[i]=nw;if(old in n.ql){n.ql[nw]=n.ql[old];delete n.ql[old]}if(old in n.qlx){n.qlx[nw]=n.qlx[old];delete n.qlx[old]}});
     save();toast(`« ${old} » renommé en « ${nw} » dans toutes les prestations.`)});
   body.onclick=e=>{
-    if(e.target.id==="lx-add"){S.lieux.push({nom:"Nouveau lieu "+(S.lieux.length+1),niv:S.lieux.length?S.lieux[S.lieux.length-1].niv:"",s:"",p:"",h:2.5});save();draw();const ins=body.querySelectorAll('[data-k="nom"]');const last=ins[ins.length-1];last.focus();last.select();return}
-    const tr=e.target.closest("tr[data-i]");if(!tr)return;const i=+tr.dataset.i;
-    const mv=e.target.closest("[data-mv]");if(mv){const j=i+ +mv.dataset.mv;if(j<0||j>=S.lieux.length)return;[S.lieux[i],S.lieux[j]]=[S.lieux[j],S.lieux[i]];save();draw();return}
+    if(e.target.id==="lx-addlv"){const l={nom:lxUniq("Nouveau niveau"),niv:"",s:"",p:"",h:"",lv:true};S.lieux.push(l);save();draw();focusOn(l);return}
+    if(e.target.id==="lx-add"){const l={nom:lxUniq("Nouveau lieu"),niv:"",s:"",p:"",h:2.5};S.lieux.push(l);save();draw();focusOn(l);return}
+    const tr=e.target.closest("tr[data-i]");if(!tr)return;const i=+tr.dataset.i,l=S.lieux[i];
+    if(e.target.closest("[data-addin]")){const R=lxTree(),f=lxFind(R,l),c={nom:lxUniq("Nouvelle pièce"),niv:l.nom,s:"",p:"",h:2.5};f.node.k.push({l:c});lxSet(R);save();draw();focusOn(c);return}
+    const mv=e.target.closest("[data-mv]");if(mv){const R=lxTree(),f=lxFind(R,l),a=f.arr.indexOf(f.node),b=a+ +mv.dataset.mv;if(b<0||b>=f.arr.length)return;[f.arr[a],f.arr[b]]=[f.arr[b],f.arr[a]];lxSet(R);save();draw();return}
     const d=e.target.closest("[data-del]");if(d){
-      const l=S.lieux[i],used=flatP(S.tree).filter(n=>n.lieux.includes(l.nom));
-      if(used.length&&!d.classList.contains("armed")){d.classList.add("armed");d.textContent="Confirmer";d.title=`Retire « ${l.nom} » de ${used.length} prestation(s)`;return}
-      used.forEach(n=>toggleLieu(n,l.nom));S.lieux.splice(i,1);save();draw();
+      const used=flatP(S.tree).filter(n=>n.lieux.includes(l.nom)),nk=+d.dataset.nk;
+      if((used.length||nk)&&!d.classList.contains("armed")){d.classList.add("armed");d.textContent="Confirmer";d.title=[used.length?`Retire « ${l.nom} » de ${used.length} prestation(s)`:"",nk?`Ses ${nk} pièce(s) passent hors niveau`:""].filter(Boolean).join(" · ");return}
+      used.forEach(n=>toggleLieu(n,l.nom));S.lieux.splice(i,1);lxSet(lxTree());save();draw();
     }
   };
+  /* Glisser-déposer, par la poignée seulement pour laisser les champs sélectionnables */
+  let DRG=null;
+  const clr=()=>body.querySelectorAll(".drop-b,.drop-a,.drop-in").forEach(x=>x.classList.remove("drop-b","drop-a","drop-in"));
+  const zone=(tr,e)=>{const X=S.lieux[+tr.dataset.i],r=tr.getBoundingClientRect(),y=(e.clientY-r.top)/r.height;return X.lv&&!DRG.lv?(y<.3?"b":y>.7?"a":"in"):(y<.5?"b":"a")};
+  const ok=X=>X&&X!==DRG&&!(DRG.lv&&!X.lv&&X.niv===DRG.nom);
+  body.addEventListener("mousedown",e=>{const g=e.target.closest(".lx-grip");if(g)g.closest("tr").draggable=true});
+  body.addEventListener("mouseup",()=>body.querySelectorAll("tr[draggable]").forEach(t=>t.removeAttribute("draggable")));
+  body.addEventListener("dragstart",e=>{const tr=e.target.closest&&e.target.closest("tr[data-i]");if(!tr||!tr.draggable){e.preventDefault();return}DRG=S.lieux[+tr.dataset.i];e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",DRG.nom)}catch(x){}tr.classList.add("drag")});
+  body.addEventListener("dragend",()=>{body.querySelectorAll("tr[draggable],tr.drag").forEach(t=>{t.removeAttribute("draggable");t.classList.remove("drag")});clr();DRG=null});
+  body.addEventListener("dragover",e=>{if(!DRG)return;const tr=e.target.closest("tr[data-i]");clr();if(!tr||!ok(S.lieux[+tr.dataset.i]))return;e.preventDefault();e.dataTransfer.dropEffect="move";tr.classList.add("drop-"+zone(tr,e))});
+  body.addEventListener("drop",e=>{if(!DRG)return;e.preventDefault();clr();const tr=e.target.closest("tr[data-i]"),X=tr&&S.lieux[+tr.dataset.i],z=X&&ok(X)?zone(tr,e):null,D=DRG;DRG=null;if(z&&lxDrop(D,X,z)){save();draw()}});
 }
 $("#b-lieux").onclick=openLieux;
 
@@ -4441,6 +4518,7 @@ function aboutHTML(){
       <button class="link" id="ab-more" aria-expanded="false" aria-controls="ab-clip">Lire plus</button></section></div>`;
 }
 const CHANGES=[
+ ["0.18.3","2 décembre 2026",["Lieux en arborescence : chaque niveau regroupe ses pièces, et le glisser-déposer range une pièce dans un autre niveau ou réordonne niveaux et pièces.","Les niveaux sont des lieux à part entière : surface, périmètre et hauteur (surface des pièces additionnée si elle n'est pas saisie), sélection dans la fiche prestation, CCTP et DPGF par lieux.","Les documents impriment la pièce avec son niveau, par exemple « Cuisine (RDC) ». Les projets existants sont convertis à l'ouverture."]],
  ["0.18.2","2 décembre 2026",["Tranches de travaux dans la version libre : « + Lot, sous-lot » › « Tranche optionnelle ». Chaque tranche a son bandeau dans la colonne des lots ; un lot peut appartenir à plusieurs tranches ; le CCTP, la DPGF, les exports Excel, Word et PDF et l'analyse des offres présentent les tranches.","Bibliothèque : Prescrire lit toutes les bibliothèques (.cazb ou .json) du dossier de la bibliothèque partagée et les réunit ; les fiches produites ailleurs, même sans identifiant, ne sont pas dupliquées.","Un nouveau sous-lot se range dans le lot, juste après le sous-lot sélectionné, au lieu de se créer à l'intérieur de celui-ci.","L'œil de la colonne des lots, qui affiche ou masque les couleurs d'état des prestations dans l'arbre, est rétabli.","Correction : l'export PDF du CCTP échouait quand un lot avait des clauses communes avec intertitres."]],
  ["0.18.1","27 novembre 2026",["Fichiers de bibliothèque au format .cazb, avec leur propre icône : un double-clic les ouvre dans Prescrire BIB. Les fiches, recueils et bibliothèques partagés s'enregistrent désormais en .cazb ; les anciens fichiers .json s'ouvrent toujours.","Prescrire BIB : colonnes réglables et masquables (liste, fiche, aperçu du CCTP), glisser-déposer pour réordonner les articles ou les changer de lot, tri du plus complet au moins complet, aperçu du CCTP à droite de la fiche, zones de texte affichées en entier.","Prescrire BIB : l'icône a le même aspect que celle de Prescrire dans le Dock et la barre des tâches."]],
  ["0.18.0","26 novembre 2026",["Descriptif détaillé personnalisable : chaque paragraphe de clauses se renomme, se déplace, se supprime ou s'ajoute, sous des intertitres eux aussi modifiables. La structure type reste proposée par défaut ; vos projets et bibliothèques existants sont convertis automatiquement à l'ouverture, sans perte.","Fiches lot dans la bibliothèque : DTU et normes de référence, clauses générales et clauses communes d'un lot, tenues à jour une seule fois et appliquées aux lots de vos projets. Un écart avec la bibliothèque est signalé dans la fiche du lot.","Clauses communes d'un lot ou d'un sous-lot : paragraphes titrés, imprimés dans l'encadré de généralités.","Prescrire BIB : nouvelle application gratuite pour entretenir la bibliothèque sans projet ouvert (lots et sous-lots, état de rédaction, articles incomplets, fiches lot, doublons, exports Excel et JSON).","Exports Excel de la bibliothèque : colonne « Autres clauses » pour les paragraphes ajoutés, colonnes Sous-lot et État reconnues à l'import."]],
