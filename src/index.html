@@ -251,8 +251,32 @@ table.rtr td:nth-child(2){min-width:150px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .chips .niv{font-family:var(--f-label);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);width:100%;margin-top:4px}
 .chips .niv:first-child{margin-top:0}
-.chips .niv-br{width:100%;height:0}
-.chip.lv{font-family:var(--f-label);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+/* Choix des lieux : lieux retenus en étiquettes, liste déroulante en arborescence avec recherche */
+.lx-pick{position:relative;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lx-tag{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:999px;padding:2px 4px 2px 10px;font-size:12.5px}
+.lx-tag .lx-x{border:0;background:none;color:var(--muted);cursor:pointer;font-size:11px;line-height:1;padding:3px 5px;border-radius:999px}
+.lx-tag .lx-x:hover{background:var(--line-soft);color:var(--ink)}
+.lx-none{color:var(--muted);font-size:12.5px;font-style:italic}
+.lx-open{border:1px dashed var(--accent);color:var(--accent);background:var(--paper);border-radius:999px;padding:3px 11px;font-size:12.5px;cursor:pointer}
+.lx-open:hover,.lx-open[aria-expanded="true"]{background:var(--accent-soft)}
+.lx-pop{position:absolute;left:0;top:calc(100% + 4px);width:min(440px,100%);min-width:280px;background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 28px rgba(0,0,0,.16);z-index:30;display:flex;flex-direction:column;max-height:380px}
+.lx-pop[hidden]{display:none}
+.lx-q{border:0;border-bottom:1px solid var(--line);padding:10px 12px;font-size:13px;background:transparent;color:var(--ink);border-radius:8px 8px 0 0;outline:none}
+.lx-list{overflow-y:auto;padding:4px 0}
+.lx-row{display:flex;align-items:center;gap:8px;padding:5px 12px;font-size:13px;cursor:pointer;user-select:none}
+.lx-row.in{padding-left:34px}
+.lx-row:hover,.lx-row.act{background:var(--accent-soft)}
+.lx-row .ck{width:15px;height:15px;border:1.5px solid var(--muted);border-radius:3px;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:11px;line-height:1;color:var(--accent-ink)}
+.lx-row[aria-selected="true"] .ck{background:var(--accent);border-color:var(--accent)}
+.lx-row[aria-selected="true"] .ck::after{content:"✓"}
+.lx-row .nm{flex:1;min-width:0}
+.lx-row .dm{font-family:var(--f-mono);font-size:11px;color:var(--muted);white-space:nowrap}
+.lx-row.whole .nm{font-style:italic}
+.lx-lv{display:flex;align-items:center;gap:6px;padding:7px 12px 3px;font-family:var(--f-label);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);cursor:pointer;user-select:none}
+.lx-lv .ar{width:12px;color:var(--muted);font-size:10px}
+.lx-lv .cnt{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:500;color:var(--accent);font-family:var(--f-body,inherit)}
+.lx-empty{padding:12px;color:var(--muted);font-size:12.5px}
+.lx-foot{border-top:1px solid var(--line);padding:6px 12px;font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
 .chip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px;background:var(--paper);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .chip[aria-pressed="true"] .hint{color:inherit;opacity:.8}
@@ -1125,7 +1149,7 @@ table.lieux{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
    ====================================================================== */
 const CATS_DEF=["Fourniture et pose","Fourniture seule","Pose seule","Dépose / démolition","Préparation de support","Prestation forfaitaire","Essais et contrôles"];
 let CATS=null,CATS_MAJ=0;
-const APP_VERSION="0.18.3",GITHUB_REPO="caschauvin-star/prescrire";
+const APP_VERSION="0.18.4",GITHUB_REPO="caschauvin-star/prescrire";
 const TAUX=[20,10,5.5];
 /* Intitulé complet d'une prestation : nom + précision propre au projet (ex. « 120 x 220 ») */
 const ttl=n=>{const a=(n.nom||"").trim(),b=(n.prec||"").trim();return b?(a?a+" "+b:b):a};
@@ -2090,7 +2114,7 @@ $("#b-presta").onclick=()=>{
   else{const t=targetGroup();if(!t)return toast("Créez ou sélectionnez d'abord un lot.");t.children.push(p);S.open[t.id]=true}
   select(p.id,true);setTimeout(()=>{const i=$("#f-nom");i&&i.focus()},0);
 };
-function select(id,changed){TRSEL=null;{const z=IDX[id]&&IDX[id].n;if(z&&hasTr()){const k=trOf(z);if(k===null){if(!lotTrs(z).includes(CURTR))CURTR=lotTrs(z)[0]}else CURTR=k}}if(S.sel!==id){LIVE=null;const f=$("#fiche");if(f)f.scrollTop=0;const L=lotOfId(id);if(L&&S.lot!==L.id&&S.view!=="lieux")S.lot=L.id;if(L&&S.clot&&S.clot!=="all"&&S.clot!==L.id)S.clot=L.id;if(L&&S.olot&&S.olot!=="synth"&&S.olot!==L.id)S.olot=L.id}S.sel=id;if(changed)commit();else{persist();renderTree();renderOut()}renderFiche()}
+function select(id,changed){TRSEL=null;{const z=IDX[id]&&IDX[id].n;if(z&&hasTr()){const k=trOf(z);if(k===null){if(!lotTrs(z).includes(CURTR))CURTR=lotTrs(z)[0]}else CURTR=k}}if(S.sel!==id){LIVE=null;lxClose();const f=$("#fiche");if(f)f.scrollTop=0;const L=lotOfId(id);if(L&&S.lot!==L.id&&S.view!=="lieux")S.lot=L.id;if(L&&S.clot&&S.clot!=="all"&&S.clot!==L.id)S.clot=L.id;if(L&&S.olot&&S.olot!=="synth"&&S.olot!==L.id)S.olot=L.id}S.sel=id;if(changed)commit();else{persist();renderTree();renderOut()}renderFiche()}
 function commit(){save();renderTree();renderOut()}
 
 /* ======================================================================
@@ -2197,12 +2221,58 @@ const tvaOf=n=>n.tva!=null&&n.tva!==""&&TAUX.includes(num(n.tva))?num(n.tva):pro
 /* Montants HT par taux de TVA, pour un ensemble de nœuds (base ou PSE) */
 function tvaBreak(arr,pse){const m=new Map();walkP(arr,n=>{if(!!n.pse!==pse||n.vid)return;const t=tvaOf(n);m.set(t,(m.get(t)||0)+lineT(n))});return TAUX.filter(t=>m.has(t)).map(t=>[t,m.get(t)])}
 const tvaSum=br=>br.reduce((s,[t,b])=>s+b*t/100,0);
-function lieuChips(n){
-  let h="",grp=null;
-  S.lieux.forEach(l=>{const g=l.lv?l.nom:(l.niv||"");
-    if(g!==grp){grp=g;h+=l.lv?`<span class="niv-br"></span>`:`<span class="niv">Hors niveau</span>`}
-    h+=`<button class="chip${l.lv?" lv":""}" aria-pressed="${n.lieux.includes(l.nom)}" data-l="${esc(l.nom)}" title="${esc((l.lv?"Niveau entier":l.niv?"Niveau "+l.niv:"")+(dimTxt(l)?" · "+dimTxt(l):""))}">${esc(l.nom)}</button>`});
-  return h;
+/* État de la liste déroulante des lieux, gardé d'un affichage de la fiche à l'autre */
+const LXP={open:false,q:"",act:0,fold:{}};
+const lxNorm=x=>String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function lieuPickHTML(n){
+  const tags=n.lieux.map(l=>`<span class="lx-tag"><span>${esc(lieuLbl(l))}${LO(l)&&LO(l).lv?' <span class="hint">· niveau entier</span>':""}</span><button class="lx-x" data-rm="${esc(l)}" title="Retirer ce lieu" aria-label="Retirer ${esc(lieuLbl(l))}">✕</button></span>`).join("");
+  return`${tags||'<span class="lx-none">Aucun lieu</span>'}<button class="lx-open" id="lx-open" aria-haspopup="listbox" aria-expanded="${LXP.open}">+ Choisir…</button>
+    <div class="lx-pop" id="lx-pop" ${LXP.open?"":"hidden"}><input type="text" class="lx-q" id="lx-q" placeholder="Rechercher un lieu…" value="${esc(LXP.q)}" autocomplete="off" aria-label="Rechercher un lieu"><div class="lx-list" id="lx-list" role="listbox" aria-multiselectable="true">${LXP.open?lieuListHTML(n):""}</div>
+    <div class="lx-foot"><span>↑↓ pour se déplacer · Entrée pour cocher</span><span>Échap pour fermer</span></div></div>`;
+}
+function lieuListHTML(n){
+  if(!S.lieux.length)return`<div class="lx-empty">Aucun lieu dans ce projet : créez-les avec le bouton Lieux (épingle) de la barre du haut.</div>`;
+  const q=lxNorm(LXP.q.trim()),hit=t=>!q||lxNorm(t).includes(q),on=l=>n.lieux.includes(l);
+  const dim=l=>{const v=dimV(LO(l),"s");return v?`S ${esc(qf.format(v))} m²`:""};
+  const row=(l,lab,cls)=>`<div class="lx-row ${cls||""}" role="option" data-l="${esc(l)}" aria-selected="${on(l)}"><span class="ck"></span><span class="nm">${esc(lab)}</span><span class="dm">${dim(l)}</span></div>`;
+  let h="";
+  lxTree().forEach(r=>{
+    if(!r.k){if(hit(r.l.nom))h+=row(r.l.nom,r.l.nom);return}
+    const L=r.l.nom,lvHit=hit(L),kids=r.k.filter(c=>lvHit||hit(c.l.nom)),cnt=[L,...r.k.map(c=>c.l.nom)].filter(on).length;
+    if(q&&!lvHit&&!kids.length)return;
+    const open=q?true:LXP.fold[L]!==undefined?!LXP.fold[L]:(cnt>0||S.lieux.length<=14);
+    h+=`<div class="lx-lv" data-fold="${esc(L)}" aria-expanded="${open}"><span class="ar">${open?"▾":"▸"}</span><span>${esc(L)}</span>${cnt?`<span class="cnt">${cnt} coché${cnt>1?"s":""}</span>`:""}</div>`;
+    if(!open)return;
+    if(lvHit||!q)h+=row(L,"Niveau entier","in whole");
+    kids.forEach(c=>{h+=row(c.l.nom,c.l.nom,"in")});
+  });
+  return h||`<div class="lx-empty">Aucun lieu ne correspond à « ${esc(LXP.q)} ».</div>`;
+}
+function lxClose(){LXP.open=false;LXP.q="";LXP.act=0;const p=$("#lx-pop"),b=$("#lx-open");if(p)p.hidden=true;if(b)b.setAttribute("aria-expanded","false")}
+document.addEventListener("mousedown",e=>{if(LXP.open&&!(e.target.closest&&e.target.closest("#f-lieux")))lxClose()});
+function bindLieuPick(n){
+  const box=$("#f-lieux");if(!box)return;
+  const pop=$("#lx-pop"),q=$("#lx-q"),list=$("#lx-list");
+  const rows=()=>[...list.querySelectorAll(".lx-row")];
+  const mark=()=>{const R=rows();if(LXP.act>=R.length)LXP.act=R.length-1;if(LXP.act<0)LXP.act=0;R.forEach((r,i)=>r.classList.toggle("act",i===LXP.act));const a=R[LXP.act];if(a)a.scrollIntoView({block:"nearest"})};
+  const redraw=()=>{list.innerHTML=lieuListHTML(n);mark()};
+  const close=lxClose;
+  const open=()=>{LXP.open=true;pop.hidden=false;$("#lx-open").setAttribute("aria-expanded","true");redraw();q.focus()};
+  const toggle=l=>{toggleLieu(n,l);commit();const st=list.scrollTop,qs=q.selectionStart;renderFiche();
+    if(LXP.open){const q2=$("#lx-q"),l2=$("#lx-list");if(l2)l2.scrollTop=st;if(q2){q2.focus();try{q2.setSelectionRange(qs,qs)}catch(e){}}}};
+  if(LXP.open)mark();
+  box.onclick=e=>{
+    const rm=e.target.closest("[data-rm]");if(rm){toggleLieu(n,rm.dataset.rm);commit();renderFiche();return}
+    if(e.target.closest("#lx-open")){LXP.open?close():open();return}
+    const f=e.target.closest("[data-fold]");if(f){const L=f.dataset.fold;LXP.fold[L]=f.getAttribute("aria-expanded")==="true";redraw();q.focus();return}
+    const r=e.target.closest(".lx-row");if(r){LXP.act=rows().indexOf(r);toggle(r.dataset.l)}
+  };
+  q.oninput=()=>{LXP.q=q.value;LXP.act=0;redraw()};
+  q.onkeydown=e=>{
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();LXP.act+=e.key==="ArrowDown"?1:-1;mark();return}
+    if(e.key==="Enter"){e.preventDefault();const r=rows()[LXP.act];if(r)toggle(r.dataset.l);return}
+    if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close();$("#lx-open").focus()}
+  };
 }
 function qlHTML(n){
   if(n.lieux.length<2)return"";
@@ -2327,7 +2397,7 @@ function renderTrFiche(){const k=TRSEL,el=$("#fiche"),t=k?TRS().find(z=>z.id===k
       <h4>Quantitatif</h4>
       <div style="display:flex;flex-direction:column;gap:8px">
         <div><span class="lb">Lieux :</span></div>
-        <div class="chips" id="f-lieux">${lieuChips(n)}</div>
+        <div class="lx-pick" id="f-lieux">${lieuPickHTML(n)}</div>
       </div>
       ${qlHTML(n)}
       <div class="qp">
@@ -2406,8 +2476,7 @@ function renderTrFiche(){const k=TRSEL,el=$("#fiche"),t=k?TRS().find(z=>z.id===k
   $("#f-share").onclick=()=>openShare(n);
   {const b=$("#f-prixok");if(b)b.onclick=()=>{const a=baseOf(n);if(a){prixOk(a);toast("Prix confirmé dans la bibliothèque.");renderFiche()}}}
   {const b=$("#f-coefoff");if(b)b.onclick=()=>{n.prix=n.prixOrig;delete n.prixOrig;delete n.coef;commit();renderFiche()}}
-  $("#f-lieux").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;toggleLieu(n,c.dataset.l);commit();renderFiche();
-    const q=$("#fiche").querySelector(`[data-ql="${CSS.escape(c.dataset.l)}"]`);if(q){q.focus();q.select()}};
+  bindLieuPick(n);
 
   el.querySelectorAll('input[name="f-nat"]').forEach(r=>r.onchange=e=>{const v=e.target.value;
     if(v==="var"){const vs=varsOf(lot);if(!vs.length)vs.push({id:uid(),nom:"",rempl:[]});n.vid=vs[0].id;n.pse=false;
@@ -3428,7 +3497,7 @@ const HELP=[
   <h4>La fiche lot ou sous-lot</h4><p>Intitulé, <b>DTU et normes de référence</b>, <b>clauses générales</b> (imprimées une seule fois dans l'encadré de généralités) et variantes exigées. L'icône en haut à droite partage la rédaction du lot.</p>`],
  ["quantites","Lieux et quantités",`<p>Les <b>lieux</b> (pièces, niveaux, façades…) se gèrent avec le bouton en forme d'épingle de la barre du haut, en arborescence : chaque <b>niveau</b> (RDC, R+1…) regroupe ses pièces. Glissez une ligne par sa poignée ⠿ pour la déplacer ou ranger une pièce dans un autre niveau. Chaque lieu a une surface au sol, un périmètre et une hauteur ; laissée vide, la surface d'un niveau est la somme de celles de ses pièces.</p>
   <p>Un niveau est un lieu comme un autre : il se sélectionne dans une prestation pour un ouvrage qui concerne tout l'étage. Une pièce s'imprime avec son niveau, par exemple « Cuisine (RDC) ».</p>
-  <p>Dans une prestation, cochez les lieux concernés et saisissez une quantité par lieu : un nombre ou une formule, par exemple <code>3,2*2,5</code>. Trois lettres reprennent les dimensions du lieu : <b>S</b> la surface au sol, <b>P</b> le périmètre, <b>H</b> la hauteur. Ainsi <code>P*H-8</code> donne la surface des murs moins 8 m² d'ouvertures.</p>
+  <p>Dans une prestation, le bouton <b>+ Choisir…</b> ouvre la liste des lieux, rangés par niveau : tapez quelques lettres pour filtrer, Entrée pour cocher ; « Niveau entier » retient l'étage complet. Cochez les lieux concernés et saisissez une quantité par lieu : un nombre ou une formule, par exemple <code>3,2*2,5</code>. Trois lettres reprennent les dimensions du lieu : <b>S</b> la surface au sol, <b>P</b> le périmètre, <b>H</b> la hauteur. Ainsi <code>P*H-8</code> donne la surface des murs moins 8 m² d'ouvertures.</p>
   <p>La quantité de la prestation est la somme des lieux. Le CCTP et la DPGF peuvent aussi s'afficher <b>par lieux</b> (bouton épingle de la colonne de droite).</p>`],
  ["prix","Prix, TVA, PSE et variantes",`<ul><li>Le <b>prix unitaire</b> vient de la bibliothèque et peut être changé dans le projet. Un prix qui n'a pas été révisé depuis longtemps est signalé.</li>
   <li>La <b>TVA</b> est celle du projet, sauf si une prestation a son propre taux (10 % ou 5,5 % en rénovation, par exemple).</li>
@@ -4556,6 +4625,7 @@ function aboutHTML(){
       <button class="link" id="ab-more" aria-expanded="false" aria-controls="ab-clip">Lire plus</button></section></div>`;
 }
 const CHANGES=[
+ ["0.18.4","2 décembre 2026",["Fiche prestation : choix des lieux plus clair. Les lieux retenus s'affichent en étiquettes, retirées d'un clic ; « + Choisir… » ouvre la liste des lieux rangés par niveau, avec recherche au clavier (Entrée pour cocher), niveaux repliables indiquant le nombre de lieux cochés, ligne « Niveau entier » distincte des pièces et surface de chaque lieu."]],
  ["0.18.3","2 décembre 2026",["Lieux en arborescence : chaque niveau regroupe ses pièces, et le glisser-déposer range une pièce dans un autre niveau ou réordonne niveaux et pièces.","Les niveaux sont des lieux à part entière : surface, périmètre et hauteur (surface des pièces additionnée si elle n'est pas saisie), sélection dans la fiche prestation, CCTP et DPGF par lieux.","Les documents impriment la pièce avec son niveau, par exemple « Cuisine (RDC) ». Les projets existants sont convertis à l'ouverture.","CCTP : des prestations qui se suivent avec le même nom, le même descriptif et les mêmes clauses, et ne diffèrent que par la précision (menuiseries, poutres…), s'impriment une seule fois, suivies de la liste des articles avec leur précision, leur localisation et leur unité ; à l'écran comme dans les exports Word et PDF.","Aperçu du CCTP : le menu Lot, au-dessus du document, n'affiche que le CCTP d'un lot ; « CCTP complet » revient au document entier."]],
  ["0.18.2","2 décembre 2026",["Tranches de travaux dans la version libre : « + Lot, sous-lot » › « Tranche optionnelle ». Chaque tranche a son bandeau dans la colonne des lots ; un lot peut appartenir à plusieurs tranches ; le CCTP, la DPGF, les exports Excel, Word et PDF et l'analyse des offres présentent les tranches.","Bibliothèque : Prescrire lit toutes les bibliothèques (.cazb ou .json) du dossier de la bibliothèque partagée et les réunit ; les fiches produites ailleurs, même sans identifiant, ne sont pas dupliquées.","Un nouveau sous-lot se range dans le lot, juste après le sous-lot sélectionné, au lieu de se créer à l'intérieur de celui-ci.","L'œil de la colonne des lots, qui affiche ou masque les couleurs d'état des prestations dans l'arbre, est rétabli.","Correction : l'export PDF du CCTP échouait quand un lot avait des clauses communes avec intertitres."]],
  ["0.18.1","27 novembre 2026",["Fichiers de bibliothèque au format .cazb, avec leur propre icône : un double-clic les ouvre dans Prescrire BIB. Les fiches, recueils et bibliothèques partagés s'enregistrent désormais en .cazb ; les anciens fichiers .json s'ouvrent toujours.","Prescrire BIB : colonnes réglables et masquables (liste, fiche, aperçu du CCTP), glisser-déposer pour réordonner les articles ou les changer de lot, tri du plus complet au moins complet, aperçu du CCTP à droite de la fiche, zones de texte affichées en entier.","Prescrire BIB : l'icône a le même aspect que celle de Prescrire dans le Dock et la barre des tâches."]],
