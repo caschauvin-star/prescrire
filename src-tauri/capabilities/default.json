@@ -1,12 +1,14 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Droits de la fenêtre principale",
+  "description": "Droits de la fenêtre principale et de la fenêtre des comptes rendus",
   "windows": [
-    "main"
+    "main",
+    "pil"
   ],
   "permissions": [
     "core:default",
+    "core:webview:allow-create-webview-window",
     "core:window:allow-set-title",
     "core:window:allow-destroy",
     "dialog:default",

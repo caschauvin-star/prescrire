@@ -954,6 +954,41 @@ table.lieux{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
 .pil input.f.pil-dt{font-weight:700;font-size:15px}
 .pil-dd{display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;color:var(--rg-ink);font-weight:600;font-size:13px;white-space:nowrap}
 .pil-dd input.f{font-weight:600;font-size:14px;height:30px}
+/* ---------- menu Fichier ---------- */
+.fmenu{position:relative;display:inline-flex}
+.fm-b{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13.5px;height:34px;padding:0 12px;border-color:transparent;background:transparent;color:var(--ink);border-radius:6px;position:relative}
+.fm-b:hover,.fm-b[aria-expanded=true]{background:var(--accent-soft);color:var(--accent)}
+.fm-b.dirty::after{content:"";position:absolute;top:5px;right:2px;width:7px;height:7px;border-radius:50%;background:var(--warn,#d97a00);box-shadow:0 0 0 2px var(--bg)}
+.fm-l{position:absolute;top:calc(100% + 6px);left:0;z-index:70;min-width:260px;background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.18);padding:6px}
+.fm-l[hidden]{display:none}
+.fm-l hr{border:0;border-top:1px solid var(--line);margin:5px 2px}
+.fm-i{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:7px 10px;border-radius:5px;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer;text-align:left;position:relative}
+.fm-i svg{flex:none;color:var(--muted);width:17px;height:17px}
+.fm-i span{flex:1}
+.fm-i kbd{font-family:var(--f-body);font-size:11.5px;color:var(--muted);background:none;border:0;padding:0}
+.fm-i:hover,.fm-i:focus-visible{background:var(--accent-soft);outline:none}
+.fm-i:hover svg,.fm-i:focus-visible svg{color:var(--accent)}
+.fm-i#b-save.dirty::after{top:50%;right:auto;left:22px;margin-top:-10px;width:7px;height:7px}
+/* outils réservés à Prescrire Pro : petit cadenas */
+.wsb.lockd{position:relative}
+.wsb.lockd svg{opacity:.55}
+.wsb.lockd::after{content:"";position:absolute;right:1px;bottom:1px;width:13px;height:13px;border-radius:50%;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a5a00' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/9px no-repeat;box-shadow:0 0 0 1px var(--line)}
+.pro-pop{display:flex;flex-direction:column;gap:12px}
+.pro-pop p{margin:0}
+.pro-pop img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;display:block;box-shadow:0 6px 18px rgba(0,0,0,.10)}
+.pro-b{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-family:var(--f-label);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:3px 10px}
+/* écran d'accueil quand aucun projet n'est ouvert */
+.home{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+.home[hidden]{display:none}
+.home-c{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:30px 34px;max-width:440px;width:100%;display:flex;flex-direction:column;gap:12px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.home-c img{width:52px;height:auto;margin:0 auto}
+.home-c h2{margin:0;font-size:20px}
+.home-c p{margin:0;color:var(--muted)}
+.home-c .btn{min-height:44px;font-size:14px;display:flex;align-items:center;justify-content:center}
+/* comptes rendus ouverts dans une fenêtre séparée */
+.pil-away{max-width:520px;margin:60px auto;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;color:var(--muted)}
+.pil-away b{color:var(--ink);font-size:16px}
+body.pil-solo header.top,body.pil-solo #upd{display:none!important}
 .ws-mode #col2,.ws-mode [data-split="2"]{visibility:hidden;overflow:hidden;min-width:0;padding:0;border:0}
 .ws-mode #col3 .tabs,.ws-mode #col3 .otb,.ws-mode #col3 [data-fold="3"]{display:none!important}
 .ws-h{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
@@ -1158,33 +1193,15 @@ table.lieux{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
       <span class="p-meta" id="p-meta"></span>
     </div></div>
     <div class="top-actions">
-      <button class="btn ib" id="b-help" title="Aide : manuel, questions fréquentes, raccourcis (?)" aria-label="Aide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.9"/><path d="M12 17h.01"/></svg></button>
       <span class="hist"><button class="btn" id="b-undo" title="Annuler (Cmd+Z)" aria-label="Annuler" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button><button class="btn" id="b-redo" title="Rétablir (Cmd+Maj+Z)" aria-label="Rétablir" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg></button></span>
+      <span class="fmenu"><button class="btn fm-b" id="b-file" aria-haspopup="menu" aria-expanded="false" aria-controls="fm">Fichier<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="fm-l" id="fm" role="menu" aria-label="Fichier" hidden><button class="fm-i" role="menuitem" id="b-new" ><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9 14h6"/></svg><span>Nouveau…</span><kbd data-k="N"></kbd></button><button class="fm-i" role="menuitem" id="b-open" ><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1"/><path d="M3 7v10a2 2 0 0 0 2 2h12.5a2 2 0 0 0 1.9-1.4L22 11H7.5a2 2 0 0 0-1.9 1.4L3 19"/></svg><span>Ouvrir…</span><kbd data-k="O"></kbd></button><button class="fm-i" role="menuitem" id="b-close" ><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M9.5 12.5l5 5M14.5 12.5l-5 5"/></svg><span>Fermer</span><kbd data-k="W"></kbd></button><hr><button class="fm-i" role="menuitem" id="b-save" ><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 1-2z"/><path d="M8 3v5h7V3"/><path d="M8 21v-7h8v7"/></svg><span>Enregistrer</span><kbd data-k="S"></kbd></button><button class="fm-i" role="menuitem" id="b-saveas" ><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3h10l3 3v11h-4"/><path d="M3 7h11l3 3v11H3z"/><path d="M6 7v4h7V7"/><path d="M6 21v-5h8v5"/></svg><span>Enregistrer sous…</span><kbd data-k="Maj+S"></kbd></button><hr><button class="fm-i" role="menuitem" id="b-agence" ><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M15 9h4a1 1 0 0 1 1 1v11"/><path d="M3 21h18"/><path d="M8 8h3M8 12h3M8 16h3"/></svg><span>Agence…</span><kbd data-k=""></kbd></button><button class="fm-i" role="menuitem" id="b-proj" ><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="M8 12h8M8 16h5"/></svg><span>Projet…</span><kbd data-k=""></kbd></button><button class="fm-i" role="menuitem" id="b-annu" ><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.7-3 2.8-4.5 5.5-4.5s4.8 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.5 14.6c2.3.1 3.9 1.4 4.5 3.9"/></svg><span>Annuaire de l'opération…</span><kbd data-k=""></kbd></button><hr><button class="fm-i" role="menuitem" id="b-lieux" ><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg><span>Lieux…</span><kbd data-k=""></kbd></button><button class="fm-i" role="menuitem" id="b-cats" ><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg><span>Catégories…</span><kbd data-k=""></kbd></button><button class="fm-i" role="menuitem" id="b-lib" ><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M14.5 4.5l3.5-1 3 15.5-3.5 1z"/></svg><span>Bibliothèque…</span><kbd data-k=""></kbd></button></div></span>
       <span class="sep"></span>
-      <button class="btn ib" id="b-new" title="Nouveau projet (Cmd+N)" aria-label="Nouveau projet"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9 14h6"/></svg></button>
-      <button class="btn ib" id="b-open" title="Ouvrir un projet (Cmd+O)" aria-label="Ouvrir un projet"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1"/><path d="M3 7v10a2 2 0 0 0 2 2h12.5a2 2 0 0 0 1.9-1.4L22 11H7.5a2 2 0 0 0-1.9 1.4L3 19"/></svg></button>
-      <button class="btn ib" id="b-save" title="Enregistrer (Cmd+S)" aria-label="Enregistrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 1-2z"/><path d="M8 3v5h7V3"/><path d="M8 21v-7h8v7"/></svg></button>
-      <button class="btn" id="b-saveas" hidden>Enregistrer sous…</button>
-      <span class="sep"></span>
-      <button class="btn ib" id="b-agence" title="Agence" aria-label="Agence"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M15 9h4a1 1 0 0 1 1 1v11"/><path d="M3 21h18"/><path d="M8 8h3M8 12h3M8 16h3"/></svg></button>
-      <button class="btn ib" id="b-proj" title="Projet" aria-label="Projet"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="M8 12h8M8 16h5"/></svg></button>
-      <span class="sep"></span>
-      <button class="btn ib" id="b-lieux" title="Lieux" aria-label="Lieux"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg></button>
-      <button class="btn ib" id="b-cats" title="Catégories" aria-label="Catégories"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg></button>
-      <button class="btn ib" id="b-lib" title="Bibliothèque" aria-label="Bibliothèque"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M14.5 4.5l3.5-1 3 15.5-3.5 1z"/></svg></button>
-      <span class="sep"></span>
-      <button class="btn ib wsb" id="b-ws-dash" title="Tableau de bord" aria-label="Tableau de bord"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="9" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="15.5" width="7" height="5" rx="1.5"/></svg></button>
-      <button class="btn ib wsb" id="b-ws-red" title="Descriptif : CCTP et DPGF" aria-label="Descriptif : CCTP et DPGF" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/><path d="M8.5 12.5h7"/><path d="M8.5 15.5h7"/><path d="M8.5 18.5h4"/></svg></button>
-      <button class="btn ib wsb" id="b-ws-off" title="Analyse des offres" aria-label="Analyse des offres"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17"/><path d="M8 20.5h8"/><path d="M4.5 7h15"/><path d="M12 5.2a1.3 1.3 0 1 0 0-.01"/><path d="M6.5 7L3.5 13.5a3 3 0 0 0 6 0z"/><path d="M17.5 7l-3 6.5a3 3 0 0 0 6 0z"/></svg></button>
-      <button class="btn ib wsb" id="b-ws-pil" title="Comptes rendus et notes" aria-label="Comptes rendus et notes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h11l3 3V20.5H5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4.5"/></svg></button>
-      <button class="btn ib wsb" id="b-ws-plan" title="Planning" aria-label="Planning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17"/><path d="M8 3v4"/><path d="M16 3v4"/><text x="12" y="19" text-anchor="middle" font-size="10" font-weight="700" font-family="system-ui,-apple-system,Segoe UI,sans-serif" fill="currentColor" stroke="none">17</text></svg></button>
-      <button class="btn ib wsb" id="b-ws-ch" title="Suivi financier du chantier" aria-label="Suivi financier du chantier"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 5.5A7.8 7.8 0 1 0 18.5 18.5"/><path d="M3.5 10h10.5"/><path d="M3.5 14h10.5"/></svg></button>
-      <button class="btn ib wsb" id="b-ws-cr" title="Comptes rendus de chantier" aria-label="Comptes rendus de chantier"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 21H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M8.5 4V2.8h5V4"/><path d="M7.5 9.5l1.3 1.3 2.2-2.2"/><path d="M13 10h2"/><path d="M7.5 14.5h5"/><circle cx="18" cy="17.8" r="3.9"/><circle cx="18" cy="17.8" r="1.7"/></svg></button>
-      <button class="btn ib wsb" id="b-ws-rc" title="Réception des travaux" aria-label="Réception des travaux"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><circle cx="7.5" cy="15.5" r="1.3"/><path d="M10.7 12.3L20.5 2.5"/><path d="M17 6l3 3"/><path d="M14.5 8.5l2 2"/></svg></button>
+      <button class="btn ib wsb" id="b-ws-dash" title="Tableau de bord" aria-label="Tableau de bord"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="9" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="15.5" width="7" height="5" rx="1.5"/></svg></button><button class="btn ib wsb" id="b-ws-pil" title="Comptes rendus et notes" aria-label="Comptes rendus et notes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5h11v8h-6l-3.5 3v-3H3.5z"/><path d="M14.5 9.5h6v8h-1.5v3l-3.5-3h-4.5v-4"/></svg></button><span class="sep"></span><button class="btn ib wsb" id="b-ws-red" title="Descriptif : CCTP et DPGF" aria-label="Descriptif : CCTP et DPGF" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/><path d="M8.5 12.5h7"/><path d="M8.5 15.5h7"/><path d="M8.5 18.5h4"/></svg></button><button class="btn ib wsb" id="b-ws-plan" title="Calendrier" aria-label="Calendrier"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17"/><path d="M8 3v4"/><path d="M16 3v4"/><text x="12" y="19" text-anchor="middle" font-size="10" font-weight="700" font-family="system-ui,-apple-system,Segoe UI,sans-serif" fill="currentColor" stroke="none">17</text></svg></button><button class="btn ib wsb" id="b-ws-off" title="Analyse des offres" aria-label="Analyse des offres"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v17"/><path d="M8 20.5h8"/><path d="M4.5 7h15"/><path d="M12 5.2a1.3 1.3 0 1 0 0-.01"/><path d="M6.5 7L3.5 13.5a3 3 0 0 0 6 0z"/><path d="M17.5 7l-3 6.5a3 3 0 0 0 6 0z"/></svg></button><span class="sep"></span><button class="btn ib wsb" id="b-ws-ch" title="Suivi financier du chantier" aria-label="Suivi financier du chantier"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 5.5A7.8 7.8 0 1 0 18.5 18.5"/><path d="M3.5 10h10.5"/><path d="M3.5 14h10.5"/></svg></button><button class="btn ib wsb" id="b-ws-cr" title="Comptes rendus de chantier" aria-label="Comptes rendus de chantier"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 21H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M8.5 4V2.8h5V4"/><path d="M7.5 9.5l1.3 1.3 2.2-2.2"/><path d="M13 10h2"/><path d="M7.5 14.5h5"/><circle cx="18" cy="17.8" r="3.9"/><circle cx="18" cy="17.8" r="1.7"/></svg></button><button class="btn ib wsb" id="b-ws-rc" title="Réception des travaux" aria-label="Réception des travaux"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><circle cx="7.5" cy="15.5" r="1.3"/><path d="M10.7 12.3L20.5 2.5"/><path d="M17 6l3 3"/><path d="M14.5 8.5l2 2"/></svg></button>
       <span class="sep"></span>
       <button class="btn primary pubb" id="b-export" title="Publier le CCTP, la DPGF ou le tableau des choix (Cmd+E)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Publier…</span></button>
       <button class="btn ib" id="b-src" title="Rechercher (Cmd+K)" aria-label="Rechercher"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
       <button class="btn ib td-b" id="b-todo" title="À faire" aria-label="À faire"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="td-n" hidden></span></button>
+      <button class="btn ib" id="b-help" title="Aide : manuel, questions fréquentes, raccourcis (?)" aria-label="Aide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.9"/><path d="M12 17h.01"/></svg></button>
     </div>
     <a class="idea" id="b-idea" href="https://github.com/caschauvin-star/prescrire/issues/new" target="_blank" rel="noopener" title="Proposer une amélioration ou signaler un problème" aria-label="Proposer une amélioration ou signaler un problème">💡</a>
   </header>
@@ -1823,8 +1840,44 @@ function demoProject(){
   const ex=["validee","validee","validee","validee","validee","validee","relecture","relecture","relecture","redaction","relecture","redaction","reviser"];
   flatP(S.tree).forEach((n,i)=>{n.etat=ex[i]||"redaction"});
   demoOffers();
+  demoPil();
   S.sel=S.tree[2].children[1].id;S.dirty=false;
   return S;
+}
+/* projet d'exemple : annuaire de l'opération, comptes rendus et notes */
+function demoPil(){
+  const k=(nom,org,qual,email,tel)=>{const x={id:uid(),nom,org,qual,email,tel};S.contacts.push(x);return x.id};
+  S.contacts=[];S.crs=[];S.pnotes=[];
+  const moa=k("M. et Mme Martin","","Maîtres d'ouvrage","famille.martin@example.com","06 12 34 56 78"),
+    moe=k("A. Durand","Votre agence","Architecte, maître d'œuvre","a.durand@example.com","04 74 00 00 01"),
+    bet=k("P. Leroy","BET Structure","Bureau d'études structure","p.leroy@example.com","04 74 00 00 02"),
+    eco=k("C. Bernard","","Économiste","c.bernard@example.com","06 98 76 54 32"),
+    geo=k("J. Petit","Cabinet Petit","Géomètre","j.petit@example.com","04 74 00 00 03"),
+    urb=k("","Mairie de Vienne","Service urbanisme","urbanisme@example.com","04 74 00 00 04");
+  reindex();const go=S.tree[1],ouv=go.children[0].children[0],sej=encodeURIComponent("Séjour"),at=(lab,k,id)=>`@[${lab}](${k}:${id})`;
+  S.crs.push({id:uid(),num:1,phase:"APS",date:"2026-11-06",h1:"10 h 00",h2:"11 h 30",lieu:"Sur site",redac:"A. Durand, architecte",objet:"Validation de l'APS et diagnostic structure",
+    part:[{c:moa,p:"present"},{c:moe,p:"present"},{c:bet,p:"present"},{c:eco,p:"excuse"}],diff:[geo],
+    odj:["Validation des plans APS et du programme","Diagnostic structure : planchers bois du R+1","Estimation et enveloppe des travaux"],
+    dev:[{t:"Plans APS",x:`${at("M. et Mme Martin","p",moa)} valident la distribution du RDC. Au R+1, la salle de bains est déplacée côté cour pour libérer la chambre 2.`,d:"distribution du RDC validée ; salle de bains côté cour."},
+      {t:"Structure",x:`${at("P. Leroy","p",bet)} confirme l'ouverture dans le mur porteur du ${at("Séjour (RDC)","i",sej)}, à décrire au ${at(IDX[go.id].nr+" "+go.nom,"l",go.id)} (prestation ${at(IDX[ouv.id].nr+" "+ttl(ouv),"s",ouv.id)}).`,d:"ouverture avec linteau béton retenue."},
+      {t:"Estimation",x:"L'estimation APS s'établit dans l'enveloppe. Les menuiseries bois sont étudiées en option.",d:""}],
+    act:[{id:uid(),x:"Mettre à jour les plans APS (salle de bains côté cour)",side:"moe",resp:"A. Durand",ech:"13/11/26",etat:"ok"},
+      {id:uid(),x:"Fournir la note de calcul du linteau",side:"moe",resp:"P. Leroy",ech:"20/11/26",etat:"ec"},
+      {id:uid(),x:"Transmettre le relevé des réseaux du concessionnaire",side:"moa",resp:"M. et Mme Martin",ech:"20/11/26",etat:"af"}],
+    prox:"Jeudi 4 décembre 2026 à 10 h 00, à l'agence",clo:"Séance levée à 11 h 30."});
+  S.crs.push({id:uid(),num:2,phase:"DCE",date:"2026-12-04",h1:"10 h 00",h2:"11 h 15",lieu:"À l'agence",redac:"A. Durand, architecte",objet:"Relecture du dossier de consultation",
+    part:[{c:moa,p:"present"},{c:moe,p:"present"},{c:eco,p:"present"}],diff:[bet,urb],
+    odj:["Relecture du CCTP et de la DPGF","Options et prestations supplémentaires","Calendrier de la consultation"],
+    dev:[{t:"CCTP et DPGF",x:"Le dossier est relu lot par lot. La prestation de peinture des plafonds est précisée (deux couches, finition mate).",d:"dossier validé sous réserve des corrections du lot Peinture."},
+      {t:"Options",x:"La fenêtre de toit reste en prestation supplémentaire éventuelle, chiffrée à part.",d:"PSE maintenue."},
+      {t:"Consultation",x:"Lancement de la consultation le 8 décembre, remise des offres le 9 janvier.",d:""}],
+    act:[{id:uid(),x:"Corriger le lot Peinture et figer l'indice DCE",side:"moe",resp:"A. Durand",ech:"08/12/26",etat:"af"},
+      {id:uid(),x:"Confirmer la liste des entreprises à consulter",side:"moa",resp:"M. et Mme Martin",ech:"07/12/26",etat:"ec"}],
+    prox:"Vendredi 16 janvier 2027 à 14 h 00, analyse des offres",clo:"Séance levée à 11 h 15."});
+  S.pnotes.push({id:uid(),num:1,phase:"ESQ",date:"2026-10-14",h:"11 h 30",nat:"Visite",titre:"Solives du R+1 à sonder",avec:"P. Leroy",auteur:"A. Durand",x:`Visite avec ${at("P. Leroy","p",bet)} : solives fléchées côté rue, sondages à prévoir avant l'APD.`,suites:[{id:uid(),x:"Sondages des solives",w:"CR-01",done:true}]});
+  S.pnotes.push({id:uid(),num:2,phase:"APS",date:"2026-11-27",h:"16 h 15",nat:"Appel",titre:"Cheminée du séjour à conserver",avec:"M. et Mme Martin",auteur:"A. Durand",x:`${at("M. et Mme Martin","p",moa)} souhaitent garder la cheminée du ${at("Séjour (RDC)","i",sej)}. Le conduit est à faire vérifier.`,suites:[{id:uid(),x:"Faire vérifier le conduit",w:"Action MOA · CR-02",done:false}]});
+  S.pnotes.push({id:uid(),num:3,phase:"DCE",date:"2026-12-02",h:"9 h 10",nat:"Décision",titre:"PSE fenêtre de toit maintenue",avec:"M. et Mme Martin",auteur:"A. Durand",x:"Accord des maîtres d'ouvrage pour garder la fenêtre de toit en prestation supplémentaire éventuelle.",suites:[]});
+  S.pilSel=S.crs[1].id;S.pilNt=S.pnotes[2].id;
 }
 function walkP(arr,fn){arr.forEach(n=>n.kind==="g"?walkP(n.children,fn):fn(n))}
 function migrate(s){
@@ -1868,8 +1921,8 @@ function loadAll(){
   const src=p||old;
   if(src&&Array.isArray(src.tree)){S=migrate(src)}else demoProject();
 }
-function save(){S.dirty=true;persist();if(typeof hPush==="function"){clearTimeout(hT);hT=setTimeout(hPush,500)}}
-function persist(){try{localStorage.setItem(KEY_P,JSON.stringify(S))}catch(e){}renderMeta()}
+function save(){if(PIL_CHILD){clearTimeout(save.ct);save.ct=setTimeout(()=>pilBus().send({from:"child",t:"edit",crs:S.crs,pnotes:S.pnotes,contacts:S.contacts}),150);return}if(PILW.ctx)PILW.ctx();S.dirty=true;persist();if(typeof hPush==="function"){clearTimeout(hT);hT=setTimeout(hPush,500)}}
+function persist(){if(PIL_CHILD)return;try{localStorage.setItem(KEY_P,JSON.stringify(S))}catch(e){}renderMeta()}
 /* ======================================================================
    Bibliothèque partagée : chaque article porte sa date de modification ;
    à l'enregistrement, on relit le fichier et on fusionne article par article
@@ -2359,7 +2412,7 @@ function lieuPickHTML(n){
     <div class="lx-foot"><span>↑↓ pour se déplacer · Entrée pour cocher</span><span>Échap pour fermer</span></div></div>`;
 }
 function lieuListHTML(n){
-  if(!S.lieux.length)return`<div class="lx-empty">Aucun lieu dans ce projet : créez-les avec le bouton Lieux (épingle) de la barre du haut.</div>`;
+  if(!S.lieux.length)return`<div class="lx-empty">Aucun lieu dans ce projet : créez-les avec Fichier › Lieux….</div>`;
   const q=lxNorm(LXP.q.trim()),hit=t=>!q||lxNorm(t).includes(q),on=l=>n.lieux.includes(l);
   const dim=l=>{const v=dimV(LO(l),"s");return v?`S ${esc(qf.format(v))} m²`:""};
   const row=(l,lab,cls)=>`<div class="lx-row ${cls||""}" role="option" data-l="${esc(l)}" aria-selected="${on(l)}"><span class="ck"></span><span class="nm">${esc(lab)}</span><span class="dm">${dim(l)}</span></div>`;
@@ -3172,12 +3225,82 @@ function wsSync(){const w=isWS();if(!w)document.body.classList.remove("ws-full")
 ["dash","off","pil"].forEach(k=>{$("#b-ws-"+k).onclick=()=>setTab(S.tab===k?(S.docTab||"cctp"):k)});
 let WSX=[];
 function wsExp(list){WSX=list||[];const b=$("#ws-exp");if(!b)return;const XI='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M4 9h16M4 14.5h16M10 9v11.5"/></svg>',PI='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>';
+  const WI='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="12" rx="1.5"/><path d="M8 5V3.5h13V15h-5"/></svg>';
   const MI='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>';
-  b.innerHTML=WSX.map((x,i)=>`<button class="btn" data-wsx="${i}" title="${esc(x.t||"")}">${x.k==="pdf"?PI:x.k==="mail"?MI:XI}${esc(x.lbl)}</button>`).join("")}
+  b.innerHTML=WSX.map((x,i)=>`<button class="btn" data-wsx="${i}" title="${esc(x.t||"")}">${x.k==="pdf"?PI:x.k==="mail"?MI:x.k==="win"?WI:XI}${esc(x.lbl)}</button>`).join("")}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-wsx]");if(!b)return;const x=WSX[+b.dataset.wsx];if(!x)return;
   Promise.resolve().then(()=>x.fn()).then(f=>f&&f.blob&&saveMany([f])).catch(er=>toast("Export impossible : "+(er&&er.message||er),5000))});
-function wsExpFor(){if(S.tab==="pil"&&S.pilTab!=="nt"){const c=pilCur();return c?[{k:"mail",lbl:"Envoyer",t:"Préparer un e-mail aux destinataires du compte rendu",fn:()=>{pilMail(c)}},{k:"pdf",lbl:"PDF",t:"Exporter le compte rendu en PDF",fn:()=>pilPdf(c)}]:[]}
+function wsExpFor(){if(S.tab==="pil"){if(PILW.open&&!PIL_CHILD)return[{k:"win",lbl:"Ramener ici",t:"Fermer la fenêtre séparée",fn:pilAttach}];
+    const L=[],c=pilCur();if(S.pilTab!=="nt"&&c)L.push({k:"mail",lbl:"Envoyer",t:"Préparer un e-mail aux destinataires du compte rendu",fn:()=>{pilMail(c)}},{k:"pdf",lbl:"PDF",t:"Exporter le compte rendu en PDF",fn:()=>pilPdf(c)});
+    L.push(PIL_CHILD?{k:"win",lbl:"Ramener dans la fenêtre principale",t:"Fermer cette fenêtre",fn:pilDetach}:{k:"win",lbl:"Fenêtre séparée",t:"Ouvrir les comptes rendus et notes dans une fenêtre à part, sur un autre écran par exemple",fn:pilDetach});return L}
   if(S.tab==="off")return S.offres&&S.offres.length?[{k:"xlsx",lbl:"Excel",t:"Exporter l'analyse des offres (Excel)",fn:()=>exportAnalyse()}]:[];return[]}
+/* ======================================================================
+   Menu Fichier, écran d'accueil (Fermer), fenêtre séparée des comptes rendus
+   ====================================================================== */
+(function(){const b=$("#b-file"),m=$("#fm");if(!b||!m)return;
+  const mac=/Mac|iPhone|iPad/.test(navigator.platform||"");
+  m.querySelectorAll("kbd[data-k]").forEach(k=>{const v=k.dataset.k;if(!v)return;const sh=v.startsWith("Maj+"),c=v.replace("Maj+","");k.textContent=mac?(sh?"⇧":"")+"⌘"+c:"Ctrl+"+(sh?"Maj+":"")+c});
+  const open=()=>{m.hidden=false;b.setAttribute("aria-expanded","true");const f=m.querySelector(".fm-i");if(f)f.focus()};
+  const close=()=>{m.hidden=true;b.setAttribute("aria-expanded","false")};
+  b.onclick=e=>{e.stopPropagation();m.hidden?open():close()};
+  m.addEventListener("click",e=>{if(e.target.closest(".fm-i"))close()},true);
+  document.addEventListener("mousedown",e=>{if(!m.hidden&&!e.target.closest(".fmenu"))close()});
+  m.addEventListener("keydown",e=>{const L=[...m.querySelectorAll(".fm-i")],i=L.indexOf(document.activeElement);
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();L[(i+(e.key==="ArrowDown"?1:-1)+L.length)%L.length].focus()}
+    else if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close();b.focus()}});
+})();
+function homeHide(){const h=$("#home");if(h)h.hidden=true}
+function homeShow(){let h=$("#home");if(!h){h=document.createElement("div");h.id="home";h.className="home";document.body.appendChild(h)}
+  const top=$("header.top");h.style.top=(top?top.getBoundingClientRect().bottom:64)+"px";
+  const nom=S&&S.projet&&S.projet.nom||"",logo=$(".brand img");
+  h.innerHTML=`<div class="home-c" role="region" aria-label="Aucun projet ouvert">${logo?`<img src="${logo.src}" alt="">`:""}<h2>Aucun projet ouvert</h2><p>Créez un projet ou ouvrez-en un.</p>
+    <button class="btn primary" data-h="new">Nouveau projet…</button><button class="btn" data-h="open">Ouvrir un projet…</button>${nom?`<button class="btn" data-h="back">Rouvrir « ${esc(nom)} »</button>`:""}</div>`;
+  h.hidden=false;
+  h.onclick=e=>{const b=e.target.closest("[data-h]");if(!b)return;const k=b.dataset.h;
+    if(k==="new")$("#b-new").click();else if(k==="open")$("#b-open").click();else if(T&&S.chemin)openPath(S.chemin);else homeHide()}}
+function closeProject(){guardDirty("Fermer",async()=>{try{await releaseLock()}catch(e){}if(PILW.open)pilAttach();S.dirty=false;persist();homeShow()})}
+$("#b-close").onclick=closeProject;
+{const a=$("#b-annu");if(a)a.onclick=()=>pilAnnu(null)}
+/* ---------- fenêtre séparée des comptes rendus et notes ---------- */
+const PIL_CHILD=/#pil-fenetre/.test(location.hash);
+const PILW={open:false};
+function pilBus(){if(pilBus.b)return pilBus.b;let send,on;
+  if(T&&T.event){send=m=>{T.event.emit("prescrire-pil",m)};on=f=>{T.event.listen("prescrire-pil",e=>f(e.payload))}}
+  else if(typeof BroadcastChannel!=="undefined"){const bc=new BroadcastChannel("prescrire-pil");send=m=>bc.postMessage(m);on=f=>bc.addEventListener("message",e=>f(e.data))}
+  else{send=()=>{};on=()=>{}}
+  return pilBus.b={send,on}}
+function pilState(){const o=JSON.parse(JSON.stringify(S));UIK.forEach(k=>{if(!/^pil/.test(k))delete o[k]});return o}
+function pilDetach(){
+  if(PIL_CHILD){window.close();return}
+  if(PILW.open){pilBus().send({from:"main",t:"focus"});return}
+  PILW.open=true;renderOut();
+  if(T&&T.webviewWindow){try{new T.webviewWindow.WebviewWindow("pil",{url:"index.html#pil-fenetre",title:"Comptes rendus et notes — "+(S.projet.nom||""),width:1320,height:900})}
+    catch(e){PILW.open=false;renderOut();toast("Impossible d'ouvrir la fenêtre : "+(e&&e.message||e),5000)}return}
+  const w=window.open(location.href.split("#")[0]+"#pil-fenetre","prescrire-pil","width=1320,height=900");
+  if(!w){PILW.open=false;renderOut();toast("La fenêtre a été bloquée : autorisez les fenêtres surgissantes pour ce fichier.",5000);return}
+  /* fenêtre fermée sans prévenir : on reprend la main */
+  clearInterval(PILW.poll);PILW.poll=setInterval(()=>{if(w.closed){clearInterval(PILW.poll);if(PILW.open){PILW.open=false;if(S.tab==="pil")renderOut()}}},800)}
+function pilAttach(){pilBus().send({from:"main",t:"close"});PILW.open=false;if(S.tab==="pil")renderOut()}
+if(!PIL_CHILD){let ct=null;
+  pilBus().on(m=>{if(!m||m.from!=="child")return;
+    if(m.t==="hello"){PILW.open=true;pilBus().send({from:"main",t:"state",S:pilState()});if(S.tab==="pil")renderOut();return}
+    if(m.t==="edit"){S.crs=m.crs;S.pnotes=m.pnotes;S.contacts=m.contacts;PILW.sync=true;save();PILW.sync=false;return}
+    if(m.t==="save"){saveProject(false);return}
+    if(m.t==="bye"){PILW.open=false;if(S.tab==="pil")renderOut();return}
+    if(m.t==="go"){atGo(m.k,m.id);return}});
+  /* le reste du projet (lots, lieux, intervenants…) suit dans la fenêtre séparée */
+  PILW.ctx=()=>{if(!PILW.open||PILW.sync)return;clearTimeout(ct);ct=setTimeout(()=>pilBus().send({from:"main",t:"ctx",S:pilState()}),400)};
+  addEventListener("beforeunload",()=>{if(PILW.open)pilBus().send({from:"main",t:"close"})});
+}else{
+  document.body.classList.add("pil-solo");
+  pilBus().on(m=>{if(!m||m.from!=="main")return;
+    if(m.t==="state"){const ui={pilTab:S.pilTab,pilSel:S.pilSel,pilNt:S.pilNt,pilSide:S.pilSide};S=Object.assign(m.S,ui,{tab:"pil",dirty:false});reindex();wsSync();layoutCols();renderOut();document.title="Comptes rendus et notes — "+(S.projet.nom||"");return}
+    if(m.t==="ctx"){const keep={crs:S.crs,pnotes:S.pnotes,contacts:S.contacts,pilTab:S.pilTab,pilSel:S.pilSel,pilNt:S.pilNt,pilSide:S.pilSide,pilQ:S.pilQ,tab:"pil"};S=Object.assign(m.S,keep);reindex();return}
+    if(m.t==="close"){window.close();return}
+    if(m.t==="focus"){window.focus()}});
+  addEventListener("load",()=>setTimeout(()=>{S.tab="pil";wsSync();layoutCols();renderOut();pilBus().send({from:"child",t:"hello"})},50));
+  const bye=()=>pilBus().send({from:"child",t:"bye"});addEventListener("beforeunload",bye);addEventListener("pagehide",bye);
+}
 /* ======================================================================
    Comptes rendus de réunion et notes datées (pilotage du projet, toutes phases)
    S.contacts : annuaire de l'opération [{id,nom,org,qual,email,tel}]
@@ -3213,6 +3336,7 @@ function atItems(q){q=norm(q);const out=[],add=(k,id,lab,sub)=>{if(!q||norm(lab+
   (S.pnotes||[]).forEach(n=>add("n",n.id,"Note n° "+n.num+(n.titre?" "+n.titre:""),pilDate(n.date)));
   const ord="plsicn";return out.sort((a,b)=>ord.indexOf(a.k)-ord.indexOf(b.k)).slice(0,10)}
 function atGo(k,id){
+  if(PIL_CHILD&&(k==="s"||k==="l"||k==="i")){pilBus().send({from:"child",t:"go",k,id});return}
   if(k==="s"||k==="l"){reindex();if(!IDX[id])return toast("Cet élément n'existe plus.");setTab(S.docTab||"cctp");select(id);return}
   if(k==="i"){openLieux();return}
   if(k==="p"){pilAnnu(null,id);return}
@@ -3333,6 +3457,7 @@ function pilRightHTML(nt){
     <div class="pil-tabs" role="tablist"><button role="tab" data-side="moe" aria-selected="${side==="moe"}">MOE</button><button role="tab" data-side="moa" aria-selected="${side==="moa"}">MOA</button></div>
     <div class="pil-in">${all.map(({c,a,i})=>{const et=PIL_ET.find(e=>e[0]===a.etat)||PIL_ET[0];return`<article class="pil-act"><div class="ah"><span>Action ${i+1} · ${crCode(c)}</span><button class="st-${et[0]}" data-cyc="${c.id}:${i}" title="Changer l'état">${et[1]}</button></div><div class="ab"><b>${esc(a.x||"Action sans intitulé")}</b><span>${esc([side.toUpperCase(),a.resp].filter(Boolean).join(" · "))}</span><span>${a.ech?"Échéance "+esc(a.ech):"Sans échéance"}</span></div></article>`}).join("")||`<p class="pil-empty">Aucune action ${side==="moe"?"du maître d'œuvre":"du maître d'ouvrage"}.</p>`}</div></aside>`}
 function pilHTML(){
+  if(PILW.open&&!PIL_CHILD)return`<div class="pil-away"><b>Les comptes rendus et notes sont ouverts dans une fenêtre séparée.</b><span>Vous pouvez la placer sur un autre écran. Les modifications s'enregistrent avec le projet de cette fenêtre-ci.</span><button class="btn primary" data-attach>Ramener ici</button></div>`;
   if(!Array.isArray(S.crs)||!Array.isArray(S.pnotes)||!Array.isArray(S.contacts))pilMig(S);
   const nt=S.pilTab==="nt";
   return`<div class="pil${nt?" nt":""}">
@@ -3350,6 +3475,7 @@ function pilHTML(){
 </div>`}
 function pilFit(t){t.style.height="auto";t.style.height=Math.max(32,Math.ceil(t.scrollHeight/32)*32)+"px"}
 function bindPil(o){
+  if(PILW.open&&!PIL_CHILD){o.oninput=o.onchange=o.onkeydown=o.onmousedown=o.onfocusout=null;o.onclick=e=>{if(e.target.closest("[data-attach]"))pilAttach()};return}
   const c=pilCur(),n=pilNote();
   /* la liste de gauche et le suivi des actions suivent la frappe, sans redessiner la feuille (le curseur reste en place) */
   let rT=null;const side=()=>{clearTimeout(rT);rT=setTimeout(()=>{const r=o.querySelector(".pil-r");if(r)r.outerHTML=pilRightHTML(S.pilTab==="nt");const l=o.querySelector("#pil-list");if(l)l.innerHTML=pilListHTML(S.pilTab==="nt")},250)};
@@ -3533,11 +3659,16 @@ function pilAnnu(mode,focusId){
   if(mode)$("#m-foot-n").onclick=()=>{[...pick].forEach(id=>{if(already(id))return;if(mode==="part")c.part.push({c:id,p:"present"});else c.diff.push(id)});save();closeModal()};
 }
 /* modules complémentaires : annoncés, pas encore livrés */
-const SOON={plan:["Planning","Calculer le planning des travaux à partir des durées et des enchaînements entre lots, en sautant week-ends, jours fériés et congés de chantier."],
+const SOON={plan:["Calendrier","Calculer le calendrier des travaux à partir des durées et des enchaînements entre lots, en sautant week-ends, jours fériés et congés de chantier."],
   ch:["Suivi financier du chantier","Figer les marchés, suivre les avenants, l'avancement et les situations de travaux, et établir le décompte général, lot par lot."],
   cr:["Comptes rendus de chantier","Préparer et diffuser les comptes rendus de réunion : présences, observations par lot, échéances, photos, reprise automatique des points non levés."],
   rc:["Réception des travaux","Relever les réserves lot par lot, établir les procès-verbaux de réception et de levée, suivre les levées jusqu'à la fin de la garantie de parfait achèvement."]};
-Object.entries(SOON).forEach(([k,[t,d]])=>{$("#b-ws-"+k).onclick=()=>openModal(t,`<div class="soon"><span class="soon-b">En cours de développement</span><p>${esc(d)}</p><p class="hint">Ce module sera proposé dans une prochaine version.</p></div>`,`<button class="btn primary" data-m="close">Fermer</button>`)});
+const PRO_URL="https://caschauvin-star.github.io/prescrire/#tarifs",PRO_IMG={plan:"captures/calendrier.jpg",ch:"captures/suivi-financier.jpg",cr:"captures/comptes-rendus-chantier.jpg",rc:"captures/reception.jpg"};
+Object.entries(SOON).forEach(([k,[t]])=>{const b=$("#b-ws-"+k);if(!b)return;b.classList.add("lockd");b.title=t+" · disponible dans Prescrire Pro";b.setAttribute("aria-label",t+" (disponible dans Prescrire Pro)");b.onclick=()=>proPop(k)});
+function proPop(k){const[t,d]=SOON[k];
+  openModal(t,`<div class="pro-pop"><span class="pro-b"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Disponible dans Prescrire Pro</span><p>${esc(d)}</p><img src="${PRO_IMG[k]}" alt="Capture d'écran : ${esc(t)} dans Prescrire Pro"><p class="hint">Prescrire Pro est la version complète de Prescrire : aux outils de conception et de consultation, elle ajoute le calendrier des travaux et le suivi du chantier, jusqu'à la réception.</p></div>`,
+    `<button class="btn" data-m="close">Fermer</button><button class="btn primary" id="pro-go">Découvrir Prescrire Pro</button>`,{wide:true});
+  $("#pro-go").onclick=()=>{const o=T&&T.opener;if(o&&o.openUrl)o.openUrl(PRO_URL).catch(()=>{});else window.open(PRO_URL,"_blank","noopener")}}
 function setView(v){S.view=v;$("#v-lots").setAttribute("aria-pressed",v==="lots");$("#v-lieux").setAttribute("aria-pressed",v==="lieux");persist();renderOut()}
 $("#v-lots").onclick=()=>setView("lots");$("#v-lieux").onclick=()=>setView("lieux");
 
@@ -3803,6 +3934,7 @@ const XLSX_MIME="application/vnd.openxmlformats-officedocument.spreadsheetml.she
 function needLib(name){if(window[name])return true;toast(T?"Le module d'export n'a pas pu être chargé.":"Le module d'export se charge encore (connexion internet requise). Réessayez dans un instant.");return false}
 
 async function saveProject(saveAs){
+  if(PIL_CHILD){pilBus().send({from:"child",t:"save"});return}
   reindex();
   if(T&&S.chemin&&saveAs!==true){return writeProject(S.chemin)}
   const used=new Set();walkP(S.tree,n=>{const a=baseOf(n);if(a)used.add(a.id)});
@@ -3955,8 +4087,9 @@ document.addEventListener("keydown",e=>{
     const vis=[...treeEl.querySelectorAll(".row.p")].map(r=>r.dataset.id);if(vis.length<2)return;e.preventDefault();MSEL=new Set(vis);S.sel=vis[0];ANCH=vis[0];renderTree();renderFiche();toast(vis.length+" prestations sélectionnées.",1500)}
   else if(k==="e"&&$("#modal").hidden){e.preventDefault();openExport()}
   else if(k==="n"&&$("#modal").hidden){e.preventDefault();$("#b-new").click()}
+  else if(k==="w"&&$("#modal").hidden){e.preventDefault();if(PIL_CHILD)window.close();else closeProject()}
 });
-const KEYS=[["Cmd+K","Rechercher dans le projet"],["Cmd+S","Enregistrer"],["Cmd+Maj+S","Enregistrer sous…"],["Cmd+O","Ouvrir un projet"],["Cmd+N","Nouveau projet"],["Cmd+E","Publier…"],["Cmd+Z","Annuler"],["Cmd+Maj+Z","Rétablir"],["Cmd+A","Sélectionner toutes les prestations visibles de l'arbre"],["Cmd+clic","Ajouter ou retirer une prestation de la sélection"],["Maj+clic","Sélectionner une suite de prestations"],["Échap","Fermer une fenêtre, vider la sélection"],["?","Ouvrir l'aide"]];
+const KEYS=[["Cmd+K","Rechercher dans le projet"],["Cmd+S","Enregistrer"],["Cmd+Maj+S","Enregistrer sous…"],["Cmd+O","Ouvrir un projet"],["Cmd+N","Nouveau projet"],["Cmd+W","Fermer le projet"],["Cmd+E","Publier…"],["Cmd+Z","Annuler"],["Cmd+Maj+Z","Rétablir"],["Cmd+A","Sélectionner toutes les prestations visibles de l'arbre"],["Cmd+clic","Ajouter ou retirer une prestation de la sélection"],["Maj+clic","Sélectionner une suite de prestations"],["Échap","Fermer une fenêtre, vider la sélection"],["?","Ouvrir l'aide"]];
 /* ======================================================================
    Aide : manuel d'utilisation, questions fréquentes, raccourcis clavier
    ====================================================================== */
@@ -3980,11 +4113,12 @@ const HELP=[
   <li><b>Notes</b> : vos remarques internes, datées et signées de vos initiales à chaque ligne. Elles ne sont <b>jamais</b> imprimées ni exportées.</li></ul>
   <h4>Les états de rédaction</h4><p>Gris : en cours · orange : à relire · vert : validée · rouge : à réviser. Les compteurs en haut de l'arbre montrent où en est le dossier.</p>
   <h4>La fiche lot ou sous-lot</h4><p>Intitulé, <b>DTU et normes de référence</b>, <b>clauses générales</b> (imprimées une seule fois dans l'encadré de généralités) et variantes exigées. L'icône en haut à droite partage la rédaction du lot.</p>`],
- ["pilotage","Comptes rendus et notes",`<p>L'espace <b>Comptes rendus et notes</b> (bouton en forme de feuille dans la barre du haut) sert à toutes les phases du projet.</p>
+ ["pilotage","Comptes rendus et notes",`<p>L'espace <b>Comptes rendus et notes</b> (bouton des deux bulles dans la barre du haut) sert à toutes les phases du projet.</p>
   <p><b>Comptes rendus</b> : « + Nouveau compte rendu » reprend les participants, le lieu et le rédacteur du précédent. Les participants et les contacts en diffusion se choisissent dans l'<b>annuaire de l'opération</b>. Chaque point du développement a un titre, un texte et, au besoin, une décision. Les actions sont confiées au maître d'œuvre ou au maître d'ouvrage et suivies dans la colonne de droite. « PDF » exporte le compte rendu, « Envoyer » prépare un e-mail aux destinataires.</p>
   <p><b>Mentions</b> : dans un texte, tapez <b>@</b> et quelques lettres pour insérer un lien vers une personne, un lot, une prestation, un lieu, un compte rendu ou une note. Un clic sur le lien l'ouvre.</p>
+  <p><b>Fenêtre séparée</b> : le bouton « Fenêtre séparée », en haut à droite de l'espace, ouvre les comptes rendus et notes dans une fenêtre à part, à placer sur un autre écran. Les modifications s'enregistrent avec le projet de la fenêtre principale ; « Ramener ici » referme la fenêtre séparée.</p>
   <p><b>Notes</b> : notes datées et signées (appel, visite, décision…), jamais diffusées. « Donner suite » en fait une action ou un point de l'ordre du jour du dernier compte rendu.</p>`],
- ["quantites","Lieux et quantités",`<p>Les <b>lieux</b> (pièces, niveaux, façades…) se gèrent avec le bouton en forme d'épingle de la barre du haut, en arborescence : chaque <b>niveau</b> (RDC, R+1…) regroupe ses pièces. Glissez une ligne par sa poignée ⠿ pour la déplacer ou ranger une pièce dans un autre niveau. Chaque lieu a une surface au sol, un périmètre et une hauteur ; laissée vide, la surface d'un niveau est la somme de celles de ses pièces.</p>
+ ["quantites","Lieux et quantités",`<p>Les <b>lieux</b> (pièces, niveaux, façades…) se gèrent dans <b>Fichier › Lieux…</b>, en arborescence : chaque <b>niveau</b> (RDC, R+1…) regroupe ses pièces. Glissez une ligne par sa poignée ⠿ pour la déplacer ou ranger une pièce dans un autre niveau. Chaque lieu a une surface au sol, un périmètre et une hauteur ; laissée vide, la surface d'un niveau est la somme de celles de ses pièces.</p>
   <p>Un niveau est un lieu comme un autre : il se sélectionne dans une prestation pour un ouvrage qui concerne tout l'étage. Une pièce s'imprime avec son niveau, par exemple « Cuisine (RDC) ».</p>
   <p>Dans une prestation, le bouton <b>+ Choisir…</b> ouvre la liste des lieux, rangés par niveau : tapez quelques lettres pour filtrer, Entrée pour cocher ; « Niveau entier » retient l'étage complet. Cochez les lieux concernés et saisissez une quantité par lieu : un nombre ou une formule, par exemple <code>3,2*2,5</code>. Trois lettres reprennent les dimensions du lieu : <b>S</b> la surface au sol, <b>P</b> le périmètre, <b>H</b> la hauteur. Ainsi <code>P*H-8</code> donne la surface des murs moins 8 m² d'ouvertures.</p>
   <p>La quantité de la prestation est la somme des lieux. Le CCTP et la DPGF peuvent aussi s'afficher <b>par lieux</b> (bouton épingle de la colonne de droite).</p>`],
@@ -4012,7 +4146,7 @@ const HELP=[
   <li><b>Tableau des choix</b> : les finitions à arbitrer par le maître d'ouvrage, sans prix.</li></ul>
   <p>On publie tous les lots ou seulement certains, en un seul fichier ou un fichier par lot. Une <b>check-list</b> peut s'afficher avant la publication (TVA vérifiée, page de garde à jour…) ; elle se règle dans la fenêtre Agence.</p>
   <h4>Votre propre modèle Word</h4><p>Dans Publier, CCTP Word : <b>Utiliser un modèle Word…</b>. Partez du <b>modèle de départ</b> téléchargeable, habillez-le dans Word (page de garde, logo, en-têtes, styles), puis placez les repères <code>{sommaire}</code>, <code>{dispositions}</code> et <code>{contenu}</code>, chacun seul sur sa ligne. Les champs <code>{projet}</code> <code>{adresse}</code> <code>{moa}</code> <code>{moe}</code> <code>{phase}</code> <code>{indice}</code> <code>{date}</code> <code>{lots}</code> se remplissent partout, en-têtes et pieds de page compris. Les styles sont reconnus par leur nom : Titre 1, Titre 2, Titre 3, Corps, Clause, Généralités… Un rapport indique ce qui a été trouvé.</p>`],
- ["agence","Réglages de l'agence",`<p>La fenêtre <b>Agence</b> (barre du haut) garde ce qui est commun à tous vos projets : nom, adresse, téléphone et e-mail, logo pour les pages de garde, initiales de ce poste pour les notes datées, check-list avant publication. Le modèle Word, choisi dans Publier, est lui aussi gardé pour toute l'agence.</p>`]];
+ ["agence","Réglages de l'agence",`<p>La fenêtre <b>Agence</b> (menu Fichier) garde ce qui est commun à tous vos projets : nom, adresse, téléphone et e-mail, logo pour les pages de garde, initiales de ce poste pour les notes datées, check-list avant publication. Le modèle Word, choisi dans Publier, est lui aussi gardé pour toute l'agence.</p>`]];
 const FAQ=[
  ["Où sont enregistrées mes données ?","Dans l'application, chaque projet est un fichier .caz là où vous l'enregistrez, et la bibliothèque est un fichier à part, sur votre poste ou dans un dossier partagé. Dans la version navigateur, le projet en cours est gardé par le navigateur : enregistrez-le régulièrement en fichier .caz."],
  ["Peut-on travailler à plusieurs sur un même projet ?","Un projet s'ouvre sur un seul poste à la fois. Si un collègue l'a déjà ouvert, Prescrire vous prévient avant de l'ouvrir. La bibliothèque, elle, peut être partagée par toute l'agence."],
@@ -5137,7 +5271,7 @@ function aboutHTML(){
       <button class="link" id="ab-more" aria-expanded="false" aria-controls="ab-clip">Lire plus</button></section></div>`;
 }
 const CHANGES=[
- ["0.19.0","3 décembre 2026",["Nouvel espace « Comptes rendus et notes » (bouton en forme de feuille, après l'analyse des offres), utilisable à toutes les phases : comptes rendus de réunion numérotés (date, horaires, lieu, objet, participants et contacts en diffusion, ordre du jour, développement point par point avec titre et décision, actions MOE ou MOA, clôture et prochaine réunion) et notes datées, en jaune, avec leurs suites à donner.","Annuaire de l'opération : les intervenants du projet (nom, organisme, qualité, e-mail, téléphone), repris d'un clic du maître d'ouvrage et du maître d'œuvre, où l'on pioche les participants de chaque réunion.","Mentions @ dans les comptes rendus et les notes : un lien vers une personne, un lot, une prestation, un lieu, un compte rendu ou une note, qui s'ouvre d'un clic.","Suivi des actions de tous les comptes rendus, en onglets MOE et MOA ; une note peut devenir une action ou un point de l'ordre du jour.","Compte rendu en PDF et bouton Envoyer : e-mail préparé pour les participants et les contacts en diffusion, avec le PDF, le texte dans le message, ou les deux."]],
+ ["0.19.0","3 décembre 2026",["Nouvel espace « Comptes rendus et notes » (bouton des deux bulles, après le tableau de bord), utilisable à toutes les phases : comptes rendus de réunion numérotés (date, horaires, lieu, objet, participants et contacts en diffusion, ordre du jour, développement point par point avec titre et décision, actions MOE ou MOA, clôture et prochaine réunion) et notes datées, en jaune, avec leurs suites à donner.","Annuaire de l'opération : les intervenants du projet (nom, organisme, qualité, e-mail, téléphone), repris d'un clic du maître d'ouvrage et du maître d'œuvre, où l'on pioche les participants de chaque réunion.","Mentions @ dans les comptes rendus et les notes : un lien vers une personne, un lot, une prestation, un lieu, un compte rendu ou une note, qui s'ouvre d'un clic.","Suivi des actions de tous les comptes rendus, en onglets MOE et MOA ; une note peut devenir une action ou un point de l'ordre du jour.","Compte rendu en PDF et bouton Envoyer : e-mail préparé pour les participants et les contacts en diffusion, avec le PDF, le texte dans le message, ou les deux.","Les comptes rendus et notes s'ouvrent aussi dans une fenêtre séparée, à placer sur un autre écran.","Menu Fichier : Nouveau, Ouvrir, Fermer, Enregistrer, Enregistrer sous, puis Agence, Projet, Lieux, Catégories et Bibliothèque, avec leurs raccourcis clavier. Fermer (Ctrl+W) affiche un écran d'accueil pour créer, ouvrir ou rouvrir un projet.","Barre d'outils rangée par phase : tableau de bord et comptes rendus ; descriptif, calendrier et analyse des offres ; suivi financier, comptes rendus de chantier et réception. Le planning s'appelle désormais Calendrier.","Les outils de Prescrire Pro portent un petit cadenas : un clic les décrit, avec une capture d'écran."]],
  ["0.18.5","2 décembre 2026",["CCTP : la localisation regroupe les pièces d'un même niveau et ne nomme le niveau qu'une fois (« Palier, Escalier (R+1) »), sans quantité ; la DPGF garde les quantités par lieu.","Phrases types du paragraphe « Limites de prestation » modifiables : bouton « Modifier… » sous les phrases ; ajout, renommage, ordre, suppression, retour aux phrases d'origine. Elles sont gardées dans la bibliothèque, donc partagées avec l'agence.","Prescrire BIB : la jauge mesure seulement ce qui est rempli (descriptif, prix, unité, paragraphes du descriptif détaillé) et atteint 100 % pour une fiche complète ; au survol, elle indique ce qui manque. L'état de rédaction reste indiqué par sa couleur, un prix ancien par sa pastille."]],
  ["0.18.4","2 décembre 2026",["Fiche prestation : choix des lieux plus clair. Les lieux retenus s'affichent en étiquettes, retirées d'un clic ; « + Choisir… » ouvre la liste des lieux rangés par niveau, avec recherche au clavier (Entrée pour cocher), niveaux repliables indiquant le nombre de lieux cochés, ligne « Niveau entier » distincte des pièces et surface de chaque lieu."]],
  ["0.18.3","2 décembre 2026",["Lieux en arborescence : chaque niveau regroupe ses pièces, et le glisser-déposer range une pièce dans un autre niveau ou réordonne niveaux et pièces.","Les niveaux sont des lieux à part entière : surface, périmètre et hauteur (surface des pièces additionnée si elle n'est pas saisie), sélection dans la fiche prestation, CCTP et DPGF par lieux.","Les documents impriment la pièce avec son niveau, par exemple « Cuisine (RDC) ». Les projets existants sont convertis à l'ouverture.","CCTP : des prestations qui se suivent avec le même nom, le même descriptif et les mêmes clauses, et ne diffèrent que par la précision (menuiseries, poutres…), s'impriment une seule fois, suivies de la liste des articles avec leur précision, leur localisation et leur unité ; à l'écran comme dans les exports Word et PDF.","Aperçu du CCTP : le menu Lot, au-dessus du document, n'affiche que le CCTP d'un lot ; « CCTP complet » revient au document entier."]],
@@ -5315,7 +5449,7 @@ async function openInWord(path){try{await T.opener.openPath(path)}catch(e){try{a
 /* ======================================================================
    En-tête et démarrage
    ====================================================================== */
-function renderMeta(){winTitle();const m=$("#p-meta");if(!m)return;{const g=phGrp(S.projet.phase);m.innerHTML=`<button class="tagphase" title="${esc(PH_GRP[g][0])} · ${esc(PH_LBL[S.projet.phase]||"")} · cliquer pour changer de phase">${esc(S.projet.phase||"")} · ind. ${esc(S.projet.indice||"A")}<span class="phbar" aria-hidden="true">${PH_GRP.map((x,i)=>`<i class="${i<g?"past":i===g?"cur":""}"></i>`).join("")}</span></button>`}const b=$("#b-save");if(b){b.classList.toggle("dirty",!!S.dirty);const t=S.dirty?"Enregistrer (Cmd+S) · modifications non enregistrées":"Enregistrer (Cmd+S)"+(S.fichier?" · "+S.fichier:"");b.title=t}}
+function renderMeta(){winTitle();const m=$("#p-meta");if(!m)return;{const g=phGrp(S.projet.phase);m.innerHTML=`<button class="tagphase" title="${esc(PH_GRP[g][0])} · ${esc(PH_LBL[S.projet.phase]||"")} · cliquer pour changer de phase">${esc(S.projet.phase||"")} · ind. ${esc(S.projet.indice||"A")}<span class="phbar" aria-hidden="true">${PH_GRP.map((x,i)=>`<i class="${i<g?"past":i===g?"cur":""}"></i>`).join("")}</span></button>`}{const fb=$("#b-file");if(fb)fb.classList.toggle("dirty",!!S.dirty)}const b=$("#b-save");if(b){b.classList.toggle("dirty",!!S.dirty);const t=S.dirty?"Enregistrer (Cmd+S) · modifications non enregistrées":"Enregistrer (Cmd+S)"+(S.fichier?" · "+S.fichier:"");b.title=t}}
 let FITC=null;
 function fitPNom(){const i=$("#p-nom");if(!i)return;FITC=FITC||document.createElement("canvas").getContext("2d");const cs=getComputedStyle(i);FITC.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
   const w=FITC.measureText(i.value||i.placeholder).width;i.style.width=Math.ceil(w+parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+6)+"px"}
@@ -5364,7 +5498,7 @@ document.querySelectorAll(".split").forEach(sp=>{
     if(which===1)UI.w1+=d;else UI.w3-=d;clampW();saveUI();layoutCols()});
 });
 window.addEventListener("resize",()=>{clampW();layoutCols()});
-function boot(){setTimeout(hReset,0);reindex();recalcAll();renderHead();renderTree();$("#v-lots").setAttribute("aria-pressed",S.view==="lots");$("#v-lieux").setAttribute("aria-pressed",S.view==="lieux");setTab("dash");renderFiche();persist()}
+function boot(){homeHide();setTimeout(hReset,0);reindex();recalcAll();renderHead();renderTree();$("#v-lots").setAttribute("aria-pressed",S.view==="lots");$("#v-lieux").setAttribute("aria-pressed",S.view==="lieux");setTab("dash");renderFiche();persist()}
 async function drainPending(){const list=await inv("take_pending").catch(()=>[]);const p=list&&list[list.length-1];if(!p)return;
   if(window.PRESCRIRE_MODE==="bib"){if(/\.(cazb|json)$/i.test(p))bibOpenPath(p);return}
   if(/\.cazb$/i.test(p))return inv("read_text",{path:p}).then(importLibText).catch(e=>toast("Lecture impossible : "+e,6000));
