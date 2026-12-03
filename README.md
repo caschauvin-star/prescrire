@@ -33,6 +33,7 @@ Prescrire réunit en un seul outil la bibliothèque de prescriptions, le CCTP et
 **Suivi**
 
 - **Tableau de bord** : ouvert au lancement, il rassemble les chiffres du projet utiles à sa phase (estimation, ratio, état de la rédaction, répartition, consultation) et la liste de ce qui reste à faire.
+- **Comptes rendus et notes** : comptes rendus de réunion à toutes les phases (participants pris dans l'annuaire de l'opération, points avec décisions, actions MOE et MOA suivies d'un compte rendu à l'autre, mentions @ vers les lots, prestations et personnes), export PDF et envoi par e-mail ; notes datées avec leurs suites.
 - **Analyse des offres** : import des DPGF remplies par les entreprises, comparaison avec l'estimation, moins-disant et écarts signalés ; export en Excel avec une feuille par lot.
 
 **Modules complémentaires** (réservés à une future version commerciale, hors de ce dépôt)
