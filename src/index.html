@@ -919,6 +919,11 @@ table.lieux{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
 .pil-sec{border:1.5px solid var(--rg-frame);background:var(--rg-paper);border-radius:2px}
 .pil-sec h3{margin:0;padding:7px 12px;border-bottom:1px solid var(--rg-frame);font-family:var(--f-label);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--rg-ink);text-align:center}
 .pil-act{border:1px solid var(--rg-frame);background:var(--rg-card)}
+.pil-todo tr.done input[data-s="x"]{text-decoration:line-through;color:var(--muted)}
+.pil-todo input[type=checkbox]{width:16px;height:16px;accent-color:var(--rg-ink);cursor:pointer}
+.pil-lk{border:0;background:transparent;padding:0;font:inherit;color:var(--rg-ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left}
+.pil-act .ah .pil-lk{border:0;padding:0;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.pil-tabs.x3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pil-act .ah{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid var(--rg-frame);font-family:var(--f-label);font-size:11.5px}
 .pil-act .ah span{padding:3px 8px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--rg-ink)}
 .pil-act .ah button{border:0;border-left:1px solid var(--rg-frame);background:transparent;font:inherit;font-weight:700;padding:3px 8px;cursor:pointer}
@@ -1215,7 +1220,7 @@ body.pil-solo header.top,body.pil-solo #upd{display:none!important}
         <button class="btn primary" id="b-presta">+ Prestation</button>
         <span class="addm"><button class="btn" id="b-add" aria-haspopup="menu" aria-expanded="false" title="Ajouter un lot ou un sous-lot">+ Lot, sous-lot <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
           <span class="addm-l" role="menu" hidden><button class="mi" role="menuitem" id="b-lot">Lot</button><button class="mi" role="menuitem" id="b-slot">Sous-lot</button><button class="mi" role="menuitem" id="b-tr">Tranche optionnelle</button></span></span>
-        <button class="btn" id="b-implots" title="Importer des lots, sous-lots ou prestations d'un autre projet" aria-label="Importer des lots d'un autre projet" style="display:inline-flex;align-items:center;padding:4px 7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7.5 9.5L12 14l4.5-4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></button>
+        <button class="btn" id="b-implots" title="Importer des lots, sous-lots ou prestations d'un autre projet (.caz), ou des fiches prestation (.cazb, .json)" aria-label="Importer des lots d'un autre projet ou des fiches prestation" style="display:inline-flex;align-items:center;padding:4px 7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7.5 9.5L12 14l4.5-4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></button>
       </div>
       <div class="tree-stat" id="tree-stat" aria-label="Avancement de la rédaction"></div>
       <div class="tree-filter" id="tree-filter" hidden></div>
@@ -1278,7 +1283,7 @@ let CATS=null,CATS_MAJ=0;
 /* Phrases types du paragraphe « Limites de prestation » : modifiables, gardées dans la bibliothèque (#43) */
 let PHR=null,PHR_MAJ=0;
 const phrList=()=>Array.isArray(PHR)?PHR:PHRASES_DEF;
-const APP_VERSION="0.19.0",GITHUB_REPO="caschauvin-star/prescrire";
+const APP_VERSION="0.19.1",GITHUB_REPO="caschauvin-star/prescrire";
 const TAUX=[20,10,5.5];
 /* Intitulé complet d'une prestation : nom + précision propre au projet (ex. « 120 x 220 ») */
 const ttl=n=>{const a=(n.nom||"").trim(),b=(n.prec||"").trim();return b?(a?a+" "+b:b):a};
@@ -1875,8 +1880,8 @@ function demoPil(){
       {id:uid(),x:"Confirmer la liste des entreprises à consulter",side:"moa",resp:"M. et Mme Martin",ech:"07/12/26",etat:"ec"}],
     prox:"Vendredi 16 janvier 2027 à 14 h 00, analyse des offres",clo:"Séance levée à 11 h 15."});
   S.pnotes.push({id:uid(),num:1,phase:"ESQ",date:"2026-10-14",h:"11 h 30",nat:"Visite",titre:"Solives du R+1 à sonder",avec:"P. Leroy",auteur:"A. Durand",x:`Visite avec ${at("P. Leroy","p",bet)} : solives fléchées côté rue, sondages à prévoir avant l'APD.`,suites:[{id:uid(),x:"Sondages des solives",w:"CR-01",done:true}]});
-  S.pnotes.push({id:uid(),num:2,phase:"APS",date:"2026-11-27",h:"16 h 15",nat:"Appel",titre:"Cheminée du séjour à conserver",avec:"M. et Mme Martin",auteur:"A. Durand",x:`${at("M. et Mme Martin","p",moa)} souhaitent garder la cheminée du ${at("Séjour (RDC)","i",sej)}. Le conduit est à faire vérifier.`,suites:[{id:uid(),x:"Faire vérifier le conduit",w:"Action MOA · CR-02",done:false}]});
-  S.pnotes.push({id:uid(),num:3,phase:"DCE",date:"2026-12-02",h:"9 h 10",nat:"Décision",titre:"PSE fenêtre de toit maintenue",avec:"M. et Mme Martin",auteur:"A. Durand",x:"Accord des maîtres d'ouvrage pour garder la fenêtre de toit en prestation supplémentaire éventuelle.",suites:[]});
+  S.pnotes.push({id:uid(),num:2,phase:"APS",date:"2026-11-27",h:"16 h 15",nat:"Appel",titre:"Cheminée du séjour à conserver",avec:"M. et Mme Martin",auteur:"A. Durand",x:`${at("M. et Mme Martin","p",moa)} souhaitent garder la cheminée du ${at("Séjour (RDC)","i",sej)}. Le conduit est à faire vérifier.`,suites:[{id:uid(),x:"Faire vérifier le conduit par un fumiste",qui:"M. et Mme Martin",ech:"15/12/26",done:false},{id:uid(),x:"Prévoir la protection de la cheminée pendant les travaux",qui:"A. Durand",ech:"",done:false}]});
+  S.pnotes.push({id:uid(),num:3,phase:"DCE",date:"2026-12-02",h:"9 h 10",nat:"Décision",titre:"PSE fenêtre de toit maintenue",avec:"M. et Mme Martin",auteur:"A. Durand",x:"Accord des maîtres d'ouvrage pour garder la fenêtre de toit en prestation supplémentaire éventuelle.",suites:[{id:uid(),x:"Chiffrer la PSE fenêtre de toit à part dans la DPGF",qui:"A. Durand",ech:"08/12/26",done:true},{id:uid(),x:"Ajouter la fenêtre de toit au carnet de détails",qui:"A. Durand",ech:"12/12/26",done:false}]});
   S.pilSel=S.crs[1].id;S.pilNt=S.pnotes[2].id;
 }
 function walkP(arr,fn){arr.forEach(n=>n.kind==="g"?walkP(n.children,fn):fn(n))}
@@ -2243,7 +2248,8 @@ treeEl.addEventListener("drop",e=>{
 /* Import de lots, sous-lots ou prestations d'un autre projet (.caz) */
 $("#b-implots").onclick=()=>pickFile(".caz,.cazb,.json",file=>{const r=new FileReader();r.onload=()=>openImportLots(r.result,file.name);r.readAsText(file)});
 function openImportLots(text,fname){
-  let d;try{d=JSON.parse(text)}catch(e){return toast("Ce fichier n'est pas un projet Prescrire lisible.")}
+  let d;try{d=JSON.parse(text)}catch(e){return toast("Ce fichier n'est pas un projet ni une fiche Prescrire lisible.")}
+  if(d&&(Array.isArray(d)||d.format==="prescrire-fiches"||d.format==="prescrire-bibliotheque"||(!d.tree&&!d.projet&&Array.isArray(d.articles))))return openImportFiches(d,fname);
   const p=d&&d.format==="prescrire-projet"?d.projet:d;
   if(!p||!Array.isArray(p.tree)||!p.tree.length)return toast("Ce fichier n'est pas un projet Prescrire, ou il ne contient aucun lot.");
   const src=migrate(JSON.parse(JSON.stringify(p))),lib=normBase(d.bibliotheque||p.db||[]);
@@ -2274,6 +2280,36 @@ function openImportLots(text,fname){
     let added=0;lib.forEach(a=>{if(!BASE.some(z=>norm(z.nom)===norm(a.nom))){BASE.push(a);added++}});if(added)saveBase();
     let np=0;nodes.forEach(n=>walkAll(n,z=>{if(z.kind==="p")np++}));
     closeModal();select(nodes[0].id,true);toast(`${np} prestation${np>1?"s":""} importée${np>1?"s":""}${inLot?" dans le lot "+IDX[lot.id].nr:""}. Les quantités et la localisation sont à saisir.`,5000)};
+}
+/* Importer des fiches (.cazb ou .json : fiche partagée, recueil, bibliothèque) directement dans les lots du projet (#46) */
+function openImportFiches(d,fname){
+  const raw=Array.isArray(d)?d:(d.articles||d.bibliotheque||[]);
+  const arts=normBase(raw).map((a,k)=>Object.assign(a,{hasP:raw[k]&&raw[k].prix!=null&&raw[k].prix!==""}));
+  if(!arts.length)return toast("Aucune fiche prestation trouvée dans ce fichier.");
+  reindex();const tg=targetGroup(),groups=[...new Set(arts.map(a=>a.lot||"Fiches importées"))];
+  openModal(arts.length>1?"Importer des fiches prestation":"Importer une fiche prestation",`<p style="margin:0">Depuis « ${esc(fname)} ». Chaque fiche cochée devient une prestation du projet, avec son descriptif, son descriptif détaillé${arts.some(a=>a.hasP)?", son prix":""} et son unité ; les quantités et la localisation sont à saisir.</p>
+    <ul class="imptree">${groups.map(g=>`<li><b>${esc(g)}</b><ul>${arts.map((a,i)=>(a.lot||"Fiches importées")!==g?"":`<li><label style="padding-left:18px"><input type="checkbox" data-if="${i}" checked><span>${esc(a.nom)}</span><small class="hint" style="margin-left:auto">${esc(a.u||"")}${a.hasP?" · "+esc(eur(num(a.prix))):""}</small></label></li>`).join("")}</ul></li>`).join("")}</ul>
+    <fieldset><legend>Destination</legend><div class="optrow">
+      ${tg?`<label class="opt"><input type="radio" name="if-dest" value="sel" checked><span><b>Dans ${esc(IDX[tg.id].nr+" "+tg.nom)}</b><small>Le lot ou sous-lot sélectionné</small></span></label>`:""}
+      <label class="opt"><input type="radio" name="if-dest" value="lot" ${tg?"":"checked"}><span><b>Dans le lot de chaque fiche</b><small>Le lot du même nom, créé à la fin du projet s'il n'existe pas</small></span></label></div></fieldset>
+    <label class="chk"><input type="checkbox" id="if-lib" checked> Ajouter aussi les fiches à la bibliothèque</label>`,
+    `<span class="x-sum" id="if-sum"></span><button class="btn" data-m="cancel">Annuler</button><button class="btn primary" id="if-go">Importer</button>`,{focus:false,wide:true});
+  const body=$("#m-body"),sum=()=>{const c=body.querySelectorAll("[data-if]:checked").length;$("#if-sum").textContent=c?`${c} fiche${c>1?"s":""} cochée${c>1?"s":""}`:"Rien de coché";$("#if-go").disabled=!c};
+  body.onchange=sum;sum();
+  $("#if-go").onclick=()=>{
+    const pick=[...body.querySelectorAll("[data-if]:checked")].map(x=>arts[+x.dataset.if]),toLib=$("#if-lib").checked;
+    const inSel=(body.querySelector('input[name="if-dest"]:checked')||{}).value==="sel"&&tg;
+    const made=[];let addedLib=0;
+    pick.forEach(a=>{
+      let b=BASE.find(z=>norm(z.nom)===norm(a.nom));
+      if(toLib){if(b){Object.assign(b,{lot:a.lot||b.lot,cat:a.cat||b.cat,u:a.u||b.u,desc:a.desc||b.desc,cls:clCount(a)?clCopy(a):b.cls});if(a.hasP)b.prix=a.prix}else{b=Object.assign({},a);delete b.hasP;BASE.push(b);addedLib++}}
+      const n=newPresta({nom:a.nom,cat:a.cat||catList()[0],u:a.u||"U",prix:a.hasP?num(a.prix):0,prixBase:a.hasP?num(a.prix):null,desc:a.desc||"",cls:clCopy(a),bid:b?b.id:null,qte:""});
+      let g=inSel?tg:S.tree.find(l=>l.kind==="g"&&norm(l.nom)===norm(a.lot||"Fiches importées"));
+      if(!g){g=grp(a.lot||"Fiches importées",[]);S.tree.push(g)}
+      g.children.push(n);S.open[g.id]=true;made.push(n)});
+    if(toLib)saveBase();
+    closeModal();reindex();recalcAll();select(made[0].id,true);
+    toast(`${made.length} prestation${made.length>1?"s":""} importée${made.length>1?"s":""}${inSel?" dans "+IDX[tg.id].nr:""}${addedLib?` · ${addedLib} fiche${addedLib>1?"s":""} ajoutée${addedLib>1?"s":""} à la bibliothèque`:""}. Les quantités et la localisation sont à saisir.`,5000)};
 }
 function walkAll(n,fn){fn(n);if(n.kind==="g")n.children.forEach(c=>walkAll(c,fn))}
 function targetGroup(){if(!S.sel||!IDX[S.sel])return null;const x=IDX[S.sel];return x.n.kind==="g"?x.n:x.parent}
@@ -2794,7 +2830,7 @@ function openShare(n){
     ["copy",I('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'),"Copier le texte","À coller dans un e-mail, Word ou un compte rendu"],
     ["mail",I('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'),"E-mail avec le texte","Ouvre votre messagerie, le descriptif dans le message (pour une entreprise ou un BET)"],
     ["mailf",I('<path d="M21 12.5l-8.5 8.5a5 5 0 0 1-7-7l9-9a3.3 3.3 0 0 1 4.7 4.7l-9 9a1.7 1.7 0 0 1-2.4-2.4l8.3-8.3"/>'),"E-mail avec la fiche jointe","Enregistre la fiche, puis ouvre votre messagerie : glissez le fichier en pièce jointe"],
-    ["save",I('<path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/>'),"Enregistrer la fiche…","Un fichier à importer dans un autre Prescrire (Bibliothèque › Importer des fiches)"],
+    ["save",I('<path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/>'),"Enregistrer la fiche…","Un fichier à importer dans un autre Prescrire : bouton d'import de la colonne des lots, ou Bibliothèque › Importer des fiches"],
     ["recueil",I('<path d="M4 4h12a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2z"/><path d="M8 4v16"/><path d="M12 9h3"/>'),"Ajouter à un recueil…","Ajoute la fiche à un recueil existant (ex. « Menuiseries bois.cazb ») ; si elle y figure déjà, elle est remplacée par cette version"]];
   openModal("Partager la fiche",`<p style="margin:0"><b>${esc(ttl(n)||"Prestation")}</b> · descriptif et descriptif détaillé. Les notes internes ne sont jamais partagées.</p>
     <label class="chk"><input type="checkbox" id="sh-prix" ${SH.prix?"checked":""}> Inclure le prix unitaire${num(n.prix)?` (${eur(num(n.prix))})`:""}</label>
@@ -3345,8 +3381,17 @@ function atGo(k,id){
 function pilMig(s){
   s.contacts=Array.isArray(s.contacts)?s.contacts.filter(c=>c&&c.id):[];
   s.crs=Array.isArray(s.crs)?s.crs.filter(c=>c&&c.id).map(c=>Object.assign({num:1,phase:"",date:"",h1:"",h2:"",lieu:"",redac:"",objet:"",part:[],diff:[],odj:[],dev:[],act:[],prox:"",clo:""},c)).map(c=>{c.dev=c.dev.map(d=>typeof d==="string"?{t:"",x:d,d:""}:Object.assign({t:"",x:"",d:""},d));return c}):[];
-  s.pnotes=Array.isArray(s.pnotes)?s.pnotes.filter(n=>n&&n.id).map(n=>Object.assign({num:1,phase:"",date:"",h:"",nat:"Appel",titre:"",avec:"",auteur:"",x:"",suites:[]},n)):[];
+  s.pnotes=Array.isArray(s.pnotes)?s.pnotes.filter(n=>n&&n.id).map(n=>Object.assign({num:1,phase:"",date:"",h:"",nat:"Appel",titre:"",avec:"",auteur:"",x:"",suites:[]},n)).map(n=>{n.suites=(Array.isArray(n.suites)?n.suites:[]).filter(Boolean).map(t=>Object.assign({id:uid(),x:"",w:"",qui:"",ech:"",done:false,ref:""},t));return n}):[];
+  s.crs.forEach(c=>c.act.forEach(a=>{if(!a.id)a.id=uid()}));
 }
+/* to-do list des notes : une tâche peut être reliée à une action d'un compte rendu (ref « idCR:idAction ») ; l'état suit alors celui de l'action */
+function pilSAct(t){if(!t||!t.ref)return null;const[cid,aid]=t.ref.split(":"),c=(S.crs||[]).find(x=>x.id===cid),a=c&&c.act.find(x=>x.id===aid);return a?{c,a}:null}
+const pilSDone=t=>{const r=pilSAct(t);return r?r.a.etat==="ok":!!t.done};
+function pilSSet(t,v){const r=pilSAct(t);if(r)r.a.etat=v?"ok":(r.a.etat==="ok"?"af":r.a.etat);t.done=v}
+const pilTodoOpen=n=>n.suites.filter(t=>(t.x||"").trim()&&!pilSDone(t)).length;
+function pilTodoHTML(){const L=[];(S.pnotes||[]).forEach(n=>n.suites.forEach(t=>{if((t.x||"").trim()&&!pilSAct(t)&&!t.done)L.push({n,t})}));
+  L.sort((x,y)=>(y.n.num||0)-(x.n.num||0));
+  return L.map(({n,t})=>`<article class="pil-act"><div class="ah"><span><button class="pil-lk" data-opn="${n.id}" title="Ouvrir la note">Note n° ${n.num}</button></span><button data-tck="${n.id}:${t.id}" title="Marquer comme fait">☐ Fait</button></div><div class="ab"><b>${esc(t.x)}</b><span>${esc([t.qui,n.titre].filter(Boolean).join(" · ")||"—")}</span><span>${t.ech?"Échéance "+esc(t.ech):"Sans échéance"}</span></div></article>`).join("")}
 function pilCur(){const L=S.crs||[];return L.find(c=>c.id===S.pilSel)||L[L.length-1]||null}
 function pilNote(){const L=S.pnotes||[];return L.find(n=>n.id===S.pilNt)||L[L.length-1]||null}
 function pilNewCr(){
@@ -3368,7 +3413,7 @@ function pilListHTML(nt){
   ph.forEach(p=>{const L=items.filter(x=>(x.phase||"")===p&&hit(x)).sort((a,b)=>(b.num||0)-(a.num||0));if(!L.length)return;
     h+=`<div class="pil-gh"><span>${p?"Phase "+esc(p):"Sans phase"}</span><span>${L.length}</span></div>`;
     h+=L.map(x=>nt
-      ?`<button class="pil-card" data-pick="${x.id}" aria-current="${cur&&cur.id===x.id}"><span class="pil-ch"><span>N° ${x.num}</span><span>${esc(pilDate(x.date))}</span><span style="font-weight:700;letter-spacing:.06em;text-transform:uppercase">${esc(x.nat)}</span></span><span class="pil-cb"><b>${esc(x.titre||"Note sans titre")}</b><span>${esc(atPlain(x.x||"").split("\n")[0]||"—")}</span><span>${esc(x.auteur||"")}</span></span></button>`
+      ?`<button class="pil-card" data-pick="${x.id}" aria-current="${cur&&cur.id===x.id}"><span class="pil-ch"><span>N° ${x.num}</span><span>${esc(pilDate(x.date))}</span><span style="font-weight:700;letter-spacing:.06em;text-transform:uppercase">${esc(x.nat)}</span></span><span class="pil-cb"><b>${esc(x.titre||"Note sans titre")}</b><span>${esc(atPlain(x.x||"").split("\n")[0]||"—")}</span><span>${esc(x.auteur||"")}${pilTodoOpen(x)?` · ☐ ${pilTodoOpen(x)} à faire`:""}</span></span></button>`
       :`<button class="pil-card" data-pick="${x.id}" aria-current="${cur&&cur.id===x.id}"><span class="pil-ch"><span style="font-weight:700">${crCode(x)}</span><span>${esc(pilDate(x.date))}</span><span style="font-weight:700">${esc(x.phase||"")}</span></span><span class="pil-cb"><b>${esc(x.objet||"Réunion")}</b><span>${esc(atPlain(x.odj.filter(Boolean).join(" · "))||"—")}</span><span>${esc(x.lieu||"")}</span></span></button>`).join("")});
   return h||`<p class="pil-empty">${items.length?"Aucun résultat.":nt?"Aucune note pour l'instant.":"Aucun compte rendu pour l'instant."}</p>`;
 }
@@ -3432,9 +3477,9 @@ function pilNoteHTML(n){
   <datalist id="pil-ct">${(S.contacts||[]).map(k=>`<option value="${esc(ctName(k))}">`).join("")}</datalist>
   <div class="pil-lab"><span>Contenu de la note :</span></div>
   <div class="pil-ruled pil-lines" style="min-height:256px">${pilTa("n:x",n.x,"Ce qui a été dit, vu ou décidé…",'style="min-height:256px"')}</div>
-  <div class="pil-lab"><span>Suites à donner :</span><button class="pil-mini" data-adds>+ Suite</button></div>
-  <div class="pil-tw"><table class="pil-t" style="min-width:460px"><thead><tr><th style="width:34px">N°</th><th>Suite</th><th style="width:150px">Reportée dans</th><th style="width:48px">Fait</th><th style="width:30px"></th></tr></thead><tbody>
-    ${n.suites.map((s,i)=>`<tr data-si="${i}"><td class="n">${i+1}</td><td><input class="f" data-s="x" value="${esc(s.x)}" placeholder="Suite à donner"></td><td><input class="f" data-s="w" value="${esc(s.w)}" placeholder="—"></td><td style="text-align:center"><input type="checkbox" data-s="done" ${s.done?"checked":""} aria-label="Fait" style="width:16px;height:16px;accent-color:var(--rg-ink)"></td><td><button class="pil-x" data-rms="${i}" aria-label="Supprimer la suite">✕</button></td></tr>`).join("")||`<tr><td colspan="5" class="pil-empty" style="padding:6px 8px">Aucune suite.</td></tr>`}
+  <div class="pil-lab"><span>À faire :</span><button class="pil-mini" data-adds>+ Tâche</button></div>
+  <div class="pil-tw"><table class="pil-t pil-todo" style="min-width:620px"><thead><tr><th style="width:44px">Fait</th><th>Tâche</th><th style="width:140px">Qui</th><th style="width:88px">Échéance</th><th style="width:150px">Suivi</th><th style="width:30px"></th></tr></thead><tbody>
+    ${n.suites.map((t,i)=>{const r=pilSAct(t),dn=pilSDone(t);return`<tr data-si="${i}" class="${dn?"done":""}"><td style="text-align:center"><input type="checkbox" data-s="done" ${dn?"checked":""} aria-label="Fait"></td><td><input class="f" data-s="x" value="${esc(t.x)}" placeholder="Tâche à faire"></td><td><input class="f" data-s="qui" value="${esc(t.qui)}" placeholder="—" list="pil-ct"></td><td><input class="f" data-s="ech" value="${esc(t.ech)}" placeholder="jj/mm"></td><td>${r?`<button class="pil-lk" data-sgo="${i}" title="Ouvrir le compte rendu">Action ${(r.a.side||"moe").toUpperCase()} · ${crCode(r.c)}</button>`:t.w?`<span style="font-size:12.5px">${esc(t.w)}</span>`:`<button class="pil-mini" data-s2a="${i}" title="En faire une action MOE du dernier compte rendu, suivie avec les autres actions">→ Action</button>`}</td><td><button class="pil-x" data-rms="${i}" aria-label="Supprimer la tâche">✕</button></td></tr>`}).join("")||`<tr><td colspan="6" class="pil-empty" style="padding:6px 8px">Aucune tâche. « + Tâche » pour commencer la liste.</td></tr>`}
   </tbody></table></div>
   <div class="pil-foot">PRESCRIRE · REGISTRE DES NOTES · ${esc(S.projet.nom||"")}</div>
 </div>`}
@@ -3449,12 +3494,17 @@ function pilRightHTML(nt){
       <button class="pil-btn" data-nact="moa" ${n?"":"disabled"}>${PIL_I.act}Créer une action MOA${last?" dans le "+crCode(last):""}</button>
       <button class="pil-btn" data-nodj ${n?"":"disabled"}>${PIL_I.odj}Mettre à l'ordre du jour${last?" du "+crCode(last):" d'un nouveau CR"}</button>
     </div></section>
+    <section class="pil-sec"><h3>À faire · ${(()=>{let k=0;S.pnotes.forEach(n=>n.suites.forEach(t=>{if((t.x||"").trim()&&!pilSAct(t)&&!t.done)k++}));return k})()}</h3><div class="pil-in" style="display:flex;flex-direction:column;gap:8px">${pilTodoHTML()||`<p class="pil-empty" style="margin:0">Aucune tâche en attente dans les notes.</p>`}</div></section>
     <section class="pil-sec"><h3>Registre</h3><div class="pil-in" style="font-size:13px;color:var(--muted)">${S.pnotes.length} note${S.pnotes.length>1?"s":""} dans le projet. Les notes ne sont jamais diffusées ni imprimées avec les comptes rendus.</div></section></aside>`}
+  if(S.pilSide==="nt"){const h=pilTodoHTML(),k=(h.match(/<article/g)||[]).length;
+    return`<aside class="pil-r pil-col"><h3 style="margin:0;padding:7px 12px;border-bottom:1px solid var(--rg-frame);font-family:var(--f-label);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--rg-ink);text-align:center">Suivi des actions · ${k} à faire</h3>
+    <div class="pil-tabs x3" role="tablist"><button role="tab" data-side="moe" aria-selected="false">MOE</button><button role="tab" data-side="moa" aria-selected="false">MOA</button><button role="tab" data-side="nt" aria-selected="true" title="Tâches des notes">Notes</button></div>
+    <div class="pil-in">${h||`<p class="pil-empty">Aucune tâche en attente dans les notes.</p>`}</div></aside>`}
   const side=S.pilSide==="moa"?"moa":"moe",all=[];(S.crs||[]).forEach(c=>c.act.forEach((a,i)=>{if((a.side||"moe")===side)all.push({c,a,i})}));
   all.sort((x,y)=>(x.a.etat==="ok")-(y.a.etat==="ok")||(y.c.num-x.c.num));
   const open=all.filter(x=>x.a.etat!=="ok").length;
   return`<aside class="pil-r pil-col"><h3 style="margin:0;padding:7px 12px;border-bottom:1px solid var(--rg-frame);font-family:var(--f-label);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--rg-ink);text-align:center">Suivi des actions · ${open} en cours</h3>
-    <div class="pil-tabs" role="tablist"><button role="tab" data-side="moe" aria-selected="${side==="moe"}">MOE</button><button role="tab" data-side="moa" aria-selected="${side==="moa"}">MOA</button></div>
+    <div class="pil-tabs x3" role="tablist"><button role="tab" data-side="moe" aria-selected="${side==="moe"}">MOE</button><button role="tab" data-side="moa" aria-selected="${side==="moa"}">MOA</button><button role="tab" data-side="nt" aria-selected="false" title="Tâches des notes">Notes</button></div>
     <div class="pil-in">${all.map(({c,a,i})=>{const et=PIL_ET.find(e=>e[0]===a.etat)||PIL_ET[0];return`<article class="pil-act"><div class="ah"><span>Action ${i+1} · ${crCode(c)}</span><button class="st-${et[0]}" data-cyc="${c.id}:${i}" title="Changer l'état">${et[1]}</button></div><div class="ab"><b>${esc(a.x||"Action sans intitulé")}</b><span>${esc([side.toUpperCase(),a.resp].filter(Boolean).join(" · "))}</span><span>${a.ech?"Échéance "+esc(a.ech):"Sans échéance"}</span></div></article>`}).join("")||`<p class="pil-empty">Aucune action ${side==="moe"?"du maître d'œuvre":"du maître d'ouvrage"}.</p>`}</div></aside>`}
 function pilHTML(){
   if(PILW.open&&!PIL_CHILD)return`<div class="pil-away"><b>Les comptes rendus et notes sont ouverts dans une fenêtre séparée.</b><span>Vous pouvez la placer sur un autre écran. Les modifications s'enregistrent avec le projet de cette fenêtre-ci.</span><button class="btn primary" data-attach>Ramener ici</button></div>`;
@@ -3497,7 +3547,7 @@ function bindPil(o){
     if(t.dataset.n==="nat"&&n){n.nat=t.value;save();renderOut();return}
     if(t.dataset.pres!==undefined&&c){c.part[+t.dataset.pres].p=t.value;save();return}
     if(t.dataset.a&&c&&(t.dataset.a==="side"||t.dataset.a==="etat")){c.act[+t.closest("tr").dataset.ai][t.dataset.a]=t.value;save();renderOut();return}
-    if(t.dataset.s==="done"&&n){n.suites[+t.closest("tr").dataset.si].done=t.checked;save();return}
+    if(t.dataset.s==="done"&&n){pilSSet(n.suites[+t.closest("tr").dataset.si],t.checked);save();renderOut();return}
   };
   /* point vidé : il disparaît en quittant le champ */
   o.onfocusout=e=>{const t=e.target;if(!t.classList||!t.classList.contains("ce")||!c)return;const m=(t.dataset.f||"").match(/^(odj)\.(\d+)$/);
@@ -3515,13 +3565,19 @@ function bindPil(o){
     if(b.dataset.rmd&&c){c.dev.splice(+b.dataset.rmd,1);if(!c.dev.length)c.dev.push({t:"",x:"",d:""});save();renderOut();return}
     if(b.dataset.rma&&c){c.act.splice(+b.dataset.rma,1);save();renderOut();return}
     if(b.dataset.rmc&&c){const tr=b.closest("tr");if(tr.dataset.kind==="part")c.part.splice(+b.dataset.rmc,1);else c.diff.splice(+b.dataset.rmc,1);save();renderOut();return}
-    if(b.dataset.adds!==undefined&&n){n.suites.push({id:uid(),x:"",w:"",done:false});save();renderOut();const L=o.querySelectorAll('[data-s="x"]');const l=L[L.length-1];if(l)l.focus();return}
+    if(b.dataset.adds!==undefined&&n){n.suites.push({id:uid(),x:"",w:"",qui:"",ech:"",done:false,ref:""});save();renderOut();const L=o.querySelectorAll('[data-s="x"]');const l=L[L.length-1];if(l)l.focus();return}
     if(b.dataset.rms&&n){n.suites.splice(+b.dataset.rms,1);save();renderOut();return}
+    if(b.dataset.opn){S.pilTab="nt";S.pilNt=b.dataset.opn;persist();renderOut();return}
+    if(b.dataset.tck){const[nid,tid]=b.dataset.tck.split(":"),nn=S.pnotes.find(x=>x.id===nid),t=nn&&nn.suites.find(x=>x.id===tid);if(t){pilSSet(t,true);save();renderOut();toast("Tâche faite.")}return}
+    if(b.dataset.sgo&&n){const r=pilSAct(n.suites[+b.dataset.sgo]);if(r){S.pilTab="cr";S.pilSel=r.c.id;persist();renderOut()}return}
+    if(b.dataset.s2a&&n){const t=n.suites[+b.dataset.s2a];if(!(t.x||"").trim())return toast("Écrivez d'abord la tâche.");
+      if(!S.crs.length)pilNewCr();const last=S.crs[S.crs.length-1],a={id:uid(),x:t.x.trim(),side:"moe",resp:t.qui||"",ech:t.ech||"",etat:t.done?"ok":"af"};
+      last.act.push(a);t.ref=last.id+":"+a.id;save();renderOut();toast(`Action MOE ajoutée au ${crCode(last)} ; elle reste cochable ici.`);return}
     if(b.dataset.cyc){const[id,i]=b.dataset.cyc.split(":"),cr=S.crs.find(x=>x.id===id),a=cr&&cr.act[+i];if(!a)return;const k=PIL_ET.findIndex(e=>e[0]===a.etat);a.etat=PIL_ET[(k+1)%PIL_ET.length][0];save();renderOut();return}
     if((b.dataset.nact||b.dataset.nodj!==undefined)&&n){
       if(!S.crs.length)pilNewCr();const last=S.crs[S.crs.length-1],lbl=n.titre||atPlain(n.x||"").split("\n")[0]||"Note n° "+n.num;
-      if(b.dataset.nact){last.act.push({id:uid(),x:lbl,side:b.dataset.nact,resp:"",ech:"",etat:"af"});n.suites.push({id:uid(),x:lbl,w:"Action "+b.dataset.nact.toUpperCase()+" · "+crCode(last),done:false});toast(`Action ajoutée au ${crCode(last)}.`)}
-      else{if(last.odj.length===1&&!last.odj[0])last.odj[0]=lbl;else last.odj.push(lbl);n.suites.push({id:uid(),x:"Point à l'ordre du jour",w:crCode(last),done:false});toast(`Ajouté à l'ordre du jour du ${crCode(last)}.`)}
+      if(b.dataset.nact){const a={id:uid(),x:lbl,side:b.dataset.nact,resp:"",ech:"",etat:"af"};last.act.push(a);n.suites.push({id:uid(),x:lbl,w:"",qui:"",ech:"",done:false,ref:last.id+":"+a.id});toast(`Action ajoutée au ${crCode(last)}.`)}
+      else{if(last.odj.length===1&&!last.odj[0])last.odj[0]=lbl;else last.odj.push(lbl);n.suites.push({id:uid(),x:"Point à l'ordre du jour",w:crCode(last),qui:"",ech:"",done:false,ref:""});toast(`Ajouté à l'ordre du jour du ${crCode(last)}.`)}
       save();renderOut()}
   };
 }
@@ -4117,7 +4173,7 @@ const HELP=[
   <p><b>Comptes rendus</b> : « + Nouveau compte rendu » reprend les participants, le lieu et le rédacteur du précédent. Les participants et les contacts en diffusion se choisissent dans l'<b>annuaire de l'opération</b>. Chaque point du développement a un titre, un texte et, au besoin, une décision. Les actions sont confiées au maître d'œuvre ou au maître d'ouvrage et suivies dans la colonne de droite. « PDF » exporte le compte rendu, « Envoyer » prépare un e-mail aux destinataires.</p>
   <p><b>Mentions</b> : dans un texte, tapez <b>@</b> et quelques lettres pour insérer un lien vers une personne, un lot, une prestation, un lieu, un compte rendu ou une note. Un clic sur le lien l'ouvre.</p>
   <p><b>Fenêtre séparée</b> : le bouton « Fenêtre séparée », en haut à droite de l'espace, ouvre les comptes rendus et notes dans une fenêtre à part, à placer sur un autre écran. Les modifications s'enregistrent avec le projet de la fenêtre principale ; « Ramener ici » referme la fenêtre séparée.</p>
-  <p><b>Notes</b> : notes datées et signées (appel, visite, décision…), jamais diffusées. « Donner suite » en fait une action ou un point de l'ordre du jour du dernier compte rendu.</p>`],
+  <p><b>Notes</b> : notes datées et signées (appel, visite, décision…), jamais diffusées. Chaque note a sa liste <b>À faire</b> : des tâches à cocher, avec un responsable et une échéance. « → Action » transforme une tâche en action MOE du dernier compte rendu : elle se coche alors d'un côté comme de l'autre. Les tâches en attente de toutes les notes se retrouvent dans l'onglet <b>Notes</b> du suivi des actions. « Donner suite » fait de la note entière une action ou un point de l'ordre du jour du dernier compte rendu.</p>`],
  ["quantites","Lieux et quantités",`<p>Les <b>lieux</b> (pièces, niveaux, façades…) se gèrent dans <b>Fichier › Lieux…</b>, en arborescence : chaque <b>niveau</b> (RDC, R+1…) regroupe ses pièces. Glissez une ligne par sa poignée ⠿ pour la déplacer ou ranger une pièce dans un autre niveau. Chaque lieu a une surface au sol, un périmètre et une hauteur ; laissée vide, la surface d'un niveau est la somme de celles de ses pièces.</p>
   <p>Un niveau est un lieu comme un autre : il se sélectionne dans une prestation pour un ouvrage qui concerne tout l'étage. Une pièce s'imprime avec son niveau, par exemple « Cuisine (RDC) ».</p>
   <p>Dans une prestation, le bouton <b>+ Choisir…</b> ouvre la liste des lieux, rangés par niveau : tapez quelques lettres pour filtrer, Entrée pour cocher ; « Niveau entier » retient l'étage complet. Cochez les lieux concernés et saisissez une quantité par lieu : un nombre ou une formule, par exemple <code>3,2*2,5</code>. Trois lettres reprennent les dimensions du lieu : <b>S</b> la surface au sol, <b>P</b> le périmètre, <b>H</b> la hauteur. Ainsi <code>P*H-8</code> donne la surface des murs moins 8 m² d'ouvertures.</p>
@@ -4132,6 +4188,7 @@ const HELP=[
   <li>Dans l'application, la bibliothèque peut être un fichier placé dans un dossier partagé de l'agence : chacun l'enrichit, les modifications sont fusionnées article par article.</li>
   <li>L'outil <b>Doublons</b> repère les articles aux noms proches, les compare champ par champ et les fusionne.</li>
   <li><b>Importer des fiches</b> reprend des fiches partagées par un confrère ou un recueil (.cazb).</li></ul>
+  <p>Pour mettre une fiche reçue (.cazb ou .json) <b>directement dans le projet</b>, utilisez le bouton d'import de la colonne des lots (celui qui importe aussi des lots d'un autre projet) : chaque fiche cochée devient une prestation, dans le lot sélectionné ou dans le lot de la fiche.</p>
   <h4>Fiches lot</h4><p>L'onglet <b>Fiches lot</b> garde, pour chaque lot, les DTU et normes de référence, les clauses générales et les clauses communes, avec la date de la dernière vérification des références. Dans un projet, la fiche d'un lot propose d'appliquer la fiche lot de la bibliothèque ; si l'une ou l'autre change ensuite, l'écart est signalé, avec « Reporter dans la bibliothèque » ou « Revenir à la bibliothèque ». « Enregistrer comme fiche lot » crée une fiche à partir d'un lot du projet : c'est toujours un geste volontaire, pour que rien de propre à une opération ne remonte dans la bibliothèque.</p>
   <h4>Prescrire BIB</h4><p>Pour entretenir la bibliothèque au calme, sans projet ouvert, utilisez l'application gratuite <b>Prescrire BIB</b> : classement par lots et sous-lots, état de rédaction de chaque article, articles incomplets signalés, fiches lot, doublons, exports Excel et JSON. Elle travaille sur la même bibliothèque que Prescrire.</p>`],
  ["offres","Analyser les offres",`<ol><li>Publiez la DPGF <b>Entreprises</b> en Excel et envoyez-la aux entreprises consultées.</li>
@@ -4154,6 +4211,7 @@ const FAQ=[
  ["Pourquoi mes notes n'apparaissent-elles pas dans le CCTP ?","C'est voulu : les notes sont internes à l'agence et ne sont jamais imprimées, exportées ni partagées."],
  ["Le sommaire du CCTP Word est vide.","Il se met à jour à l'ouverture dans Word. Sinon : clic droit sur le sommaire, puis « Mettre à jour les champs »."],
  ["Comment réutiliser un lot bien rédigé dans un autre projet ?","Dans sa fiche, l'icône de partage propose « Enregistrer le lot… ». Dans l'autre projet, le bouton « Importer des lots d'un autre projet », dans l'arbre, le reprend."],
+ ["Comment mettre directement dans mon projet une fiche prestation reçue ?","Le bouton « Importer des lots d'un autre projet », dans l'arbre, accepte aussi les fiches (.cazb, .json) : cochez les fiches, choisissez le lot de destination, et elles deviennent des prestations du projet."],
  ["Comment proposer une amélioration ou signaler un problème ?","L'ampoule en haut à droite ouvre la page des suggestions du projet sur GitHub."]];
 let HELP_SEC="debut";
 const HELP_MAP={"Publier":"publier","Avant de publier":"publier","Modèle Word":"publier","Projet":"projet","Nouveau projet":"projet","Lieux du projet":"quantites","Bibliothèque d'articles":"biblio","Agence":"agence","Coefficient sur les prix":"prix","Importer des lots d'un autre projet":"rediger","Partager la fiche":"biblio","Partager le lot":"rediger","Partager le sous-lot":"rediger"};
@@ -5271,6 +5329,7 @@ function aboutHTML(){
       <button class="link" id="ab-more" aria-expanded="false" aria-controls="ab-clip">Lire plus</button></section></div>`;
 }
 const CHANGES=[
+ ["0.19.1","3 décembre 2026",["Import direct de fiches prestation : le bouton d'import de la colonne des lots accepte aussi les fiches partagées et les recueils de fiches (.cazb, .json). Chaque fiche cochée devient une prestation, dans le lot sélectionné ou dans le lot de la fiche, et peut être ajoutée à la bibliothèque au passage.","Notes : liste « À faire » de tâches à cocher, avec responsable et échéance. Une tâche peut devenir une action MOE du dernier compte rendu, et se coche alors des deux côtés ; les tâches en attente de toutes les notes se retrouvent dans l'onglet Notes du suivi des actions."]],
  ["0.19.0","3 décembre 2026",["Nouvel espace « Comptes rendus et notes » (bouton des deux bulles, après le tableau de bord), utilisable à toutes les phases : comptes rendus de réunion numérotés (date, horaires, lieu, objet, participants et contacts en diffusion, ordre du jour, développement point par point avec titre et décision, actions MOE ou MOA, clôture et prochaine réunion) et notes datées, en jaune, avec leurs suites à donner.","Annuaire de l'opération : les intervenants du projet (nom, organisme, qualité, e-mail, téléphone), repris d'un clic du maître d'ouvrage et du maître d'œuvre, où l'on pioche les participants de chaque réunion.","Mentions @ dans les comptes rendus et les notes : un lien vers une personne, un lot, une prestation, un lieu, un compte rendu ou une note, qui s'ouvre d'un clic.","Suivi des actions de tous les comptes rendus, en onglets MOE et MOA ; une note peut devenir une action ou un point de l'ordre du jour.","Compte rendu en PDF et bouton Envoyer : e-mail préparé pour les participants et les contacts en diffusion, avec le PDF, le texte dans le message, ou les deux.","Les comptes rendus et notes s'ouvrent aussi dans une fenêtre séparée, à placer sur un autre écran.","Menu Fichier : Nouveau, Ouvrir, Fermer, Enregistrer, Enregistrer sous, puis Agence, Projet, Lieux, Catégories et Bibliothèque, avec leurs raccourcis clavier. Fermer (Ctrl+W) affiche un écran d'accueil pour créer, ouvrir ou rouvrir un projet.","Barre d'outils rangée par phase : tableau de bord et comptes rendus ; descriptif, calendrier et analyse des offres ; suivi financier, comptes rendus de chantier et réception. Le planning s'appelle désormais Calendrier.","Les outils de Prescrire Pro portent un petit cadenas : un clic les décrit, avec une capture d'écran."]],
  ["0.18.5","2 décembre 2026",["CCTP : la localisation regroupe les pièces d'un même niveau et ne nomme le niveau qu'une fois (« Palier, Escalier (R+1) »), sans quantité ; la DPGF garde les quantités par lieu.","Phrases types du paragraphe « Limites de prestation » modifiables : bouton « Modifier… » sous les phrases ; ajout, renommage, ordre, suppression, retour aux phrases d'origine. Elles sont gardées dans la bibliothèque, donc partagées avec l'agence.","Prescrire BIB : la jauge mesure seulement ce qui est rempli (descriptif, prix, unité, paragraphes du descriptif détaillé) et atteint 100 % pour une fiche complète ; au survol, elle indique ce qui manque. L'état de rédaction reste indiqué par sa couleur, un prix ancien par sa pastille."]],
  ["0.18.4","2 décembre 2026",["Fiche prestation : choix des lieux plus clair. Les lieux retenus s'affichent en étiquettes, retirées d'un clic ; « + Choisir… » ouvre la liste des lieux rangés par niveau, avec recherche au clavier (Entrée pour cocher), niveaux repliables indiquant le nombre de lieux cochés, ligne « Niveau entier » distincte des pièces et surface de chaque lieu."]],
