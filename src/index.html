@@ -1287,6 +1287,17 @@ let CATS=null,CATS_MAJ=0;
 let PHR=null,PHR_MAJ=0;
 const phrList=()=>Array.isArray(PHR)?PHR:PHRASES_DEF;
 const APP_VERSION="0.19.1",GITHUB_REPO="caschauvin-star/prescrire";
+/* Comptage anonyme des postes : une fois par semaine, un identifiant tiré au hasard,
+   la version et le système. Ni nom, ni e-mail, ni contenu de projet. Désactivable (À propos). */
+var PING_RELAIS="https://prescrire-licences.REMPLACER.workers.dev",PING_K="prescrire-ping";
+function pingGet(){try{return JSON.parse(localStorage.getItem(PING_K))||{}}catch(e){return{}}}
+function pingSet(P){try{localStorage.setItem(PING_K,JSON.stringify(P))}catch(e){}}
+async function pingEnvoi(){const P=pingGet();if(P.off||/REMPLACER/.test(PING_RELAIS))return;
+  if(!P.id){P.id=crypto.randomUUID?crypto.randomUUID():Date.now().toString(16)+Math.random().toString(16).slice(2);pingSet(P)}
+  if(Date.now()-(P.t||0)<7*864e5)return;
+  const u=navigator.userAgent,os=/Mac/.test(u)?"mac":/Win/.test(u)?"windows":/Linux/.test(u)?"linux":"autre";
+  try{const r=await fetch(PING_RELAIS+"/ping",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:P.id,app:"libre",v:APP_VERSION,os})});
+    if(r.ok){P.t=Date.now();pingSet(P)}}catch(e){}}
 const TAUX=[20,10,5.5];
 /* Intitulé complet d'une prestation : nom + précision propre au projet (ex. « 120 x 220 ») */
 const ttl=n=>{const a=(n.nom||"").trim(),b=(n.prec||"").trim();return b?(a?a+" "+b:b):a};
@@ -4208,7 +4219,7 @@ const HELP=[
   <h4>Votre propre modèle Word</h4><p>Dans Publier, CCTP Word : <b>Utiliser un modèle Word…</b>. Partez du <b>modèle de départ</b> téléchargeable, habillez-le dans Word (page de garde, logo, en-têtes, styles), puis placez les repères <code>{sommaire}</code>, <code>{dispositions}</code> et <code>{contenu}</code>, chacun seul sur sa ligne. Les champs <code>{projet}</code> <code>{adresse}</code> <code>{moa}</code> <code>{moe}</code> <code>{phase}</code> <code>{indice}</code> <code>{date}</code> <code>{lots}</code> se remplissent partout, en-têtes et pieds de page compris. Les styles sont reconnus par leur nom : Titre 1, Titre 2, Titre 3, Corps, Clause, Généralités… Un rapport indique ce qui a été trouvé.</p>`],
  ["agence","Réglages de l'agence",`<p>La fenêtre <b>Agence</b> (menu Fichier) garde ce qui est commun à tous vos projets : nom, adresse, téléphone et e-mail, logo pour les pages de garde, initiales de ce poste pour les notes datées, check-list avant publication. Le modèle Word, choisi dans Publier, est lui aussi gardé pour toute l'agence.</p>`]];
 const FAQ=[
- ["Où sont enregistrées mes données ?","Dans l'application, chaque projet est un fichier .caz là où vous l'enregistrez, et la bibliothèque est un fichier à part, sur votre poste ou dans un dossier partagé. Dans la version navigateur, le projet en cours est gardé par le navigateur : enregistrez-le régulièrement en fichier .caz."],
+ ["Où sont enregistrées mes données ?","Dans l'application, chaque projet est un fichier .caz là où vous l'enregistrez, et la bibliothèque est un fichier à part, sur votre poste ou dans un dossier partagé. Dans la version navigateur, le projet en cours est gardé par le navigateur : enregistrez-le régulièrement en fichier .caz. Rien de vos projets n'est envoyé sur internet. L'application envoie seulement, une fois par semaine, un signal anonyme (identifiant tiré au hasard, version, système) pour compter les postes qui utilisent Prescrire ; il se désactive dans Aide > À propos."],
  ["Peut-on travailler à plusieurs sur un même projet ?","Un projet s'ouvre sur un seul poste à la fois. Si un collègue l'a déjà ouvert, Prescrire vous prévient avant de l'ouvrir. La bibliothèque, elle, peut être partagée par toute l'agence."],
  ["J'ai fait une erreur : comment revenir en arrière ?","Les flèches en haut de la fenêtre annulent ou rétablissent les dernières modifications (Cmd+Z, Cmd+Maj+Z). Pour revenir à un dossier diffusé, ouvrez la fenêtre Projet : les indices figés y sont conservés."],
  ["Pourquoi mes notes n'apparaissent-elles pas dans le CCTP ?","C'est voulu : les notes sont internes à l'agence et ne sont jamais imprimées, exportées ni partagées."],
@@ -5326,6 +5337,8 @@ function aboutHTML(){
     <p class="ab-cep">CEPENDAAAAAAAAAAAAAAANT !…</p>
     <p>Si vous tenez absolument à encourager l'auteur de ces lignes, vous pouvez envoyer un pâté, une boîte de chocolats, une bouteille de Beaujolais ou toute autre victuaille propre à encourager la convivialité. L'auteur s'engage à réceptionner sans réserve l'ouvrage livré, et à en jouir conformément à sa destination, à votre bonne santé.</p>
     <p class="ab-sig">Amitiés,<br>Casimir Chauvin</p>
+    <label class="ab-ping"><input type="checkbox" id="ab-ping" ${pingGet().off?"":"checked"}> Envoyer un signal anonyme d'utilisation, une fois par semaine</label>
+    <p class="hint">Ce signal contient seulement un identifiant tiré au hasard, la version de Prescrire et le système (Mac, Windows…). Il permet à l'auteur de savoir combien de postes utilisent Prescrire. Aucun nom, aucun e-mail, aucun contenu de projet. Vous pouvez le désactiver à tout moment ici (Aide &gt; À propos).</p>
     <p class="hint">Relisez toujours vos pièces écrites : Prescrire est un bon assistant, pas un bureau de contrôle. Il est fourni tel quel, sans garantie, sous licence GPL v3.<br>Pour écrire à l'auteur, proposer une idée ou signaler un problème : le bouton 💡 en haut à droite, ou le dépôt <a href="https://github.com/${GITHUB_REPO}" target="_blank" rel="noopener" id="ab-repo">github.com/${GITHUB_REPO}</a>.</p>
     <section class="ab-new"><p class="ab-h">Nouveautés de la version ${APP_VERSION.replace(/\.0$/,"")}</p>
       <div class="ab-clip" id="ab-clip">${CHANGES.map(([v,d,L],i)=>`<h4>${i?"Version "+v+" · "+d:"Ajouté depuis la version "+CHANGES[1][0]}</h4><ul>${L.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`).join("")}</div>
@@ -5376,6 +5389,7 @@ const CHANGES=[
 function openAbout(first){
   openModal(first==="maj"?"Prescrire "+APP_VERSION.replace(/\.0$/,"")+" est installé":first?"Bienvenue dans Prescrire":"À propos de Prescrire",aboutHTML(),`<button class="btn primary" data-m="close">${first?"Allez l'OL !":"Fermer"}</button>`,{focus:false});
   const a=$("#ab-repo");if(a&&T)a.onclick=e=>{e.preventDefault();openUrlExt(a.href)};
+  const pg=$("#ab-ping");if(pg)pg.onchange=()=>{const P=pingGet();P.off=!pg.checked;pingSet(P)};
   const m=$("#ab-more");if(m)m.onclick=()=>{const c=$("#ab-clip"),o=!c.classList.contains("open");c.classList.toggle("open",o);m.textContent=o?"Réduire":"Lire plus";m.setAttribute("aria-expanded",o)};
 }
 async function firstLaunch(){
@@ -5607,7 +5621,7 @@ loadAll();
 boot();
 if(window.PRESCRIRE_MODE==="bib")bibStart();
 clampW();layoutCols();
-if(T)initApp();
+if(T){initApp();if(window.PRESCRIRE_MODE!=="bib")setTimeout(pingEnvoi,5000)}
 </script>
 
 </body>
