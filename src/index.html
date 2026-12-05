@@ -1289,7 +1289,7 @@ const phrList=()=>Array.isArray(PHR)?PHR:PHRASES_DEF;
 const APP_VERSION="0.19.1",GITHUB_REPO="caschauvin-star/prescrire";
 /* Comptage anonyme des postes : une fois par semaine, un identifiant tiré au hasard,
    la version et le système. Ni nom, ni e-mail, ni contenu de projet. Désactivable (À propos). */
-var PING_RELAIS="https://prescrire-licences.REMPLACER.workers.dev",PING_K="prescrire-ping";
+var PING_RELAIS="https://prescrire-licences.cas-chauvin.workers.dev",PING_K="prescrire-ping";
 function pingGet(){try{return JSON.parse(localStorage.getItem(PING_K))||{}}catch(e){return{}}}
 function pingSet(P){try{localStorage.setItem(PING_K,JSON.stringify(P))}catch(e){}}
 async function pingEnvoi(){const P=pingGet();if(P.off||/REMPLACER/.test(PING_RELAIS))return;
