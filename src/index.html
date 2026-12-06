@@ -987,6 +987,8 @@ table.lieux{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
 .fm-i#b-save.dirty::after{top:50%;right:auto;left:22px;margin-top:-10px;width:7px;height:7px}
 /* outils réservés à Prescrire Pro : petit cadenas */
 .wsb.lockd{position:relative}
+.tab-pro{display:inline-flex;align-items:center;gap:5px;opacity:.7}
+.tab-pro svg{opacity:.8}
 .wsb.lockd svg{opacity:.55}
 .wsb.lockd::after{content:"";position:absolute;right:1px;bottom:1px;width:13px;height:13px;border-radius:50%;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a5a00' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/9px no-repeat;box-shadow:0 0 0 1px var(--line)}
 .pro-pop{display:flex;flex-direction:column;gap:12px}
@@ -1294,7 +1296,7 @@ let CATS=null,CATS_MAJ=0;
 /* Phrases types du paragraphe « Limites de prestation » : modifiables, gardées dans la bibliothèque (#43) */
 let PHR=null,PHR_MAJ=0;
 const phrList=()=>Array.isArray(PHR)?PHR:PHRASES_DEF;
-const APP_VERSION="0.19.2",GITHUB_REPO="caschauvin-star/prescrire";
+const APP_VERSION="0.19.3",GITHUB_REPO="caschauvin-star/prescrire";
 /* Copie gratuite et signal d'utilisation.
    - Clé gratuite : obtenue par une commande Creem à 0 € (site ou bouton ci-dessous), saisie une fois.
      Elle n'ouvre ni ne ferme rien : Prescrire libre fonctionne entièrement sans elle.
@@ -3769,14 +3771,15 @@ function pilAnnu(mode,focusId){
   if(mode)$("#m-foot-n").onclick=()=>{[...pick].forEach(id=>{if(already(id))return;if(mode==="part")c.part.push({c:id,p:"present"});else c.diff.push(id)});save();closeModal()};
 }
 /* modules complémentaires : annoncés, pas encore livrés */
-const SOON={plan:["Calendrier","Calculer le calendrier des travaux à partir des durées et des enchaînements entre lots, en sautant week-ends, jours fériés et congés de chantier."],
+const SOON={note:["Notation des offres","Noter et classer les offres selon vos propres critères (prix, valeur technique, délai…), avec des grilles réutilisables par client, puis publier le rapport d'analyse des offres en Word, PDF ou Excel."],plan:["Calendrier","Calculer le calendrier des travaux à partir des durées et des enchaînements entre lots, en sautant week-ends, jours fériés et congés de chantier."],
   ch:["Suivi financier du chantier","Figer les marchés, suivre les avenants, l'avancement et les situations de travaux, et établir le décompte général, lot par lot."],
   cr:["Comptes rendus de chantier","Préparer et diffuser les comptes rendus de réunion : présences, observations par lot, échéances, photos, reprise automatique des points non levés."],
   rc:["Réception des travaux","Relever les réserves lot par lot, établir les procès-verbaux de réception et de levée, suivre les levées jusqu'à la fin de la garantie de parfait achèvement."]};
-const PRO_URL="https://prescrire.pro/#tarifs",PRO_IMG={plan:"captures/calendrier.jpg",ch:"captures/suivi-financier.jpg",cr:"captures/comptes-rendus-chantier.jpg",rc:"captures/reception.jpg"};
+const PRO_URL="https://prescrire.pro/#tarifs",PRO_IMG={note:"captures/notation.jpg",plan:"captures/calendrier.jpg",ch:"captures/suivi-financier.jpg",cr:"captures/comptes-rendus-chantier.jpg",rc:"captures/reception.jpg"};
 Object.entries(SOON).forEach(([k,[t]])=>{const b=$("#b-ws-"+k);if(!b)return;b.classList.add("lockd");b.title=t+" · disponible dans Prescrire Pro";b.setAttribute("aria-label",t+" (disponible dans Prescrire Pro)");b.onclick=()=>proPop(k)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-propop]");if(b)proPop(b.dataset.propop)});
 function proPop(k){const[t,d]=SOON[k];
-  openModal(t,`<div class="pro-pop"><span class="pro-b"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Disponible dans Prescrire Pro</span><p>${esc(d)}</p><img src="${PRO_IMG[k]}" alt="Capture d'écran : ${esc(t)} dans Prescrire Pro"><p class="hint">Prescrire Pro est la version complète de Prescrire : aux outils de conception et de consultation, elle ajoute le calendrier des travaux et le suivi du chantier, jusqu'à la réception.</p></div>`,
+  openModal(t,`<div class="pro-pop"><span class="pro-b"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Disponible dans Prescrire Pro</span><p>${esc(d)}</p>${PRO_IMG[k]?`<img src="${PRO_IMG[k]}" alt="Capture d'écran : ${esc(t)} dans Prescrire Pro">`:""}<p class="hint">Prescrire Pro est la version complète de Prescrire : aux outils de conception et de consultation, elle ajoute la notation des offres, le calendrier des travaux et le suivi du chantier, jusqu'à la réception.</p></div>`,
     `<button class="btn" data-m="close">Fermer</button><button class="btn primary" id="pro-go">Découvrir Prescrire Pro</button>`,{wide:true});
   $("#pro-go").onclick=()=>{const o=T&&T.opener;if(o&&o.openUrl)o.openUrl(PRO_URL).catch(()=>{});else window.open(PRO_URL,"_blank","noopener")}}
 function setView(v){S.view=v;$("#v-lots").setAttribute("aria-pressed",v==="lots");$("#v-lieux").setAttribute("aria-pressed",v==="lieux");persist();renderOut()}
@@ -3921,6 +3924,7 @@ let CCTP_SEEN=null;
 function renderOut(){try{wsExp(wsExpFor())}catch(e){}clearTimeout(renderOut.td);renderOut.td=setTimeout(todoRefresh,250);
   reindex();
   const o=$("#out");
+  {const wt=$("#ws-tabs");if(wt)wt.innerHTML=S.tab==="off"&&S.offres.length?`<button role="tab" aria-selected="true">Prix</button><button role="tab" aria-selected="false" class="tab-pro" data-propop="note" title="Notation des offres · disponible dans Prescrire Pro">Notation<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>`:""}
   if(S.tab==="off"){o.innerHTML=offresHTML();bindOffres();return}
   if(S.tab==="dash"){const st=o.scrollTop;o.innerHTML=dashHTML();o.scrollTop=st;bindDash(o);return}
   if(S.tab==="pil"){const st=o.scrollTop,ae=document.activeElement,fid=ae&&o.contains(ae)&&ae.id;o.innerHTML=pilHTML();o.scrollTop=st;bindPil(o);if(fid){const x=o.querySelector("#"+fid);if(x){x.focus();try{x.setSelectionRange(x.value.length,x.value.length)}catch(e){}}}return}
@@ -5386,6 +5390,7 @@ function aboutHTML(){
       <button class="link" id="ab-more" aria-expanded="false" aria-controls="ab-clip">Lire plus</button></section></div>`;
 }
 const CHANGES=[
+ ["0.19.3","6 décembre 2026",["Analyse des offres : nouvel onglet Notation, verrouillé, pour découvrir la notation des offres de Prescrire Pro (critères pondérés, classement et rapport d'analyse)"]],
  ["0.19.2","5 décembre 2026",["Copie gratuite : une clé gratuite (commande à 0 €) est proposée au démarrage pour enregistrer votre copie et, si vous le souhaitez, être prévenu des nouveautés ; Prescrire fonctionne entièrement sans elle","Signal d'utilisation une fois par semaine (identifiant tiré au hasard, version, système et clé si elle a été saisie) ; désactivable dans Aide > À propos","Comptes rendus et notes : trous de classeur ombrés le long de la marge"]],
  ["0.19.1","3 décembre 2026",["Import direct de fiches prestation : le bouton d'import de la colonne des lots accepte aussi les fiches partagées et les recueils de fiches (.cazb, .json). Chaque fiche cochée devient une prestation, dans le lot sélectionné ou dans le lot de la fiche, et peut être ajoutée à la bibliothèque au passage.","Notes : liste « À faire » de tâches à cocher, avec responsable et échéance. Une tâche peut devenir une action MOE du dernier compte rendu, et se coche alors des deux côtés ; les tâches en attente de toutes les notes se retrouvent dans l'onglet Notes du suivi des actions."]],
  ["0.19.0","3 décembre 2026",["Nouvel espace « Comptes rendus et notes » (bouton des deux bulles, après le tableau de bord), utilisable à toutes les phases : comptes rendus de réunion numérotés (date, horaires, lieu, objet, participants et contacts en diffusion, ordre du jour, développement point par point avec titre et décision, actions MOE ou MOA, clôture et prochaine réunion) et notes datées, en jaune, avec leurs suites à donner.","Annuaire de l'opération : les intervenants du projet (nom, organisme, qualité, e-mail, téléphone), repris d'un clic du maître d'ouvrage et du maître d'œuvre, où l'on pioche les participants de chaque réunion.","Mentions @ dans les comptes rendus et les notes : un lien vers une personne, un lot, une prestation, un lieu, un compte rendu ou une note, qui s'ouvre d'un clic.","Suivi des actions de tous les comptes rendus, en onglets MOE et MOA ; une note peut devenir une action ou un point de l'ordre du jour.","Compte rendu en PDF et bouton Envoyer : e-mail préparé pour les participants et les contacts en diffusion, avec le PDF, le texte dans le message, ou les deux.","Les comptes rendus et notes s'ouvrent aussi dans une fenêtre séparée, à placer sur un autre écran.","Menu Fichier : Nouveau, Ouvrir, Fermer, Enregistrer, Enregistrer sous, puis Agence, Projet, Lieux, Catégories et Bibliothèque, avec leurs raccourcis clavier. Fermer (Ctrl+W) affiche un écran d'accueil pour créer, ouvrir ou rouvrir un projet.","Barre d'outils rangée par phase : tableau de bord et comptes rendus ; descriptif, calendrier et analyse des offres ; suivi financier, comptes rendus de chantier et réception. Le planning s'appelle désormais Calendrier.","Les outils de Prescrire Pro portent un petit cadenas : un clic les décrit, avec une capture d'écran."]],
