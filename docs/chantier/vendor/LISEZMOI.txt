@@ -1,0 +1,3 @@
+jsQR 1.4.0 — lecture des QR codes avec la caméra.
+https://github.com/cozmo/jsQR — licence Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+Fichier dist/jsQR.js du paquet npm, non modifié.
