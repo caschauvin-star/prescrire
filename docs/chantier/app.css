@@ -152,3 +152,14 @@ details.lot[open]>summary .chev{transform:rotate(90deg)}
 .seg.r button.on[data-v=present]{background:var(--ok)}.seg.r button.on[data-v=excuse]{background:var(--warn)}.seg.r button.on[data-v=absent]{background:var(--danger)}
 .row[role=button]{cursor:pointer}
 .pt .nt-x{display:block}
+/* couleurs des outils de Prescrire Pro : bleu pour les comptes rendus et le projet, jaune pour les notes */
+body{--frame:#adc9f6;--head:#e8eefb;--accent:#003d99;--accent-soft:#e8eefb}
+body[data-t=notes]{--frame:#e3cf82;--head:#fbf3d6;--accent:#6b5300;--accent-soft:#fbf1cc}
+@media (prefers-color-scheme:dark){
+  body{--frame:#2c3f61;--head:#1a2538;--accent:#4b8cf0;--accent-soft:#1d2c45}
+  body[data-t=notes]{--frame:#5e5226;--head:#2a2615;--accent:#c9a93a;--accent-ink:#1b1a12;--accent-soft:#3a331a}}
+body:not([data-t=home]) .card{border-color:var(--frame)}
+body:not([data-t=home]) .sec-h h2{color:var(--accent)}
+body[data-t=notes] .sec.card>.row:first-child{background:var(--head)}
+body[data-t=reu] .card>.row[data-a=reu-ed]{background:var(--head)}
+body[data-t=notes] .tabs button.on,body:not([data-t=home]) .tabs button.on{color:var(--accent)}
