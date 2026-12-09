@@ -1,6 +1,6 @@
 // Prescrire Chantier : l'application est mise en cache pour s'ouvrir sans réseau.
 // Les échanges avec le relais ne passent jamais par le cache.
-const VERSION = "chantier-1.1.0";
+const VERSION = "chantier-1.2.0";
 const FICHIERS = ["./", "index.html", "app.css", "app.js", "manifest.webmanifest", "vendor/jsQR.js",
   "fonts/archivo-latin-400-normal.woff2", "fonts/archivo-latin-500-normal.woff2", "fonts/archivo-latin-600-normal.woff2", "fonts/archivo-latin-700-normal.woff2",
   "icones/icone-192.png", "icones/apple-touch-icon.png"];

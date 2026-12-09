@@ -5,7 +5,7 @@
    Organisation : stockage · chiffrement · synchronisation · vue (extrait + modifications en attente) · écrans.
    Aucun outil de compilation : le même dossier pourra être emballé plus tard en application iOS (Tauri). */
 "use strict";
-const APP_V = "1.1.0";
+const APP_V = "1.2.0";
 const RELAIS0 = "https://prescrire-licences.cas-chauvin.workers.dev";
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -194,6 +194,7 @@ function appliquerReu(E, op) {
     E.reus.push({ id: op.cr, num: E.reus.reduce((m, c) => Math.max(m, c.num || 0), 0) + 1, code: "", date: x.date, h1: x.h1 || "", h2: "", lieu: x.lieu || (prev ? prev.lieu : ""), objet: x.objet || "", redac: prev ? prev.redac : "",
       part: prev ? prev.part.map(p => Object.assign({}, p, { p: "present" })) : [], odj: [], dev: [], act: [], prox: "", clo: "", pend: 1 }); E.nreu++; return true; }
   if (op.k === "nmaj") { const n = E.notes.find(z => z.id === op.note); if (n) { Object.assign(n, op.f || {}); n.pend = 1; } return true; }
+  if (op.k === "ndel") { E.notes = E.notes.filter(z => z.id !== op.note); return true; }
   if (op.k === "nsu") { const n = E.notes.find(z => z.id === op.note); if (n && !(n.suites || []).some(z => z.id === op.s.id)) { n.suites = (n.suites || []).concat([Object.assign({ done: false, pend: 1 }, op.s)]); } return true; }
   if (!/^(reum|rpadd|rpmaj|raadd|ramaj)$/.test(op.k)) return false;
   const c = rv(op.cr); if (!c) return true; c.pend = 1;
@@ -206,7 +207,7 @@ function appliquerReu(E, op) {
 }
 function resumeOp(op) {
   return { cr: "nouveau compte rendu", crm: "en-tête du compte rendu", obs: "point « " + ((op.o && op.o.txt) || "").slice(0, 40) + " »", maj: "modification d'un point", del: "suppression d'un point", ph: "photos", note: "note « " + ((op.n && op.n.titre) || "") + " »", suite: "suite de note",
-    reu: "nouveau compte rendu de réunion", reum: "en-tête d'un compte rendu de réunion", rpadd: "point « " + ((op.p && op.p.t) || "") + " »", rpmaj: "point du développement", raadd: "action « " + ((op.a && op.a.x) || "").slice(0, 40) + " »", ramaj: "modification d'une action", nmaj: "modification d'une note", nsu: "suite de note" }[op.k] || op.k;
+    reu: "nouveau compte rendu de réunion", reum: "en-tête d'un compte rendu de réunion", rpadd: "point « " + ((op.p && op.p.t) || "") + " »", rpmaj: "point du développement", raadd: "action « " + ((op.a && op.a.x) || "").slice(0, 40) + " »", ramaj: "modification d'une action", nmaj: "modification d'une note", nsu: "suite de note", ndel: "suppression d'une note" }[op.k] || op.k;
 }
 /* une modification de plus ; plusieurs retouches d'un même point non envoyé sont regroupées */
 async function ajouter(ch, op) {
@@ -237,13 +238,16 @@ async function ajouter(ch, op) {
   if (op.k === "nmaj") { const cree = prev.find(o => o.k === "note" && o.n.id === op.note); if (cree) { Object.assign(cree.n, op.f); return fini(ch); }
     const m = prev.find(o => o.k === "nmaj" && o.note === op.note); if (m) return fusion(m, op); }
   if (op.k === "nsu") { const cree = prev.find(o => o.k === "note" && o.n.id === op.note); if (cree) { cree.n.suites = (cree.n.suites || []).concat([op.s]); return fini(ch); } }
+  if (op.k === "ndel") { const cree = prev.find(o => o.k === "note" && o.n.id === op.note);
+    ch.ops = ch.ops.filter(o => o._s || !(o.note === op.note || (o.k === "note" && o.n.id === op.note))); if (cree) return fini(ch); }
   if (op.k === "suite") {
     const m = prev.find(o => o.k === "suite" && o.note === op.note && o.su === op.su);
     if (m) { m.done = op.done; return fini(ch); }
   }
   ch.ops.push(op); return fini(ch);
 }
-async function fini(ch) { await saveCh(ch); render(); bientot(ch); }
+/* on redessine tout de suite ; l'enregistrement sur l'appareil suit (il peut être lent sur iPad) */
+async function fini(ch) { render(); saveCh(ch).then(() => bientot(ch), e => toast("Enregistrement sur l'appareil impossible : " + (e && e.message || e))); }
 
 /* ---------- photos ---------- */
 const URLS = new Map();
@@ -313,6 +317,7 @@ function renderTabs() {
   t.innerHTML = [["cr", "Chantier"], ["reu", "Réunions"], ["notes", "Notes"], ["projet", "Projet"]].map(([k, l]) => `<button class="${UI.tab === k ? "on" : ""}" data-tab="${k}" aria-current="${UI.tab === k}">${ICON[k]}<span>${l}</span></button>`).join("");
 }
 function render() {
+  document.body.dataset.t = UI.scr === "ch" ? UI.tab : "home";
   renderTop(); renderTabs();
   const m = $("#main"), ch = cur();
   const y = UI.scr === UI._scr && UI.tab === UI._tab ? scrollY : 0;
@@ -397,6 +402,7 @@ function htmlNotes(ch) {
     ${(n.suites || []).map(s => `<div class="su"><button class="chk ${s.done ? "on" : ""}" data-a="suite" data-n="${esc(n.id)}" data-s="${esc(s.id)}" aria-label="${s.done ? "Fait" : "Marquer comme fait"}"><span>✓</span></button><span class="t">${esc(s.x)}${s.qui || s.ech ? `<small class="muted"> · ${esc([s.qui, s.ech].filter(Boolean).join(" · "))}</small>` : ""}</span>${s.pend ? `<span class="badge pend">en attente</span>` : ""}</div>`).join("")}</section>`).join("") : `<div class="card"><p class="empty">Aucune note.</p></div>`}`;
 }
 
+let SHEET_NOTE = null;
 /* --- comptes rendus de réunion (outil Notes et CR de Prescrire Pro) --- */
 const ETATS = { af: "À faire", ec: "En cours", ok: "Faite" };
 const PRES = { present: "Présent", excuse: "Excusé", absent: "Absent" };
@@ -470,11 +476,12 @@ function formReuAction(ch, c, x) {
 }
 function formNoteEd(ch, n) {
   const b = ((ch.ext && ch.ext.notes) || []).find(z => z.id === n.id);
+  SHEET_NOTE = { n, b };
   sheet(n.num ? `Note n° ${n.num}` : "Note", champ("Titre", `<input type="text" id="f-t" value="${esc(n.titre)}">`)
     + `<div class="grid2">${champ("Nature", `<select id="f-nat">${[...new Set(["Visite", "Appel", "Réunion", "Décision", "Courriel", "Autre", n.nat].filter(Boolean))].map(v => opt(v, v, v === n.nat)).join("")}</select>`)}${champ("Avec", `<input type="text" id="f-avec" value="${esc(n.avec)}">`)}</div>`
     + champ("Note", `<textarea id="f-x" style="min-height:160px">${esc(sansBalises(n.x))}</textarea>`) + avisFmt(n.x)
     + champ("Suites à ajouter (une par ligne)", `<textarea id="f-su" style="min-height:70px" placeholder="Relancer l'entreprise"></textarea>`),
-    `<span class="sp"></span><button class="btn" data-a="sh-x">Annuler</button><button class="btn primary" data-a="sh-ok">Enregistrer</button>`,
+    `<button class="btn danger" data-a="note-del">Supprimer</button><span class="sp"></span><button class="btn" data-a="sh-x">Annuler</button><button class="btn primary" data-a="sh-ok">Enregistrer</button>`,
     async () => {
       const a = { titre: $("#f-t").value.trim(), nat: $("#f-nat").value, avec: $("#f-avec").value.trim(), x: $("#f-x").value.replace(/\s+$/, "") };
       const df = diffChamps(n, a, b); if (df) await ajouter(ch, { k: "nmaj", note: n.id, f: df.f, old: df.old });
@@ -634,6 +641,8 @@ document.addEventListener("click", async e => {
     toast(last ? `Compte rendu créé : ${pl(Object.keys(rep).length, "point")} repris du n° ${last.num}.` : "Premier compte rendu créé.");
     return;
   }
+  if (a === "note-del") { const x = SHEET_NOTE; if (!x || !confirm(`Supprimer la note « ${x.n.titre || "Note"} » ? Elle sera aussi supprimée au bureau.`)) return; fermer();
+    await ajouter(ch, { k: "ndel", note: x.n.id, old: x.b ? { titre: x.b.titre || "", x: sansBalises(x.b.x || "") } : {} }); return toast("Note supprimée."); }
   if (a === "note-ed") { const n = E.notes.find(z => z.id === t.dataset.n); if (n) formNoteEd(ch, n); return; }
   if (a.startsWith("reu")) {
     if (a === "reu-new") return formReuEntete(ch, null);
