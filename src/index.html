@@ -837,6 +837,19 @@ table.lieux{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
 .db-k.al{border-color:var(--danger)}.db-k.al b{color:var(--danger)}
 .db-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:12px;align-items:start}
 .db-c{background:var(--paper);border:1px solid var(--line-soft);border-radius:8px;padding:14px 16px;min-width:0}
+.db-g{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row dense}
+.db-g>.db-c.w1{grid-column:span 1}.db-g>.db-c.w2{grid-column:span 2}.db-g>.db-c.w3{grid-column:1/-1}
+@media (max-width:1250px){.db-g{grid-template-columns:repeat(2,minmax(0,1fr))}.db-g>.db-c.w2{grid-column:1/-1}}
+@media (max-width:860px){.db-g{grid-template-columns:1fr}.db-g>.db-c.w1,.db-g>.db-c.w2,.db-g>.db-c.w3{grid-column:auto}}
+.db-ctl{display:inline-flex;align-items:center;gap:2px;margin-left:auto;opacity:0;transition:opacity .15s}
+.db-c:hover .db-ctl,.db-c:focus-within .db-ctl{opacity:1}
+@media (hover:none){.db-ctl{opacity:1}}
+.db-sz{border:0;background:none;color:var(--muted);padding:3px;border-radius:5px;cursor:pointer;display:inline-flex}
+.db-sz:hover{background:var(--line-soft);color:var(--ink)}
+.db-grip{color:var(--muted);padding:3px;cursor:grab;display:inline-flex;border-radius:5px}.db-grip:hover{background:var(--line-soft);color:var(--ink)}
+.db-c.dragging{opacity:.45}
+.db-c.drop-b{box-shadow:-3px 0 0 var(--accent),0 -3px 0 var(--accent)}.db-c.drop-a{box-shadow:3px 0 0 var(--accent),0 3px 0 var(--accent)}
+.dcf-r{display:flex;align-items:center;gap:6px;padding:3px 0}.dcf-r label{flex:1;display:flex;gap:8px}.dcf-r select{width:auto}
 .db-c h4{margin:0 0 10px;font-family:var(--f-label);font-weight:600;text-transform:uppercase;font-size:11.5px;letter-spacing:.07em;color:var(--muted)}
 .db-p{margin:0 0 8px;font-size:13px}
 .db-stack{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px;margin-bottom:8px}
@@ -916,6 +929,7 @@ table.lieux{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
 .pil-t td:last-child{border-right:0}
 .pil-t tr.sep td{border-top:1px solid var(--rg-frame);border-bottom:1px solid var(--rg-frame);text-align:center;font-family:var(--f-label);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rg-ink);height:24px}
 .pil-t td.n{text-align:center;color:var(--rg-ink);font-weight:700;width:34px}
+.pil-done{margin-top:12px;border-top:1px dashed var(--rg-frame,var(--line));padding-top:8px}.pil-done summary{cursor:pointer;font-family:var(--f-label);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:4px 0}.pil-done .pil-act{margin-top:8px;opacity:.85}.pil-done .pil-act b{text-decoration:line-through;text-decoration-thickness:1px}
 .pil-x{border:0;background:none;color:var(--muted);cursor:pointer;font-size:12px;padding:4px 6px;border-radius:2px}
 .pil-x:hover{color:var(--danger);background:var(--danger-soft)}
 .pil-ruled{border:1.5px solid var(--rg-frame);line-height:32px;font-size:15px}
@@ -1004,6 +1018,85 @@ table.lieux{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
 .home-c p{margin:0;color:var(--muted)}
 .home-c .btn{min-height:44px;font-size:14px;display:flex;align-items:center;justify-content:center}
 /* comptes rendus ouverts dans une fenêtre séparée */
+/* outil Comptes rendus et notes : mêmes cadres, titres et listes que le reste de l'application */
+.pil{--rg-ink:#003d99;--rg-frame:#adc9f6;--rg-line:var(--line-soft);--rg-paper:var(--paper);--rg-card:var(--paper);--rg-sel:var(--accent-soft);--rg-head:#e8eefb;--rg-tot:#f0f5fd;gap:14px;padding:0 0 24px}
+.pil.nt{--rg-ink:#6b5300;--rg-frame:#e3cf82;--rg-line:var(--line-soft);--rg-paper:var(--paper);--rg-card:var(--paper);--rg-sel:#fbf1cc;--rg-head:#fbf3d6;--rg-tot:#fdf8e8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pil{--rg-ink:#a9c6f5;--rg-frame:#2c3f61;--rg-line:var(--line-soft);--rg-paper:var(--paper);--rg-card:var(--paper);--rg-sel:var(--accent-soft);--rg-head:#1a2538;--rg-tot:#18202d}
+  :root:not([data-theme="light"]) .pil.nt{--rg-ink:#e2c96a;--rg-frame:#5e5226;--rg-sel:#3a331a;--rg-head:#2a2615;--rg-tot:#25211a}}
+:root[data-theme="dark"] .pil{--rg-ink:#a9c6f5;--rg-frame:#2c3f61;--rg-line:var(--line-soft);--rg-paper:var(--paper);--rg-card:var(--paper);--rg-sel:var(--accent-soft);--rg-head:#1a2538;--rg-tot:#18202d}
+:root[data-theme="dark"] .pil.nt{--rg-ink:#e2c96a;--rg-frame:#5e5226;--rg-sel:#3a331a;--rg-head:#2a2615;--rg-tot:#25211a}
+.pil-col,.pil-sec{border:1px solid var(--rg-frame);border-radius:10px;overflow:hidden;background:var(--paper)}
+.pil-c{border:1px solid var(--rg-frame);border-radius:10px;box-shadow:none;padding:18px 22px 22px;gap:14px}
+.pil-c::before{display:none}
+.pil-hd,.pil-sec h3{margin:0;padding:9px 12px;background:var(--rg-head);color:var(--rg-ink);border-bottom:1px solid var(--rg-frame);font-family:var(--f-label);font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;text-align:left}
+.pil-tabs{display:flex;gap:4px;padding:6px 8px;border-bottom:1px solid var(--line-soft);background:var(--paper)}
+.pil-tabs button{flex:1;min-height:32px;border-radius:6px;font-family:var(--f-body);font-size:13.5px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted)}
+.pil-tabs button+button{border-left:0}
+.pil-tabs button:hover{background:var(--line-soft);color:var(--ink)}
+.pil-tabs button[aria-selected=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.pil.nt .pil-tabs button[aria-selected=true]{background:var(--rg-sel);color:var(--rg-ink)}
+.pil-in{padding:10px;gap:8px}
+.pil-new{min-height:38px;border:1px dashed var(--rg-frame);border-radius:6px;color:var(--rg-ink);font-size:14px}
+.pil-new:hover{background:var(--rg-tot)}
+.pil-srch{border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.pil-gh{border-bottom:0;margin-top:8px;padding:0 4px 2px;font-size:11.5px;letter-spacing:.08em;color:var(--muted)}
+.pil-card{border:0;border-radius:6px;background:transparent;padding:8px;gap:2px}
+.pil-card:hover{background:var(--line-soft)}
+.pil-card[aria-current=true]{background:var(--rg-sel);outline:0}
+.pil-ch{display:flex;gap:8px;border-bottom:0;font-size:12px;color:var(--muted)}
+.pil-ch span{padding:0}.pil-ch span+span{border-left:0}.pil-ch span:first-child{color:var(--rg-ink)}
+.pil-ch span:last-child{margin-left:auto}
+.pil-cb{padding:0;line-height:1.4;background:none}
+.pil-cb b{font-size:13.5px}.pil-cb span{font-size:12px}
+.pil-top{align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line-soft)}
+.pil-top h2{font-family:var(--f-body);font-size:22px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink)}
+.pil-top .no{font-size:15px;font-weight:600;color:var(--rg-ink);background:var(--rg-sel);border-radius:6px;padding:2px 10px}
+.pil-top .ph{font-family:var(--f-label);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--rg-ink)}
+.pil-box,.pil-tw,.pil-ruled{border:1px solid var(--rg-frame);border-radius:8px;overflow:hidden}
+.pil-box{background:var(--paper)}
+.pil-cells{border-bottom:1px solid var(--line-soft)}
+.pil-cells label{align-items:stretch;padding:6px 10px;border-right:1px solid var(--line-soft)}
+.pil-k{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--rg-ink)}
+.pil-cells input.f,.pil-cells select.f{text-align:left;padding:3px 0}
+.pil-row2+.pil-row2{border-top:1px solid var(--line-soft)}
+.pil-row2>.pil-k{border-right:1px solid var(--line-soft);padding:8px 10px;background:var(--rg-tot)}
+.pil input.f:focus,.pil select.f:focus,.pil textarea.f:focus{background:var(--bg);box-shadow:0 0 0 1px var(--rg-frame)}
+.pil-lab{margin-top:4px}
+.pil-lab>span{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--rg-ink)}
+.pil-mini{min-height:28px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font-size:13px}
+.pil-mini:hover{border-color:var(--rg-frame);background:var(--rg-tot)}
+.pil select.pil-mini{border-style:solid}
+.pil-t th{border:0;border-bottom:1px solid var(--rg-frame);background:var(--rg-tot);padding:6px 8px;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+.pil-t td{border-right:0;border-bottom:1px solid var(--line-soft);height:34px}
+.pil-t tr:last-child td{border-bottom:0}
+.pil-t tr.sep td{background:var(--rg-tot);border-top:1px solid var(--rg-frame);border-bottom:1px solid var(--rg-frame);letter-spacing:.07em}
+.pil-ruled{line-height:30px;font-size:14.5px;background:var(--paper)}
+.pil-li{grid-template-columns:40px minmax(0,1fr) 34px;border-bottom:1px solid var(--line-soft);align-items:start}
+.pil-li:last-child{border-bottom:0}
+.pil-li>.num{border-right:0;color:var(--rg-ink);font-weight:600;padding-top:1px}
+.pil-li>.rm{display:flex;justify-content:center;padding-top:4px;opacity:.55}
+.pil-li:hover>.rm,.pil-li:focus-within>.rm{opacity:1}
+.pil-li>.txt,.pil-lines{background:none}
+.pil-lines{min-height:96px}
+.pil .f.ce{line-height:30px}
+.pil .f.ce[data-fmt]{line-height:1.6;padding-top:5px;padding-bottom:5px}
+.pil-dd{color:var(--muted)}
+.pil-act{border:1px solid var(--rg-frame);border-radius:8px;overflow:hidden}
+.pil-act .ah{border-bottom:1px solid var(--line-soft);background:var(--rg-tot)}
+.pil-act .ah span{letter-spacing:.06em}
+.pil-act .ah button{border-left:1px solid var(--line-soft)}
+.pil-act .ab{padding:6px 10px 8px;line-height:1.45;background:none}
+.pil-btn{border:1px solid var(--line);border-radius:6px}
+.pil-btn:hover{border-color:var(--rg-frame);background:var(--rg-tot)}
+.pil-foot{display:none}
+.pil .f.ce ul,.pil .f.ce ol{margin:0;padding-left:24px}.pil .f.ce li{padding-left:2px}
+.pil-fmt{position:fixed;z-index:55;display:flex;gap:2px;padding:3px;background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 14px rgba(20,30,50,.14)}
+.pil-fmt button{width:30px;height:28px;display:grid;place-items:center;border:0;border-radius:5px;background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.pil-fmt button:hover{background:var(--line-soft)}.pil-fmt button.on{background:var(--accent-soft);color:var(--accent)}
+#pil-odj .pil-li>.num{cursor:grab;user-select:none}#pil-odj .pil-li>.num:hover{background:var(--rg-tot)}
+#pil-odj .pil-li>.num:hover::after{content:" ⋮⋮";font-size:10px;color:var(--muted);letter-spacing:-2px}
+#pil-odj .pil-li.dragging{opacity:.45}
+#pil-odj .pil-li.drop-b{box-shadow:inset 0 2px 0 var(--accent)}#pil-odj .pil-li.drop-a{box-shadow:inset 0 -2px 0 var(--accent)}
 .pil-away{max-width:520px;margin:60px auto;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;color:var(--muted)}
 .pil-away b{color:var(--ink);font-size:16px}
 body.pil-solo header.top,body.pil-solo #upd{display:none!important}
@@ -1296,7 +1389,7 @@ let CATS=null,CATS_MAJ=0;
 /* Phrases types du paragraphe « Limites de prestation » : modifiables, gardées dans la bibliothèque (#43) */
 let PHR=null,PHR_MAJ=0;
 const phrList=()=>Array.isArray(PHR)?PHR:PHRASES_DEF;
-const APP_VERSION="0.19.3",GITHUB_REPO="caschauvin-star/prescrire";
+const APP_VERSION="0.19.4",GITHUB_REPO="caschauvin-star/prescrire";
 /* Copie gratuite et signal d'utilisation.
    - Clé gratuite : obtenue par une commande Creem à 0 € (site ou bouton ci-dessous), saisie une fois.
      Elle n'ouvre ni ne ferme rien : Prescrire libre fonctionne entièrement sans elle.
@@ -2959,20 +3052,20 @@ function freezeInd(note){reindex();const P=S.projet;
   S.indices.push({id:uid(),phase:P.phase||"",indice:P.indice||"A",date:today(),ht:S.tree.reduce((s,l)=>s+baseT(l),0),tree:JSON.parse(JSON.stringify(S.tree)),note:note||""});return true}
 function setPhase(ph,o={}){const P=S.projet,from=`${P.phase||""} ind. ${P.indice||"A"}`;let fz=false;
   if(o.freeze!==false)fz=freezeInd("fin de phase "+(P.phase||""));
-  P.phase=ph;P.indice=(o.ind||"A").trim()||"A";save();renderMeta();renderOut();return{from,fz}}
+  P.phase=ph;P.indice=(o.ind||indFirst()).trim()||indFirst();save();renderMeta();renderOut();return{from,fz}}
 function openPhase(){const P=S.projet,cur=P.phase||"DCE",frozen=S.indices.some(x=>(x.phase||"")===cur&&x.indice===(P.indice||"A"));let tgt=cur;
   const body=()=>`<div class="ph-steps">${PH_GRP.map(([g,ps])=>`<div class="ph-g"><span class="ph-gl">${g}</span><div class="ph-ps">${ps.map(p=>`<button class="ph-p ${p===cur?"cur":""} ${p===tgt?"on":""} ${PHASES.indexOf(p)<PHASES.indexOf(cur)?"past":""}" data-ph="${p}" title="${esc(PH_LBL[p])}">${p}</button>`).join("")}</div></div>`).join("")}</div>
     <p class="ph-d"><b>${tgt}</b> · ${esc(PH_LBL[tgt])}</p>
     ${tgt===cur?`<p class="hint">C'est la phase en cours (${cur} ind. ${esc(P.indice||"A")}). Choisissez une autre phase ci-dessus, ou figez l'indice depuis la fenêtre Projet pour passer à l'indice ${esc(nextIndice(P.indice))} dans la même phase.</p>`
       :`<fieldset><legend>Indice</legend>
       <label class="recap-opt"><input type="checkbox" id="ph-fz" ${frozen?"disabled":"checked"}><span>${frozen?`L'indice ${cur} ${esc(P.indice||"A")} est déjà figé.`:`Figer <b>${cur} ind. ${esc(P.indice||"A")}</b> avant de changer : une copie du dossier tel qu'il est est gardée, pour comparer plus tard.`}</span></label>
-      <div class="f" style="margin-top:8px;max-width:260px"><label for="ph-ind">Indice de départ en ${tgt}</label><input type="text" id="ph-ind" value="A"></div>
-      <p class="hint" style="margin:6px 0 0">Chaque phase repart à l'indice A. L'historique garde la suite des dossiers : ${esc([...S.indices.map(indLbl),`${cur} ind. ${P.indice||"A"}`,`${tgt} ind. A`].slice(-4).join(" → "))}.</p></fieldset>
+      <div class="f" style="margin-top:8px;max-width:260px"><label for="ph-ind">Indice de départ en ${tgt}</label><input type="text" id="ph-ind" value="${indFirst()}"></div>
+      <p class="hint" style="margin:6px 0 0">Chaque phase repart à l'indice ${indFirst()}. L'historique garde la suite des dossiers : ${esc([...S.indices.map(indLbl),`${cur} ind. ${P.indice||"A"}`,`${tgt} ind. ${indFirst()}`].slice(-4).join(" → "))}.</p></fieldset>
       `}`;
   openModal("Phase du projet",`<div id="ph-b">${body()}</div>`,`<button class="btn" data-m="cancel">Annuler</button><button class="btn primary" id="ph-ok" disabled>Changer de phase</button>`);
   const rb=()=>{$("#ph-b").innerHTML=body();$("#ph-ok").disabled=tgt===cur;$("#ph-ok").textContent=tgt===cur?"Changer de phase":`Passer en ${tgt}`};
   $("#ph-b").onclick=e=>{const b=e.target.closest("[data-ph]");if(b){tgt=b.dataset.ph;rb()}};
-  $("#ph-ok").onclick=()=>{const fz=$("#ph-fz"),ind=$("#ph-ind");const r=setPhase(tgt,{freeze:!!(fz&&fz.checked),ind:ind?ind.value:"A"});closeModal();
+  $("#ph-ok").onclick=()=>{const fz=$("#ph-fz"),ind=$("#ph-ind");const r=setPhase(tgt,{freeze:!!(fz&&fz.checked),ind:ind?ind.value:indFirst()});closeModal();
     toast(`${r.fz?r.from+" figé. ":""}Le projet passe en ${tgt} ind. ${S.projet.indice}.`,4500)}}
 document.addEventListener("click",e=>{if(e.target.closest("#p-meta .tagphase"))openPhase()});
 /* ======================================================================
@@ -3251,6 +3344,14 @@ function dashChart(d){
   return`<section class="db-c db-rep" data-card="rep"><h4>Répartition de l'estimation</h4>${ctl}<div class="db-repb ${DBC.kind}">${pie}${leg}</div>
     ${(S.indices||[]).length?`<p class="hint" style="margin-top:10px">Évolution par indice : ${S.indices.map(i=>`${esc(indLbl(i))} ${nf.format(i.ht||0)}`).join(" → ")} → ${esc(S.projet.phase||"")} ind. ${esc(S.projet.indice||"")} ${nf.format(d.ht)} € HT</p>`:""}</section>`}
 
+/* carte « Tâches et actions » : actions des comptes rendus et tâches des notes encore ouvertes */
+let DBPIL=[];
+function pilCardHTML(){const L=pilOpenItems();DBPIL=L;if(!L.length&&!(S.crs||[]).length&&!(S.pnotes||[]).length)return"";
+  const nA=L.filter(x=>!x.note).length,nT=L.length-nA,late=L.filter(x=>x.late).length,pl=(n,w)=>n+" "+w+(n>1?"s":"");
+  return`<section class="db-c" data-card="pil"><h4>Tâches et actions${L.length?" · "+L.length:""}<button class="btn ib db-hb" data-pgo="-1" title="Ouvrir les comptes rendus et notes" aria-label="Ouvrir les comptes rendus et notes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></button></h4>
+    <p class="db-p">${pl(nA,"action")} en cours · ${pl(nT,"tâche")} à faire${late?` · <span class="ch-w">${late} en retard</span>`:""}</p>
+    <table class="db-t"><tbody>${L.slice(0,8).map((x,i)=>`<tr data-pgo="${i}" style="cursor:pointer" title="Ouvrir"><td>${esc(x.x)}<div class="hint">${esc(x.k)}${x.who?" · "+esc(x.who):""}</div></td><td class="r nw">${x.late?`<span class="ch-w">${esc(x.ech)}</span>`:x.ech?esc(x.ech):"—"}</td></tr>`).join("")||`<tr><td class="hint">Rien en attente.</td><td></td></tr>`}</tbody></table>
+    ${L.length>8?`<p class="hint">Et ${L.length-8} autre${L.length-8>1?"s":""}.</p>`:""}</section>`}
 function dashHTML(){
   const d=dashData(),P=d.P,EC={redaction:"var(--s-grey)",relecture:"var(--warn)",validee:"var(--ok)",reviser:"var(--danger)"};
   const nP=d.all.length,pv=nP?d.et.validee/nP*100:0;
@@ -3259,12 +3360,14 @@ function dashHTML(){
   let TD=[];try{TD=todoItems();TODO=TD}catch(e){}
   const phg=phGrp(P.phase);
   let h=`<div class="db"><div class="db-top"><div class="db-ph">${PH_GRP.map(([gl,ps],i)=>`<span class="${i<phg?"past":i===phg?"cur":""}">${gl}${i===phg?` <b>${esc(P.phase)} ind. ${esc(P.indice||"A")}</b>`:""}</span>`).join('<i aria-hidden="true">›</i>')}<button class="link" data-dash="ph">changer…</button></div><span style="flex:1"></span><button class="btn" data-dash="cfg">Personnaliser…</button></div>
-    <section class="db-c db-td" data-card="todo"><h4>À faire${TD.length?` · ${TD.length}`:""}</h4>${todoListHTML(TD,6)}</section><div class="db-kpi" data-card="kpi">
+    <div class="db-kpi" data-card="kpi">
     ${kpi("Estimation HT",eur(d.ht),`${eur(d.ttc)} TTC${d.pse?` · PSE ${eur(d.pse)}`:""}`,"","est")}
     ${kpi("Ratio",d.surf?`${Math.round(d.ratio).toLocaleString("fr-FR")} €/m²`:"—",d.surf?`${nf.format(d.surf)} m² ${esc(P.surfType||"")}`:"surface à indiquer (fenêtre Projet)","","ratio")}
     ${kpi("Rédaction",pctS(pv),`${d.et.validee} prestation${d.et.validee>1?"s":""} validée${d.et.validee>1?"s":""} sur ${nP}`,d.et.reviser?"al":"","redac")}
     ${d.off?kpi("Meilleures offres",eur(d.off.best),`${pct(d.off.est?(d.off.best-d.off.est)/d.off.est*100:0)} sur l'estimation des lots chiffrés`,"","mk"):kpi("Consultation","—","aucune offre importée","","mk")}
   </div><div class="db-g">`;
+  h+=`<section class="db-c db-td" data-card="todo"><h4>À faire${TD.length?` · ${TD.length}`:""}</h4>${todoListHTML(TD,6)}</section>`;
+  h+=pilCardHTML();
   h+=`<section class="db-c" data-card="redac"><h4>État de la rédaction</h4><div class="db-stack">${ETATS.map(([k,l])=>d.et[k]?`<i style="flex:${d.et[k]};background:${EC[k]}" title="${l} : ${d.et[k]}"></i>`:"").join("")}</div>
     <ul class="db-leg">${ETATS.map(([k,l])=>`<li><i style="background:${EC[k]}"></i>${l}<b>${d.et[k]}</b></li>`).join("")}</ul>
     <table class="db-t"><tbody>${d.lots.map(x=>`<tr data-dl="${x.l.id}"><td class="n">${IDX[x.l.id].nr}</td><td>${esc(x.l.nom)}</td><td class="r"><span class="db-bar"><i style="width:${x.n?x.val/x.n*100:0}%;background:var(--ok)"></i></span></td><td class="r nw">${x.val}/${x.n}${x.rev?` <span class="ch-al">· ${x.rev} à réviser</span>`:""}</td></tr>`).join("")}</tbody></table>
@@ -3276,16 +3379,41 @@ function dashHTML(){
   const out=h+`</div><p class="hint" style="padding:4px 2px 18px">Indicateurs calculés en direct à partir du projet. Phase ${esc(P.phase||"")}, indice ${esc(P.indice||"A")}.</p></div>`;
   const g=phGrp(P.phase),okC=new Set(PH_CARDS[g]),okK=new Set(PH_KPIS[g]);
   const t=document.createElement("div");t.innerHTML=out;t.querySelectorAll("[data-card]").forEach(c=>{if(hid.has(c.dataset.card)||!okC.has(c.dataset.card))c.remove()});t.querySelectorAll("[data-kp]").forEach(k=>{if(!okK.has(k.dataset.kp))k.remove()});
+  dashLayout(t.querySelector(".db-g"));
   const kr=t.querySelector(".db-kpi");if(kr)kr.style.gridTemplateColumns=`repeat(${Math.max(1,kr.children.length)},minmax(0,1fr))`;return t.innerHTML}
 /* cartes et chiffres clés utiles à chaque étape (Conception, Consultation, Chantier, Réception) */
-const PH_CARDS=[["todo","kpi","redac","rep"],["todo","kpi","redac","rep","off"],["todo","kpi","off","rep","pro"],["todo","kpi","rep","pro"]];
+const PH_CARDS=[["todo","kpi","pil","redac","rep"],["todo","kpi","pil","redac","rep","off"],["todo","kpi","pil","off","rep","pro"],["todo","kpi","pil","rep","pro"]];
 const PH_KPIS=[["est","ratio","redac"],["est","ratio","redac","mk"],["est","mk"],["est","mk"]];
-const DASH_CARDS=[["todo","À faire"],["kpi","Chiffres clés"],["redac","État de la rédaction"],["rep","Répartition de l'estimation"],["off","Consultation"],["pro","Chantier et réception"]];
+const DASH_CARDS=[["todo","À faire"],["kpi","Chiffres clés"],["pil","Tâches et actions"],["redac","État de la rédaction"],["rep","Répartition de l'estimation"],["off","Consultation"],["pro","Chantier et réception"]];
+/* disposition des cartes : ordre et largeur (1, 2 ou 3 colonnes), propres à ce poste */
+const DASH_W0={todo:3,rep:2,prev:2};
+const dashW=k=>{const w=(getAg().dashW||{})[k];return[1,2,3].includes(w)?w:(DASH_W0[k]||1)};
+function dashOrd(){const o=(getAg().dashOrder||[]).filter(k=>DASH_CARDS.some(c=>c[0]===k));DASH_CARDS.forEach(([k],i)=>{if(k!=="kpi"&&!o.includes(k)){const nx=DASH_CARDS.slice(i+1).map(c=>c[0]).find(z=>o.includes(z));o.splice(nx?o.indexOf(nx):o.length,0,k)}});return o.filter(k=>k!=="kpi")}
+const DW_LBL={1:"un tiers",2:"deux tiers",3:"toute la largeur"};
+function dashLayout(g){if(!g)return;const ord=dashOrd();
+  [...g.querySelectorAll(":scope>[data-card]")].sort((a,b)=>ord.indexOf(a.dataset.card)-ord.indexOf(b.dataset.card)).forEach(c=>{const k=c.dataset.card,w=dashW(k);
+    c.classList.add("w"+w);const h=c.querySelector("h4");if(!h)return;const lab=(DASH_CARDS.find(z=>z[0]===k)||[,""])[1];
+    h.insertAdjacentHTML("beforeend",`<span class="db-ctl"><button type="button" class="db-sz" data-dsz="${k}" title="Largeur : ${DW_LBL[w]}. Cliquer pour changer" aria-label="Largeur de la carte ${esc(lab)} : ${DW_LBL[w]}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg></button><span class="db-grip" draggable="true" data-dgrip="${k}" title="Glisser pour déplacer la carte" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span></span>`);
+    g.appendChild(c)})}
+async function dashSetOrd(o){const A=getAg();A.dashOrder=o;await setAg(A)}
+async function dashSetW(k,w){const A=getAg();A.dashW=Object.assign({},A.dashW||{},{[k]:w});await setAg(A)}
 function openDashCfg(){const A=getAg(),hid=new Set(A.dashHide||[]);
-  openModal("Personnaliser le tableau de bord",`<p class="hint" style="margin:0 0 10px">Cochez les cartes à afficher. Le réglage vaut pour tous les projets de ce poste.</p>${(()=>{const g=phGrp(S.projet.phase),ok=new Set(PH_CARDS[g]);return DASH_CARDS.map(([k,l])=>`<label class="chk" style="display:flex;gap:8px;padding:4px 0;${ok.has(k)?"":"opacity:.55"}"><input type="checkbox" data-dc="${k}" ${hid.has(k)?"":"checked"}> ${l}${ok.has(k)?"":` <span class="hint">· pas utile en ${esc(PH_GRP[g][0].toLowerCase())}</span>`}</label>`).join("")})()}<p class="hint">Le tableau de bord ne montre que les cartes utiles à l'étape du projet (${esc(PH_GRP[phGrp(S.projet.phase)][0])}). La carte Consultation apparaît dès que le projet contient des offres.</p>`,
+  openModal("Personnaliser le tableau de bord",`<p class="hint" style="margin:0 0 10px">Cochez les cartes à afficher. Le réglage vaut pour tous les projets de ce poste.</p>${(()=>{const g=phGrp(S.projet.phase),ok=new Set(PH_CARDS[g]);const row=([k,l])=>`<div class="dcf-r" style="${ok.has(k)?"":"opacity:.55"}"><label class="chk"><input type="checkbox" data-dc="${k}" ${hid.has(k)?"":"checked"}> ${l}${ok.has(k)?"":` <span class="hint">· pas utile en ${esc(PH_GRP[g][0].toLowerCase())}</span>`}</label>${k==="kpi"?"":`<select data-dcw="${k}" aria-label="Largeur de la carte ${esc(l)}">${[1,2,3].map(w=>`<option value="${w}" ${dashW(k)===w?"selected":""}>${["","1/3","2/3","Pleine largeur"][w]}</option>`).join("")}</select><button type="button" class="btn ib" data-dcm="${k}:-1" title="Monter" aria-label="Monter ${esc(l)}">↑</button><button type="button" class="btn ib" data-dcm="${k}:1" title="Descendre" aria-label="Descendre ${esc(l)}">↓</button>`}</div>`;
+      return row(DASH_CARDS.find(c=>c[0]==="kpi"))+dashOrd().map(k=>row(DASH_CARDS.find(c=>c[0]===k))).join("")})()}<p style="margin:10px 0 0"><button type="button" class="btn" id="dcf-raz">Rétablir l'ordre et les largeurs par défaut</button></p><p class="hint">Sur le tableau de bord, on peut aussi déplacer une carte en la glissant par sa poignée <b>⋮⋮</b>, et changer sa largeur avec le bouton <b>↔</b> de son titre. Le tableau de bord ne montre que les cartes utiles à l'étape du projet (${esc(PH_GRP[phGrp(S.projet.phase)][0])}). La carte Consultation apparaît dès que le projet contient des offres.</p>`,
     `<button class="btn primary" data-m="close">Fermer</button>`,{onClose:()=>renderOut()});
-  $("#m-body").querySelectorAll("[data-dc]").forEach(c=>c.onchange=async()=>{const A2=getAg(),h=new Set(A2.dashHide||[]);if(c.checked)h.delete(c.dataset.dc);else h.add(c.dataset.dc);A2.dashHide=[...h];await setAg(A2);renderOut()})}
-function bindDash(o){o.onclick=e=>{const k=e.target.closest("[data-dbk]");if(k){const v=k.dataset.dbk;if(v==="pie"||v==="bar")DBC.kind=v;else DBC.by=v;renderOut();return}const a=e.target.closest("[data-dash]");if(a){if(a.dataset.dash==="cfg")openDashCfg();else if(a.dataset.dash==="ph")openPhase();else if(a.dataset.dash==="off")setTab("off");return}const r=e.target.closest("[data-dl]");if(r){setTab(S.docTab||"cctp");select(r.dataset.dl)}}}
+  $("#m-body").querySelectorAll("[data-dc]").forEach(c=>c.onchange=async()=>{const A2=getAg(),h=new Set(A2.dashHide||[]);if(c.checked)h.delete(c.dataset.dc);else h.add(c.dataset.dc);A2.dashHide=[...h];await setAg(A2);renderOut()});
+  $("#m-body").querySelectorAll("[data-dcw]").forEach(c=>c.onchange=async()=>{await dashSetW(c.dataset.dcw,+c.value);renderOut()});
+  $("#m-body").onclick=async e=>{const m=e.target.closest("[data-dcm]");if(m){const[k,d]=m.dataset.dcm.split(":"),o=dashOrd(),i=o.indexOf(k),j=i+ +d;if(j<0||j>=o.length)return;o.splice(i,1);o.splice(j,0,k);await dashSetOrd(o);closeModal();openDashCfg();const f=$(`[data-dcm="${k}:${d}"]`);if(f)f.focus();return}
+    if(e.target.closest("#dcf-raz")){const A=getAg();delete A.dashOrder;delete A.dashW;await setAg(A);closeModal();openDashCfg();toast("Disposition par défaut rétablie.")}}}
+function bindDash(o){let dk=null;
+  o.ondragstart=e=>{const g=e.target.closest&&e.target.closest("[data-dgrip]");if(!g)return;dk=g.dataset.dgrip;const c=g.closest(".db-c");c.classList.add("dragging");e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",dk);e.dataTransfer.setDragImage(c,20,20)}catch(er){}};
+  const clr=()=>o.querySelectorAll(".db-c.drop-b,.db-c.drop-a").forEach(x=>x.classList.remove("drop-b","drop-a"));
+  o.ondragover=e=>{if(!dk)return;const c=e.target.closest(".db-g>.db-c");if(!c||c.dataset.card===dk)return;e.preventDefault();e.dataTransfer.dropEffect="move";const r=c.getBoundingClientRect(),af=(e.clientY-r.top)/r.height>.5||(e.clientX-r.left)/r.width>.66;clr();c.classList.add(af?"drop-a":"drop-b")};
+  o.ondragleave=e=>{if(!o.contains(e.relatedTarget))clr()};
+  o.ondrop=async e=>{if(!dk)return;e.preventDefault();const c=o.querySelector(".db-c.drop-a,.db-c.drop-b");const k=dk;dk=null;if(!c){clr();return}const af=c.classList.contains("drop-a"),t=c.dataset.card,ord=dashOrd();clr();
+    ord.splice(ord.indexOf(k),1);ord.splice(ord.indexOf(t)+(af?1:0),0,k);await dashSetOrd(ord);renderOut();toast("Carte déplacée. La disposition est gardée pour tous les projets de ce poste.",3000)};
+  o.ondragend=()=>{dk=null;clr();o.querySelectorAll(".db-c.dragging").forEach(x=>x.classList.remove("dragging"))};
+  o.onclick=e=>{const sz=e.target.closest("[data-dsz]");if(sz){const k=sz.dataset.dsz;(async()=>{await dashSetW(k,dashW(k)%3+1);renderOut();const b=$(`[data-dsz="${k}"]`);if(b)b.focus()})();return}const pg=e.target.closest("[data-pgo]");if(pg){pilOpenGo(DBPIL[+pg.dataset.pgo]);return}const k=e.target.closest("[data-dbk]");if(k){const v=k.dataset.dbk;if(v==="pie"||v==="bar")DBC.kind=v;else DBC.by=v;renderOut();return}const a=e.target.closest("[data-dash]");if(a){if(a.dataset.dash==="cfg")openDashCfg();else if(a.dataset.dash==="ph")openPhase();else if(a.dataset.dash==="off")setTab("off");return}const r=e.target.closest("[data-dl]");if(r){setTab(S.docTab||"cctp");select(r.dataset.dl)}}}
 /* ---------- À faire (descriptif et consultation) ---------- */
 function todoItems(){reindex();const out=[],P=S.projet,pi=PHASES.indexOf(P.phase);
   const add=(sev,tool,txt,sub,go)=>out.push({sev,tool,txt,sub,go});
@@ -3294,6 +3422,7 @@ function todoItems(){reindex();const out=[],P=S.projet,pi=PHASES.indexOf(P.phase
   if(pi>=PHASES.indexOf("PRO")){const np=all.filter(n=>!n.pse&&!num(n.prix));if(np.length)add("info","Descriptif",`${np.length} prestation${np.length>1?"s":""} sans prix`,np.slice(0,3).map(n=>IDX[n.id].nr+" "+ttl(n)).join(" · "),()=>{setTab("dpgf");select(np[0].id,true)})}
   if(P.phase==="DCE"&&!S.indices.some(x=>x.phase==="DCE"))add("info","Descriptif","Indice DCE pas encore figé","Figez-le au moment de diffuser le dossier, pour pouvoir comparer ensuite.",()=>openProjet());
   if(P.phase==="ACT"){const O=S.offres||[],nc=S.tree.filter(l=>baseT(l)>0.004&&!O.some(o=>covered(o,l)));if(nc.length)add("info","Offres",`${nc.length} lot${nc.length>1?"s":""} sans offre`,nc.slice(0,3).map(l=>IDX[l.id].nr+" "+l.nom).join(" · "),()=>setTab("off"))}
+  try{pilTodo(add)}catch(e){}
   const R={ko:0,warn:1,info:2};return out.sort((a,b)=>R[a.sev]-R[b.sev])}
 let TODO=[];
 function todoListHTML(items,max){const it=max?items.slice(0,max):items;
@@ -3412,14 +3541,36 @@ const ctOf=id=>(S.contacts||[]).find(c=>c.id===id);
 const ctName=k=>k?(k.nom||k.org||""):"";
 /* ---------- mentions @ ---------- */
 const AT_RE=/@\[([^\]]*)\]\(([a-z]):([^)]*)\)/g;
-const atPlain=t=>String(t||"").replace(AT_RE,"$1");
+const atPlain=t=>String(t||"").replace(AT_RE,"$1").replace(/<\/?[biu]>/g,"");
 const AT_K={p:"Personne",l:"Lot",s:"Prestation",i:"Lieu",c:"Compte rendu",n:"Note"};
-function atRender(t){let h="",last=0,m;const src=String(t||"");AT_RE.lastIndex=0;
-  while((m=AT_RE.exec(src))){h+=esc(src.slice(last,m.index)).replace(/\n/g,"<br>");h+=`<span class="pil-at k-${m[2]}" contenteditable="false" data-k="${m[2]}" data-id="${esc(m[3])}" title="${esc(AT_K[m[2]]||"")} · cliquer pour ouvrir">@${esc(m[1])}</span>`;last=m.index+m[0].length}
-  h+=esc(src.slice(last)).replace(/\n/g,"<br>");return h}
-function atSerial(el){let o="";const walk=n=>{n.childNodes.forEach(c=>{if(c.nodeType===3)o+=c.nodeValue;else if(c.nodeType===1){
-  if(c.classList.contains("pil-at"))o+=`@[${(c.textContent||"").replace(/^@/,"").replace(/[\[\]]/g,"")}](${c.dataset.k}:${c.dataset.id})`;
-  else if(c.tagName==="BR")o+="\n";else{if((c.tagName==="DIV"||c.tagName==="P")&&o&&!o.endsWith("\n"))o+="\n";walk(c)}}})};walk(el);return o.replace(/\u00a0/g," ").replace(/\n+$/,"")}
+/* texte mis en forme (développement des comptes rendus, notes) : gras <b>, italique <i>, souligné <u>,
+   lignes « • … » (liste à puces) et « 1. … » (liste numérotée) ; le reste du texte est inchangé */
+const FMT_TAG=/<(\/?)([biu])>/g;
+function atInline(src){let h="",last=0,m;AT_RE.lastIndex=0;const seg=x=>esc(x).replace(/&lt;(\/?)([biu])&gt;/g,"<$1$2>");
+  while((m=AT_RE.exec(src))){h+=seg(src.slice(last,m.index));h+=`<span class="pil-at k-${m[2]}" contenteditable="false" data-k="${m[2]}" data-id="${esc(m[3])}" title="${esc(AT_K[m[2]]||"")} · cliquer pour ouvrir">@${esc(m[1])}</span>`;last=m.index+m[0].length}
+  return h+seg(src.slice(last))}
+/* découpe en lignes, en refermant puis rouvrant d'une ligne à l'autre les mises en forme ouvertes */
+function fmtLines(src){const open=[];return String(src||"").split("\n").map(l=>{const pre=open.map(t=>`<${t}>`).join("");let m;FMT_TAG.lastIndex=0;
+  while((m=FMT_TAG.exec(l))){if(m[1]){const k=open.lastIndexOf(m[2]);if(k>=0)open.splice(k,1)}else open.push(m[2])}
+  const kind=/^• /.test(l)?"ul":/^\d+\. /.test(l)?"ol":"",body=kind==="ul"?l.slice(2):kind==="ol"?l.replace(/^\d+\. /,""):l;
+  return{kind,txt:pre+body+open.slice().reverse().map(t=>`</${t}>`).join("")}})}
+function atRender(t,fmt){const src=String(t||"");
+  if(!fmt){let h="",last=0,m;AT_RE.lastIndex=0;
+    while((m=AT_RE.exec(src))){h+=esc(src.slice(last,m.index)).replace(/\n/g,"<br>");h+=`<span class="pil-at k-${m[2]}" contenteditable="false" data-k="${m[2]}" data-id="${esc(m[3])}" title="${esc(AT_K[m[2]]||"")} · cliquer pour ouvrir">@${esc(m[1])}</span>`;last=m.index+m[0].length}
+    h+=esc(src.slice(last)).replace(/\n/g,"<br>");return h}
+  if(!src)return"";let h="",list=null;const L=fmtLines(src);
+  L.forEach((l,i)=>{if(l.kind!==list){if(list)h+=`</${list}>`;if(l.kind)h+=`<${l.kind}>`;list=l.kind||null}
+    if(l.kind)h+=`<li>${atInline(l.txt)||"<br>"}</li>`;else{h+=atInline(l.txt);if(i<L.length-1&&!(L[i+1].kind))h+="<br>"}});
+  if(list)h+=`</${list}>`;return h}
+function atSerial(el){const fmt=!!(el.dataset&&el.dataset.fmt);let o="";const nl=()=>{if(o&&!o.endsWith("\n"))o+="\n"};
+  const walk=n=>{n.childNodes.forEach(c=>{if(c.nodeType===3){o+=c.nodeValue;return}if(c.nodeType!==1)return;
+    if(c.classList.contains("pil-at")){o+=`@[${(c.textContent||"").replace(/^@/,"").replace(/[\[\]]/g,"")}](${c.dataset.k}:${c.dataset.id})`;return}
+    const tg=c.tagName;if(tg==="BR"){o+="\n";return}
+    if(fmt&&(tg==="UL"||tg==="OL")){nl();let k=0;c.childNodes.forEach(x=>{if(x.nodeType!==1)return;if(x.tagName==="LI"){nl();o+=tg==="UL"?"• ":(++k)+". ";walk(x);o=o.replace(/\n+$/,"")}else walk({childNodes:[x]})});nl();return}
+    if(fmt){const st=c.style||{},b=tg==="B"||tg==="STRONG"||/^(bold|[6-9]00)$/.test(st.fontWeight||""),it=tg==="I"||tg==="EM"||st.fontStyle==="italic",u=tg==="U"||/underline/.test((st.textDecoration||"")+(st.textDecorationLine||""));
+      if(b||it||u){const op=(b?"<b>":"")+(it?"<i>":"")+(u?"<u>":""),cl=(u?"</u>":"")+(it?"</i>":"")+(b?"</b>":""),s0=o.length;o+=op;walk(c);if(o.length===s0+op.length)o=o.slice(0,s0);else o+=cl;return}}
+    if((tg==="DIV"||tg==="P")&&o&&!o.endsWith("\n"))o+="\n";walk(c)})};
+  walk(el);o=o.replace(/ /g," ");if(fmt)o=o.replace(/<([biu])><\/\1>/g,"").replace(/^(• |\d+\. )\n/gm,"");return o.replace(/\n+$/,"")}
 function atItems(q){q=norm(q);const out=[],add=(k,id,lab,sub)=>{if(!q||norm(lab+" "+(sub||"")).includes(q))out.push({k,id,lab,sub})};
   (S.contacts||[]).forEach(c=>add("p",c.id,ctName(c),[c.org&&c.nom?c.org:"",c.qual].filter(Boolean).join(" · ")));
   reindex();(function w(a){a.forEach(n=>{if(n.kind==="g"){add("l",n.id,IDX[n.id].nr+" "+(n.nom||""),IDX[n.id].depth?"Sous-lot":"Lot");w(n.children)}else add("s",n.id,IDX[n.id].nr+" "+(ttl(n)||"Prestation"),"Prestation")})})(S.tree);
@@ -3443,7 +3594,68 @@ function pilMig(s){
 /* to-do list des notes : une tâche peut être reliée à une action d'un compte rendu (ref « idCR:idAction ») ; l'état suit alors celui de l'action */
 function pilSAct(t){if(!t||!t.ref)return null;const[cid,aid]=t.ref.split(":"),c=(S.crs||[]).find(x=>x.id===cid),a=c&&c.act.find(x=>x.id===aid);return a?{c,a}:null}
 const pilSDone=t=>{const r=pilSAct(t);return r?r.a.etat==="ok":!!t.done};
-function pilSSet(t,v){const r=pilSAct(t);if(r)r.a.etat=v?"ok":(r.a.etat==="ok"?"af":r.a.etat);t.done=v}
+/* état d'une action : la date de validation est notée quand elle passe à « Faite » */
+function pilAEt(a,v){a.etat=v;if(v==="ok")a.fait=a.fait||isoToday();else delete a.fait}
+function pilSSet(t,v){const r=pilSAct(t);if(r)pilAEt(r.a,v?"ok":(r.a.etat==="ok"?"af":r.a.etat));t.done=v;if(v)t.fait=t.fait||isoToday();else delete t.fait}
+const pilSDate=t=>{const r=pilSAct(t);return r?r.a.fait:t.fait};
+const pilFait=iso=>iso?"Faite le "+pilDate(iso):"Faite (date non notée)";
+/* échéance saisie librement : « 15/03 », « 15/03/2027 » ou date ISO ; sans année, celle de la réunion ou de la note (l'année suivante si la date est déjà passée) */
+function pilEchD(s,ref){s=String(s||"").trim();if(!s)return null;let m=s.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(m)return new Date(+m[1],m[2]-1,+m[3]);
+  m=s.match(/^(\d{1,2})\s*[\/.-]\s*(\d{1,2})(?:\s*[\/.-]\s*(\d{2,4}))?$/);if(!m)return null;
+  let y=m[3]?+m[3]:null;if(y!=null&&y<100)y+=2000;
+  if(y==null){const r=ref?new Date(ref+"T12:00:00"):new Date();y=isNaN(r)?new Date().getFullYear():r.getFullYear();if(ref&&!isNaN(r)&&new Date(y,m[2]-1,+m[1])<new Date(r.getFullYear(),r.getMonth(),r.getDate()))y++}
+  const d=new Date(y,m[2]-1,+m[1]);return isNaN(d)||d.getMonth()!==m[2]-1?null:d}
+/* actions des comptes rendus et tâches des notes encore ouvertes (cloche, tableau de bord) */
+function pilOpenItems(){const out=[],now=new Date(),d0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  (S.crs||[]).forEach(c=>c.act.forEach((a,i)=>{if(a.etat==="ok"||!(a.x||"").trim())return;const e=pilEchD(a.ech,c.date);
+    out.push({k:"Action "+(a.side||"moe").toUpperCase()+" · "+crCode(c),x:a.x,who:a.resp,ech:a.ech,late:!!(e&&e<d0),side:a.side||"moe",cr:c.id})}));
+  (S.pnotes||[]).forEach(n=>n.suites.forEach(t=>{if(!(t.x||"").trim()||pilSAct(t)||t.done)return;const e=pilEchD(t.ech,n.date);
+    out.push({k:"Tâche · note n° "+n.num,x:t.x,who:t.qui,ech:t.ech,late:!!(e&&e<d0),note:n.id})}));
+  return out.sort((a,b)=>b.late-a.late)}
+function pilOpenGo(x){if(!x){setTab("pil");return}if(x.note){S.pilTab="nt";S.pilNt=x.note;S.pilSide="nt"}else{S.pilTab="cr";S.pilSel=x.cr;S.pilSide=x.side}persist();if(S.tab==="pil")renderOut();else setTab("pil")}
+function pilTodo(add){const L=pilOpenItems();if(!L.length)return;
+  const A=L.filter(x=>!x.note),N=L.filter(x=>x.note),pl=(n,w)=>n+" "+w+(n>1?"s":"");
+  const lateA=A.filter(x=>x.late),lateN=N.filter(x=>x.late),sub=a=>a.slice(0,2).map(x=>x.x+(x.who?" ("+x.who+")":"")).join(" · ");
+  if(lateA.length)add("ko","Comptes rendus",pl(lateA.length,"action")+" en retard",sub(lateA),()=>pilOpenGo(lateA[0]));
+  if(A.length>lateA.length){const r=A.filter(x=>!x.late);add("info","Comptes rendus",pl(r.length,"action")+" à mener",sub(r),()=>pilOpenGo(r[0]))}
+  if(lateN.length)add("ko","Notes",pl(lateN.length,"tâche")+" en retard",sub(lateN),()=>pilOpenGo(lateN[0]));
+  if(N.length>lateN.length){const r=N.filter(x=>!x.late);add("info","Notes",pl(r.length,"tâche")+" à faire",sub(r),()=>pilOpenGo(r[0]))}}
+/* tâches faites des notes, avec leur date de validation */
+function pilDoneHTML(){const L=[];(S.pnotes||[]).forEach(n=>n.suites.forEach(t=>{if((t.x||"").trim()&&pilSDone(t))L.push({n,t,d:pilSDate(t)||""})}));
+  if(!L.length)return"";L.sort((a,b)=>(b.d||"").localeCompare(a.d||"")||(b.n.num||0)-(a.n.num||0));
+  return`<details class="pil-done"><summary>Tâches faites · ${L.length}</summary>${L.map(({n,t,d})=>`<article class="pil-act done"><div class="ah"><span><button class="pil-lk" data-opn="${n.id}" title="Ouvrir la note">Note n° ${n.num}</button></span><button data-tun="${n.id}:${t.id}" title="Remettre dans les tâches à faire">↺ Rouvrir</button></div><div class="ab"><b>${esc(t.x)}</b><span>${esc([t.qui,n.titre].filter(Boolean).join(" · ")||"—")}</span><span>${esc(pilFait(d))}</span></div></article>`).join("")}</details>`}
+/* un point à l'ordre du jour a son point de développement, du même titre */
+function pilOdjSync(c,txt,old){txt=(txt||"").trim();old=(old||"").trim();if(!c||!txt)return false;
+  if(c.dev.some(d=>(d.t||"").trim()===txt))return false;
+  let d=old&&c.dev.find(d=>(d.t||"").trim()===old);if(d){d.t=txt;return true}
+  d=c.dev.find(d=>!((d.t||"")+(d.x||"")+(d.d||"")).trim());if(d)d.t=txt;else c.dev.push({t:txt,x:"",d:""});return true}
+/* déplace un point de l'ordre du jour ; les points du développement de même titre prennent le même ordre,
+   les autres points du développement restent à leur place */
+function pilOdjMove(c,i,j){const x=c.odj.splice(i,1)[0];c.odj.splice(j,0,x);
+  const used=new Set(),seq=[];c.odj.forEach(t=>{const tt=atPlain(t).trim();if(!tt)return;const d=c.dev.find(z=>!used.has(z)&&(z.t||"").trim()===tt);if(d){used.add(d);seq.push(d)}});
+  const slots=c.dev.map((d,k)=>used.has(d)?k:-1).filter(k=>k>=0);slots.forEach((k,n)=>{c.dev[k]=seq[n]})}
+/* « - », « * » ou « 1. » en début de ligne, suivi d'une espace : la ligne devient une liste */
+function fmtAuto(e){if(e.inputType!=="insertText"||e.data!==" ")return false;const g=getSelection(),nd=g.anchorNode;if(!nd||nd.nodeType!==3||nd.parentNode.closest("li"))return false;
+  const pre=nd.nodeValue.slice(0,g.anchorOffset);if(!/^(- |\* |1\. )$/.test(pre))return false;
+  const p=nd.previousSibling;if(p&&p.nodeName!=="BR"&&!(p.nodeType===1&&/^(UL|OL|DIV|P)$/.test(p.nodeName)))return false;
+  nd.nodeValue=nd.nodeValue.slice(pre.length);const r=document.createRange();
+  if(!nd.nodeValue){const br=document.createElement("br"),pa=nd.parentNode;pa.replaceChild(br,nd);r.setStartBefore(br)}else r.setStart(nd,0);r.collapse(true);g.removeAllRanges();g.addRange(r);
+  document.execCommand(pre==="1. "?"insertOrderedList":"insertUnorderedList");return true}
+/* barre de mise en forme du champ en cours */
+const FMT_B=[["bold","<b>G</b>","Gras (Ctrl+B)"],["italic","<i>I</i>","Italique (Ctrl+I)"],["underline","<u>S</u>","Souligné (Ctrl+U)"],["insertUnorderedList",'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg>',"Liste à puces (« - » puis espace en début de ligne)"],["insertOrderedList",'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 4.5h1.5V9M4 9h3" stroke-width="1.5"/><path d="M4 14.5c.4-.6 2.6-.8 2.6.6 0 1-2.6 1.6-2.6 3h2.8" stroke-width="1.5"/></svg>',"Liste numérotée (« 1. » puis espace en début de ligne)"]];
+let FMT_EL=null;
+function fmtBar(){let b=$("#pil-fmt");if(b)return b;b=document.createElement("div");b.id="pil-fmt";b.className="pil-fmt";b.hidden=true;b.setAttribute("role","toolbar");b.setAttribute("aria-label","Mise en forme");
+  b.innerHTML=FMT_B.map(([k,ic,t])=>`<button type="button" data-cmd="${k}" title="${t}" aria-label="${t}">${ic}</button>`).join("");document.body.appendChild(b);
+  b.addEventListener("mousedown",e=>{e.preventDefault();const x=e.target.closest("[data-cmd]");if(!x||!FMT_EL)return;document.execCommand(x.dataset.cmd,false,null);fmtState()});return b}
+function fmtPlace(){const b=fmtBar();if(!FMT_EL||!document.contains(FMT_EL)){b.hidden=true;return}const r=FMT_EL.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){b.style.visibility="hidden";return}
+  b.style.visibility="";b.style.top=Math.max(4,r.top-36)+"px";b.style.left=Math.max(4,Math.min(innerWidth-b.offsetWidth-4,r.right-b.offsetWidth))+"px"}
+function fmtState(){const b=$("#pil-fmt");if(!b||b.hidden)return;b.querySelectorAll("[data-cmd]").forEach(x=>{let on=false;try{on=document.queryCommandState(x.dataset.cmd)}catch(e){}x.classList.toggle("on",on)})}
+document.addEventListener("focusin",e=>{const ce=e.target.closest&&e.target.closest("[data-fmt]");if(!ce)return;FMT_EL=ce;const b=fmtBar();b.hidden=false;fmtPlace();fmtState()});
+document.addEventListener("focusout",()=>setTimeout(()=>{const a=document.activeElement;if(!(a&&a.closest&&a.closest("[data-fmt]"))){FMT_EL=null;const b=$("#pil-fmt");if(b)b.hidden=true}},0));
+document.addEventListener("scroll",()=>{if(FMT_EL)fmtPlace()},true);addEventListener("resize",()=>{if(FMT_EL)fmtPlace()});
+document.addEventListener("selectionchange",()=>{if(FMT_EL)fmtState()});
+function pilOdjDel(c,i){const t=atPlain(c.odj[i]||"").trim();c.odj.splice(i,1);if(!c.odj.length)c.odj.push("");
+  if(t){const j=c.dev.findIndex(d=>(d.t||"").trim()===t&&!(d.x||"").trim()&&!(d.d||"").trim());if(j>=0)c.dev.splice(j,1);if(!c.dev.length)c.dev.push({t:"",x:"",d:""})}}
 const pilTodoOpen=n=>n.suites.filter(t=>(t.x||"").trim()&&!pilSDone(t)).length;
 function pilTodoHTML(){const L=[];(S.pnotes||[]).forEach(n=>n.suites.forEach(t=>{if((t.x||"").trim()&&!pilSAct(t)&&!t.done)L.push({n,t})}));
   L.sort((x,y)=>(y.n.num||0)-(x.n.num||0));
@@ -3473,8 +3685,9 @@ function pilListHTML(nt){
       :`<button class="pil-card" data-pick="${x.id}" aria-current="${cur&&cur.id===x.id}"><span class="pil-ch"><span style="font-weight:700">${crCode(x)}</span><span>${esc(pilDate(x.date))}</span><span style="font-weight:700">${esc(x.phase||"")}</span></span><span class="pil-cb"><b>${esc(x.objet||"Réunion")}</b><span>${esc(atPlain(x.odj.filter(Boolean).join(" · "))||"—")}</span><span>${esc(x.lieu||"")}</span></span></button>`).join("")});
   return h||`<p class="pil-empty">${items.length?"Aucun résultat.":nt?"Aucune note pour l'instant.":"Aucun compte rendu pour l'instant."}</p>`;
 }
-const pilTa=(f,v,ph,extra)=>`<div class="f lined ce" contenteditable="true" role="textbox" aria-multiline="true" data-f="${f}" data-ph="${esc(ph||"")}" ${extra||""}>${atRender(v)}</div>`;
+const pilTa=(f,v,ph,extra)=>`<div class="f lined ce" contenteditable="true" role="textbox" aria-multiline="true" data-f="${f}" data-ph="${esc(ph||"")}" ${extra||""}>${atRender(v,/data-fmt/.test(extra||""))}</div>`;
 const pilPhaseSel=(f,v)=>`<select class="f" data-f="${f}">${["",...PHASES].map(p=>`<option value="${p}" ${p===(v||"")?"selected":""}>${p||"—"}</option>`).join("")}</select>`;
+const pilDevHTML=c=>c.dev.map((d,i)=>`<div class="pil-li"><div class="num">${i+1}</div><div class="txt"><input class="f lined pil-dt" data-dv="${i}:t" value="${esc(d.t)}" placeholder="Titre du point" aria-label="Titre du point ${i+1}">${pilTa("dev."+i,d.x,"Compte rendu du point… (tapez @ pour un lien, « - » pour une liste)",'data-fmt="1"')}<label class="pil-dd"><span>→ Décision</span><input class="f" data-dv="${i}:d" value="${esc(d.d)}" placeholder="facultatif"></label></div><div class="rm"><button class="pil-x" data-rmd="${i}" title="Supprimer ce point" aria-label="Supprimer le point ${i+1}">✕</button></div></div>`).join("");
 function pilCrHTML(c){
   if(!c)return`<div class="pil-c"><p class="pil-empty">Créez un premier compte rendu avec « + Nouveau compte rendu ».</p></div>`;
   const addSel=(kind,lab)=>`<button class="pil-mini" data-annu="${kind}">${lab}</button>`;
@@ -3482,7 +3695,7 @@ function pilCrHTML(c){
     (kind==="part"?`<td><select class="f" data-pres="${i}">${PIL_PRES.map(([v,l])=>`<option value="${v}" ${p.p===v?"selected":""}>${l}</option>`).join("")}</select></td>`:`<td style="text-align:center;font-family:var(--f-label);font-weight:700;color:var(--muted)">Pour info.</td>`)+
     `<td style="width:30px"><button class="pil-x" data-rmc="${i}" title="Retirer de ce compte rendu" aria-label="Retirer">✕</button></td></tr>`;
   const parts=c.part.map((p,i)=>{const k=ctOf(p.c);return k?row(k,i,"part",p):""}).join(""),diffs=c.diff.map((id,i)=>{const k=ctOf(id);return k?row(k,i,"diff"):""}).join("");
-  const li=(arr,key,ph)=>arr.map((t,i)=>`<div class="pil-li"><div class="num">${i+1}</div><div class="txt">${pilTa(key+"."+i,t,ph)}</div></div>`).join("");
+  const li=(arr,key,ph)=>arr.map((t,i)=>`<div class="pil-li"><div class="num" draggable="true" data-odrag="${i}" title="Glisser pour déplacer ce point (ou Alt + ↑ / ↓ dans le texte)">${i+1}</div><div class="txt">${pilTa(key+"."+i,t,ph)}</div><div class="rm"><button class="pil-x" data-rmo="${i}" title="Supprimer ce point" aria-label="Supprimer le point ${i+1} de l'ordre du jour">✕</button></div></div>`).join("");
   return`<div class="pil-c">
   <div class="pil-top"><span class="ph">${esc(c.phase?"Phase "+c.phase:"")}</span><h2>Compte rendu de réunion</h2><span class="no">N° ${String(c.num).padStart(2,"0")}</span></div>
   <div class="pil-box">
@@ -3496,21 +3709,21 @@ function pilCrHTML(c){
     </div>
     <div class="pil-row2"><span class="pil-k">Objet</span><input class="f" data-f="objet" value="${esc(c.objet)}" placeholder="Objet de la réunion"></div>
   </div>
-  <div class="pil-lab"><span>Participants :</span><span style="display:flex;gap:8px;flex-wrap:wrap;text-decoration:none">${addSel("part","+ Participants depuis l'annuaire")}${addSel("diff","+ Contacts en diffusion")}</span></div>
+  <div class="pil-lab"><span>Participants</span><span style="display:flex;gap:8px;flex-wrap:wrap;text-decoration:none">${addSel("part","+ Participants depuis l'annuaire")}${addSel("diff","+ Contacts en diffusion")}</span></div>
   <div class="pil-tw"><table class="pil-t" style="min-width:680px"><thead><tr><th>Nom, prénom ou organisme</th><th>Qualité</th><th>E-mail</th><th>Téléphone</th><th style="width:96px">Présence</th><th style="width:30px"></th></tr></thead><tbody>
     ${parts||`<tr><td colspan="6" class="pil-empty" style="padding:6px 8px">Aucun participant.</td></tr>`}
     <tr class="sep"><td colspan="6">Diffusion seule · non participants</td></tr>
     ${diffs||`<tr><td colspan="6" class="pil-empty" style="padding:6px 8px">Aucun contact en diffusion.</td></tr>`}
   </tbody></table></div>
-  <div class="pil-lab"><span>Ordre du jour :</span><button class="pil-mini" data-addl="odj">+ Point</button></div>
-  <div class="pil-ruled">${li(c.odj,"odj","Point à l'ordre du jour")}</div>
-  <div class="pil-lab"><span>Développement :</span><button class="pil-mini" data-addl="dev">+ Point</button></div>
-  <div class="pil-ruled">${c.dev.map((d,i)=>`<div class="pil-li"><div class="num">${i+1}<button class="pil-x" data-rmd="${i}" title="Supprimer ce point" aria-label="Supprimer le point ${i+1}" style="display:block;margin:0 auto">✕</button></div><div class="txt"><input class="f lined pil-dt" data-dv="${i}:t" value="${esc(d.t)}" placeholder="Titre du point" aria-label="Titre du point ${i+1}">${pilTa("dev."+i,d.x,"Compte rendu du point… (tapez @ pour un lien)")}<label class="pil-dd"><span>→ Décision</span><input class="f" data-dv="${i}:d" value="${esc(d.d)}" placeholder="facultatif"></label></div></div>`).join("")}</div>
-  <div class="pil-lab"><span>Actions :</span><button class="pil-mini" data-adda>+ Action</button></div>
+  <div class="pil-lab"><span>Ordre du jour</span><button class="pil-mini" data-addl="odj">+ Point</button></div>
+  <div class="pil-ruled" id="pil-odj">${li(c.odj,"odj","Point à l'ordre du jour")}</div>
+  <div class="pil-lab"><span>Développement</span><button class="pil-mini" data-addl="dev">+ Point</button></div>
+  <div class="pil-ruled" id="pil-dev">${pilDevHTML(c)}</div>
+  <div class="pil-lab"><span>Actions</span><button class="pil-mini" data-adda>+ Action</button></div>
   <div class="pil-tw"><table class="pil-t" style="min-width:600px"><thead><tr><th style="width:34px">N°</th><th>Action</th><th style="width:84px">MOE / MOA</th><th style="width:150px">Responsable</th><th style="width:96px">Échéance</th><th style="width:96px">État</th><th style="width:30px"></th></tr></thead><tbody>
     ${c.act.map((a,i)=>`<tr data-ai="${i}"><td class="n">${i+1}</td><td><input class="f" data-a="x" value="${esc(a.x)}" placeholder="Action à mener"></td><td><select class="f" data-a="side"><option value="moe" ${a.side==="moe"?"selected":""}>MOE</option><option value="moa" ${a.side==="moa"?"selected":""}>MOA</option></select></td><td><input class="f" data-a="resp" value="${esc(a.resp)}" placeholder="Nom"></td><td><input class="f" data-a="ech" value="${esc(a.ech)}" placeholder="jj/mm"></td><td><select class="f" data-a="etat">${PIL_ET.map(([v,l])=>`<option value="${v}" ${a.etat===v?"selected":""}>${l}</option>`).join("")}</select></td><td><button class="pil-x" data-rma="${i}" aria-label="Supprimer l'action">✕</button></td></tr>`).join("")||`<tr><td colspan="7" class="pil-empty" style="padding:6px 8px">Aucune action.</td></tr>`}
   </tbody></table></div>
-  <div class="pil-lab"><span>Clôture :</span></div>
+  <div class="pil-lab"><span>Clôture</span></div>
   <div class="pil-box"><div class="pil-row2"><span class="pil-k">Prochaine réunion</span><input class="f" data-f="prox" value="${esc(c.prox)}" placeholder="Jeudi 18 décembre 2026 à 10 h 00, à l'agence" style="font-size:14px"></div></div>
   <div class="pil-ruled pil-lines">${pilTa("clo",c.clo,"Heure de fin de séance, observations…")}</div>
   <div class="pil-foot">PRESCRIRE · REGISTRE DES COMPTES RENDUS · ${esc(S.projet.nom||"")}</div>
@@ -3531,11 +3744,11 @@ function pilNoteHTML(n){
     <div class="pil-row2"><span class="pil-k" style="line-height:1.2">Avec : nom, prénom ou organisme</span><input class="f" data-n="avec" value="${esc(n.avec)}" style="font-size:14px;font-weight:400" list="pil-ct"></div>
   </div>
   <datalist id="pil-ct">${(S.contacts||[]).map(k=>`<option value="${esc(ctName(k))}">`).join("")}</datalist>
-  <div class="pil-lab"><span>Contenu de la note :</span></div>
-  <div class="pil-ruled pil-lines" style="min-height:256px">${pilTa("n:x",n.x,"Ce qui a été dit, vu ou décidé…",'style="min-height:256px"')}</div>
-  <div class="pil-lab"><span>À faire :</span><button class="pil-mini" data-adds>+ Tâche</button></div>
+  <div class="pil-lab"><span>Contenu de la note</span></div>
+  <div class="pil-ruled pil-lines" style="min-height:256px">${pilTa("n:x",n.x,"Ce qui a été dit, vu ou décidé…",'style="min-height:256px" data-fmt="1"')}</div>
+  <div class="pil-lab"><span>À faire</span><button class="pil-mini" data-adds>+ Tâche</button></div>
   <div class="pil-tw"><table class="pil-t pil-todo" style="min-width:620px"><thead><tr><th style="width:44px">Fait</th><th>Tâche</th><th style="width:140px">Qui</th><th style="width:88px">Échéance</th><th style="width:150px">Suivi</th><th style="width:30px"></th></tr></thead><tbody>
-    ${n.suites.map((t,i)=>{const r=pilSAct(t),dn=pilSDone(t);return`<tr data-si="${i}" class="${dn?"done":""}"><td style="text-align:center"><input type="checkbox" data-s="done" ${dn?"checked":""} aria-label="Fait"></td><td><input class="f" data-s="x" value="${esc(t.x)}" placeholder="Tâche à faire"></td><td><input class="f" data-s="qui" value="${esc(t.qui)}" placeholder="—" list="pil-ct"></td><td><input class="f" data-s="ech" value="${esc(t.ech)}" placeholder="jj/mm"></td><td>${r?`<button class="pil-lk" data-sgo="${i}" title="Ouvrir le compte rendu">Action ${(r.a.side||"moe").toUpperCase()} · ${crCode(r.c)}</button>`:t.w?`<span style="font-size:12.5px">${esc(t.w)}</span>`:`<button class="pil-mini" data-s2a="${i}" title="En faire une action MOE du dernier compte rendu, suivie avec les autres actions">→ Action</button>`}</td><td><button class="pil-x" data-rms="${i}" aria-label="Supprimer la tâche">✕</button></td></tr>`}).join("")||`<tr><td colspan="6" class="pil-empty" style="padding:6px 8px">Aucune tâche. « + Tâche » pour commencer la liste.</td></tr>`}
+    ${n.suites.map((t,i)=>{const r=pilSAct(t),dn=pilSDone(t);return`<tr data-si="${i}" class="${dn?"done":""}"><td style="text-align:center"><input type="checkbox" data-s="done" ${dn?"checked":""} aria-label="Fait"></td><td><input class="f" data-s="x" value="${esc(t.x)}" placeholder="Tâche à faire"></td><td><input class="f" data-s="qui" value="${esc(t.qui)}" placeholder="—" list="pil-ct"></td><td><input class="f" data-s="ech" value="${esc(t.ech)}" placeholder="jj/mm"></td><td>${r?`<button class="pil-lk" data-sgo="${i}" title="Ouvrir le compte rendu">Action ${(r.a.side||"moe").toUpperCase()} · ${crCode(r.c)}</button>`:t.w?`<span style="font-size:12.5px">${esc(t.w)}</span>`:dn?`<span style="font-size:12.5px">${esc(pilFait(t.fait))}</span>`:`<button class="pil-mini" data-s2a="${i}" title="En faire une action MOE du dernier compte rendu, suivie avec les autres actions">→ Action</button>`}</td><td><button class="pil-x" data-rms="${i}" aria-label="Supprimer la tâche">✕</button></td></tr>`}).join("")||`<tr><td colspan="6" class="pil-empty" style="padding:6px 8px">Aucune tâche. « + Tâche » pour commencer la liste.</td></tr>`}
   </tbody></table></div>
   <div class="pil-foot">PRESCRIRE · REGISTRE DES NOTES · ${esc(S.projet.nom||"")}</div>
 </div>`}
@@ -3550,18 +3763,18 @@ function pilRightHTML(nt){
       <button class="pil-btn" data-nact="moa" ${n?"":"disabled"}>${PIL_I.act}Créer une action MOA${last?" dans le "+crCode(last):""}</button>
       <button class="pil-btn" data-nodj ${n?"":"disabled"}>${PIL_I.odj}Mettre à l'ordre du jour${last?" du "+crCode(last):" d'un nouveau CR"}</button>
     </div></section>
-    <section class="pil-sec"><h3>À faire · ${(()=>{let k=0;S.pnotes.forEach(n=>n.suites.forEach(t=>{if((t.x||"").trim()&&!pilSAct(t)&&!t.done)k++}));return k})()}</h3><div class="pil-in" style="display:flex;flex-direction:column;gap:8px">${pilTodoHTML()||`<p class="pil-empty" style="margin:0">Aucune tâche en attente dans les notes.</p>`}</div></section>
+    <section class="pil-sec"><h3>À faire · ${(()=>{let k=0;S.pnotes.forEach(n=>n.suites.forEach(t=>{if((t.x||"").trim()&&!pilSAct(t)&&!t.done)k++}));return k})()}</h3><div class="pil-in" style="display:flex;flex-direction:column;gap:8px">${pilTodoHTML()||`<p class="pil-empty" style="margin:0">Aucune tâche en attente dans les notes.</p>`}${pilDoneHTML()}</div></section>
     <section class="pil-sec"><h3>Registre</h3><div class="pil-in" style="font-size:13px;color:var(--muted)">${S.pnotes.length} note${S.pnotes.length>1?"s":""} dans le projet. Les notes ne sont jamais diffusées ni imprimées avec les comptes rendus.</div></section></aside>`}
   if(S.pilSide==="nt"){const h=pilTodoHTML(),k=(h.match(/<article/g)||[]).length;
-    return`<aside class="pil-r pil-col"><h3 style="margin:0;padding:7px 12px;border-bottom:1px solid var(--rg-frame);font-family:var(--f-label);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--rg-ink);text-align:center">Suivi des actions · ${k} à faire</h3>
+    return`<aside class="pil-r pil-col"><h3 class="pil-hd">Suivi des actions · ${k} à faire</h3>
     <div class="pil-tabs x3" role="tablist"><button role="tab" data-side="moe" aria-selected="false">MOE</button><button role="tab" data-side="moa" aria-selected="false">MOA</button><button role="tab" data-side="nt" aria-selected="true" title="Tâches des notes">Notes</button></div>
-    <div class="pil-in">${h||`<p class="pil-empty">Aucune tâche en attente dans les notes.</p>`}</div></aside>`}
+    <div class="pil-in">${h||`<p class="pil-empty">Aucune tâche en attente dans les notes.</p>`}${pilDoneHTML()}</div></aside>`}
   const side=S.pilSide==="moa"?"moa":"moe",all=[];(S.crs||[]).forEach(c=>c.act.forEach((a,i)=>{if((a.side||"moe")===side)all.push({c,a,i})}));
   all.sort((x,y)=>(x.a.etat==="ok")-(y.a.etat==="ok")||(y.c.num-x.c.num));
   const open=all.filter(x=>x.a.etat!=="ok").length;
-  return`<aside class="pil-r pil-col"><h3 style="margin:0;padding:7px 12px;border-bottom:1px solid var(--rg-frame);font-family:var(--f-label);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--rg-ink);text-align:center">Suivi des actions · ${open} en cours</h3>
+  return`<aside class="pil-r pil-col"><h3 class="pil-hd">Suivi des actions · ${open} en cours</h3>
     <div class="pil-tabs x3" role="tablist"><button role="tab" data-side="moe" aria-selected="${side==="moe"}">MOE</button><button role="tab" data-side="moa" aria-selected="${side==="moa"}">MOA</button><button role="tab" data-side="nt" aria-selected="false" title="Tâches des notes">Notes</button></div>
-    <div class="pil-in">${all.map(({c,a,i})=>{const et=PIL_ET.find(e=>e[0]===a.etat)||PIL_ET[0];return`<article class="pil-act"><div class="ah"><span>Action ${i+1} · ${crCode(c)}</span><button class="st-${et[0]}" data-cyc="${c.id}:${i}" title="Changer l'état">${et[1]}</button></div><div class="ab"><b>${esc(a.x||"Action sans intitulé")}</b><span>${esc([side.toUpperCase(),a.resp].filter(Boolean).join(" · "))}</span><span>${a.ech?"Échéance "+esc(a.ech):"Sans échéance"}</span></div></article>`}).join("")||`<p class="pil-empty">Aucune action ${side==="moe"?"du maître d'œuvre":"du maître d'ouvrage"}.</p>`}</div></aside>`}
+    <div class="pil-in">${all.map(({c,a,i})=>{const et=PIL_ET.find(e=>e[0]===a.etat)||PIL_ET[0];return`<article class="pil-act"><div class="ah"><span>Action ${i+1} · ${crCode(c)}</span><button class="st-${et[0]}" data-cyc="${c.id}:${i}" title="Changer l'état">${et[1]}</button></div><div class="ab"><b>${esc(a.x||"Action sans intitulé")}</b><span>${esc([side.toUpperCase(),a.resp].filter(Boolean).join(" · "))}</span><span>${a.etat==="ok"?esc(pilFait(a.fait)):a.ech?"Échéance "+esc(a.ech):"Sans échéance"}</span></div></article>`}).join("")||`<p class="pil-empty">Aucune action ${side==="moe"?"du maître d'œuvre":"du maître d'ouvrage"}.</p>`}</div></aside>`}
 function pilHTML(){
   if(PILW.open&&!PIL_CHILD)return`<div class="pil-away"><b>Les comptes rendus et notes sont ouverts dans une fenêtre séparée.</b><span>Vous pouvez la placer sur un autre écran. Les modifications s'enregistrent avec le projet de cette fenêtre-ci.</span><button class="btn primary" data-attach>Ramener ici</button></div>`;
   if(!Array.isArray(S.crs)||!Array.isArray(S.pnotes)||!Array.isArray(S.contacts))pilMig(S);
@@ -3579,15 +3792,23 @@ function pilHTML(){
   ${nt?pilNoteHTML(pilNote()):pilCrHTML(pilCur())}
   ${pilRightHTML(nt)}
 </div>`}
+/* focusin / focusout : écouteurs remplacés à chaque rendu (les propriétés onfocusin / onfocusout ne sont pas appelées par le navigateur) */
+function pilFocusOn(o,fi,fo){if(o._pfi)o.removeEventListener("focusin",o._pfi);if(o._pfo)o.removeEventListener("focusout",o._pfo);o._pfi=fi;o._pfo=fo;if(fi)o.addEventListener("focusin",fi);if(fo)o.addEventListener("focusout",fo)}
+/* redessine la feuille en gardant le champ où l'utilisateur vient de cliquer */
+function pilRefocus(el){const at=["data-f","data-dv","data-a","data-s","data-n","data-ct"].find(k=>el&&el.getAttribute&&el.hasAttribute(k));
+  const tr=el&&el.closest&&el.closest("tr"),row=tr?(tr.dataset.ai!=null?`[data-ai="${tr.dataset.ai}"] `:tr.dataset.si!=null?`[data-si="${tr.dataset.si}"] `:tr.dataset.ci!=null?`[data-ci="${tr.dataset.ci}"][data-kind="${tr.dataset.kind}"] `:""):"";
+  const sel=at?row+`[${at}="${CSS.escape(el.getAttribute(at))}"]`:null;renderOut();if(!sel)return;
+  const n=document.querySelector("#out "+sel);if(!n)return;n.focus();
+  if(n.isContentEditable){const r=document.createRange();r.selectNodeContents(n);r.collapse(false);const g=getSelection();g.removeAllRanges();g.addRange(r)}}
 function pilFit(t){t.style.height="auto";t.style.height=Math.max(32,Math.ceil(t.scrollHeight/32)*32)+"px"}
 function bindPil(o){
-  if(PILW.open&&!PIL_CHILD){o.oninput=o.onchange=o.onkeydown=o.onmousedown=o.onfocusout=null;o.onclick=e=>{if(e.target.closest("[data-attach]"))pilAttach()};return}
+  if(PILW.open&&!PIL_CHILD){o.oninput=o.onchange=o.onkeydown=o.onmousedown=null;pilFocusOn(o,null,null);o.onclick=e=>{if(e.target.closest("[data-attach]"))pilAttach()};return}
   const c=pilCur(),n=pilNote();
   /* la liste de gauche et le suivi des actions suivent la frappe, sans redessiner la feuille (le curseur reste en place) */
   let rT=null;const side=()=>{clearTimeout(rT);rT=setTimeout(()=>{const r=o.querySelector(".pil-r");if(r)r.outerHTML=pilRightHTML(S.pilTab==="nt");const l=o.querySelector("#pil-list");if(l)l.innerHTML=pilListHTML(S.pilTab==="nt")},250)};
   o.oninput=e=>{const t=e.target;if(t.id!=="pil-q")side();
     if(t.id==="pil-q"){S.pilQ=t.value;persist();o.querySelector("#pil-list").innerHTML=pilListHTML(S.pilTab==="nt");return}
-    const ce=t.closest&&t.closest(".ce");if(ce){pilCe(ce,c,n);atPop(ce);return}
+    const ce=t.closest&&t.closest(".ce");if(ce){if(ce.dataset.fmt&&fmtAuto(e))return;pilCe(ce,c,n);atPop(ce);pilOdjLive(ce);return}
     if(t.dataset.dv&&c){const[i,k]=t.dataset.dv.split(":");c.dev[+i][k]=t.value;save();return}
     const f=t.dataset.f;
     if(f&&c&&S.pilTab!=="nt"){const m=f.match(/^(odj|dev)\.(\d+)$/);if(m)c[m[1]][+m[2]]=t.value;else if(f!=="phase")c[f]=t.value;save();return}
@@ -3602,13 +3823,34 @@ function bindPil(o){
     if(t.dataset.f==="n:phase"&&n){n.phase=t.value;save();renderOut();return}
     if(t.dataset.n==="nat"&&n){n.nat=t.value;save();renderOut();return}
     if(t.dataset.pres!==undefined&&c){c.part[+t.dataset.pres].p=t.value;save();return}
-    if(t.dataset.a&&c&&(t.dataset.a==="side"||t.dataset.a==="etat")){c.act[+t.closest("tr").dataset.ai][t.dataset.a]=t.value;save();renderOut();return}
+    if(t.dataset.a&&c&&(t.dataset.a==="side"||t.dataset.a==="etat")){const a=c.act[+t.closest("tr").dataset.ai];if(t.dataset.a==="etat")pilAEt(a,t.value);else a.side=t.value;save();renderOut();return}
     if(t.dataset.s==="done"&&n){pilSSet(n.suites[+t.closest("tr").dataset.si],t.checked);save();renderOut();return}
   };
-  /* point vidé : il disparaît en quittant le champ */
-  o.onfocusout=e=>{const t=e.target;if(!t.classList||!t.classList.contains("ce")||!c)return;const m=(t.dataset.f||"").match(/^(odj)\.(\d+)$/);
-    if(m&&!atSerial(t).trim()&&c[m[1]].length>1){c[m[1]].splice(+m[2],1);save();setTimeout(renderOut,0)}};
-  o.onkeydown=e=>{if(AT.open)atKey(e)};
+  /* point vidé : il disparaît en quittant le champ ; point rempli : son point de développement est créé ou renommé */
+  let odjOld=null,odjT=null;
+  /* pendant la frappe, le point de développement du même titre est créé (ou renommé) sans attendre */
+  function pilOdjLive(ce){const m=c&&(ce.dataset.f||"").match(/^odj\.(\d+)$/);if(!m)return;clearTimeout(odjT);
+    odjT=setTimeout(()=>{if(!document.contains(ce))return;const txt=atPlain(c.odj[+m[1]]||"").trim();if(!txt)return;
+      if(pilOdjSync(c,txt,odjOld))save();odjOld=txt;const d=o.querySelector("#pil-dev");if(d&&!d.contains(document.activeElement))d.innerHTML=pilDevHTML(c)},450)}
+  pilFocusOn(o,e=>{const t=e.target,m=t.classList&&t.classList.contains("ce")&&c&&(t.dataset.f||"").match(/^odj\.(\d+)$/);odjOld=m?atPlain(c.odj[+m[1]]||""):null},e=>{const t=e.target;if(!t.classList||!t.classList.contains("ce")||!c)return;const m=(t.dataset.f||"").match(/^(odj)\.(\d+)$/);if(!m)return;
+    const nb=e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest("button");
+    if(!atSerial(t).trim()){if(c.odj.length>1){pilOdjDel(c,+m[2]);save();if(!nb)setTimeout(renderOut,0)}return}
+    if(pilOdjSync(c,atPlain(c.odj[+m[2]]||""),odjOld)){save();if(!nb)setTimeout(()=>pilRefocus(e.relatedTarget),0)}});
+  o.onkeydown=e=>{if(AT.open)return atKey(e);
+    /* Alt + flèche : déplacer le point de l'ordre du jour (le développement suit) */
+    const t=e.target,m=c&&e.altKey&&(e.key==="ArrowUp"||e.key==="ArrowDown")&&t.closest&&t.closest('.ce[data-f^="odj."]');
+    if(m){const i=+m.dataset.f.split(".")[1],j=i+(e.key==="ArrowUp"?-1:1);if(j<0||j>=c.odj.length)return;e.preventDefault();pilCe(m,c,n);pilOdjMove(c,i,j);save();renderOut();
+      const x=o.querySelector(`.ce[data-f="odj.${j}"]`);if(x){x.focus();const r=document.createRange();r.selectNodeContents(x);r.collapse(false);const g=getSelection();g.removeAllRanges();g.addRange(r)}}};
+  /* glisser-déposer des points de l'ordre du jour, par leur numéro */
+  let dragI=null;const odjRow=e=>{const r=e.target.closest&&e.target.closest("#pil-odj .pil-li");return r};
+  const clrDrop=()=>o.querySelectorAll("#pil-odj .drop-b,#pil-odj .drop-a").forEach(x=>x.classList.remove("drop-b","drop-a"));
+  o.ondragstart=e=>{const h=e.target.closest&&e.target.closest("[data-odrag]");if(!h)return;dragI=+h.dataset.odrag;e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain","odj")}catch(er){}h.closest(".pil-li").classList.add("dragging")};
+  o.ondragover=e=>{if(dragI==null)return;const r=odjRow(e);if(!r)return;e.preventDefault();e.dataTransfer.dropEffect="move";clrDrop();const b=r.getBoundingClientRect();r.classList.add(e.clientY<b.top+b.height/2?"drop-b":"drop-a")};
+  o.ondragleave=e=>{if(dragI!=null&&!e.relatedTarget||(e.relatedTarget&&!o.contains(e.relatedTarget)))clrDrop()};
+  o.ondrop=e=>{if(dragI==null)return;const r=odjRow(e);e.preventDefault();clrDrop();if(!r){dragI=null;return}
+    const rows=[...o.querySelectorAll("#pil-odj .pil-li")],k=rows.indexOf(r),b=r.getBoundingClientRect();let j=k+(e.clientY<b.top+b.height/2?0:1);if(j>dragI)j--;
+    const i=dragI;dragI=null;if(j!==i&&c){pilOdjMove(c,i,j);save();renderOut();toast("Ordre du jour réorganisé : le développement suit le même ordre.",3000)}};
+  o.ondragend=()=>{dragI=null;clrDrop();o.querySelectorAll(".dragging").forEach(x=>x.classList.remove("dragging"))};
   o.onmousedown=e=>{const a=e.target.closest(".pil-at");if(a){e.preventDefault();atClose();atGo(a.dataset.k,a.dataset.k==="i"?decodeURIComponent(a.dataset.id):a.dataset.id)}};
   o.onclick=e=>{const b=e.target.closest("button");if(!b)return;
     if(b.dataset.ptab){S.pilTab=b.dataset.ptab;S.pilQ="";persist();renderOut();return}
@@ -3618,22 +3860,24 @@ function bindPil(o){
     if(b.dataset.side){S.pilSide=b.dataset.side;persist();renderOut();return}
     if(b.dataset.addl&&c){const dv=b.dataset.addl==="dev";c[b.dataset.addl].push(dv?{t:"",x:"",d:""}:"");save();renderOut();const L=$("#out").querySelectorAll(dv?'[data-dv$=":t"]':`[data-f^="${b.dataset.addl}."]`);const l=L[L.length-1];if(l)l.focus();return}
     if(b.dataset.adda!==undefined&&c){c.act.push({id:uid(),x:"",side:"moe",resp:"",ech:"",etat:"af"});save();renderOut();const L=o.querySelectorAll('[data-a="x"]');const l=L[L.length-1];if(l)l.focus();return}
+    if(b.dataset.rmo&&c){pilOdjDel(c,+b.dataset.rmo);save();renderOut();return}
     if(b.dataset.rmd&&c){c.dev.splice(+b.dataset.rmd,1);if(!c.dev.length)c.dev.push({t:"",x:"",d:""});save();renderOut();return}
     if(b.dataset.rma&&c){c.act.splice(+b.dataset.rma,1);save();renderOut();return}
     if(b.dataset.rmc&&c){const tr=b.closest("tr");if(tr.dataset.kind==="part")c.part.splice(+b.dataset.rmc,1);else c.diff.splice(+b.dataset.rmc,1);save();renderOut();return}
     if(b.dataset.adds!==undefined&&n){n.suites.push({id:uid(),x:"",w:"",qui:"",ech:"",done:false,ref:""});save();renderOut();const L=o.querySelectorAll('[data-s="x"]');const l=L[L.length-1];if(l)l.focus();return}
     if(b.dataset.rms&&n){n.suites.splice(+b.dataset.rms,1);save();renderOut();return}
     if(b.dataset.opn){S.pilTab="nt";S.pilNt=b.dataset.opn;persist();renderOut();return}
+    if(b.dataset.tun){const[nid,tid]=b.dataset.tun.split(":"),nn=S.pnotes.find(x=>x.id===nid),t=nn&&nn.suites.find(x=>x.id===tid);if(t){pilSSet(t,false);save();renderOut();toast("Tâche remise à faire.")}return}
     if(b.dataset.tck){const[nid,tid]=b.dataset.tck.split(":"),nn=S.pnotes.find(x=>x.id===nid),t=nn&&nn.suites.find(x=>x.id===tid);if(t){pilSSet(t,true);save();renderOut();toast("Tâche faite.")}return}
     if(b.dataset.sgo&&n){const r=pilSAct(n.suites[+b.dataset.sgo]);if(r){S.pilTab="cr";S.pilSel=r.c.id;persist();renderOut()}return}
     if(b.dataset.s2a&&n){const t=n.suites[+b.dataset.s2a];if(!(t.x||"").trim())return toast("Écrivez d'abord la tâche.");
-      if(!S.crs.length)pilNewCr();const last=S.crs[S.crs.length-1],a={id:uid(),x:t.x.trim(),side:"moe",resp:t.qui||"",ech:t.ech||"",etat:t.done?"ok":"af"};
+      if(!S.crs.length)pilNewCr();const last=S.crs[S.crs.length-1],a={id:uid(),x:t.x.trim(),side:"moe",resp:t.qui||"",ech:t.ech||"",etat:t.done?"ok":"af"};if(t.done&&t.fait)a.fait=t.fait;
       last.act.push(a);t.ref=last.id+":"+a.id;save();renderOut();toast(`Action MOE ajoutée au ${crCode(last)} ; elle reste cochable ici.`);return}
-    if(b.dataset.cyc){const[id,i]=b.dataset.cyc.split(":"),cr=S.crs.find(x=>x.id===id),a=cr&&cr.act[+i];if(!a)return;const k=PIL_ET.findIndex(e=>e[0]===a.etat);a.etat=PIL_ET[(k+1)%PIL_ET.length][0];save();renderOut();return}
+    if(b.dataset.cyc){const[id,i]=b.dataset.cyc.split(":"),cr=S.crs.find(x=>x.id===id),a=cr&&cr.act[+i];if(!a)return;const k=PIL_ET.findIndex(e=>e[0]===a.etat);pilAEt(a,PIL_ET[(k+1)%PIL_ET.length][0]);save();renderOut();return}
     if((b.dataset.nact||b.dataset.nodj!==undefined)&&n){
       if(!S.crs.length)pilNewCr();const last=S.crs[S.crs.length-1],lbl=n.titre||atPlain(n.x||"").split("\n")[0]||"Note n° "+n.num;
       if(b.dataset.nact){const a={id:uid(),x:lbl,side:b.dataset.nact,resp:"",ech:"",etat:"af"};last.act.push(a);n.suites.push({id:uid(),x:lbl,w:"",qui:"",ech:"",done:false,ref:last.id+":"+a.id});toast(`Action ajoutée au ${crCode(last)}.`)}
-      else{if(last.odj.length===1&&!last.odj[0])last.odj[0]=lbl;else last.odj.push(lbl);n.suites.push({id:uid(),x:"Point à l'ordre du jour",w:crCode(last),qui:"",ech:"",done:false,ref:""});toast(`Ajouté à l'ordre du jour du ${crCode(last)}.`)}
+      else{if(last.odj.length===1&&!last.odj[0])last.odj[0]=lbl;else last.odj.push(lbl);pilOdjSync(last,atPlain(lbl),null);n.suites.push({id:uid(),x:"Point à l'ordre du jour",w:crCode(last),qui:"",ech:"",done:false,ref:""});toast(`Ajouté à l'ordre du jour du ${crCode(last)}.`)}
       save();renderOut()}
   };
 }
@@ -3649,7 +3893,14 @@ function pilText(c0){const P=S.projet,L=[],c=pilPlain(c0);
   if(c.act.length){L.push("ACTIONS");c.act.forEach((a,i)=>L.push(`${i+1}. ${a.x} — ${(a.side||"moe").toUpperCase()}${a.resp?", "+a.resp:""}${a.ech?", échéance "+a.ech:""}`));L.push("")}
   if(c.clo.trim()||c.prox.trim()){L.push("CLÔTURE");if(c.clo.trim())L.push(c.clo.trim());if(c.prox.trim())L.push("Prochaine réunion : "+c.prox.trim())}
   return L.join("\n")}
-function pilPlain(c){return Object.assign({},c,{odj:c.odj.map(atPlain),dev:c.dev.map(d=>({t:d.t||"",x:atPlain(d.x),d:d.d||""})),clo:atPlain(c.clo)})}
+function pilPlain(c){return Object.assign({},c,{odj:c.odj.map(atPlain),dev:c.dev.map(d=>({t:d.t||"",x:atPlain(d.x),xr:d.x||"",d:d.d||""})),clo:atPlain(c.clo)})}
+/* texte mis en forme → contenu pdfmake (paragraphes, listes à puces et numérotées, gras, italique, souligné) */
+function fmtPdf(src,o={}){const runs=t=>{const out=[],st={b:0,i:0,u:0};let last=0,m;const s=String(t).replace(AT_RE,"$1");FMT_TAG.lastIndex=0;
+    const push=x=>{if(x)out.push(Object.assign({text:x},st.b?{bold:true}:{},st.i?{italics:true}:{},st.u?{decoration:"underline"}:{}))};
+    while((m=FMT_TAG.exec(s))){push(s.slice(last,m.index));st[m[2]]=m[1]?0:1;last=m.index+m[0].length}push(s.slice(last));return out.length?out:[{text:" "}]};
+  const L=fmtLines(src),out=[];let cur=null;
+  L.forEach(l=>{if(l.kind){if(!cur||cur.k!==l.kind){cur={k:l.kind,items:[]};out.push(cur)}cur.items.push({text:runs(l.txt)})}else{cur=null;out.push({text:runs(l.txt)})}});
+  return{stack:out.map(x=>x.k?{[x.k]:x.items,markerColor:o.marker||"#0050c8",margin:[0,1,0,1]}:x),fontSize:o.size||9.5,margin:o.margin||[0,0,0,0]}}
 /* Export PDF du compte rendu : document sobre sur fond bleu très léger (maquette validée) */
 async function pilPdf(c0){const c=pilPlain(c0);
   if(!needLib("pdfMake"))return null;
@@ -3660,10 +3911,11 @@ async function pilPdf(c0){const c=pilPlain(c0);
   const tbl=(widths,body)=>({table:{headerRows:1,widths,body},fontSize:8.5,layout:{hLineColor:i=>i<=1?RULE:LINE,vLineWidth:()=>0,hLineWidth:()=>0.6,paddingLeft:()=>5,paddingRight:()=>5,paddingTop:()=>3,paddingBottom:()=>3}});
   const lbl=t=>({text:t.toUpperCase(),fontSize:7.5,bold:true,color:MUT,characterSpacing:.6});
   const presTxt=p=>(PIL_PRES.find(e=>e[0]===p)||PIL_PRES[0])[1];
-  const ppl=[[th("Participant"),th("Rôle"),th("Présence")]];
+  const ppl=[[th("Participant"),th("Rôle"),th("Contact"),th("Présence")]];
+  const coord=x=>({stack:[x.email?{text:x.email,link:"mailto:"+x.email,color:INK}:"",x.tel?{text:x.tel,color:MUT}:""].filter(Boolean),fontSize:7.5});
   c.part.forEach(p=>{const x=ctOf(p.c);if(!x)return;const nm=[x.nom,x.org].filter(Boolean).join(", ");
-    ppl.push([{text:nm,bold:true},{text:x.qual||"",color:MUT},{text:presTxt(p.p),color:p.p==="present"?"#1b2430":RED}])});
-  c.diff.forEach(id=>{const x=ctOf(id);if(!x)return;ppl.push([{text:[x.nom,x.org].filter(Boolean).join(", ")},{text:x.qual||"",color:MUT},{text:"Diffusion",color:MUT}])});
+    ppl.push([{text:nm,bold:true},{text:x.qual||"",color:MUT},coord(x),{text:presTxt(p.p),color:p.p==="present"?"#1b2430":RED}])});
+  c.diff.forEach(id=>{const x=ctOf(id);if(!x)return;ppl.push([{text:[x.nom,x.org].filter(Boolean).join(", ")},{text:x.qual||"",color:MUT},coord(x),{text:"Diffusion",color:MUT}])});
   const ET={af:["À faire",RED],ec:["En cours",INK],ok:["Faite","#2c6e3f"]};
   const acts=[[th("N°"),th("Action"),th("À la charge de"),th("Échéance"),th("État")],...c.act.map((a,i)=>{const e=ET[a.etat]||ET.af;
     return[{text:String(i+1),color:INK,bold:true},a.x||"",{text:[a.resp||"",{text:` (${(a.side||"moe").toUpperCase()})`,color:MUT}]},{text:a.ech||"",bold:true},{text:e[0],color:e[1],bold:true}]})];
@@ -3677,11 +3929,11 @@ async function pilPdf(c0){const c=pilPlain(c0);
     {canvas:[{type:"line",x1:0,y1:6,x2:515,y2:6,lineWidth:1.2,lineColor:INK}],margin:[0,0,0,8]},
     ...(c.objet?[{columns:[{...lbl("Objet"),width:70},{text:c.objet,fontSize:10.5,bold:true}],columnGap:8,margin:[0,0,0,2]}]:[]),
     ...(c.redac?[{columns:[{...lbl("Rédigé par"),width:70},{text:c.redac,fontSize:9}],columnGap:8}]:[]),
-    sec("Participants"),ppl.length>1?tbl(["*","*",60],ppl):{text:"—",color:MUT},
+    sec("Participants"),ppl.length>1?tbl(["*",90,"*",58],ppl):{text:"—",color:MUT},
     sec("Ordre du jour"),odj.length?{ol:odj,fontSize:9.5,markerColor:INK}:{text:"—",color:MUT},
     sec("Développement"),dev.length?{stack:dev.map((d,i)=>({stack:[
         {text:[{text:(i+1)+". ",color:INK,bold:true},{text:d.t||"",bold:true}],fontSize:10},
-        ...(d.x.trim()?[{text:d.x,fontSize:9.5,margin:[11,1,0,0]}]:[]),
+        ...(d.x.trim()?[fmtPdf(d.xr,{margin:[11,1,0,0]})]:[]),
         ...(d.d.trim()?[{text:[{text:"» Décision : ",bold:true,color:INK},d.d],fontSize:9,margin:[11,2,0,0]}]:[])],margin:[0,0,0,7]}))}:{text:"—",color:MUT},
     sec("Actions"),c.act.length?tbl([16,"*",120,50,44],acts):{text:"—",color:MUT},
     sec("Clôture"),
@@ -4105,7 +4357,7 @@ async function newFromText(text,name){
   let added=0;normBase(d.bibliotheque||p.db||[]).forEach(a=>{if(!BASE.some(z=>norm(z.nom)===norm(a.nom))){BASE.push(a);added++}});normLots(d.fichesLot||[]).forEach(L=>{if(!LOTB.some(z=>z.id===L.id||norm(z.nom)===norm(L.nom))){LOTB.push(L);added++}});if(added)saveBase();
   const s=migrate(JSON.parse(JSON.stringify(p)));
   const src=s.projet.nom||name;
-  s.projet=Object.assign({},s.projet,{nom:"Nouvelle opération",adresse:"",moa:"",indice:"A",surf:""});
+  s.projet=Object.assign({},s.projet,{nom:"Nouvelle opération",adresse:"",moa:"",indice:indFirst(s.projet.indFmt),surf:""});
   s.indices=[];s.offres=[];s.open={};s.olot="synth";s.lot="recap";s.filtre=null;s.finOnly=false;
   const re=arr=>arr.forEach(n=>{n.id=uid();
     if(n.kind==="g"){re(n.children);return}
@@ -4173,7 +4425,7 @@ $("#b-new").onclick=()=>{
   $("#m-foot").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;if(b.dataset.m==="cancel")return closeModal();
     const v=document.querySelector('input[name="nw"]:checked').value;closeModal();
     if(v==="from")return guardDirty("Créer",()=>pickFile(".caz,.json",(file)=>{const r=new FileReader();r.onload=()=>newFromText(r.result,file.name);r.readAsText(file)}));
-    guardDirty("Créer",async()=>{await releaseLock();if(v==="demo")demoProject();else{S=emptyProject();S.sel=S.tree[0].id;const ag=getAg();if(ag.nom)S.projet.moe=ag.nom}LIVE=null;S.dirty=false;boot();toast(v==="demo"?"Projet d'exemple chargé.":"Nouveau projet créé.")})};
+    guardDirty("Créer",async()=>{await releaseLock();if(v==="demo")demoProject();else{S=emptyProject();S.sel=S.tree[0].id;const ag=getAg();if(ag.nom)S.projet.moe=ag.nom;if(ag.indFmt==="chiffre"){S.projet.indFmt="chiffre";S.projet.indice="1"}}LIVE=null;S.dirty=false;boot();toast(v==="demo"?"Projet d'exemple chargé.":"Nouveau projet créé.")})};
 };
 
 /* ======================================================================
@@ -4218,7 +4470,7 @@ const HELP=[
   <li>Un projet s'enregistre dans un fichier <b>.caz</b>. Une pastille orange sur le bouton Enregistrer signale des modifications non enregistrées.</li>
   <li>On peut aussi glisser un fichier .caz sur la fenêtre pour l'ouvrir.</li></ul>
   <h4>La fenêtre Projet</h4><p>Nom de l'opération, maître d'ouvrage, adresse, maître d'œuvre, phase, TVA par défaut, surface de référence, dispositions générales (en tête du CCTP), .</p>
-  <h4>Phases et indices</h4><p>L'étiquette en haut à gauche (par exemple <b>APD · ind. A</b>) indique la phase et l'indice en cours ; sa petite barre situe le projet entre conception, consultation, chantier et réception. Cliquez dessus pour <b>changer de phase</b> : l'indice en cours est figé (une copie du dossier est gardée) et la nouvelle phase repart à l'indice A.</p><p>Dans une même phase, <b>figez l'indice</b> depuis la fenêtre Projet avant de diffuser un dossier : Prescrire garde une copie et passe à l'indice suivant.</p><p>Le bouton <b>Comparer deux indices</b>, au-dessus du CCTP et de la DPGF, montre les prestations ajoutées, supprimées et modifiées entre deux dossiers, avec l'écart de prix. La recherche (<b>Cmd+K</b>) retrouve une prestation ou un lot au clavier.</p>`],
+  <h4>Phases et indices</h4><p>L'étiquette en haut à gauche (par exemple <b>APD · ind. A</b>) indique la phase et l'indice en cours ; sa petite barre situe le projet entre conception, consultation, chantier et réception. Cliquez dessus pour <b>changer de phase</b> : l'indice en cours est figé (une copie du dossier est gardée) et la nouvelle phase repart au premier indice.</p><p>Dans une même phase, <b>figez l'indice</b> depuis la fenêtre Projet avant de diffuser un dossier : Prescrire garde une copie et passe à l'indice suivant.</p><p>Les indices peuvent être des <b>lettres</b> (A, B, C…) ou des <b>chiffres</b> (1, 2, 3…) : le choix se fait dans la fenêtre Projet, rubrique « Indices du dossier ». Il vaut pour le projet, et les nouveaux projets reprennent le dernier format choisi.</p><p>Le bouton <b>Comparer deux indices</b>, au-dessus du CCTP et de la DPGF, montre les prestations ajoutées, supprimées et modifiées entre deux dossiers, avec l'écart de prix. La recherche (<b>Cmd+K</b>) retrouve une prestation ou un lot au clavier.</p>`],
  ["rediger","Rédiger les prestations",`<h4>L'arbre</h4><ul><li><b>+ Prestation</b> ajoute une prestation dans le lot sélectionné ; <b>+ Lot, sous-lot</b> crée un lot ou un sous-lot.</li>
   <li>Glissez une ligne pour la déplacer. Cmd+clic et Maj+clic sélectionnent plusieurs prestations pour les déplacer ou les supprimer ensemble.</li>
   <li>La recherche, sous les compteurs, filtre l'arbre.</li></ul>
@@ -4228,10 +4480,11 @@ const HELP=[
   <h4>Les états de rédaction</h4><p>Gris : en cours · orange : à relire · vert : validée · rouge : à réviser. Les compteurs en haut de l'arbre montrent où en est le dossier.</p>
   <h4>La fiche lot ou sous-lot</h4><p>Intitulé, <b>DTU et normes de référence</b>, <b>clauses générales</b> (imprimées une seule fois dans l'encadré de généralités) et variantes exigées. L'icône en haut à droite partage la rédaction du lot.</p>`],
  ["pilotage","Comptes rendus et notes",`<p>L'espace <b>Comptes rendus et notes</b> (bouton des deux bulles dans la barre du haut) sert à toutes les phases du projet.</p>
-  <p><b>Comptes rendus</b> : « + Nouveau compte rendu » reprend les participants, le lieu et le rédacteur du précédent. Les participants et les contacts en diffusion se choisissent dans l'<b>annuaire de l'opération</b>. Chaque point du développement a un titre, un texte et, au besoin, une décision. Les actions sont confiées au maître d'œuvre ou au maître d'ouvrage et suivies dans la colonne de droite. « PDF » exporte le compte rendu, « Envoyer » prépare un e-mail aux destinataires.</p>
+  <p><b>Comptes rendus</b> : « + Nouveau compte rendu » reprend les participants, le lieu et le rédacteur du précédent. Les participants et les contacts en diffusion se choisissent dans l'<b>annuaire de l'opération</b>. Chaque point écrit à l'<b>ordre du jour</b> crée le point du même titre dans le <b>développement</b> ; le bouton ✕ supprime un point. Chaque point du développement a un titre, un texte et, au besoin, une décision. Les actions sont confiées au maître d'œuvre ou au maître d'ouvrage et suivies dans la colonne de droite. « PDF » exporte le compte rendu, « Envoyer » prépare un e-mail aux destinataires. Une action passée à « Faite » garde sa date ; le PDF imprime les e-mails et téléphones des intervenants.</p>
+  <p><b>Alertes</b> : les actions et tâches encore ouvertes s'affichent dans la cloche (en rouge quand l'échéance est passée) et dans la carte <b>Tâches et actions</b> du tableau de bord.</p>
   <p><b>Mentions</b> : dans un texte, tapez <b>@</b> et quelques lettres pour insérer un lien vers une personne, un lot, une prestation, un lieu, un compte rendu ou une note. Un clic sur le lien l'ouvre.</p>
   <p><b>Fenêtre séparée</b> : le bouton « Fenêtre séparée », en haut à droite de l'espace, ouvre les comptes rendus et notes dans une fenêtre à part, à placer sur un autre écran. Les modifications s'enregistrent avec le projet de la fenêtre principale ; « Ramener ici » referme la fenêtre séparée.</p>
-  <p><b>Notes</b> : notes datées et signées (appel, visite, décision…), jamais diffusées. Chaque note a sa liste <b>À faire</b> : des tâches à cocher, avec un responsable et une échéance. « → Action » transforme une tâche en action MOE du dernier compte rendu : elle se coche alors d'un côté comme de l'autre. Les tâches en attente de toutes les notes se retrouvent dans l'onglet <b>Notes</b> du suivi des actions. « Donner suite » fait de la note entière une action ou un point de l'ordre du jour du dernier compte rendu.</p>`],
+  <p><b>Notes</b> : notes datées et signées (appel, visite, décision…), jamais diffusées. Chaque note a sa liste <b>À faire</b> : des tâches à cocher, avec un responsable et une échéance. « → Action » transforme une tâche en action MOE du dernier compte rendu : elle se coche alors d'un côté comme de l'autre. Les tâches en attente de toutes les notes se retrouvent dans l'onglet <b>Notes</b> du suivi des actions ; les tâches cochées passent dans <b>Tâches faites</b>, avec leur date de validation, et peuvent y être rouvertes. « Donner suite » fait de la note entière une action ou un point de l'ordre du jour du dernier compte rendu.</p>`],
  ["quantites","Lieux et quantités",`<p>Les <b>lieux</b> (pièces, niveaux, façades…) se gèrent dans <b>Fichier › Lieux…</b>, en arborescence : chaque <b>niveau</b> (RDC, R+1…) regroupe ses pièces. Glissez une ligne par sa poignée ⠿ pour la déplacer ou ranger une pièce dans un autre niveau. Chaque lieu a une surface au sol, un périmètre et une hauteur ; laissée vide, la surface d'un niveau est la somme de celles de ses pièces.</p>
   <p>Un niveau est un lieu comme un autre : il se sélectionne dans une prestation pour un ouvrage qui concerne tout l'étage. Une pièce s'imprime avec son niveau, par exemple « Cuisine (RDC) ».</p>
   <p>Dans une prestation, le bouton <b>+ Choisir…</b> ouvre la liste des lieux, rangés par niveau : tapez quelques lettres pour filtrer, Entrée pour cocher ; « Niveau entier » retient l'étage complet. Cochez les lieux concernés et saisissez une quantité par lieu : un nombre ou une formule, par exemple <code>3,2*2,5</code>. Trois lettres reprennent les dimensions du lieu : <b>S</b> la surface au sol, <b>P</b> le périmètre, <b>H</b> la hauteur. Ainsi <code>P*H-8</code> donne la surface des murs moins 8 m² d'ouvertures.</p>
@@ -4256,10 +4509,10 @@ const HELP=[
  ["dashboard","Tableau de bord",`<p>Le tableau de bord (icône des quatre cadres, à gauche du Descriptif) s'ouvre au lancement. Il rassemble les chiffres du projet, calculés en direct, et n'affiche que ce qui sert à la phase en cours : estimation HT et TTC, ratio au m², état de la rédaction lot par lot, répartition de l'estimation, meilleures offres, et la liste « À faire » (aussi accessible par la cloche).</p>
   <p>Une valeur passe en rouge quand elle mérite votre attention. Un clic sur un lot l'ouvre dans la rédaction ; « Personnaliser… » masque les cartes inutiles.</p>`],
  ["publier","Publier les documents",`<p>Le bouton <b>Publier…</b> produit les documents à diffuser :</p>
-  <ul><li><b>DPGF</b> en Excel, pour le maître d'ouvrage (avec les prix) ou pour les entreprises (prix unitaires vides, totaux par formules) ;</li>
+  <ul><li><b>DPGF</b> en Excel ou en PDF, pour le maître d'ouvrage (avec les prix) ou pour les entreprises (prix unitaires vides ; en Excel, les totaux se calculent par formules) ;</li>
   <li><b>CCTP</b> en Word (modifiable, avec sommaire) ou en PDF ;</li>
   <li><b>Tableau des choix</b> : les finitions à arbitrer par le maître d'ouvrage, sans prix.</li></ul>
-  <p>On publie tous les lots ou seulement certains, en un seul fichier ou un fichier par lot. Une <b>check-list</b> peut s'afficher avant la publication (TVA vérifiée, page de garde à jour…) ; elle se règle dans la fenêtre Agence.</p>
+  <p>On publie tous les lots ou seulement certains, en un seul fichier ou un fichier par lot. Le récapitulatif (total HT, TVA, TTC) n'est ajouté que si plusieurs lots sont publiés. Une <b>check-list</b> peut s'afficher avant la publication (TVA vérifiée, page de garde à jour…) ; elle se règle dans la fenêtre Agence.</p>
   <h4>Votre propre modèle Word</h4><p>Dans Publier, CCTP Word : <b>Utiliser un modèle Word…</b>. Partez du <b>modèle de départ</b> téléchargeable, habillez-le dans Word (page de garde, logo, en-têtes, styles), puis placez les repères <code>{sommaire}</code>, <code>{dispositions}</code> et <code>{contenu}</code>, chacun seul sur sa ligne. Les champs <code>{projet}</code> <code>{adresse}</code> <code>{moa}</code> <code>{moe}</code> <code>{phase}</code> <code>{indice}</code> <code>{date}</code> <code>{lots}</code> se remplissent partout, en-têtes et pieds de page compris. Les styles sont reconnus par leur nom : Titre 1, Titre 2, Titre 3, Corps, Clause, Généralités… Un rapport indique ce qui a été trouvé.</p>`],
  ["agence","Réglages de l'agence",`<p>La fenêtre <b>Agence</b> (menu Fichier) garde ce qui est commun à tous vos projets : nom, adresse, téléphone et e-mail, logo pour les pages de garde, initiales de ce poste pour les notes datées, check-list avant publication. Le modèle Word, choisi dans Publier, est lui aussi gardé pour toute l'agence.</p>`]];
 const FAQ=[
@@ -4310,6 +4563,10 @@ $("#m-foot").addEventListener("click",e=>{const b=e.target.closest('[data-m="can
 /* ======================================================================
    Projet : informations, dispositions générales, indices
    ====================================================================== */
+/* format des indices : lettres (A, B, C…) ou chiffres (1, 2, 3…) */
+const indFmt=()=>S.projet.indFmt==="chiffre"?"chiffre":"lettre";
+const indFirst=f=>(f||indFmt())==="chiffre"?"1":"A";
+function indConv(i,f){i=String(i||"").trim();if(f==="chiffre"&&/^[A-Z]$/i.test(i))return String(i.toUpperCase().charCodeAt(0)-64);if(f==="lettre"&&/^\d+$/.test(i)&&+i>=1&&+i<=26)return String.fromCharCode(64+ +i);return i||indFirst(f)}
 function nextIndice(i){i=(i||"A").trim();if(/^[A-Y]$/i.test(i))return String.fromCharCode(i.toUpperCase().charCodeAt(0)+1);const m=/^(.*?)(\d+)$/.exec(i);return m?m[1]+(+m[2]+1):i+"1"}
 function openProjet(){
   const P=S.projet;
@@ -4327,6 +4584,7 @@ function openProjet(){
     <div><button class="btn" id="pj-coef">Appliquer un coefficient à tous les prix du projet…</button></div>
     <div class="f"><label for="pj-dispo">Dispositions générales (en tête du CCTP, communes à tous les lots)</label><textarea id="pj-dispo" rows="6" placeholder="Objet du CCTP, documents de référence, obligations communes des entreprises…">${esc(P.dispo)}</textarea></div>
     <fieldset><legend>Indices du dossier</legend>
+      <div class="f" style="max-width:320px"><label for="pj-ifmt">Format des indices</label><select id="pj-ifmt"><option value="lettre" ${indFmt()==="lettre"?"selected":""}>Lettres : A, B, C…</option><option value="chiffre" ${indFmt()==="chiffre"?"selected":""}>Chiffres : 1, 2, 3…</option></select></div>
       <p class="hint" style="margin:0 0 6px">Figer un indice enregistre une copie du dossier tel qu'il est diffusé. Vous pourrez ensuite voir ce qui a changé.</p>
       <div class="idx-list">${idx}</div>
       <div><button class="btn" id="pj-freeze">Figer l'indice ${esc(P.indice||"A")} et passer à l'indice ${esc(nextIndice(P.indice))}</button></div></fieldset>`,
@@ -4339,6 +4597,9 @@ function openProjet(){
   $("#pj-st").onchange=e=>{P.surfType=e.target.value;save()};
   $("#pj-coef").onclick=()=>{closeModal();openCoef(null)};
   bind("#pj-nom","nom");bind("#pj-moa","moa");bind("#pj-adr","adresse");bind("#pj-moe","moe");bind("#pj-ind","indice");bind("#pj-dispo","dispo");
+  $("#pj-ifmt").onchange=e=>{const f=e.target.value;P.indFmt=f;P.indice=indConv(P.indice,f);$("#pj-ind").value=P.indice;
+    $("#pj-freeze").textContent=`Figer l'indice ${P.indice} et passer à l'indice ${nextIndice(P.indice)}`;save();renderMeta();
+    const ag=getAg();if(ag.indFmt!==f){ag.indFmt=f;setAg(ag)}toast(f==="chiffre"?"Indices en chiffres : l'indice en cours devient "+P.indice+". Les nouveaux projets partiront de l'indice 1.":"Indices en lettres : l'indice en cours devient "+P.indice+". Les nouveaux projets partiront de l'indice A.",4500)};
   $("#pj-ph").onclick=()=>{closeModal();openPhase()};
   $("#pj-freeze").onclick=()=>{
     reindex();
@@ -4347,7 +4608,9 @@ function openProjet(){
   };
   $("#m-body").onclick=e=>{const b=e.target.closest("[data-cmp]");if(b)showDiff(b.dataset.cmp)};
 }
-$("#b-proj").onclick=openProjet;$("#b-cmp").onclick=openCompare;$("#b-src").onclick=openSearch;$("#b-todo").onclick=e=>{e.stopPropagation();todoPop()};
+$("#b-proj").onclick=openProjet;
+/* une erreur inattendue s'affiche à l'écran, pour pouvoir la signaler */
+window.addEventListener("error",e=>{if(!e.message||/ResizeObserver/.test(e.message))return;try{toast("Erreur inattendue : "+e.message+" (ligne "+(e.lineno||"?")+"). Signalez-la avec ce message.",9000)}catch(er){}});$("#b-cmp").onclick=openCompare;$("#b-src").onclick=openSearch;$("#b-todo").onclick=e=>{e.stopPropagation();todoPop()};
 function showDiff(idA,idB="cur",fromProj=true){reindex();
   const pick=id=>{if(id==="cur")return{lbl:`${S.projet.phase} ind. ${S.projet.indice} (en cours)`,tree:S.tree,date:"",ht:S.tree.reduce((s,l)=>s+baseT(l),0)};const x=S.indices.find(z=>z.id===id);return x?{lbl:indLbl(x),tree:x.tree,date:x.date,ht:x.ht}:null};
   const A=pick(idA),B=pick(idB);if(!A||!B)return;
@@ -4897,7 +5160,7 @@ async function exportXlsx(mode,lotIds,withRecap,recapIds){
     links.push(link);
   });
   if(withRecap){
-    const rc=wb.addWorksheet("Récapitulatif",{pageSetup:page});foot(rc);
+    const rc=wb.addWorksheet("Récapitulatif",{pageSetup:page});foot(rc);rc.orderNo=-1; /* le récapitulatif est le premier onglet */
     /* Lots du classeur : formules liées aux onglets. Récapitulatif seul (un fichier par lot) : montants en valeurs */
     const src=links.length?links:S.tree.filter(l=>!recapIds||recapIds.includes(l.id)).map(l=>({l}));
     const pse=src.some(({l})=>hasMode(l,true));
@@ -4949,6 +5212,89 @@ async function exportXlsx(mode,lotIds,withRecap,recapIds){
   const buf=await wb.xlsx.writeBuffer();
   const scope=lots.length===S.tree.length?"":lots.length===1?" - lot "+IDX[lots[0].id].nr+" "+slug(lots[0].nom).slice(0,40):lots.length?" - lots "+lots.map(l=>IDX[l.id].nr).join(", "):" - récapitulatif";
   return{name:`${slug(P.nom)} - DPGF ${cons?"consultation":"MOA"}${scope} - ind ${P.indice||"A"}.xlsx`,blob:new Blob([buf],{type:XLSX_MIME})};
+}
+
+/* DPGF au format PDF : même contenu que le classeur Excel ; montants de l'estimation (MOA) ou cases vides à remplir (entreprises) */
+const dpSafe=o=>typeof o==="string"?o.replace(/[\u202f\u2009]/g,"\u00a0"):Array.isArray(o)?o.map(dpSafe):o&&typeof o==="object"?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,typeof v==="function"?v:dpSafe(v)])):o;
+async function exportDpgfPdf(mode,lotIds,withRecap,recapIds){
+  if(!needLib("pdfMake"))return null;
+  reindex();
+  const lots=S.tree.filter(l=>lotIds.includes(l.id));
+  if(!lots.length&&!withRecap){toast("Choisissez au moins un lot ou le récapitulatif.");return null}
+  const cons=mode==="cons",P=S.projet,MUT="#5b6674",INK="#1b2430",band="#e6eaee",inp="#fff7d6",pseF="#fbefd5",varF="#e2eaf5",trF="#edeff8";
+  const title="DPGF — "+(cons?"dossier de consultation des entreprises":"estimation du maître d'œuvre");
+  const sub=[P.adresse,P.moa?"Maître d'ouvrage : "+P.moa:"",P.moe?"Maître d'œuvre : "+P.moe:""].filter(Boolean).join(" · ");
+  const m=v=>cons?"":nf.format(v||0),sg=v=>cons?"":(v<0?"−":"+")+nf.format(Math.abs(v||0));
+  const lay=(strong)=>({hLineWidth:(i,node)=>i===0||i===node.table.body.length?0:i===1?1:strong&&strong(i,node)?1:.4,vLineWidth:()=>0,hLineColor:(i,node)=>i===1||(strong&&strong(i,node))?INK:"#c9d0d8",paddingTop:()=>3,paddingBottom:()=>3,paddingLeft:()=>3,paddingRight:()=>3});
+  const th=(t,i)=>({text:t,bold:true,fillColor:band,fontSize:8,alignment:i>=3?"center":"left"});
+  const full=(txt,o={})=>[{text:o.nr||"",bold:true,fillColor:o.fill},{text:txt,bold:true,colSpan:6,fillColor:o.fill,margin:[(o.d||0)*8,0,0,0]},"","","","",""];
+  const tot=(lbl,v,o={})=>[{text:"",fillColor:o.fill},{text:lbl,colSpan:5,bold:!!o.b,italics:!!o.i,color:o.i?MUT:INK,margin:[(o.d||0)*8,0,0,0],fillColor:o.fill},"","","","",{text:v,alignment:"right",bold:!!o.b,italics:!!o.i,color:o.i?MUT:INK,fillColor:o.fill,noWrap:true}];
+  /* prestations d'un lot (ou d'une variante quand vonly est l'identifiant de la variante) */
+  const rec=(body,arr,pse,d,vonly)=>arr.forEach(n=>{if(n.suppr)return;
+    if(n.kind==="g"){if(vonly){rec(body,n.children,pse,d,vonly);return}
+      if(!hasMode(n,pse))return;
+      body.push(full(n.nom,{nr:IDX[n.id].nr,d}));rec(body,n.children,pse,d+1,vonly);
+      body.push(tot("Sous-total "+n.nom,m(grpT(n,pse)),{i:1,d}));return}
+    if(!!n.pse!==pse||(n.vid?n.vid!==vonly:!!vonly))return;
+    body.push([{text:IDX[n.id].nr,color:MUT,fontSize:8},{text:ttl(n)||"Prestation sans nom",margin:[vonly?0:d*8,0,0,0]},{text:locTxt(n,true)||"",fontSize:7.5,color:"#4a5563"},{text:n.u||"",alignment:"center"},
+      {text:n.qte===""||n.qte==null?"":qf.format(num(n.qte)),alignment:"right"},cons?{text:"",fillColor:inp}:{text:nf.format(num(n.prix)),alignment:"right",noWrap:true},{text:cons?"":nf.format(lineT(n)),alignment:"right",noWrap:true}])});
+  /* totaux : HT, TVA par taux, total TVA, TTC */
+  const totals=(body,l,label,pse)=>{const br=tvaBreak(l.children,pse),ht=br.reduce((x,[,v])=>x+v,0),tv=tvaSum(br);
+    body.push(tot(label+" HT",m(ht),{b:1}));
+    (cons?TAUX.map(t=>[t,0]):br).forEach(([t,b])=>body.push(tot("TVA à "+fmtT(t),m(b*t/100),{i:1})));
+    body.push(tot("Total TVA",m(tv)));body.push(tot(label+" TTC",m(ht+tv),{b:1}))};
+  const content=[];
+  lots.forEach((l,li)=>{const nr=IDX[l.id].nr,body=[["N°","Désignation","Localisation","U","Qté","PU HT","Total HT"].map(th)],G=trGroups(l);
+    const trBlock=pse=>G.forEach(g=>{if(pse&&!g.ch.some(c=>hasMode(c,true)))return;
+      body.push(full(trLabel(g.k).toUpperCase(),{nr:g.k?trShort(g.k):"TF",fill:trF}));rec(body,g.ch,pse,0,null);
+      body.push(tot("Sous-total "+(g.k?trShort(g.k):"tranche ferme")+(pse?" · PSE":"")+" HT",m(g.ch.reduce((x,c)=>x+(pse?pseT(c):baseT(c)),0)),{b:1}))});
+    if(G.multi)trBlock(false);else rec(body,l.children,false,0,null);
+    totals(body,l,G.multi?"Total lot "+nr+" (toutes tranches)":"Sous-total lot "+nr,false);
+    if(hasMode(l,true)){body.push(full("PRESTATIONS SUPPLÉMENTAIRES ÉVENTUELLES (PSE)",{fill:pseF}));if(G.multi)trBlock(true);else rec(body,l.children,true,0,null);totals(body,l,"Sous-total PSE lot "+nr,true)}
+    varsOf(l).forEach((v,k)=>{if(!varItems(l,v).length)return;
+      body.push(full(("Variante n° "+(k+1)+(v.nom?" — "+v.nom:"")).toUpperCase(),{fill:varF}));
+      const rm=varRempl(l,v);if(rm.length)body.push(["",{text:"Remplace : "+rm.map(n=>IDX[n.id].nr).join(", "),colSpan:6,italics:true,fontSize:8,color:MUT},"","","","",""]);
+      rec(body,l.children,false,0,v.id);
+      const t=varT(l,v),rt=varRemplT(l,v);
+      body.push(tot("Total variante HT",m(t),{b:1}));body.push(tot("Prestations de base remplacées HT",m(rt),{i:1}));body.push(tot("Plus ou moins-value de la variante HT",sg(t-rt),{b:1}))});
+    content.push({stack:[{text:"Lot "+nr+" — "+(l.nom||"").toUpperCase(),bold:true,fontSize:12,margin:[0,0,0,2]},{text:cons?"Entreprise :":"Établi le "+today(),fontSize:9,color:MUT,margin:[0,0,0,cons?2:8]},
+      ...(cons?[{text:"Les cases jaunes (PU HT) sont à compléter par l'entreprise, ainsi que les totaux.",fontSize:8,italics:true,color:MUT,margin:[0,0,0,8]}]:[]),
+      {table:{headerRows:1,widths:[36,"*",82,24,40,56,64],body,dontBreakRows:true},layout:lay()}],pageBreak:li?"before":undefined});
+  });
+  if(withRecap){
+    const src=lots.length?lots:S.tree.filter(l=>!recapIds||recapIds.includes(l.id)),pse=src.some(l=>hasMode(l,true));
+    const R=v=>({text:m(v),alignment:"right",noWrap:true}),B=v=>({text:m(v),alignment:"right",bold:true,noWrap:true});
+    const body=[["Lot","Désignation","Montant HT","TVA","Montant TTC",...(pse?["PSE HT","PSE TTC"]:[])].map((t,i)=>({text:t,bold:true,fillColor:band,fontSize:8,alignment:i>=2?"right":"left"}))];
+    src.forEach(l=>{const bb=tvaBreak(l.children,false),bp=tvaBreak(l.children,true),hp=hasMode(l,true);
+      body.push([IDX[l.id].nr,l.nom||"",R(baseT(l)),R(tvaSum(bb)),R(baseT(l)+tvaSum(bb)),...(pse?[hp?R(pseT(l)):"",hp?R(pseT(l)+tvaSum(bp)):""]:[])])});
+    const bb=tvaBreak(src,false),bp=tvaBreak(src,true),ht=src.reduce((s,l)=>s+baseT(l),0),pt=src.reduce((s,l)=>s+pseT(l),0);
+    body.push(["",{text:"Total",bold:true},B(ht),B(tvaSum(bb)),B(ht+tvaSum(bb)),...(pse?[B(pt),B(pt+tvaSum(bp))]:[])]);
+    const wd=pse?[30,"*",62,52,62,56,60]:[36,"*",80,70,80];
+    const rc=[{text:"Récapitulatif — "+title.slice(7),bold:true,fontSize:12,margin:[0,0,0,2]},{text:cons?"Entreprise :":"Établi le "+today(),fontSize:9,color:MUT,margin:[0,0,0,8]},
+      {table:{headerRows:1,widths:wd,body,dontBreakRows:true},layout:lay((i,node)=>i===node.table.body.length-1)}];
+    const tv=(cons?TAUX.map(t=>[t,0]):bb).map(([t,b])=>[{text:"TVA à "+fmtT(t),italics:true},{text:m(b*t/100),alignment:"right",noWrap:true}]);
+    if(tv.length)rc.push({text:"Détail de la TVA (base)",bold:true,margin:[0,14,0,4]},{table:{widths:[160,90],body:tv},layout:lay()});
+    const surf=num(P.surf);if(surf&&!cons)rc.push({text:`Ratio au m² (${P.surfType||"SHAB"} : ${qf.format(surf)} m²) : ${nf.format(ht/surf)} € HT/m²`,margin:[0,12,0,0]});
+    const V=src.flatMap(l=>varsOf(l).map((v,k)=>({l,v,k})).filter(o=>varItems(o.l,o.v).length));
+    if(V.length)rc.push({text:"Variantes exigées (hors montant de base)",bold:true,margin:[0,14,0,4]},{table:{widths:[30,"*",90],body:V.map(({l,v,k})=>[IDX[l.id].nr,"Variante n° "+(k+1)+(v.nom?" — "+v.nom:""),{text:sg(varT(l,v)-varRemplT(l,v)),alignment:"right",noWrap:true}])},layout:lay()});
+    if(hasTr()){const tc=trIds(),hd=["Lot","Désignation",...tc.map(k=>k?trShort(k)+((TRS().find(t=>t.id===k)||{}).nom?" — "+TRS().find(t=>t.id===k).nom:""):"Tranche ferme")];
+      const tb=[hd.map((t,i)=>({text:t,bold:true,fillColor:band,fontSize:8,alignment:i>=2?"right":"left"}))];
+      src.forEach(l=>tb.push([IDX[l.id].nr,l.nom||"",...tc.map(k=>lotTrs(l).includes(k)?R(trBase(l,k)):"")]));
+      tb.push(["",{text:"Total",bold:true},...tc.map(k=>B(src.reduce((a,l)=>a+trBase(l,k),0)))]);
+      rc.push({text:"Répartition par tranche (base HT, hors PSE)",bold:true,margin:[0,14,0,4]},{table:{headerRows:1,widths:[30,"*",...tc.map(()=>70)],body:tb,dontBreakRows:true},layout:lay((i,node)=>i===node.table.body.length-1)})}
+    const notes=[];if(lots.length&&lots.length<S.tree.length)notes.push("Récapitulatif limité aux lots inclus dans ce document.");if(pse)notes.push("Les PSE sont chiffrées à part et ne sont pas comprises dans le montant de base.");
+    notes.forEach(t=>rc.push({text:t,fontSize:8,italics:true,color:MUT,margin:[0,8,0,0]}));
+    if(cons)rc.push({text:"Cachet et signature de l'entreprise :",bold:true,margin:[0,24,0,0]});
+    content.unshift({stack:rc}); /* le récapitulatif en première page, puis les lots */
+  }
+  content.forEach((c,i)=>{c.pageBreak=i?"before":undefined});
+  const dd={pageSize:"A4",pageMargins:[32,74,32,40],info:{title:"DPGF — "+(P.nom||"")},defaultStyle:{fontSize:8.5,color:INK},
+    header:{margin:[32,20,32,0],stack:[{columns:[{text:P.nom||"",bold:true,fontSize:13},]},{text:sub||" ",fontSize:8,color:MUT},
+      {columns:[{text:title,fontSize:8.5,bold:true},{text:indTxt(),fontSize:8.5,color:MUT,alignment:"right"}]}]},
+    footer:(p,n)=>({columns:[{text:(P.nom||"")+" · "+indTxt(),width:"*"},{text:"Page "+p+" / "+n,width:"auto"}],fontSize:7.5,color:MUT,margin:[32,14,32,0]}),content};
+  const blob=await new Promise((ok,ko)=>{try{pdfMake.createPdf(dpSafe(dd)).getBlob(ok)}catch(e){ko(e)}});
+  const scope=lots.length===S.tree.length?"":lots.length===1?" - lot "+IDX[lots[0].id].nr+" "+slug(lots[0].nom).slice(0,40):lots.length?" - lots "+lots.map(l=>IDX[l.id].nr).join(", "):" - récapitulatif";
+  return{name:`${slug(P.nom)} - DPGF ${cons?"consultation":"MOA"}${scope} - ind ${P.indice||"A"}.pdf`,blob};
 }
 
 /* CCTP au format Word (.docx), écrit directement en WordprocessingML */
@@ -5277,15 +5623,17 @@ async function saveMany(files){
   return true;
 }
 /* Lance l'export choisi dans la fenêtre : un fichier, ou un fichier par lot */
-async function runExport(doc,type,ids,recap,split){
+async function runExport(doc,type,ids,recap,split,fmt){
   toast("Préparation de l'export…",60000);
-  const one=list=>doc==="choix"?(type==="pdf"?exportChoixPdf(list):exportChoixXlsx(list)):doc==="dpgf"?exportXlsx(type,list,false):doc==="pdf"?exportPdf(list):exportDocx(list);
+  if(ids.length===1)recap=false; /* un seul lot : pas de récapitulatif */
+  const dpgf=(...a)=>fmt==="pdf"?exportDpgfPdf(...a):exportXlsx(...a);
+  const one=list=>doc==="choix"?(type==="pdf"?exportChoixPdf(list):exportChoixXlsx(list)):doc==="dpgf"?dpgf(type,list,false):doc==="pdf"?exportPdf(list):exportDocx(list);
   if(doc==="choix")ids=ids.filter(id=>hasFin(IDX[id].n));
   let files=[];
   if(split){
     for(const id of ids)files.push(await one([id]));
-    if(doc==="dpgf"&&recap)files.push(await exportXlsx(type,[],true,ids));
-  }else files.push(doc==="dpgf"?await exportXlsx(type,ids,recap):await one(ids));
+    if(doc==="dpgf"&&recap)files.push(await dpgf(type,[],true,ids));
+  }else files.push(doc==="dpgf"?await dpgf(type,ids,recap):await one(ids));
   if(!files.filter(Boolean).length){$("#toast").hidden=true;return toast(doc==="choix"?"Aucune finition renseignée dans les lots choisis.":"Rien à exporter.",4000)}
   $("#toast").hidden=true;
   return saveMany(files);
@@ -5390,6 +5738,7 @@ function aboutHTML(){
       <button class="link" id="ab-more" aria-expanded="false" aria-controls="ab-clip">Lire plus</button></section></div>`;
 }
 const CHANGES=[
+ ["0.19.4","8 décembre 2026",["DPGF en PDF : dans Publier, la DPGF se publie en Excel ou en PDF, pour le maître d'ouvrage (avec les prix) ou pour les entreprises (cases à remplir).","Un seul lot publié : le récapitulatif n'est plus ajouté, il ne servait à rien.","Ordre du jour : chaque point peut être supprimé (bouton ✕), et un point écrit crée automatiquement le point du même titre dans le développement ; renommer le point renomme aussi celui du développement.","Tâches faites : la date de validation est notée ; les tâches faites des notes se retrouvent dans « Tâches faites », avec leur date, et peuvent être rouvertes. Les actions faites affichent aussi leur date.","Compte rendu en PDF : les e-mails et téléphones des participants et des contacts en diffusion sont imprimés.","Cloche : les actions des comptes rendus et les tâches des notes encore ouvertes sont signalées, en rouge quand l'échéance est dépassée.","Tableau de bord : nouvelle carte « Tâches et actions », qui liste ce qui reste à faire ; un clic ouvre le compte rendu ou la note.","Comptes rendus de réunion : écrire un point de l'ordre du jour crée aussitôt le point du même titre dans le développement, sans attendre de quitter le champ.","Ordre du jour : les points se réorganisent par glissé-déposer (poignée à gauche du numéro) ou avec Alt + ↑ / ↓ ; le développement suit le même ordre.","Développement et notes : mise en forme simple (gras, italique, souligné) et listes à puces ou numérotées, avec une petite barre d'outils au-dessus du champ ; « - » ou « 1. » suivis d'une espace en début de ligne commencent une liste. Le PDF reprend la mise en forme.","Espace Comptes rendus et notes : présentation harmonisée avec le reste de l'application (cadres, titres, onglets, listes).","DPGF : le récapitulatif est maintenant en première page du PDF et en premier onglet du classeur Excel, avant les lots.","Indices : au choix en lettres (A, B, C…) ou en chiffres (1, 2, 3…), dans la fenêtre Projet ; les nouveaux projets reprennent le dernier format choisi.","Tableau de bord : les cartes se déplacent par glissé-déposer (poignée ⋮⋮ de leur titre) et changent de largeur (bouton ↔ : un tiers, deux tiers ou toute la largeur). Le réglage se fait aussi dans « Personnaliser… ».","Une erreur inattendue s'affiche maintenant à l'écran avec son message, pour pouvoir la signaler."]],
  ["0.19.3","6 décembre 2026",["Analyse des offres : nouvel onglet Notation, verrouillé, pour découvrir la notation des offres de Prescrire Pro (critères pondérés, classement et rapport d'analyse)"]],
  ["0.19.2","5 décembre 2026",["Copie gratuite : une clé gratuite (commande à 0 €) est proposée au démarrage pour enregistrer votre copie et, si vous le souhaitez, être prévenu des nouveautés ; Prescrire fonctionne entièrement sans elle","Signal d'utilisation une fois par semaine (identifiant tiré au hasard, version, système et clé si elle a été saisie) ; désactivable dans Aide > À propos","Comptes rendus et notes : trous de classeur ombrés le long de la marge"]],
  ["0.19.1","3 décembre 2026",["Import direct de fiches prestation : le bouton d'import de la colonne des lots accepte aussi les fiches partagées et les recueils de fiches (.cazb, .json). Chaque fiche cochée devient une prestation, dans le lot sélectionné ou dans le lot de la fiche, et peut être ajoutée à la bibliothèque au passage.","Notes : liste « À faire » de tâches à cocher, avec responsable et échéance. Une tâche peut devenir une action MOE du dernier compte rendu, et se coche alors des deux côtés ; les tâches en attente de toutes les notes se retrouvent dans l'onglet Notes du suivi des actions."]],
@@ -5513,14 +5862,14 @@ function openExport(){
   if(S.tab==="cctp"&&X.doc==="dpgf")X.doc="docx";else if(S.tab==="dpgf")X.doc="dpgf";
   openModal("Publier",`
     <fieldset><legend>Document</legend><div class="optrow">
-      <label class="opt"><input type="radio" name="x-doc" value="dpgf" ${X.doc==="dpgf"?"checked":""}><span><b>DPGF</b><small>Classeur Excel</small></span></label>
+      <label class="opt"><input type="radio" name="x-doc" value="dpgf" ${X.doc==="dpgf"?"checked":""}><span><b>DPGF</b><small>Excel ou PDF</small></span></label>
       <label class="opt"><input type="radio" name="x-doc" value="docx" ${X.doc==="docx"?"checked":""}><span><b>CCTP Word</b><small>Modifiable, avec sommaire</small></span></label>
       <label class="opt"><input type="radio" name="x-doc" value="pdf" ${X.doc==="pdf"?"checked":""}><span><b>CCTP PDF</b><small>Prêt à diffuser</small></span></label>
       <label class="opt"><input type="radio" name="x-doc" value="choix" ${X.doc==="choix"?"checked":""}><span><b>Tableau des choix</b><small>Finitions, sans prix, pour la MOA</small></span></label></div></fieldset>
     <div id="x-chk"></div>
     <fieldset id="x-fmt"><legend>Format</legend><div class="optrow">
-      <label class="opt"><input type="radio" name="x-fmt" value="xlsx" ${X.fmt==="xlsx"?"checked":""}><span><b>Excel</b><small>La MOA peut le remplir</small></span></label>
-      <label class="opt"><input type="radio" name="x-fmt" value="pdf" ${X.fmt==="pdf"?"checked":""}><span><b>PDF</b><small>À imprimer et annoter</small></span></label></div></fieldset>
+      <label class="opt"><input type="radio" name="x-fmt" value="xlsx" ${X.fmt==="xlsx"?"checked":""}><span><b>Excel</b><small id="x-fx">La MOA peut le remplir</small></span></label>
+      <label class="opt"><input type="radio" name="x-fmt" value="pdf" ${X.fmt==="pdf"?"checked":""}><span><b>PDF</b><small id="x-fp">À imprimer et annoter</small></span></label></div></fieldset>
     <fieldset id="x-dest"><legend>Destinataire</legend><div class="optrow">
       <label class="opt"><input type="radio" name="x-type" value="moa" ${X.type==="moa"?"checked":""}><span><b>Maître d'ouvrage</b><small>Prix et montants de l'estimation</small></span></label>
       <label class="opt"><input type="radio" name="x-type" value="cons" ${X.type==="cons"?"checked":""}><span><b>Entreprises</b><small>Prix unitaires vides, totaux par formules</small></span></label></div></fieldset>
@@ -5535,13 +5884,16 @@ function openExport(){
   const body=$("#m-body");
   const sync=()=>{
     const all=X.scope==="all",docx=X.doc!=="dpgf",split=$("#x-split").checked,ch=X.doc==="choix";
-    $("#x-dest").hidden=docx;$("#x-recapl").hidden=docx;$("#x-fmt").hidden=!ch;$("#x-tpl").hidden=X.doc!=="docx";
+    const dp=X.doc==="dpgf",dpdf=dp&&X.fmt==="pdf";
+    $("#x-dest").hidden=docx;$("#x-recapl").hidden=docx;$("#x-fmt").hidden=!ch&&!dp;$("#x-tpl").hidden=X.doc!=="docx";
+    $("#x-fx").textContent=dp?"Totaux calculés par formules":"La MOA peut le remplir";$("#x-fp").textContent=dp?"Prêt à imprimer ou diffuser":"À imprimer et annoter";
     body.querySelectorAll("[data-xl]").forEach(c=>{c.checked=all||X.lots.has(c.dataset.xl);c.disabled=all;c.closest("label").style.opacity=all?.55:1});
-    const ids=[...body.querySelectorAll("[data-xl]:checked")].map(c=>c.dataset.xl),rc=!docx&&$("#x-recap").checked;
-    const parts=[...ids.map(id=>"Lot "+IDX[id].nr),...(rc?["Récapitulatif"]:[])],n=parts.length;
-    const kind=ch?(X.fmt==="pdf"?"PDF":"Excel"):X.doc==="pdf"?"PDF":"Word";
+    const ids=[...body.querySelectorAll("[data-xl]:checked")].map(c=>c.dataset.xl),rc=!docx&&$("#x-recap").checked&&ids.length!==1;
+    $("#x-recapl").title=!docx&&ids.length===1?"Un seul lot : le récapitulatif n'est pas utile, il n'est pas produit.":"";$("#x-recapl").style.opacity=!docx&&ids.length===1?.55:1;
+    const parts=[...(rc?["Récapitulatif"]:[]),...ids.map(id=>"Lot "+IDX[id].nr)],n=parts.length;
+    const kind=ch||dp?(X.fmt==="pdf"?"PDF":"Excel"):X.doc==="pdf"?"PDF":"Word";
     const wasOpen=!!(body.querySelector("#x-chk details")||{}).open;$("#x-chk").innerHTML=checkHTML(ids,X.doc,X.type);{const d=body.querySelector("#x-chk details");if(d&&wasOpen)d.open=true}
-    $("#x-sum").textContent=!n?"Rien de sélectionné":split?(docx?`${ids.length} fichier${ids.length>1?"s":""} ${kind}, un par lot`:`${ids.length} classeur${ids.length>1?"s":""}, un par lot${rc?", plus le récapitulatif":""}`):ch?`Tableau des choix ${kind} : ${ids.length===S.tree.length?"tous les lots":parts.join(", ")}`:docx?`Un document ${kind} : ${ids.length===S.tree.length?"tous les lots":parts.join(", ")}`:`Un classeur de ${n} onglet${n>1?"s":""} : ${parts.join(", ")}`;
+    $("#x-sum").textContent=!n?"Rien de sélectionné":split?(docx?`${ids.length} fichier${ids.length>1?"s":""} ${kind}, un par lot`:`${ids.length} ${dpdf?"PDF":"classeur"}${ids.length>1&&!dpdf?"s":""}, un par lot${rc?", plus le récapitulatif":""}`):ch?`Tableau des choix ${kind} : ${ids.length===S.tree.length?"tous les lots":parts.join(", ")}`:docx||dpdf?`Un document ${kind} : ${ids.length===S.tree.length&&!dpdf?"tous les lots":parts.join(", ")}`:`Un classeur de ${n} onglet${n>1?"s":""} : ${parts.join(", ")}`;
     $("#x-go").disabled=!(docx?ids.length:n);
   };
   body.onchange=e=>{const t=e.target;
@@ -5562,8 +5914,8 @@ function openExport(){
     reindex();ancestors(id).forEach(a=>S.open[a.id]=true);if(IDX[id]&&IDX[id].n.kind==="p")FTAB="fiche";select(id);
     setTimeout(()=>{const r=document.querySelector(`#tree [data-id="${CSS.escape(id)}"]`);if(r)r.scrollIntoView({block:"center"})},50)});
   $("#x-go").onclick=()=>{
-    const ids=[...body.querySelectorAll("[data-xl]:checked")].map(c=>c.dataset.xl),rc=$("#x-recap").checked,sp=$("#x-split").checked;closeModal();
-    const go=()=>runExport(X.doc,X.doc==="choix"?X.fmt:X.type,ids,rc,sp).then(r=>{if(X.open&&X.doc==="docx"&&T&&typeof r==="string")openInWord(r)}).catch(e=>toast("Publication impossible : "+(e&&e.message||e),5000));
+    const ids=[...body.querySelectorAll("[data-xl]:checked")].map(c=>c.dataset.xl),rc=$("#x-recap").checked&&ids.length!==1,sp=$("#x-split").checked;closeModal();
+    const go=()=>runExport(X.doc,X.doc==="choix"?X.fmt:X.type,ids,rc,sp,X.fmt).then(r=>{if(X.open&&X.doc==="docx"&&T&&typeof r==="string")openInWord(r)}).catch(e=>toast("Publication impossible : "+(e&&e.message||e),5000));
     const A=getAg();if(!A.chkOff&&chkItems(A).length)openChk(go,openExport);else go();
   };
 }
