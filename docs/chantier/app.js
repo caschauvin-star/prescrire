@@ -306,7 +306,7 @@ function etatSync(ch) {
 }
 function renderTop() {
   const ch = cur(), top = $("#top");
-  if (UI.scr === "home" || !ch) { top.innerHTML = `<h1>Prescrire Chantier</h1>`; return; }
+  if (UI.scr === "home" || !ch) { top.innerHTML = `<h1>Prescrire Chantier <small class="beta">bêta</small></h1>`; return; }
   const E = ch.ext || {};
   top.innerHTML = `<button class="ib" data-a="home" aria-label="Retour aux chantiers">‹</button><h1>${esc(ch.nom)}<span class="sub">${esc((E.projet && E.projet.adresse) || "")}</span></h1>${etatSync(ch)}`;
 }
@@ -341,7 +341,7 @@ function htmlHome() {
   <section class="sec" style="margin-top:28px"><div class="sec-h"><h2>Réglages</h2></div><div class="card">
     <button class="row" data-a="nom"><span class="t"><b>Votre nom</b><small>${APP.dev ? esc(APP.dev) : "à renseigner : il signe les notes envoyées au bureau"}</small></span><span class="chev">›</span></button>
     <div class="row"><span class="t"><b>Sur cet appareil</b><small>Les chantiers sont gardés dans cet appareil. Les échanges avec le bureau sont chiffrés : le relais Prescrire ne peut pas les lire, et les efface dès qu'ils sont repris (au plus tard après 30 jours).</small></span></div>
-    <div class="row"><span class="t"><small>Prescrire Chantier ${APP_V}</small></span></div>
+    <div class="row"><span class="t"><small>Prescrire Chantier ${APP_V} (bêta)</small></span></div>
   </div></section>`;
 }
 
