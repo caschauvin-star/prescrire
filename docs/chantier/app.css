@@ -163,3 +163,5 @@ body:not([data-t=home]) .sec-h h2{color:var(--accent)}
 body[data-t=notes] .sec.card>.row:first-child{background:var(--head)}
 body[data-t=reu] .card>.row[data-a=reu-ed]{background:var(--head)}
 body[data-t=notes] .tabs button.on,body:not([data-t=home]) .tabs button.on{color:var(--accent)}
+
+h1 .beta { font-size: .55em; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; padding: 2px 6px; border-radius: 6px; border: 1px solid currentColor; vertical-align: middle; opacity: .75; }
