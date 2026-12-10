@@ -254,6 +254,7 @@ table.rtr td:nth-child(2){min-width:150px}
 .chips .niv{font-family:var(--f-label);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);width:100%;margin-top:4px}
 .chips .niv:first-child{margin-top:0}
 /* Choix des lieux : lieux retenus en étiquettes, liste déroulante en arborescence avec recherche */
+.lx-hd{display:flex;align-items:baseline;gap:10px}.lx-mng{color:var(--muted);text-decoration:none;font-size:12px}.lx-mng:hover,.lx-mng:focus-visible{color:var(--accent);text-decoration:underline}
 .lx-pick{position:relative;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .lx-tag{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:999px;padding:2px 4px 2px 10px;font-size:12.5px}
 .lx-tag .lx-x{border:0;background:none;color:var(--muted);cursor:pointer;font-size:11px;line-height:1;padding:3px 5px;border-radius:999px}
@@ -2804,7 +2805,7 @@ function renderTrFiche(){const k=TRSEL,el=$("#fiche"),t=k?TRS().find(z=>z.id===k
     <div class="fx-grey">
       <h4>Quantitatif</h4>
       <div style="display:flex;flex-direction:column;gap:8px">
-        <div><span class="lb">Lieux :</span></div>
+        <div class="lx-hd"><span class="lb">Lieux :</span><button type="button" class="link lx-mng" id="lx-mng" title="Créer, renommer ou ranger les lieux du projet">Gérer les lieux…</button></div>
         <div class="lx-pick" id="f-lieux">${lieuPickHTML(n)}</div>
       </div>
       ${qlHTML(n)}
@@ -4828,6 +4829,7 @@ function openLieux(){
   body.addEventListener("drop",e=>{if(!DRG)return;e.preventDefault();clr();const tr=e.target.closest("tr[data-i]"),X=tr&&S.lieux[+tr.dataset.i],z=X&&ok(X)?zone(tr,e):null,D=DRG;DRG=null;if(z&&lxDrop(D,X,z)){save();draw()}});
 }
 $("#b-lieux").onclick=openLieux;
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#lx-mng")){lxClose();openLieux()}});
 
 /* ======================================================================
    Bibliothèque
