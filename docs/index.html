@@ -246,6 +246,30 @@
     .shot-lightbox img { display: block; width: 100%; height: auto; max-height: 82vh; object-fit: contain; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
     .shot-lightbox figcaption { color: #e9ecf1; text-align: center; margin-top: 14px; font-size: .95rem; }
 
+    /* Prescrire Pro */
+    #pro .entete { text-align: center; }
+    #pro .entete .lead { margin: 0 auto; }
+    .pro-c { background: #fff; border: 1px solid var(--bord); border-radius: 12px; padding: 28px; box-shadow: 0 2px 8px rgba(20,30,50,.05); display: flex; flex-direction: column; }
+    .pro-c p { color: var(--gris); margin: 0; font-size: .95rem; }
+    .pro-c h3 { font-size: 1.32rem; }
+    .pro-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .pro-ic { width: 44px; height: 44px; border-radius: 10px; background: var(--bleu-clair); color: var(--bleu); display: flex; align-items: center; justify-content: center; }
+    .pro-ic svg { width: 22px; height: 22px; }
+    .pro-ph { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: .08em; color: var(--gris); background: #e6eaee; padding: 3px 8px; border-radius: 5px; }
+    .pro-c ul.coches { margin-top: 16px; }
+    .pro-cta { margin-top: 40px; background: var(--bleu-clair); border: 1px solid #c4d6f7; border-radius: 12px; padding: 28px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+    .pro-cta h3 { font-size: 1.5rem; margin: 0 0 10px; }
+    .pro-cta .txt { flex: 1 1 520px; }
+    .pro-puces { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pro-puces span { font-size: 14px; font-weight: 500; color: var(--bleu-fonce); background: #fff; border: 1px solid #c4d6f7; padding: 4px 12px; border-radius: 999px; }
+    .pro-cta .acts { display: flex; flex-wrap: wrap; gap: 12px; }
+    .pro-cta .btn { font-family: inherit; }
+    .lb-nav { position: fixed; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: var(--encre); font-size: 30px; line-height: 1; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.35); z-index: 101; }
+    .lb-nav:hover { background: #fff; }
+    .lb-prev { left: 18px; } .lb-next { right: 18px; }
+    .lb-nav[hidden] { display: none; }
+    .lb-n { display: block; font-family: "JetBrains Mono", monospace; font-size: 12px; color: #b8c2cf; margin-top: 6px; }
+
     footer.bas { background: var(--surface); border-top: 1px solid var(--bord); padding: 36px 0; color: var(--gris); font-size: .92rem; }
     footer.bas .conteneur { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
     footer.bas a { color: var(--gris); }
@@ -274,6 +298,7 @@
         <a href="#cycle">Phases</a>
         <a href="#apercu">Aperçu</a>
         <a href="#bib">Prescrire BIB</a>
+        <a href="#pro">Prescrire Pro</a>
         <a href="#tarifs">Licence</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -12944,10 +12969,10 @@ if(T){initApp();if(window.PRESCRIRE_MODE!==&quot;bib&quot;){setTimeout(pingEnvoi
             <figure class="cslide"><img src="captures/offres.jpg" alt="Analyse des offres — écarts et moins-disant par lot." loading="lazy" onclick="ouvrirShot('captures/offres.jpg','Analyse des offres : comparatif des entreprises, écarts à l\'estimation, moins-disant et prix manquants, lot par lot.')"><figcaption>Analyse des offres — écarts et moins-disant par lot.</figcaption></figure>
             <figure class="cslide"><img src="captures/sombre.jpg" alt="Mode sombre, au choix." loading="lazy" onclick="ouvrirShot('captures/sombre.jpg','Mode sombre : la même interface, reposante pour les longues séances de rédaction.')"><figcaption>Mode sombre, au choix.</figcaption></figure>
             <figure class="cslide"><img src="captures/aide.jpg" alt="Aide intégrée et visite guidée." loading="lazy" onclick="ouvrirShot('captures/aide.jpg','Aide intégrée et visite guidée pour prendre l\'outil en main rapidement.')"><figcaption>Aide intégrée et visite guidée.</figcaption></figure>
-            <figure class="cslide"><span class="shot-pro">Pro</span><img src="captures/planning.jpg" alt="Planning — enchaînement des lots, export Excel et PDF A3." loading="lazy" onclick="ouvrirShot('captures/planning.jpg','Planning des travaux : enchaînement des lots en diagramme de Gantt, calé sur les jours ouvrés, export Excel et PDF A3.')"><figcaption>Planning — enchaînement des lots, export Excel et PDF A3.</figcaption></figure>
-            <figure class="cslide"><span class="shot-pro">Pro</span><img src="captures/chantier.jpg" alt="Suivi de chantier — avancement, situations et avenants." loading="lazy" onclick="ouvrirShot('captures/chantier.jpg','Suivi financier du chantier : situations d\'acompte avec délais de visa et de paiement, avance, sous-traitants (DC4), avenants et courbe des dépenses.')"><figcaption>Suivi de chantier — avancement, situations et avenants.</figcaption></figure>
-            <figure class="cslide"><span class="shot-pro">Pro</span><img src="captures/comptes-rendus.jpg" alt="Comptes rendus — présences et observations par lot." loading="lazy" onclick="ouvrirShot('captures/comptes-rendus.jpg','Comptes rendus de chantier : présences, diffusion et observations par lot, reprise des points non levés, export PDF.')"><figcaption>Comptes rendus — présences et observations par lot.</figcaption></figure>
-            <figure class="cslide"><span class="shot-pro">Pro</span><img src="captures/reception.jpg" alt="Réception — réserves, PV et procédure CCAG (EXE)." loading="lazy" onclick="ouvrirShot('captures/reception.jpg','Réception des travaux : réserves par lot, procès-verbaux et procédure du CCAG (formulaires EXE4 à EXE9) pour les marchés publics.')"><figcaption>Réception — réserves, PV et procédure CCAG (EXE).</figcaption></figure>
+            <figure class="cslide"><span class="shot-pro">Pro</span><img src="captures/calendrier.jpg" alt="Planning — enchaînement des lots, jours ouvrés, prévu et réel." loading="lazy" onclick="ouvrirShot('captures/calendrier.jpg','Planning des travaux : enchaînement des lots en diagramme de Gantt, calé sur les jours ouvrés, avec le planning réel, export Excel et PDF A3.')"><figcaption>Planning — enchaînement des lots, jours ouvrés, prévu et réel.</figcaption></figure>
+            <figure class="cslide"><span class="shot-pro">Pro</span><img src="captures/suivi-financier.jpg" alt="Suivi financier — situations de travaux, lot par lot." loading="lazy" onclick="ouvrirShot('captures/suivi-financier.jpg','Situations de travaux : avancement par prestation, état d\'acompte, délais de visa et de paiement, historique et compte du lot.')"><figcaption>Suivi financier — situations de travaux, lot par lot.</figcaption></figure>
+            <figure class="cslide"><span class="shot-pro">Pro</span><img src="captures/comptes-rendus-chantier.jpg" alt="Comptes rendus — présences, diffusion et points à suivre." loading="lazy" onclick="ouvrirShot('captures/comptes-rendus-chantier.jpg','Comptes rendus de chantier : présences et diffusion, points à suivre par lot, reprise des points non levés, marché du lot.')"><figcaption>Comptes rendus — présences, diffusion et points à suivre.</figcaption></figure>
+            <figure class="cslide"><span class="shot-pro">Pro</span><img src="captures/reception.jpg" alt="Réception — synthèse, réserves et procédure CCAG (EXE)." loading="lazy" onclick="ouvrirShot('captures/reception.jpg','Réception des travaux : synthèse des lots, opérations préalables, réserves et formulaires EXE4 à EXE9 pour les marchés publics.')"><figcaption>Réception — synthèse, réserves et procédure CCAG (EXE).</figcaption></figure>
           </div></div>
           <button class="car-btn car-next" type="button" aria-label="Suivant" onclick="carGo(1)">›</button>
           <div class="car-dots" id="car-dots"></div>
@@ -12955,10 +12980,88 @@ if(T){initApp();if(window.PRESCRIRE_MODE!==&quot;bib&quot;){setTimeout(pingEnvoi
         </div>
       </div>
       <div id="shot-lightbox" class="shot-lightbox" onclick="fermerShot()" hidden>
+        <button id="lb-prev" class="lb-nav lb-prev" type="button" aria-label="Image précédente" onclick="event.stopPropagation();lbGo(-1)" hidden>‹</button>
+        <button id="lb-next" class="lb-nav lb-next" type="button" aria-label="Image suivante" onclick="event.stopPropagation();lbGo(1)" hidden>›</button>
         <figure>
           <img id="shot-lightbox-img" src="" alt="">
           <figcaption id="shot-lightbox-cap"></figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section id="pro" class="bloc blanc">
+      <div class="conteneur">
+        <div class="entete centre">
+          <span class="etiquette">Édition professionnelle</span>
+          <h2>Prescrire Pro, pilotez vos projets de A à Z</h2>
+          <p class="lead">Tout ce que fait l'édition libre, plus les outils pour noter les offres, conduire le chantier et le réceptionner, avec les documents prêts à envoyer aux entreprises et au maître d'ouvrage.</p>
+        </div>
+        <div class="grille3">
+          <article class="pro-c">
+            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><span class="pro-ph">ACT</span></div>
+            <h3>Notation des offres</h3>
+            <p>Notez et classez les offres selon vos critères, puis publiez le rapport d'analyse.</p>
+            <ul class="coches"><li>Grille de critères pondérés (prix, valeur technique, délai…), modèles réutilisables</li><li>Offres écartées avec leur motif, proposition d'attribution par lot</li><li>Rapport d'analyse en Word, PDF ou Excel ; contrats de marché par lot</li></ul>
+          </article>
+          <article class="pro-c">
+            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h5M10 17h7"/></svg></span><span class="pro-ph">EXE · DET</span></div>
+            <h3>Planning des travaux</h3>
+            <p>Le calendrier se calcule à partir des durées et des enchaînements entre lots.</p>
+            <ul class="coches"><li>Diagramme de Gantt calé sur les jours ouvrés</li><li>Jours fériés et congés de chantier sautés</li><li>Planning prévu et réel, export Excel et PDF A3</li></ul>
+          </article>
+          <article class="pro-c">
+            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M17 7.5A6 6 0 1 0 17 16.5M4 10.5h9M4 13.5h9"/></svg></span><span class="pro-ph">DET</span></div>
+            <h3>Suivi administratif et financier</h3>
+            <p>Les marchés figés, puis chaque euro payé, lot par lot, jusqu'au solde.</p>
+            <ul class="coches"><li>Avenants en Word ou PDF, avance forfaitaire, sous-traitants (DC4)</li><li>Situations avec délais de visa et de paiement, intérêts moratoires, pénalités</li><li>Décompte général par lot et de toute l'opération, retenue de garantie</li></ul>
+          </article>
+          <article class="pro-c">
+            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="pro-ph">DET</span></div>
+            <h3>Courriers et démarches</h3>
+            <p>Les courriers du chantier pré-remplis avec les données du marché.</p>
+            <ul class="coches"><li>Ordres de service qui recalculent les délais et les pénalités</li><li>Mises en demeure, réclamations suivies avec leur délai de réponse</li><li>Registre numéroté par lot, démarches administratives à suivre</li></ul>
+          </article>
+          <article class="pro-c">
+            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/></svg></span><span class="pro-ph">DET</span></div>
+            <h3>Comptes rendus de chantier</h3>
+            <p>Préparer et diffuser le compte rendu de chaque réunion de chantier.</p>
+            <ul class="coches"><li>Présences, observations par lot, échéances, photos</li><li>Reprise automatique des points non levés</li><li>Météo remplie d'après l'adresse du chantier</li></ul>
+          </article>
+          <article class="pro-c">
+            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></span><span class="pro-ph">AOR</span></div>
+            <h3>Réception des travaux</h3>
+            <p>Des opérations préalables à la fin de la garantie de parfait achèvement.</p>
+            <ul class="coches"><li>Formulaires EXE4 à EXE9 (public), convocation et PV (privé)</li><li>Réserves de toute l'opération, filtres par lot, lieu et état</li><li>Levée d'un clic, mise en demeure préparée si besoin</li></ul>
+          </article>
+          <article class="pro-c">
+            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 18h2"/></svg></span><span class="pro-ph">SUR PLACE</span></div>
+            <h3>Tablette de chantier</h3>
+            <p>L'application Prescrire Chantier sur iPad ou iPhone, reliée au projet par un QR code.</p>
+            <ul class="coches"><li>Compte rendu, levées, présences et photos, même sans réseau</li><li>Notes, descriptif et intervenants consultables sur place</li><li>Tout revient dans le projet au bureau, automatiquement</li></ul>
+          </article>
+          <article class="pro-c">
+            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></span><span class="pro-ph">TOUTES PHASES</span></div>
+            <h3>Envoi et rapport de projet</h3>
+            <p>Les documents partent sans quitter Prescrire.</p>
+            <ul class="coches"><li>Bouton Envoyer : le PDF joint dans Outlook ou Mail, destinataires repris de l'annuaire</li><li>Rapport de projet en PDF ou Word, rubriques dans l'ordre voulu</li><li>Chaque envoi noté dans le journal du projet</li></ul>
+          </article>
+          <article class="pro-c">
+            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6M3 21h18"/></svg></span><span class="pro-ph">AGENCE</span></div>
+            <h3>Aux couleurs de l'agence</h3>
+            <p>Des documents qui ressemblent aux vôtres, et un projet partagé sans risque.</p>
+            <ul class="coches"><li>Modèles Word de l'agence, signature scannée, ID-affaire</li><li>Journal : qui a modifié quoi, et quand</li><li>Projet ouvert par un collègue : lecture seule, mise à jour en direct</li></ul>
+          </article>
+        </div>
+        <div class="pro-cta">
+          <div class="txt">
+            <h3>Essayez Prescrire Pro gratuitement pendant 30 jours</h3>
+            <div class="pro-puces"><span>30 jours d'essai complet</span><span>Une licence pour 3 postes</span><span>12 mois de mises à jour inclus</span></div>
+          </div>
+          <div class="acts">
+            <a class="btn btn-primaire" href="#tarifs">Essayer Prescrire Pro</a>
+            <button class="btn btn-contour" type="button" onclick="ouvrirPro(0)">Voir les écrans</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -13111,8 +13214,32 @@ if(T){initApp();if(window.PRESCRIRE_MODE!==&quot;bib&quot;){setTimeout(pingEnvoi
 
   <script>
     // Galerie : ouverture/fermeture de l'agrandissement
-    function ouvrirShot(src,cap){var b=document.getElementById("shot-lightbox");document.getElementById("shot-lightbox-img").src=src;document.getElementById("shot-lightbox-img").alt=cap;document.getElementById("shot-lightbox-cap").textContent=cap;b.hidden=false;}
-    function fermerShot(){document.getElementById("shot-lightbox").hidden=true;}
+    var PRO_SHOTS=[
+      ["captures/pro-tableau-de-bord.jpg","Tableau de bord en chantier : marchés et avenants, avancement, fin des travaux, prochaine réunion et tout ce qui est à faire."],
+      ["captures/notation.jpg","Notation des offres : classement général et classement par lot selon la grille de critères pondérés."],
+      ["captures/calendrier.jpg","Planning des travaux : enchaînement des lots en diagramme de Gantt, jours ouvrés, planning prévu et réel."],
+      ["captures/suivi-financier.jpg","Situations de travaux : avancement par prestation, état d'acompte, délais de visa et de paiement, compte du lot."],
+      ["captures/decompte.jpg","Synthèse des décomptes : courbe des dépenses, montants définitifs, acomptes, retenues et soldes de tous les lots."],
+      ["captures/courriers.jpg","Courriers : ordres de service et courriers du lot, registre et délai contractuel recalculé."],
+      ["captures/comptes-rendus-chantier.jpg","Comptes rendus de chantier : présences et diffusion, points à suivre, marché du lot."],
+      ["captures/reception.jpg","Réception des travaux : synthèse des lots, opérations préalables communes, réserves et levées."],
+      ["captures/reserves.jpg","Toutes les réserves de l'opération, avec filtres par état, lot et lieu, et la liste à emporter pour la visite."],
+      ["captures/envoyer.jpg","Envoyer : destinataires repris de l'annuaire, message prêt, PDF joint dans Outlook ou Mail."],
+      ["captures/rapport.jpg","Rapport de projet : titre, période et rubriques à remettre dans l'ordre voulu, en PDF ou en Word."],
+      ["captures/pdf-cr-chantier.jpg","PDF produit : compte rendu de chantier, présences et observations lot par lot."],
+      ["captures/pdf-cr-reunion.jpg","PDF produit : compte rendu de réunion, ordre du jour, développement, décisions et actions."],
+      ["captures/pdf-courrier.jpg","PDF produit : ordre de service, avec les cadres de signature."],
+      ["captures/pdf-rapport.jpg","PDF produit : rapport de projet, opération, intervenants, indices, estimation et offres."],
+      ["captures/pdf-exe6.jpg","PDF produit : formulaire EXE6, décision de réception d'un marché public, rempli par Prescrire."]
+    ],LB=-1;
+    function lbShow(){var x=PRO_SHOTS[LB],b=document.getElementById("shot-lightbox"),im=document.getElementById("shot-lightbox-img");im.src=x[0];im.alt=x[1];
+      var c=document.getElementById("shot-lightbox-cap");c.textContent=x[1];var n=document.createElement("span");n.className="lb-n";n.textContent=(LB+1)+" / "+PRO_SHOTS.length;c.appendChild(n);
+      document.getElementById("lb-prev").hidden=document.getElementById("lb-next").hidden=false;b.hidden=false;}
+    function ouvrirPro(i){LB=i;lbShow();}
+    function lbGo(d){if(LB<0)return;LB=(LB+d+PRO_SHOTS.length)%PRO_SHOTS.length;lbShow();}
+    window.addEventListener("keydown",function(e){if(LB<0||document.getElementById("shot-lightbox").hidden)return;if(e.key==="ArrowLeft")lbGo(-1);if(e.key==="ArrowRight")lbGo(1);});
+    function ouvrirShot(src,cap){LB=-1;document.getElementById("lb-prev").hidden=document.getElementById("lb-next").hidden=true;var b=document.getElementById("shot-lightbox");document.getElementById("shot-lightbox-img").src=src;document.getElementById("shot-lightbox-img").alt=cap;document.getElementById("shot-lightbox-cap").textContent=cap;b.hidden=false;}
+    function fermerShot(){document.getElementById("shot-lightbox").hidden=true;LB=-1;}
     window.addEventListener("keydown",function(e){if(e.key==="Escape")fermerShot();});
   </script>
 
