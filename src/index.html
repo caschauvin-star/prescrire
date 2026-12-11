@@ -803,8 +803,8 @@ table.lieux{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
 .lieux td.act{white-space:nowrap}
 .lieux td.lx-nom{display:flex;align-items:center;gap:4px}
 .lieux tr.lx-in td.lx-nom{padding-left:28px}
-.lieux tr.lx-lv td{background:var(--accent-soft);border-top:1px solid var(--line)}
-.lieux tr.lx-lv input[data-k="nom"]{font-weight:600}
+.lieux tr.lx-niv td{background:var(--accent-soft);border-top:1px solid var(--line)}
+.lieux tr.lx-niv input[data-k="nom"]{font-weight:600}
 .lieux .lx-grip{cursor:grab;color:var(--muted);padding:0 4px;user-select:none;font-size:14px;line-height:1}
 .lieux tr.drag{opacity:.4}
 .lieux tr.drop-b td{box-shadow:inset 0 2px 0 var(--accent)}
@@ -1432,7 +1432,7 @@ let CATS=null,CATS_MAJ=0;
 /* Phrases types du paragraphe « Limites de prestation » : modifiables, gardées dans la bibliothèque (#43) */
 let PHR=null,PHR_MAJ=0;
 const phrList=()=>Array.isArray(PHR)?PHR:PHRASES_DEF;
-const APP_VERSION="0.19.5",GITHUB_REPO="caschauvin-star/prescrire";
+const APP_VERSION="0.19.6",GITHUB_REPO="caschauvin-star/prescrire";
 /* Copie gratuite et signal d'utilisation.
    - Clé gratuite : obtenue par une commande Creem à 0 € (site ou bouton ci-dessous), saisie une fois.
      Elle n'ouvre ni ne ferme rien : Prescrire libre fonctionne entièrement sans elle.
@@ -4772,7 +4772,7 @@ const lxUniq=b=>{let k=b,i=2;while(S.lieux.some(z=>z.nom===k))k=b+" "+(i++);retu
 function openLieux(){
   const murs=l=>num(l.p)&&num(l.h)?qf.format(r2(num(l.p)*num(l.h))):"";
   const row=(l,i)=>{const used=flatP(S.tree).filter(n=>n.lieux.includes(l.nom)).length,lv=!!l.lv,sum=lv?lvSum(l.nom):0,nk=lv?S.lieux.filter(z=>!z.lv&&z.niv===l.nom).length:0;
-    return`<tr data-i="${i}" class="${lv?"lx-lv":l.niv?"lx-in":""}">
+    return`<tr data-i="${i}" class="${lv?"lx-niv":l.niv?"lx-in":""}">
       <td class="lx-nom"><span class="lx-grip" title="Glisser pour déplacer${lv?" le niveau et ses pièces":""}">⠿</span><input type="text" data-k="nom" value="${esc(l.nom)}" aria-label="${lv?"Nom du niveau":"Nom du lieu"}"></td>
       <td><input type="text" inputmode="decimal" class="numin" data-k="s" value="${esc(fmtIn(l.s))}" aria-label="Surface"${lv?` placeholder="${sum?"Σ "+esc(qf.format(sum)):""}" title="Laissé vide, la surface du niveau est la somme de celles de ses pièces"`:""}></td>
       <td><input type="text" inputmode="decimal" class="numin" data-k="p" value="${esc(fmtIn(l.p))}" aria-label="Périmètre"></td>
@@ -5839,6 +5839,7 @@ function aboutHTML(){
       <button class="link" id="ab-more" aria-expanded="false" aria-controls="ab-clip">Lire plus</button></section></div>`;
 }
 const CHANGES=[
+ ["0.19.6","11 décembre 2026",["Lieux du projet : le nom des niveaux s'affiche à nouveau en entier (la case était réduite à quelques lettres)"]],
  ["0.19.5","10 décembre 2026",["Nouvelle barre d'outils : les outils sont rangés par phase (Projet, Conception, Consultation, Chantier) et placés à droite de la barre, pour laisser ressortir le nom de l'opération. Seul l'outil ouvert affiche son nom sous l'icône ; les autres le montrent au survol. Nouvelles icônes : un livre ouvert pour le Descriptif, un euro et un tampon pour le Suivi financier, une clé pour la Réception. Un clic sur le logo Prescrire, en haut à gauche, ouvre « À propos de Prescrire ».","Le menu Fichier ne garde que Nouveau, Ouvrir, Fermer, Enregistrer et Enregistrer sous. Le nouveau menu Données regroupe la fiche Projet, l'Agence, l'annuaire de l'opération, les Lieux, les Catégories et la Bibliothèque.","Tableau de bord : la carte Tâches et actions montre une petite carte par tâche ouverte, dans l'ordre de création, en bleu pour les comptes rendus et en jaune pour les notes. Un clic ouvre le document concerné.","Relancer : sur une action de compte rendu ou une tâche de note en retard, le bouton « Relancer » ouvre un e-mail pré-rempli au responsable, et la relance est notée. Le message type se modifie dans la fenêtre Agence.","Les responsables des actions et des tâches sont reliés à l'annuaire de l'opération : un nom absent de l'annuaire est signalé, et un contact renommé est suivi automatiquement."]],
  ["0.19.4","8 décembre 2026",["DPGF en PDF : dans Publier, la DPGF se publie en Excel ou en PDF, pour le maître d'ouvrage (avec les prix) ou pour les entreprises (cases à remplir).","Un seul lot publié : le récapitulatif n'est plus ajouté, il ne servait à rien.","Ordre du jour : chaque point peut être supprimé (bouton ✕), et un point écrit crée automatiquement le point du même titre dans le développement ; renommer le point renomme aussi celui du développement.","Tâches faites : la date de validation est notée ; les tâches faites des notes se retrouvent dans « Tâches faites », avec leur date, et peuvent être rouvertes. Les actions faites affichent aussi leur date.","Compte rendu en PDF : les e-mails et téléphones des participants et des contacts en diffusion sont imprimés.","Cloche : les actions des comptes rendus et les tâches des notes encore ouvertes sont signalées, en rouge quand l'échéance est dépassée.","Tableau de bord : nouvelle carte « Tâches et actions », qui liste ce qui reste à faire ; un clic ouvre le compte rendu ou la note.","Comptes rendus de réunion : écrire un point de l'ordre du jour crée aussitôt le point du même titre dans le développement, sans attendre de quitter le champ.","Ordre du jour : les points se réorganisent par glissé-déposer (poignée à gauche du numéro) ou avec Alt + ↑ / ↓ ; le développement suit le même ordre.","Développement et notes : mise en forme simple (gras, italique, souligné) et listes à puces ou numérotées, avec une petite barre d'outils au-dessus du champ ; « - » ou « 1. » suivis d'une espace en début de ligne commencent une liste. Le PDF reprend la mise en forme.","Espace Comptes rendus et notes : présentation harmonisée avec le reste de l'application (cadres, titres, onglets, listes).","DPGF : le récapitulatif est maintenant en première page du PDF et en premier onglet du classeur Excel, avant les lots.","Indices : au choix en lettres (A, B, C…) ou en chiffres (1, 2, 3…), dans la fenêtre Projet ; les nouveaux projets reprennent le dernier format choisi.","Tableau de bord : les cartes se déplacent par glissé-déposer (poignée ⋮⋮ de leur titre) et changent de largeur (bouton ↔ : un tiers, deux tiers ou toute la largeur). Le réglage se fait aussi dans « Personnaliser… ».","Une erreur inattendue s'affiche maintenant à l'écran avec son message, pour pouvoir la signaler."]],
  ["0.19.3","6 décembre 2026",["Analyse des offres : nouvel onglet Notation, verrouillé, pour découvrir la notation des offres de Prescrire Pro (critères pondérés, classement et rapport d'analyse)"]],
