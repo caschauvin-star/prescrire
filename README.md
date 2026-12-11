@@ -48,7 +48,7 @@ Les captures du planning et du suivi de chantier montrent des modules complémen
 
 | | |
 |---|---|
-| ![Planning avec enchaînements entre les lots](docs/captures/planning.jpg) | ![Analyse des offres de cinq entreprises](docs/captures/offres.jpg) |
+| ![Planning avec enchaînements entre les lots](docs/captures/calendrier.jpg) | ![Analyse des offres de cinq entreprises](docs/captures/offres.jpg) |
 | **Planning** : durées, enchaînements et dates calculées | **Analyse des offres** : moins-disant en vert, écarts à l'estimation |
 | ![Suivi de chantier d'un lot avec un TS accepté](docs/captures/chantier-lot.jpg) | ![Interface en mode sombre avec la DPGF](docs/captures/interface-sombre.jpg) |
 | **Suivi de chantier** : TS, alerte de dépassement, avancement | **Mode sombre**, ici avec le récapitulatif de la DPGF |

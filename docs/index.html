@@ -246,6 +246,30 @@
     .shot-lightbox img { display: block; width: 100%; height: auto; max-height: 82vh; object-fit: contain; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
     .shot-lightbox figcaption { color: #e9ecf1; text-align: center; margin-top: 14px; font-size: .95rem; }
 
+    /* Prescrire Pro */
+    #pro .entete { text-align: center; }
+    #pro .entete .lead { margin: 0 auto; }
+    .pro-c { background: #fff; border: 1px solid var(--bord); border-radius: 12px; padding: 28px; box-shadow: 0 2px 8px rgba(20,30,50,.05); display: flex; flex-direction: column; }
+    .pro-c p { color: var(--gris); margin: 0; font-size: .95rem; }
+    .pro-c h3 { font-size: 1.32rem; }
+    .pro-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .pro-ic { width: 44px; height: 44px; border-radius: 10px; background: var(--bleu-clair); color: var(--bleu); display: flex; align-items: center; justify-content: center; }
+    .pro-ic svg { width: 22px; height: 22px; }
+    .pro-ph { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: .08em; color: var(--gris); background: #e6eaee; padding: 3px 8px; border-radius: 5px; }
+    .pro-c ul.coches { margin-top: 16px; }
+    .pro-cta { margin-top: 40px; background: var(--bleu-clair); border: 1px solid #c4d6f7; border-radius: 12px; padding: 28px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+    .pro-cta h3 { font-size: 1.5rem; margin: 0 0 10px; }
+    .pro-cta .txt { flex: 1 1 520px; }
+    .pro-puces { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pro-puces span { font-size: 14px; font-weight: 500; color: var(--bleu-fonce); background: #fff; border: 1px solid #c4d6f7; padding: 4px 12px; border-radius: 999px; }
+    .pro-cta .acts { display: flex; flex-wrap: wrap; gap: 12px; }
+    .pro-cta .btn { font-family: inherit; }
+    .lb-nav { position: fixed; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: var(--encre); font-size: 30px; line-height: 1; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.35); z-index: 101; }
+    .lb-nav:hover { background: #fff; }
+    .lb-prev { left: 18px; } .lb-next { right: 18px; }
+    .lb-nav[hidden] { display: none; }
+    .lb-n { display: block; font-family: "JetBrains Mono", monospace; font-size: 12px; color: #b8c2cf; margin-top: 6px; }
+
     footer.bas { background: var(--surface); border-top: 1px solid var(--bord); padding: 36px 0; color: var(--gris); font-size: .92rem; }
     footer.bas .conteneur { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
     footer.bas a { color: var(--gris); }
@@ -274,6 +298,7 @@
         <a href="#cycle">Phases</a>
         <a href="#apercu">Aperçu</a>
         <a href="#bib">Prescrire BIB</a>
+        <a href="#pro">Prescrire Pro</a>
         <a href="#tarifs">Licence</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -308,7 +333,7 @@
           <div class="fenetre">
             <div class="fenetre-barre">
               <span class="pastilles" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="fenetre-titre">Prescrire 0.19.6 — essai dans le navigateur</span>
+              <span class="fenetre-titre">Prescrire 0.19.7 — essai dans le navigateur</span>
             </div>
             <iframe class="fenetre-app" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;fr&quot;&gt;
@@ -1362,8 +1387,11 @@ table.lieux{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
 .tab-pro svg{opacity:.8}
 .wsb.lockd svg{opacity:.55}
 .wsb.lockd::after{content:&quot;&quot;;position:absolute;right:1px;bottom:1px;width:13px;height:13px;border-radius:50%;background:var(--paper) url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 24 24&#x27; fill=&#x27;none&#x27; stroke=&#x27;%238a5a00&#x27; stroke-width=&#x27;2.6&#x27; stroke-linecap=&#x27;round&#x27; stroke-linejoin=&#x27;round&#x27;%3E%3Crect x=&#x27;5&#x27; y=&#x27;11&#x27; width=&#x27;14&#x27; height=&#x27;10&#x27; rx=&#x27;2&#x27;/%3E%3Cpath d=&#x27;M8 11V8a4 4 0 0 1 8 0v3&#x27;/%3E%3C/svg%3E&quot;) center/9px no-repeat;box-shadow:0 0 0 1px var(--line)}
+.rp-sec{border:0;padding:0;margin:4px 0 0}.rp-sec legend{font-family:var(--f-label);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}.rp-sec label.off{opacity:.55;cursor:default}.rp-g{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}@media (max-width:700px){.rp-g{grid-template-columns:1fr}}
 .pro-pop{display:flex;flex-direction:column;gap:12px}
 .pro-pop p{margin:0}
+.pro-tt{font-size:17px;font-weight:600;color:var(--ink)}
+.pro-ben{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pro-ben li{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:13px}.pro-ben li span{color:var(--muted);font-size:12.5px}@media (max-width:700px){.pro-ben{grid-template-columns:1fr}}
 .pro-pop img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;display:block;box-shadow:0 6px 18px rgba(0,0,0,.10)}
 .pro-b{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-family:var(--f-label);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:3px 10px}
 /* écran d&#x27;accueil quand aucun projet n&#x27;est ouvert */
@@ -1745,7 +1773,7 @@ let CATS=null,CATS_MAJ=0;
 /* Phrases types du paragraphe « Limites de prestation » : modifiables, gardées dans la bibliothèque (#43) */
 let PHR=null,PHR_MAJ=0;
 const phrList=()=&gt;Array.isArray(PHR)?PHR:PHRASES_DEF;
-const APP_VERSION=&quot;0.19.6&quot;,GITHUB_REPO=&quot;caschauvin-star/prescrire&quot;;
+const APP_VERSION=&quot;0.19.7&quot;,GITHUB_REPO=&quot;caschauvin-star/prescrire&quot;;
 /* Copie gratuite et signal d&#x27;utilisation.
    - Clé gratuite : obtenue par une commande Creem à 0 € (site ou bouton ci-dessous), saisie une fois.
      Elle n&#x27;ouvre ni ne ferme rien : Prescrire libre fonctionne entièrement sans elle.
@@ -3422,7 +3450,8 @@ function openPhase(){const P=S.projet,cur=P.phase||&quot;DCE&quot;,frozen=S.indi
   const rb=()=&gt;{$(&quot;#ph-b&quot;).innerHTML=body();$(&quot;#ph-ok&quot;).disabled=tgt===cur;$(&quot;#ph-ok&quot;).textContent=tgt===cur?&quot;Changer de phase&quot;:`Passer en ${tgt}`};
   $(&quot;#ph-b&quot;).onclick=e=&gt;{const b=e.target.closest(&quot;[data-ph]&quot;);if(b){tgt=b.dataset.ph;rb()}};
   $(&quot;#ph-ok&quot;).onclick=()=&gt;{const fz=$(&quot;#ph-fz&quot;),ind=$(&quot;#ph-ind&quot;);const r=setPhase(tgt,{freeze:!!(fz&amp;&amp;fz.checked),ind:ind?ind.value:indFirst()});closeModal();
-    toast(`${r.fz?r.from+&quot; figé. &quot;:&quot;&quot;}Le projet passe en ${tgt} ind. ${S.projet.indice}.`,4500)}}
+    toast(`${r.fz?r.from+&quot; figé. &quot;:&quot;&quot;}Le projet passe en ${tgt} ind. ${S.projet.indice}.`,4500);
+    if(PHASES.indexOf(tgt)&gt;=PHASES.indexOf(&quot;EXE&quot;)&amp;&amp;!S.proEssai)setTimeout(()=&gt;{if($(&quot;#modal&quot;).hidden)proTrial()},600)}}
 document.addEventListener(&quot;click&quot;,e=&gt;{if(e.target.closest(&quot;#p-meta .tagphase&quot;))openPhase()});
 /* ======================================================================
    Recherche (Cmd+K) : lots, sous-lots, prestations, commandes du projet
@@ -3817,7 +3846,86 @@ document.addEventListener(&quot;click&quot;,e=&gt;{const b=e.target.closest(&quo
 function wsExpFor(){if(S.tab===&quot;pil&quot;){if(PILW.open&amp;&amp;!PIL_CHILD)return[{k:&quot;win&quot;,lbl:&quot;Ramener ici&quot;,t:&quot;Fermer la fenêtre séparée&quot;,fn:pilAttach}];
     const L=[],c=pilCur();if(S.pilTab!==&quot;nt&quot;&amp;&amp;c)L.push({k:&quot;mail&quot;,lbl:&quot;Envoyer&quot;,t:&quot;Préparer un e-mail aux destinataires du compte rendu&quot;,fn:()=&gt;{pilMail(c)}},{k:&quot;pdf&quot;,lbl:&quot;PDF&quot;,t:&quot;Exporter le compte rendu en PDF&quot;,fn:()=&gt;pilPdf(c)});
     L.push(PIL_CHILD?{k:&quot;win&quot;,lbl:&quot;Ramener dans la fenêtre principale&quot;,t:&quot;Fermer cette fenêtre&quot;,fn:pilDetach}:{k:&quot;win&quot;,lbl:&quot;Fenêtre séparée&quot;,t:&quot;Ouvrir les comptes rendus et notes dans une fenêtre à part, sur un autre écran par exemple&quot;,fn:pilDetach});return L}
+  if(S.tab===&quot;dash&quot;)return[{k:&quot;pdf&quot;,lbl:&quot;Rapport&quot;,t:&quot;Rapport de projet (PDF), à remettre au maître d&#x27;ouvrage&quot;,fn:()=&gt;{openRapport()}}];
   if(S.tab===&quot;off&quot;)return S.offres&amp;&amp;S.offres.length?[{k:&quot;xlsx&quot;,lbl:&quot;Excel&quot;,t:&quot;Exporter l&#x27;analyse des offres (Excel)&quot;,fn:()=&gt;exportAnalyse()}]:[];return[]}
+/* ======================================================================
+   Rapport de projet (#48) : document de synthèse à remettre au maître d&#x27;ouvrage
+   ou à garder pour l&#x27;agence : opération, indices, estimation, offres, comptes rendus,
+   actions faites et à faire. Rubriques à cocher, période, PDF avec le logo de l&#x27;agence.
+   Les rubriques du chantier (marchés, situations, réception) sont dans Prescrire Pro.
+   ====================================================================== */
+const RP_SEC=[[&quot;id&quot;,&quot;Opération et intervenants&quot;],[&quot;ind&quot;,&quot;Phase et indices&quot;],[&quot;est&quot;,&quot;Estimation par lot&quot;],[&quot;off&quot;,&quot;Offres reçues&quot;],[&quot;dec&quot;,&quot;Comptes rendus et notes&quot;],[&quot;act&quot;,&quot;Actions faites et à faire&quot;]];
+/* rubriques disponibles : celles qui ont des données dans le projet */
+function rpAvail(){const has=k=&gt;({id:true,ind:true,est:S.tree.length&gt;0,off:(S.offres||[]).length&gt;0,dec:(S.crs||[]).length&gt;0||(S.pnotes||[]).length&gt;0,act:(S.crs||[]).length&gt;0||(S.pnotes||[]).length&gt;0})[k];
+  return RP_SEC.filter(([k])=&gt;has(k)).map(([k])=&gt;k)}
+const rpIn=(iso,o)=&gt;{if(!iso)return!o.du;const d=String(iso).slice(0,10);return(!o.du||d&gt;=o.du)&amp;&amp;(!o.au||d&lt;=o.au)};
+const rpD=iso=&gt;{const d=parseD(iso);return d?frD(d):&quot;&quot;};
+const rpE=v=&gt;nf.format(Math.abs(v)&lt;0.005?0:v);
+const rpPct=v=&gt;(Math.round(v*10)/10).toString().replace(&quot;.&quot;,&quot;,&quot;)+&quot; %&quot;;
+/* contenu : liste de blocs {h}, {p, m}, {kv}, {t:{w, al, head, rows, tot}}, {ul} */
+function rpBlocks(o){reindex();const P=S.projet,A=getAg(),C=null,B=[],sec=k=&gt;o.sec.includes(k),lotN=l=&gt;`${IDX[l.id].nr} ${l.nom}`;
+  const H=t=&gt;B.push({h:t}),T=(w,al,head,rows,tot)=&gt;{if(rows.length)B.push({t:{w,al,head,rows,tot}});else B.push({p:&quot;Rien à signaler pour cette rubrique.&quot;,m:true})};
+  if(sec(&quot;id&quot;)){H(&quot;L&#x27;opération&quot;);
+    B.push({kv:[[&quot;Opération&quot;,P.nom||&quot;&quot;],[&quot;Adresse&quot;,P.adresse||&quot;&quot;],[&quot;Maître d&#x27;ouvrage&quot;,P.moa||&quot;&quot;],[&quot;Maître d&#x27;œuvre&quot;,A.nom||P.moe||&quot;&quot;],[&quot;Marché&quot;,P.marche===&quot;prive&quot;?&quot;Marché privé&quot;:P.marche===&quot;public&quot;?&quot;Marché public&quot;:&quot;&quot;],[&quot;Surface&quot;,num(P.surf)?nf.format(num(P.surf))+&quot; m²&quot;:&quot;&quot;],[&quot;Phase en cours&quot;,`${P.phase||&quot;&quot;} · indice ${P.indice||&quot;A&quot;}`]].filter(x=&gt;x[1])});
+    const K=(S.contacts||[]).filter(c=&gt;ctName(c));if(K.length){B.push({h2:&quot;Intervenants&quot;});T([30,26,22,22],&quot;llll&quot;,[&quot;Nom&quot;,&quot;Organisme · qualité&quot;,&quot;E-mail&quot;,&quot;Téléphone&quot;],K.map(c=&gt;[ctName(c),[c.org&amp;&amp;c.nom?c.org:&quot;&quot;,c.qual].filter(Boolean).join(&quot; · &quot;),c.email||&quot;&quot;,c.tel||&quot;&quot;]))}
+    if(C){const L=S.tree.filter(l=&gt;C.marche[l.id]&amp;&amp;C.marche[l.id].ent);if(L.length){B.push({h2:&quot;Entreprises titulaires&quot;});T([34,30,36],&quot;lll&quot;,[&quot;Lot&quot;,&quot;Entreprise&quot;,&quot;Contact&quot;],L.map(l=&gt;{const e=entByName(C.marche[l.id].ent)||{};return[lotN(l),C.marche[l.id].ent,[e.contact,e.mail,e.tel].filter(Boolean).join(&quot; · &quot;)]}))}}}
+  if(sec(&quot;ind&quot;)){H(&quot;Phase et indices&quot;);const I=S.indices||[],cur=S.tree.reduce((s,l)=&gt;s+baseT(l),0);let prev=null;
+    T([22,18,20,14,26],&quot;llrrl&quot;,[&quot;Indice&quot;,&quot;Date&quot;,&quot;Estimation HT&quot;,&quot;Écart&quot;,&quot;Note&quot;],[...I.map(i=&gt;{const e=prev!=null&amp;&amp;prev?(i.ht-prev)/prev*100:null;prev=i.ht;return[indLbl(i),i.date||&quot;&quot;,rpE(i.ht||0),e==null?&quot;—&quot;:(e&gt;=0?&quot;+&quot;:&quot;&quot;)+rpPct(e),i.note||&quot;&quot;]}),
+      [`${P.phase||&quot;&quot;} ind. ${P.indice||&quot;A&quot;} (en cours)`,today(),rpE(cur),prev?(cur&gt;=prev?&quot;+&quot;:&quot;&quot;)+rpPct((cur-prev)/prev*100):&quot;—&quot;,&quot;&quot;]])}
+  if(sec(&quot;est&quot;)){H(&quot;Estimation par lot&quot;);const I=(S.indices||[]).slice(-3),tot=S.tree.reduce((s,l)=&gt;s+baseT(l),0);
+    const snap=(i,l)=&gt;{const x=(i.tree||[]).find(z=&gt;z.id===l.id)||(i.tree||[]).find(z=&gt;norm(z.nom||&quot;&quot;)===norm(l.nom||&quot;&quot;));try{return x?baseT(x):null}catch(e){return null}};
+    const head=[&quot;Lot&quot;,...I.map(indLbl),&quot;Actuelle HT&quot;,&quot;Part&quot;],w=[34,...I.map(()=&gt;14),16,8];
+    T(w,&quot;l&quot;+&quot;r&quot;.repeat(I.length)+&quot;rr&quot;,head,S.tree.map(l=&gt;[lotN(l),...I.map(i=&gt;{const v=snap(i,l);return v==null?&quot;—&quot;:rpE(v)}),rpE(baseT(l)),tot?rpPct(baseT(l)/tot*100):&quot;&quot;]),
+      [&quot;Total&quot;,...I.map(i=&gt;rpE(i.ht||0)),rpE(tot),&quot;100 %&quot;]);
+    if(num(P.surf))B.push({p:`Soit ${rpE(tot/num(P.surf))} € HT par m² pour ${nf.format(num(P.surf))} m².`,m:true})}
+  if(sec(&quot;off&quot;)){H(&quot;Offres reçues&quot;);const d=dashData();
+    if(d.off){B.push({p:`${d.off.n} offre${d.off.n&gt;1?&quot;s&quot;:&quot;&quot;} reçue${d.off.n&gt;1?&quot;s&quot;:&quot;&quot;}. Total des mieux-disantes : ${rpE(d.off.best)} € HT, pour une estimation de ${rpE(d.off.est)} € HT${d.off.est?` (${d.off.best&gt;=d.off.est?&quot;+&quot;:&quot;&quot;}${rpPct((d.off.best-d.off.est)/d.off.est*100)})`:&quot;&quot;}.`})}
+    if(C){const L=S.tree.filter(l=&gt;C.marche[l.id]);let te=0,tm=0;
+      T([32,22,10,14,14,8],&quot;llrrrr&quot;,[&quot;Lot&quot;,&quot;Entreprise retenue&quot;,&quot;Offres&quot;,&quot;Estimation HT&quot;,&quot;Marché HT&quot;,&quot;Écart&quot;],L.map(l=&gt;{const M=C.marche[l.id],est=num(M.est)||baseT(l),nO=(S.offres||[]).filter(x=&gt;covered(x,l)).length;te+=est;tm+=M.tot;
+        return[lotN(l),M.ent||&quot;&quot;,nO?String(nO):&quot;—&quot;,rpE(est),rpE(M.tot),est?(M.tot&gt;=est?&quot;+&quot;:&quot;&quot;)+rpPct((M.tot-est)/est*100):&quot;&quot;]}),[&quot;Total&quot;,&quot;&quot;,&quot;&quot;,rpE(te),rpE(tm),te?(tm&gt;=te?&quot;+&quot;:&quot;&quot;)+rpPct((tm-te)/te*100):&quot;&quot;])}
+    else if(d.off)T([40,30,15,15],&quot;llrr&quot;,[&quot;Lot&quot;,&quot;Mieux-disant&quot;,&quot;Offres&quot;,&quot;Montant HT&quot;],d.off.pl.filter(x=&gt;x.of).map(x=&gt;[lotN(x.l),x.b.o.nom||&quot;&quot;,String(x.of),rpE(x.b.v)]))}
+  if(sec(&quot;dec&quot;)){H(&quot;Comptes rendus et notes&quot;);
+    const R=(S.crs||[]).filter(c=&gt;rpIn(c.date,o));if(R.length){B.push({h2:&quot;Comptes rendus de réunion&quot;});T([12,14,58,16],&quot;lllr&quot;,[&quot;Code&quot;,&quot;Date&quot;,&quot;Objet&quot;,&quot;Actions&quot;],R.map(c=&gt;[crCode(c),rpD(c.date)||c.date||&quot;&quot;,atPlain(c.objet||&quot;&quot;),String((c.act||[]).filter(a=&gt;atPlain(a.x).trim()).length)]))}
+    const N=(S.pnotes||[]).filter(n=&gt;rpIn(n.date,o)&amp;&amp;(n.titre||&quot;&quot;).trim());if(N.length){B.push({h2:&quot;Notes&quot;});T([12,14,74],&quot;lll&quot;,[&quot;Note&quot;,&quot;Date&quot;,&quot;Titre&quot;],N.map(n=&gt;[&quot;n° &quot;+n.num,rpD(n.date)||n.date||&quot;&quot;,n.titre]))}}
+  if(sec(&quot;act&quot;)){H(&quot;Actions faites et à faire&quot;);const todo=dashTasks();
+    B.push({h2:`À faire (${todo.length})`});T([22,40,20,18],&quot;llll&quot;,[&quot;Origine&quot;,&quot;Action&quot;,&quot;Responsable&quot;,&quot;Échéance&quot;],todo.map(x=&gt;[x.src,x.x,x.who||&quot;&quot;,(x.ech||&quot;—&quot;)+(x.late?&quot; · en retard&quot;:&quot;&quot;)]));
+    const done=[];(S.crs||[]).forEach(c=&gt;(c.act||[]).forEach(a=&gt;{if(a.etat===&quot;ok&quot;&amp;&amp;atPlain(a.x).trim()&amp;&amp;rpIn(a.fait,o))done.push([crCode(c),atPlain(a.x),a.resp||&quot;&quot;,rpD(a.fait)||&quot;—&quot;])}));
+    (S.pnotes||[]).forEach(n=&gt;(n.suites||[]).forEach(t=&gt;{if((t.x||&quot;&quot;).trim()&amp;&amp;!pilSAct(t)&amp;&amp;pilSDone(t)&amp;&amp;rpIn(pilSDate(t),o))done.push([`Note n° ${n.num}`,t.x,t.qui||&quot;&quot;,rpD(pilSDate(t))||&quot;—&quot;])}));
+    B.push({h2:`Faites (${done.length})`});T([22,40,20,18],&quot;llll&quot;,[&quot;Origine&quot;,&quot;Action&quot;,&quot;Responsable&quot;,&quot;Faite le&quot;],done)}
+  return B}
+const rpTitle=o=&gt;o.titre||&quot;Rapport de projet&quot;;
+const rpSub=o=&gt;[`${S.projet.phase||&quot;&quot;} · indice ${S.projet.indice||&quot;A&quot;}`,o.du||o.au?`période ${o.du?&quot;du &quot;+rpD(o.du):&quot;depuis le début&quot;}${o.au?&quot; au &quot;+rpD(o.au):&quot;&quot;}`:&quot;&quot;,`établi le ${frDL(new Date())}`].filter(Boolean).join(&quot; · &quot;);
+const rpName=(o,ext)=&gt;`${slug(S.projet.nom||&quot;Projet&quot;)} - ${rpTitle(o)} - ${isoD(new Date())}.${ext}`;
+async function rpPdf(o){if(!needLib(&quot;pdfMake&quot;))return null;const B=rpBlocks(o),P=S.projet,A=getAg(),MUT=&quot;#5b6674&quot;,ACC=&quot;#003d99&quot;,HEAD=&quot;#eef2f7&quot;,LINE=&quot;#d3d9e0&quot;,TOT=&quot;#e3e9f2&quot;,W=523;
+  const c=[{columns:[A.logo?{image:A.logo,fit:[130,48]}:{stack:[{text:A.nom||P.moe||&quot;&quot;,bold:true,fontSize:11},{text:&quot;Maîtrise d&#x27;œuvre&quot;,fontSize:7.5,color:MUT}]},{stack:[{text:P.nom||&quot;&quot;,bold:true,fontSize:10,alignment:&quot;right&quot;},{text:[P.moa,P.adresse].filter(Boolean).join(&quot; · &quot;),fontSize:7.5,color:MUT,alignment:&quot;right&quot;},...[]]}],margin:[0,0,0,22]},
+    {text:rpTitle(o).toUpperCase(),fontSize:18,bold:true,color:ACC},{text:rpSub(o),fontSize:9.5,color:MUT,margin:[0,3,0,14]}];
+  B.forEach(b=&gt;{if(b.h)c.push({text:b.h,fontSize:13,bold:true,color:ACC,margin:[0,14,0,6],headlineLevel:1});
+    else if(b.h2)c.push({text:b.h2,fontSize:10,bold:true,margin:[0,8,0,4],headlineLevel:2});
+    else if(b.p)c.push({text:b.p,fontSize:8.5,color:b.m?MUT:&quot;#1f2a37&quot;,italics:!!b.m,margin:[0,2,0,6]});
+    else if(b.kv)c.push({table:{widths:[110,&quot;*&quot;],body:b.kv.map(([k,v])=&gt;[{text:k,fontSize:8.5,color:MUT},{text:String(v),fontSize:9}])},layout:&quot;noBorders&quot;,margin:[0,0,0,6]});
+    else if(b.ul)c.push({ul:b.ul.map(x=&gt;({text:x,fontSize:8.5})),margin:[0,0,0,6]});
+    else if(b.t){const t=b.t,sw=t.w.reduce((a,x)=&gt;a+x,0),al=i=&gt;t.al[i]===&quot;r&quot;?&quot;right&quot;:&quot;left&quot;,cell=(x,i,o2={})=&gt;Object.assign({text:String(x??&quot;&quot;),fontSize:7.5,alignment:al(i)},o2);
+      c.push({table:{headerRows:1,dontBreakRows:true,widths:t.w.map(x=&gt;x/sw*W-8),body:[t.head.map((x,i)=&gt;cell(x,i,{bold:true,fontSize:7,color:MUT,fillColor:HEAD})),...t.rows.map(r=&gt;r.map((x,i)=&gt;cell(x,i))),...(t.tot?[t.tot.map((x,i)=&gt;cell(x,i,{bold:true,fillColor:TOT}))]:[])]},
+        layout:{hLineWidth:()=&gt;.4,vLineWidth:()=&gt;0,hLineColor:()=&gt;LINE,paddingTop:()=&gt;3,paddingBottom:()=&gt;3},margin:[0,0,0,8]})}});
+  const dd={pageSize:&quot;A4&quot;,pageMargins:[36,40,36,46],defaultStyle:{fontSize:9,color:&quot;#1f2a37&quot;},content:c,
+    pageBreakBefore:n=&gt;!!n.headlineLevel&amp;&amp;n.startPosition&amp;&amp;n.startPosition.top&gt;(n.headlineLevel===1?650:700),
+    footer:(p,t)=&gt;({margin:[36,10,36,0],columns:[{text:`${P.nom||&quot;&quot;} · ${rpTitle(o).toLowerCase()}`,fontSize:7,color:MUT},{text:p+&quot; / &quot;+t,alignment:&quot;right&quot;,fontSize:7,color:MUT}]})};
+  const blob=await new Promise((ok,ko)=&gt;{try{pdfMake.createPdf(dpSafe(dd)).getBlob(ok)}catch(e){ko(e)}});return{name:rpName(o,&quot;pdf&quot;),blob}}
+/* la fenêtre : rubriques, période, titre */
+function openRapport(){const av=rpAvail(),A=getAg(),R=Object.assign({titre:&quot;Rapport de projet&quot;,du:&quot;&quot;,au:&quot;&quot;,sec:null},S.rapport||{});const on=k=&gt;R.sec?R.sec.includes(k):true;
+  openModal(&quot;Rapport de projet&quot;,`&lt;p class=&quot;hint&quot; style=&quot;margin:0&quot;&gt;Un document de synthèse du projet, à remettre au maître d&#x27;ouvrage ou à garder pour l&#x27;agence${A.logo?&quot;, avec le logo de l&#x27;agence&quot;:&quot; (ajoutez le logo de l&#x27;agence dans Agence pour qu&#x27;il figure en tête)&quot;}.&lt;/p&gt;
+    &lt;div class=&quot;f&quot;&gt;&lt;label for=&quot;rp-t&quot;&gt;Titre&lt;/label&gt;&lt;input type=&quot;text&quot; id=&quot;rp-t&quot; value=&quot;${esc(R.titre)}&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;grid2&quot;&gt;&lt;div class=&quot;f&quot;&gt;&lt;label for=&quot;rp-du&quot;&gt;Période du&lt;/label&gt;&lt;input type=&quot;date&quot; id=&quot;rp-du&quot; value=&quot;${esc(R.du)}&quot;&gt;&lt;/div&gt;&lt;div class=&quot;f&quot;&gt;&lt;label for=&quot;rp-au&quot;&gt;au&lt;/label&gt;&lt;input type=&quot;date&quot; id=&quot;rp-au&quot; value=&quot;${esc(R.au)}&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;p class=&quot;hint&quot; style=&quot;margin:-6px 0 0&quot;&gt;Laissez vide pour tout le projet. La période s&#x27;applique aux comptes rendus, aux notes et aux actions faites.&lt;/p&gt;
+    &lt;fieldset class=&quot;rp-sec&quot;&gt;&lt;legend&gt;Rubriques&lt;/legend&gt;&lt;div class=&quot;rp-g&quot;&gt;${RP_SEC.map(([k,l])=&gt;{const ok=av.includes(k);return`&lt;label class=&quot;recap-opt${ok?&quot;&quot;:&quot; off&quot;}&quot;&gt;&lt;input type=&quot;checkbox&quot; data-rps=&quot;${k}&quot; ${ok&amp;&amp;on(k)?&quot;checked&quot;:&quot;&quot;} ${ok?&quot;&quot;:&quot;disabled&quot;}&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;${l}${ok?&quot;&quot;:` &lt;small class=&quot;hint&quot;&gt;· rien dans ce projet&lt;/small&gt;`}&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/label&gt;`}).join(&quot;&quot;)}&lt;/div&gt;&lt;/fieldset&gt;`,
+    `&lt;button class=&quot;btn&quot; data-m=&quot;cancel&quot;&gt;Annuler&lt;/button&gt;&lt;button class=&quot;btn primary&quot; id=&quot;rp-pdf&quot;&gt;Créer le PDF&lt;/button&gt;`,{wide:true,help:&quot;&quot;});
+  const get=()=&gt;{const o={titre:$(&quot;#rp-t&quot;).value.trim()||&quot;Rapport de projet&quot;,du:$(&quot;#rp-du&quot;).value,au:$(&quot;#rp-au&quot;).value,sec:[...document.querySelectorAll(&quot;[data-rps]&quot;)].filter(x=&gt;x.checked).map(x=&gt;x.dataset.rps)};
+    if(o.du&amp;&amp;o.au&amp;&amp;o.du&gt;o.au){toast(&quot;La période est inversée.&quot;,3000);return null}if(!o.sec.length){toast(&quot;Cochez au moins une rubrique.&quot;,3000);return null}
+    S.rapport={titre:o.titre,du:o.du,au:o.au,sec:o.sec};save();return o};
+  const run=async f=&gt;{const o=get();if(!o)return;closeModal();toast(&quot;Préparation du rapport…&quot;,60000);try{const x=await f(o);$(&quot;#toast&quot;).hidden=true;if(x)await saveMany([x])}catch(e){$(&quot;#toast&quot;).hidden=true;toast(&quot;Rapport impossible : &quot;+(e&amp;&amp;e.message||e),6000)}};
+  $(&quot;#rp-pdf&quot;).onclick=()=&gt;run(rpPdf);
+}
+
 /* ======================================================================
    Menu Fichier, écran d&#x27;accueil (Fermer), fenêtre séparée des comptes rendus
    ====================================================================== */
@@ -4440,7 +4548,17 @@ const SOON={note:[&quot;Notation des offres&quot;,&quot;Noter et classer les off
   cr:[&quot;Comptes rendus de chantier&quot;,&quot;Préparer et diffuser les comptes rendus de réunion : présences, observations par lot, échéances, photos, reprise automatique des points non levés.&quot;],
   rc:[&quot;Réception des travaux&quot;,&quot;Relever les réserves lot par lot, établir les procès-verbaux de réception et de levée, suivre les levées jusqu&#x27;à la fin de la garantie de parfait achèvement.&quot;]};
 const PRO_URL=&quot;https://prescrire.pro/#tarifs&quot;,PRO_IMG={note:&quot;captures/notation.jpg&quot;,plan:&quot;captures/calendrier.jpg&quot;,ch:&quot;captures/suivi-financier.jpg&quot;,cr:&quot;captures/comptes-rendus-chantier.jpg&quot;,rc:&quot;captures/reception.jpg&quot;};
-Object.entries(SOON).forEach(([k,[t]])=&gt;{const b=$(&quot;#b-ws-&quot;+k);if(!b)return;b.classList.add(&quot;lockd&quot;);b.title=t+&quot; · disponible dans Prescrire Pro&quot;;b.setAttribute(&quot;aria-label&quot;,t+&quot; (disponible dans Prescrire Pro)&quot;);b.onclick=()=&gt;proPop(k)});
+Object.entries(SOON).forEach(([k,[t]])=&gt;{const b=$(&quot;#b-ws-&quot;+k);if(!b)return;b.classList.add(&quot;lockd&quot;);b.title=t+&quot; · disponible dans Prescrire Pro&quot;;b.setAttribute(&quot;aria-label&quot;,t+&quot; (disponible dans Prescrire Pro)&quot;);b.onclick=()=&gt;PRO_CH.includes(k)&amp;&amp;!S.proEssai?proTrial(k):proPop(k)});
+/* Passage en chantier (#41) : au passage en EXE, DET ou AOR, ou au premier clic sur un outil du chantier verrouillé,
+   Prescrire propose une fois par projet d&#x27;essayer Prescrire Pro. Les outils du chantier restent verrouillés. */
+const PRO_CH=[&quot;ch&quot;,&quot;cr&quot;,&quot;rc&quot;],PRO_BEN=[[&quot;Situations et avenants&quot;,&quot;Les marchés figés, l&#x27;avancement, les états d&#x27;acompte et le décompte général, lot par lot.&quot;],[&quot;Courriers et délais&quot;,&quot;Ordres de service, mises en demeure et réclamations, avec le calcul des délais et des pénalités.&quot;],[&quot;Réception&quot;,&quot;Les réserves lot par lot, les procès-verbaux et formulaires EXE, le suivi des levées jusqu&#x27;à la fin de la garantie.&quot;]];
+function proTrial(k){S.proEssai=isoD(rcToday());save();
+  openModal(&quot;Votre projet passe en chantier&quot;,`&lt;div class=&quot;pro-pop&quot;&gt;&lt;span class=&quot;pro-b&quot;&gt;&lt;svg width=&quot;13&quot; height=&quot;13&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z&quot;/&gt;&lt;/svg&gt;30 jours d&#x27;essai gratuit&lt;/span&gt;
+    &lt;p class=&quot;pro-tt&quot;&gt;Essayez Prescrire Pro gratuitement pendant 30 jours&lt;/p&gt;
+    &lt;ul class=&quot;pro-ben&quot;&gt;${PRO_BEN.map(([t,d])=&gt;`&lt;li&gt;&lt;b&gt;${t}&lt;/b&gt;&lt;span&gt;${d}&lt;/span&gt;&lt;/li&gt;`).join(&quot;&quot;)}&lt;/ul&gt;
+    &lt;p class=&quot;hint&quot;&gt;Prescrire Pro ouvre directement ce projet (.caz) : descriptif, offres, comptes rendus et notes sont repris tels quels. L&#x27;essai est complet, sans carte bancaire.&lt;/p&gt;&lt;/div&gt;`,
+    `&lt;button class=&quot;btn&quot; data-m=&quot;close&quot;&gt;Plus tard&lt;/button&gt;&lt;button class=&quot;btn primary&quot; id=&quot;pro-go&quot;&gt;Essayer Prescrire Pro gratuitement&lt;/button&gt;`,{wide:true,help:&quot;&quot;});
+  $(&quot;#pro-go&quot;).onclick=()=&gt;{const o=T&amp;&amp;T.opener;if(o&amp;&amp;o.openUrl)o.openUrl(PRO_URL).catch(()=&gt;{});else window.open(PRO_URL,&quot;_blank&quot;,&quot;noopener&quot;);closeModal()}}
 document.addEventListener(&quot;click&quot;,e=&gt;{const b=e.target.closest(&quot;[data-propop]&quot;);if(b)proPop(b.dataset.propop)});
 function proPop(k){const[t,d]=SOON[k];
   openModal(t,`&lt;div class=&quot;pro-pop&quot;&gt;&lt;span class=&quot;pro-b&quot;&gt;&lt;svg width=&quot;13&quot; height=&quot;13&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect x=&quot;5&quot; y=&quot;11&quot; width=&quot;14&quot; height=&quot;10&quot; rx=&quot;2&quot;/&gt;&lt;path d=&quot;M8 11V8a4 4 0 0 1 8 0v3&quot;/&gt;&lt;/svg&gt;Disponible dans Prescrire Pro&lt;/span&gt;&lt;p&gt;${esc(d)}&lt;/p&gt;${PRO_IMG[k]?`&lt;img src=&quot;${PRO_IMG[k]}&quot; alt=&quot;Capture d&#x27;écran : ${esc(t)} dans Prescrire Pro&quot;&gt;`:&quot;&quot;}&lt;p class=&quot;hint&quot;&gt;Prescrire Pro est la version complète de Prescrire : aux outils de conception et de consultation, elle ajoute la notation des offres, le calendrier des travaux et le suivi du chantier, jusqu&#x27;à la réception.&lt;/p&gt;&lt;/div&gt;`,
@@ -4882,6 +5000,7 @@ const HELP=[
   &lt;li&gt;Un projet s&#x27;enregistre dans un fichier &lt;b&gt;.caz&lt;/b&gt;. Une pastille orange sur le bouton Enregistrer signale des modifications non enregistrées.&lt;/li&gt;
   &lt;li&gt;On peut aussi glisser un fichier .caz sur la fenêtre pour l&#x27;ouvrir.&lt;/li&gt;&lt;/ul&gt;
   &lt;h4&gt;La fenêtre Projet&lt;/h4&gt;&lt;p&gt;Nom de l&#x27;opération, maître d&#x27;ouvrage, adresse, maître d&#x27;œuvre, phase, TVA par défaut, surface de référence, dispositions générales (en tête du CCTP), .&lt;/p&gt;
+  &lt;h4&gt;Rapport de projet&lt;/h4&gt;&lt;p&gt;Dans le &lt;b&gt;Tableau de bord&lt;/b&gt;, le bouton &lt;b&gt;Rapport&lt;/b&gt; (en haut à droite) prépare un PDF de synthèse à remettre au maître d&#x27;ouvrage ou à garder pour l&#x27;agence : opération et intervenants, phase et indices, estimation par lot, offres reçues, comptes rendus et notes, actions faites et à faire. Cochez les rubriques et choisissez une période si besoin ; le logo de l&#x27;agence (fenêtre Agence) figure en tête.&lt;/p&gt;
   &lt;h4&gt;Phases et indices&lt;/h4&gt;&lt;p&gt;L&#x27;étiquette en haut à gauche (par exemple &lt;b&gt;APD · ind. A&lt;/b&gt;) indique la phase et l&#x27;indice en cours ; sa petite barre situe le projet entre conception, consultation, chantier et réception. Cliquez dessus pour &lt;b&gt;changer de phase&lt;/b&gt; : l&#x27;indice en cours est figé (une copie du dossier est gardée) et la nouvelle phase repart au premier indice.&lt;/p&gt;&lt;p&gt;Dans une même phase, &lt;b&gt;figez l&#x27;indice&lt;/b&gt; depuis la fenêtre Projet avant de diffuser un dossier : Prescrire garde une copie et passe à l&#x27;indice suivant.&lt;/p&gt;&lt;p&gt;Les indices peuvent être des &lt;b&gt;lettres&lt;/b&gt; (A, B, C…) ou des &lt;b&gt;chiffres&lt;/b&gt; (1, 2, 3…) : le choix se fait dans la fenêtre Projet, rubrique « Indices du dossier ». Il vaut pour le projet, et les nouveaux projets reprennent le dernier format choisi.&lt;/p&gt;&lt;p&gt;Le bouton &lt;b&gt;Comparer deux indices&lt;/b&gt;, au-dessus du CCTP et de la DPGF, montre les prestations ajoutées, supprimées et modifiées entre deux dossiers, avec l&#x27;écart de prix. La recherche (&lt;b&gt;Cmd+K&lt;/b&gt;) retrouve une prestation ou un lot au clavier.&lt;/p&gt;`],
  [&quot;rediger&quot;,&quot;Rédiger les prestations&quot;,`&lt;h4&gt;L&#x27;arbre&lt;/h4&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;+ Prestation&lt;/b&gt; ajoute une prestation dans le lot sélectionné ; &lt;b&gt;+ Lot, sous-lot&lt;/b&gt; crée un lot ou un sous-lot.&lt;/li&gt;
   &lt;li&gt;Glissez une ligne pour la déplacer. Cmd+clic et Maj+clic sélectionnent plusieurs prestations pour les déplacer ou les supprimer ensemble.&lt;/li&gt;
@@ -6152,6 +6271,7 @@ function aboutHTML(){
       &lt;button class=&quot;link&quot; id=&quot;ab-more&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;ab-clip&quot;&gt;Lire plus&lt;/button&gt;&lt;/section&gt;&lt;/div&gt;`;
 }
 const CHANGES=[
+ [&quot;0.19.7&quot;,&quot;11 décembre 2026&quot;,[&quot;Rapport de projet : dans le tableau de bord, le bouton Rapport prépare un PDF de synthèse (opération et intervenants, phase et indices, estimation par lot, offres reçues, comptes rendus et notes, actions faites et à faire), avec les rubriques à cocher, une période et le logo de l&#x27;agence&quot;,&quot;Passage en chantier : au passage en EXE, DET ou AOR, ou au premier clic sur un outil du chantier, Prescrire propose une fois par projet d&#x27;essayer Prescrire Pro gratuitement pendant 30 jours ; les outils du chantier restent verrouillés&quot;]],
  [&quot;0.19.6&quot;,&quot;11 décembre 2026&quot;,[&quot;Lieux du projet : le nom des niveaux s&#x27;affiche à nouveau en entier (la case était réduite à quelques lettres)&quot;]],
  [&quot;0.19.5&quot;,&quot;10 décembre 2026&quot;,[&quot;Nouvelle barre d&#x27;outils : les outils sont rangés par phase (Projet, Conception, Consultation, Chantier) et placés à droite de la barre, pour laisser ressortir le nom de l&#x27;opération. Seul l&#x27;outil ouvert affiche son nom sous l&#x27;icône ; les autres le montrent au survol. Nouvelles icônes : un livre ouvert pour le Descriptif, un euro et un tampon pour le Suivi financier, une clé pour la Réception. Un clic sur le logo Prescrire, en haut à gauche, ouvre « À propos de Prescrire ».&quot;,&quot;Le menu Fichier ne garde que Nouveau, Ouvrir, Fermer, Enregistrer et Enregistrer sous. Le nouveau menu Données regroupe la fiche Projet, l&#x27;Agence, l&#x27;annuaire de l&#x27;opération, les Lieux, les Catégories et la Bibliothèque.&quot;,&quot;Tableau de bord : la carte Tâches et actions montre une petite carte par tâche ouverte, dans l&#x27;ordre de création, en bleu pour les comptes rendus et en jaune pour les notes. Un clic ouvre le document concerné.&quot;,&quot;Relancer : sur une action de compte rendu ou une tâche de note en retard, le bouton « Relancer » ouvre un e-mail pré-rempli au responsable, et la relance est notée. Le message type se modifie dans la fenêtre Agence.&quot;,&quot;Les responsables des actions et des tâches sont reliés à l&#x27;annuaire de l&#x27;opération : un nom absent de l&#x27;annuaire est signalé, et un contact renommé est suivi automatiquement.&quot;]],
  [&quot;0.19.4&quot;,&quot;8 décembre 2026&quot;,[&quot;DPGF en PDF : dans Publier, la DPGF se publie en Excel ou en PDF, pour le maître d&#x27;ouvrage (avec les prix) ou pour les entreprises (cases à remplir).&quot;,&quot;Un seul lot publié : le récapitulatif n&#x27;est plus ajouté, il ne servait à rien.&quot;,&quot;Ordre du jour : chaque point peut être supprimé (bouton ✕), et un point écrit crée automatiquement le point du même titre dans le développement ; renommer le point renomme aussi celui du développement.&quot;,&quot;Tâches faites : la date de validation est notée ; les tâches faites des notes se retrouvent dans « Tâches faites », avec leur date, et peuvent être rouvertes. Les actions faites affichent aussi leur date.&quot;,&quot;Compte rendu en PDF : les e-mails et téléphones des participants et des contacts en diffusion sont imprimés.&quot;,&quot;Cloche : les actions des comptes rendus et les tâches des notes encore ouvertes sont signalées, en rouge quand l&#x27;échéance est dépassée.&quot;,&quot;Tableau de bord : nouvelle carte « Tâches et actions », qui liste ce qui reste à faire ; un clic ouvre le compte rendu ou la note.&quot;,&quot;Comptes rendus de réunion : écrire un point de l&#x27;ordre du jour crée aussitôt le point du même titre dans le développement, sans attendre de quitter le champ.&quot;,&quot;Ordre du jour : les points se réorganisent par glissé-déposer (poignée à gauche du numéro) ou avec Alt + ↑ / ↓ ; le développement suit le même ordre.&quot;,&quot;Développement et notes : mise en forme simple (gras, italique, souligné) et listes à puces ou numérotées, avec une petite barre d&#x27;outils au-dessus du champ ; « - » ou « 1. » suivis d&#x27;une espace en début de ligne commencent une liste. Le PDF reprend la mise en forme.&quot;,&quot;Espace Comptes rendus et notes : présentation harmonisée avec le reste de l&#x27;application (cadres, titres, onglets, listes).&quot;,&quot;DPGF : le récapitulatif est maintenant en première page du PDF et en premier onglet du classeur Excel, avant les lots.&quot;,&quot;Indices : au choix en lettres (A, B, C…) ou en chiffres (1, 2, 3…), dans la fenêtre Projet ; les nouveaux projets reprennent le dernier format choisi.&quot;,&quot;Tableau de bord : les cartes se déplacent par glissé-déposer (poignée ⋮⋮ de leur titre) et changent de largeur (bouton ↔ : un tiers, deux tiers ou toute la largeur). Le réglage se fait aussi dans « Personnaliser… ».&quot;,&quot;Une erreur inattendue s&#x27;affiche maintenant à l&#x27;écran avec son message, pour pouvoir la signaler.&quot;]],
@@ -6520,7 +6640,7 @@ if(T){initApp();if(window.PRESCRIRE_MODE!==&quot;bib&quot;){setTimeout(pingEnvoi
             </div>
             <div>
               <div class="livrables" id="mopLibre">
-                <span class="tag vert">Version libre 0.19.6</span>
+                <span class="tag vert">Version libre 0.19.7</span>
                 <ul id="mopLibreListe"></ul>
               </div>
               <div class="livrables avenir" id="mopAvenir">
@@ -7617,8 +7737,11 @@ table.lieux{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
 .tab-pro svg{opacity:.8}
 .wsb.lockd svg{opacity:.55}
 .wsb.lockd::after{content:&quot;&quot;;position:absolute;right:1px;bottom:1px;width:13px;height:13px;border-radius:50%;background:var(--paper) url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 24 24&#x27; fill=&#x27;none&#x27; stroke=&#x27;%238a5a00&#x27; stroke-width=&#x27;2.6&#x27; stroke-linecap=&#x27;round&#x27; stroke-linejoin=&#x27;round&#x27;%3E%3Crect x=&#x27;5&#x27; y=&#x27;11&#x27; width=&#x27;14&#x27; height=&#x27;10&#x27; rx=&#x27;2&#x27;/%3E%3Cpath d=&#x27;M8 11V8a4 4 0 0 1 8 0v3&#x27;/%3E%3C/svg%3E&quot;) center/9px no-repeat;box-shadow:0 0 0 1px var(--line)}
+.rp-sec{border:0;padding:0;margin:4px 0 0}.rp-sec legend{font-family:var(--f-label);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}.rp-sec label.off{opacity:.55;cursor:default}.rp-g{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}@media (max-width:700px){.rp-g{grid-template-columns:1fr}}
 .pro-pop{display:flex;flex-direction:column;gap:12px}
 .pro-pop p{margin:0}
+.pro-tt{font-size:17px;font-weight:600;color:var(--ink)}
+.pro-ben{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pro-ben li{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:13px}.pro-ben li span{color:var(--muted);font-size:12.5px}@media (max-width:700px){.pro-ben{grid-template-columns:1fr}}
 .pro-pop img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;display:block;box-shadow:0 6px 18px rgba(0,0,0,.10)}
 .pro-b{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-family:var(--f-label);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:3px 10px}
 /* écran d&#x27;accueil quand aucun projet n&#x27;est ouvert */
@@ -8003,7 +8126,7 @@ let CATS=null,CATS_MAJ=0;
 /* Phrases types du paragraphe « Limites de prestation » : modifiables, gardées dans la bibliothèque (#43) */
 let PHR=null,PHR_MAJ=0;
 const phrList=()=&gt;Array.isArray(PHR)?PHR:PHRASES_DEF;
-const APP_VERSION=&quot;0.19.6&quot;,GITHUB_REPO=&quot;caschauvin-star/prescrire&quot;;
+const APP_VERSION=&quot;0.19.7&quot;,GITHUB_REPO=&quot;caschauvin-star/prescrire&quot;;
 /* Copie gratuite et signal d&#x27;utilisation.
    - Clé gratuite : obtenue par une commande Creem à 0 € (site ou bouton ci-dessous), saisie une fois.
      Elle n&#x27;ouvre ni ne ferme rien : Prescrire libre fonctionne entièrement sans elle.
@@ -9680,7 +9803,8 @@ function openPhase(){const P=S.projet,cur=P.phase||&quot;DCE&quot;,frozen=S.indi
   const rb=()=&gt;{$(&quot;#ph-b&quot;).innerHTML=body();$(&quot;#ph-ok&quot;).disabled=tgt===cur;$(&quot;#ph-ok&quot;).textContent=tgt===cur?&quot;Changer de phase&quot;:`Passer en ${tgt}`};
   $(&quot;#ph-b&quot;).onclick=e=&gt;{const b=e.target.closest(&quot;[data-ph]&quot;);if(b){tgt=b.dataset.ph;rb()}};
   $(&quot;#ph-ok&quot;).onclick=()=&gt;{const fz=$(&quot;#ph-fz&quot;),ind=$(&quot;#ph-ind&quot;);const r=setPhase(tgt,{freeze:!!(fz&amp;&amp;fz.checked),ind:ind?ind.value:indFirst()});closeModal();
-    toast(`${r.fz?r.from+&quot; figé. &quot;:&quot;&quot;}Le projet passe en ${tgt} ind. ${S.projet.indice}.`,4500)}}
+    toast(`${r.fz?r.from+&quot; figé. &quot;:&quot;&quot;}Le projet passe en ${tgt} ind. ${S.projet.indice}.`,4500);
+    if(PHASES.indexOf(tgt)&gt;=PHASES.indexOf(&quot;EXE&quot;)&amp;&amp;!S.proEssai)setTimeout(()=&gt;{if($(&quot;#modal&quot;).hidden)proTrial()},600)}}
 document.addEventListener(&quot;click&quot;,e=&gt;{if(e.target.closest(&quot;#p-meta .tagphase&quot;))openPhase()});
 /* ======================================================================
    Recherche (Cmd+K) : lots, sous-lots, prestations, commandes du projet
@@ -10075,7 +10199,86 @@ document.addEventListener(&quot;click&quot;,e=&gt;{const b=e.target.closest(&quo
 function wsExpFor(){if(S.tab===&quot;pil&quot;){if(PILW.open&amp;&amp;!PIL_CHILD)return[{k:&quot;win&quot;,lbl:&quot;Ramener ici&quot;,t:&quot;Fermer la fenêtre séparée&quot;,fn:pilAttach}];
     const L=[],c=pilCur();if(S.pilTab!==&quot;nt&quot;&amp;&amp;c)L.push({k:&quot;mail&quot;,lbl:&quot;Envoyer&quot;,t:&quot;Préparer un e-mail aux destinataires du compte rendu&quot;,fn:()=&gt;{pilMail(c)}},{k:&quot;pdf&quot;,lbl:&quot;PDF&quot;,t:&quot;Exporter le compte rendu en PDF&quot;,fn:()=&gt;pilPdf(c)});
     L.push(PIL_CHILD?{k:&quot;win&quot;,lbl:&quot;Ramener dans la fenêtre principale&quot;,t:&quot;Fermer cette fenêtre&quot;,fn:pilDetach}:{k:&quot;win&quot;,lbl:&quot;Fenêtre séparée&quot;,t:&quot;Ouvrir les comptes rendus et notes dans une fenêtre à part, sur un autre écran par exemple&quot;,fn:pilDetach});return L}
+  if(S.tab===&quot;dash&quot;)return[{k:&quot;pdf&quot;,lbl:&quot;Rapport&quot;,t:&quot;Rapport de projet (PDF), à remettre au maître d&#x27;ouvrage&quot;,fn:()=&gt;{openRapport()}}];
   if(S.tab===&quot;off&quot;)return S.offres&amp;&amp;S.offres.length?[{k:&quot;xlsx&quot;,lbl:&quot;Excel&quot;,t:&quot;Exporter l&#x27;analyse des offres (Excel)&quot;,fn:()=&gt;exportAnalyse()}]:[];return[]}
+/* ======================================================================
+   Rapport de projet (#48) : document de synthèse à remettre au maître d&#x27;ouvrage
+   ou à garder pour l&#x27;agence : opération, indices, estimation, offres, comptes rendus,
+   actions faites et à faire. Rubriques à cocher, période, PDF avec le logo de l&#x27;agence.
+   Les rubriques du chantier (marchés, situations, réception) sont dans Prescrire Pro.
+   ====================================================================== */
+const RP_SEC=[[&quot;id&quot;,&quot;Opération et intervenants&quot;],[&quot;ind&quot;,&quot;Phase et indices&quot;],[&quot;est&quot;,&quot;Estimation par lot&quot;],[&quot;off&quot;,&quot;Offres reçues&quot;],[&quot;dec&quot;,&quot;Comptes rendus et notes&quot;],[&quot;act&quot;,&quot;Actions faites et à faire&quot;]];
+/* rubriques disponibles : celles qui ont des données dans le projet */
+function rpAvail(){const has=k=&gt;({id:true,ind:true,est:S.tree.length&gt;0,off:(S.offres||[]).length&gt;0,dec:(S.crs||[]).length&gt;0||(S.pnotes||[]).length&gt;0,act:(S.crs||[]).length&gt;0||(S.pnotes||[]).length&gt;0})[k];
+  return RP_SEC.filter(([k])=&gt;has(k)).map(([k])=&gt;k)}
+const rpIn=(iso,o)=&gt;{if(!iso)return!o.du;const d=String(iso).slice(0,10);return(!o.du||d&gt;=o.du)&amp;&amp;(!o.au||d&lt;=o.au)};
+const rpD=iso=&gt;{const d=parseD(iso);return d?frD(d):&quot;&quot;};
+const rpE=v=&gt;nf.format(Math.abs(v)&lt;0.005?0:v);
+const rpPct=v=&gt;(Math.round(v*10)/10).toString().replace(&quot;.&quot;,&quot;,&quot;)+&quot; %&quot;;
+/* contenu : liste de blocs {h}, {p, m}, {kv}, {t:{w, al, head, rows, tot}}, {ul} */
+function rpBlocks(o){reindex();const P=S.projet,A=getAg(),C=null,B=[],sec=k=&gt;o.sec.includes(k),lotN=l=&gt;`${IDX[l.id].nr} ${l.nom}`;
+  const H=t=&gt;B.push({h:t}),T=(w,al,head,rows,tot)=&gt;{if(rows.length)B.push({t:{w,al,head,rows,tot}});else B.push({p:&quot;Rien à signaler pour cette rubrique.&quot;,m:true})};
+  if(sec(&quot;id&quot;)){H(&quot;L&#x27;opération&quot;);
+    B.push({kv:[[&quot;Opération&quot;,P.nom||&quot;&quot;],[&quot;Adresse&quot;,P.adresse||&quot;&quot;],[&quot;Maître d&#x27;ouvrage&quot;,P.moa||&quot;&quot;],[&quot;Maître d&#x27;œuvre&quot;,A.nom||P.moe||&quot;&quot;],[&quot;Marché&quot;,P.marche===&quot;prive&quot;?&quot;Marché privé&quot;:P.marche===&quot;public&quot;?&quot;Marché public&quot;:&quot;&quot;],[&quot;Surface&quot;,num(P.surf)?nf.format(num(P.surf))+&quot; m²&quot;:&quot;&quot;],[&quot;Phase en cours&quot;,`${P.phase||&quot;&quot;} · indice ${P.indice||&quot;A&quot;}`]].filter(x=&gt;x[1])});
+    const K=(S.contacts||[]).filter(c=&gt;ctName(c));if(K.length){B.push({h2:&quot;Intervenants&quot;});T([30,26,22,22],&quot;llll&quot;,[&quot;Nom&quot;,&quot;Organisme · qualité&quot;,&quot;E-mail&quot;,&quot;Téléphone&quot;],K.map(c=&gt;[ctName(c),[c.org&amp;&amp;c.nom?c.org:&quot;&quot;,c.qual].filter(Boolean).join(&quot; · &quot;),c.email||&quot;&quot;,c.tel||&quot;&quot;]))}
+    if(C){const L=S.tree.filter(l=&gt;C.marche[l.id]&amp;&amp;C.marche[l.id].ent);if(L.length){B.push({h2:&quot;Entreprises titulaires&quot;});T([34,30,36],&quot;lll&quot;,[&quot;Lot&quot;,&quot;Entreprise&quot;,&quot;Contact&quot;],L.map(l=&gt;{const e=entByName(C.marche[l.id].ent)||{};return[lotN(l),C.marche[l.id].ent,[e.contact,e.mail,e.tel].filter(Boolean).join(&quot; · &quot;)]}))}}}
+  if(sec(&quot;ind&quot;)){H(&quot;Phase et indices&quot;);const I=S.indices||[],cur=S.tree.reduce((s,l)=&gt;s+baseT(l),0);let prev=null;
+    T([22,18,20,14,26],&quot;llrrl&quot;,[&quot;Indice&quot;,&quot;Date&quot;,&quot;Estimation HT&quot;,&quot;Écart&quot;,&quot;Note&quot;],[...I.map(i=&gt;{const e=prev!=null&amp;&amp;prev?(i.ht-prev)/prev*100:null;prev=i.ht;return[indLbl(i),i.date||&quot;&quot;,rpE(i.ht||0),e==null?&quot;—&quot;:(e&gt;=0?&quot;+&quot;:&quot;&quot;)+rpPct(e),i.note||&quot;&quot;]}),
+      [`${P.phase||&quot;&quot;} ind. ${P.indice||&quot;A&quot;} (en cours)`,today(),rpE(cur),prev?(cur&gt;=prev?&quot;+&quot;:&quot;&quot;)+rpPct((cur-prev)/prev*100):&quot;—&quot;,&quot;&quot;]])}
+  if(sec(&quot;est&quot;)){H(&quot;Estimation par lot&quot;);const I=(S.indices||[]).slice(-3),tot=S.tree.reduce((s,l)=&gt;s+baseT(l),0);
+    const snap=(i,l)=&gt;{const x=(i.tree||[]).find(z=&gt;z.id===l.id)||(i.tree||[]).find(z=&gt;norm(z.nom||&quot;&quot;)===norm(l.nom||&quot;&quot;));try{return x?baseT(x):null}catch(e){return null}};
+    const head=[&quot;Lot&quot;,...I.map(indLbl),&quot;Actuelle HT&quot;,&quot;Part&quot;],w=[34,...I.map(()=&gt;14),16,8];
+    T(w,&quot;l&quot;+&quot;r&quot;.repeat(I.length)+&quot;rr&quot;,head,S.tree.map(l=&gt;[lotN(l),...I.map(i=&gt;{const v=snap(i,l);return v==null?&quot;—&quot;:rpE(v)}),rpE(baseT(l)),tot?rpPct(baseT(l)/tot*100):&quot;&quot;]),
+      [&quot;Total&quot;,...I.map(i=&gt;rpE(i.ht||0)),rpE(tot),&quot;100 %&quot;]);
+    if(num(P.surf))B.push({p:`Soit ${rpE(tot/num(P.surf))} € HT par m² pour ${nf.format(num(P.surf))} m².`,m:true})}
+  if(sec(&quot;off&quot;)){H(&quot;Offres reçues&quot;);const d=dashData();
+    if(d.off){B.push({p:`${d.off.n} offre${d.off.n&gt;1?&quot;s&quot;:&quot;&quot;} reçue${d.off.n&gt;1?&quot;s&quot;:&quot;&quot;}. Total des mieux-disantes : ${rpE(d.off.best)} € HT, pour une estimation de ${rpE(d.off.est)} € HT${d.off.est?` (${d.off.best&gt;=d.off.est?&quot;+&quot;:&quot;&quot;}${rpPct((d.off.best-d.off.est)/d.off.est*100)})`:&quot;&quot;}.`})}
+    if(C){const L=S.tree.filter(l=&gt;C.marche[l.id]);let te=0,tm=0;
+      T([32,22,10,14,14,8],&quot;llrrrr&quot;,[&quot;Lot&quot;,&quot;Entreprise retenue&quot;,&quot;Offres&quot;,&quot;Estimation HT&quot;,&quot;Marché HT&quot;,&quot;Écart&quot;],L.map(l=&gt;{const M=C.marche[l.id],est=num(M.est)||baseT(l),nO=(S.offres||[]).filter(x=&gt;covered(x,l)).length;te+=est;tm+=M.tot;
+        return[lotN(l),M.ent||&quot;&quot;,nO?String(nO):&quot;—&quot;,rpE(est),rpE(M.tot),est?(M.tot&gt;=est?&quot;+&quot;:&quot;&quot;)+rpPct((M.tot-est)/est*100):&quot;&quot;]}),[&quot;Total&quot;,&quot;&quot;,&quot;&quot;,rpE(te),rpE(tm),te?(tm&gt;=te?&quot;+&quot;:&quot;&quot;)+rpPct((tm-te)/te*100):&quot;&quot;])}
+    else if(d.off)T([40,30,15,15],&quot;llrr&quot;,[&quot;Lot&quot;,&quot;Mieux-disant&quot;,&quot;Offres&quot;,&quot;Montant HT&quot;],d.off.pl.filter(x=&gt;x.of).map(x=&gt;[lotN(x.l),x.b.o.nom||&quot;&quot;,String(x.of),rpE(x.b.v)]))}
+  if(sec(&quot;dec&quot;)){H(&quot;Comptes rendus et notes&quot;);
+    const R=(S.crs||[]).filter(c=&gt;rpIn(c.date,o));if(R.length){B.push({h2:&quot;Comptes rendus de réunion&quot;});T([12,14,58,16],&quot;lllr&quot;,[&quot;Code&quot;,&quot;Date&quot;,&quot;Objet&quot;,&quot;Actions&quot;],R.map(c=&gt;[crCode(c),rpD(c.date)||c.date||&quot;&quot;,atPlain(c.objet||&quot;&quot;),String((c.act||[]).filter(a=&gt;atPlain(a.x).trim()).length)]))}
+    const N=(S.pnotes||[]).filter(n=&gt;rpIn(n.date,o)&amp;&amp;(n.titre||&quot;&quot;).trim());if(N.length){B.push({h2:&quot;Notes&quot;});T([12,14,74],&quot;lll&quot;,[&quot;Note&quot;,&quot;Date&quot;,&quot;Titre&quot;],N.map(n=&gt;[&quot;n° &quot;+n.num,rpD(n.date)||n.date||&quot;&quot;,n.titre]))}}
+  if(sec(&quot;act&quot;)){H(&quot;Actions faites et à faire&quot;);const todo=dashTasks();
+    B.push({h2:`À faire (${todo.length})`});T([22,40,20,18],&quot;llll&quot;,[&quot;Origine&quot;,&quot;Action&quot;,&quot;Responsable&quot;,&quot;Échéance&quot;],todo.map(x=&gt;[x.src,x.x,x.who||&quot;&quot;,(x.ech||&quot;—&quot;)+(x.late?&quot; · en retard&quot;:&quot;&quot;)]));
+    const done=[];(S.crs||[]).forEach(c=&gt;(c.act||[]).forEach(a=&gt;{if(a.etat===&quot;ok&quot;&amp;&amp;atPlain(a.x).trim()&amp;&amp;rpIn(a.fait,o))done.push([crCode(c),atPlain(a.x),a.resp||&quot;&quot;,rpD(a.fait)||&quot;—&quot;])}));
+    (S.pnotes||[]).forEach(n=&gt;(n.suites||[]).forEach(t=&gt;{if((t.x||&quot;&quot;).trim()&amp;&amp;!pilSAct(t)&amp;&amp;pilSDone(t)&amp;&amp;rpIn(pilSDate(t),o))done.push([`Note n° ${n.num}`,t.x,t.qui||&quot;&quot;,rpD(pilSDate(t))||&quot;—&quot;])}));
+    B.push({h2:`Faites (${done.length})`});T([22,40,20,18],&quot;llll&quot;,[&quot;Origine&quot;,&quot;Action&quot;,&quot;Responsable&quot;,&quot;Faite le&quot;],done)}
+  return B}
+const rpTitle=o=&gt;o.titre||&quot;Rapport de projet&quot;;
+const rpSub=o=&gt;[`${S.projet.phase||&quot;&quot;} · indice ${S.projet.indice||&quot;A&quot;}`,o.du||o.au?`période ${o.du?&quot;du &quot;+rpD(o.du):&quot;depuis le début&quot;}${o.au?&quot; au &quot;+rpD(o.au):&quot;&quot;}`:&quot;&quot;,`établi le ${frDL(new Date())}`].filter(Boolean).join(&quot; · &quot;);
+const rpName=(o,ext)=&gt;`${slug(S.projet.nom||&quot;Projet&quot;)} - ${rpTitle(o)} - ${isoD(new Date())}.${ext}`;
+async function rpPdf(o){if(!needLib(&quot;pdfMake&quot;))return null;const B=rpBlocks(o),P=S.projet,A=getAg(),MUT=&quot;#5b6674&quot;,ACC=&quot;#003d99&quot;,HEAD=&quot;#eef2f7&quot;,LINE=&quot;#d3d9e0&quot;,TOT=&quot;#e3e9f2&quot;,W=523;
+  const c=[{columns:[A.logo?{image:A.logo,fit:[130,48]}:{stack:[{text:A.nom||P.moe||&quot;&quot;,bold:true,fontSize:11},{text:&quot;Maîtrise d&#x27;œuvre&quot;,fontSize:7.5,color:MUT}]},{stack:[{text:P.nom||&quot;&quot;,bold:true,fontSize:10,alignment:&quot;right&quot;},{text:[P.moa,P.adresse].filter(Boolean).join(&quot; · &quot;),fontSize:7.5,color:MUT,alignment:&quot;right&quot;},...[]]}],margin:[0,0,0,22]},
+    {text:rpTitle(o).toUpperCase(),fontSize:18,bold:true,color:ACC},{text:rpSub(o),fontSize:9.5,color:MUT,margin:[0,3,0,14]}];
+  B.forEach(b=&gt;{if(b.h)c.push({text:b.h,fontSize:13,bold:true,color:ACC,margin:[0,14,0,6],headlineLevel:1});
+    else if(b.h2)c.push({text:b.h2,fontSize:10,bold:true,margin:[0,8,0,4],headlineLevel:2});
+    else if(b.p)c.push({text:b.p,fontSize:8.5,color:b.m?MUT:&quot;#1f2a37&quot;,italics:!!b.m,margin:[0,2,0,6]});
+    else if(b.kv)c.push({table:{widths:[110,&quot;*&quot;],body:b.kv.map(([k,v])=&gt;[{text:k,fontSize:8.5,color:MUT},{text:String(v),fontSize:9}])},layout:&quot;noBorders&quot;,margin:[0,0,0,6]});
+    else if(b.ul)c.push({ul:b.ul.map(x=&gt;({text:x,fontSize:8.5})),margin:[0,0,0,6]});
+    else if(b.t){const t=b.t,sw=t.w.reduce((a,x)=&gt;a+x,0),al=i=&gt;t.al[i]===&quot;r&quot;?&quot;right&quot;:&quot;left&quot;,cell=(x,i,o2={})=&gt;Object.assign({text:String(x??&quot;&quot;),fontSize:7.5,alignment:al(i)},o2);
+      c.push({table:{headerRows:1,dontBreakRows:true,widths:t.w.map(x=&gt;x/sw*W-8),body:[t.head.map((x,i)=&gt;cell(x,i,{bold:true,fontSize:7,color:MUT,fillColor:HEAD})),...t.rows.map(r=&gt;r.map((x,i)=&gt;cell(x,i))),...(t.tot?[t.tot.map((x,i)=&gt;cell(x,i,{bold:true,fillColor:TOT}))]:[])]},
+        layout:{hLineWidth:()=&gt;.4,vLineWidth:()=&gt;0,hLineColor:()=&gt;LINE,paddingTop:()=&gt;3,paddingBottom:()=&gt;3},margin:[0,0,0,8]})}});
+  const dd={pageSize:&quot;A4&quot;,pageMargins:[36,40,36,46],defaultStyle:{fontSize:9,color:&quot;#1f2a37&quot;},content:c,
+    pageBreakBefore:n=&gt;!!n.headlineLevel&amp;&amp;n.startPosition&amp;&amp;n.startPosition.top&gt;(n.headlineLevel===1?650:700),
+    footer:(p,t)=&gt;({margin:[36,10,36,0],columns:[{text:`${P.nom||&quot;&quot;} · ${rpTitle(o).toLowerCase()}`,fontSize:7,color:MUT},{text:p+&quot; / &quot;+t,alignment:&quot;right&quot;,fontSize:7,color:MUT}]})};
+  const blob=await new Promise((ok,ko)=&gt;{try{pdfMake.createPdf(dpSafe(dd)).getBlob(ok)}catch(e){ko(e)}});return{name:rpName(o,&quot;pdf&quot;),blob}}
+/* la fenêtre : rubriques, période, titre */
+function openRapport(){const av=rpAvail(),A=getAg(),R=Object.assign({titre:&quot;Rapport de projet&quot;,du:&quot;&quot;,au:&quot;&quot;,sec:null},S.rapport||{});const on=k=&gt;R.sec?R.sec.includes(k):true;
+  openModal(&quot;Rapport de projet&quot;,`&lt;p class=&quot;hint&quot; style=&quot;margin:0&quot;&gt;Un document de synthèse du projet, à remettre au maître d&#x27;ouvrage ou à garder pour l&#x27;agence${A.logo?&quot;, avec le logo de l&#x27;agence&quot;:&quot; (ajoutez le logo de l&#x27;agence dans Agence pour qu&#x27;il figure en tête)&quot;}.&lt;/p&gt;
+    &lt;div class=&quot;f&quot;&gt;&lt;label for=&quot;rp-t&quot;&gt;Titre&lt;/label&gt;&lt;input type=&quot;text&quot; id=&quot;rp-t&quot; value=&quot;${esc(R.titre)}&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;grid2&quot;&gt;&lt;div class=&quot;f&quot;&gt;&lt;label for=&quot;rp-du&quot;&gt;Période du&lt;/label&gt;&lt;input type=&quot;date&quot; id=&quot;rp-du&quot; value=&quot;${esc(R.du)}&quot;&gt;&lt;/div&gt;&lt;div class=&quot;f&quot;&gt;&lt;label for=&quot;rp-au&quot;&gt;au&lt;/label&gt;&lt;input type=&quot;date&quot; id=&quot;rp-au&quot; value=&quot;${esc(R.au)}&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;p class=&quot;hint&quot; style=&quot;margin:-6px 0 0&quot;&gt;Laissez vide pour tout le projet. La période s&#x27;applique aux comptes rendus, aux notes et aux actions faites.&lt;/p&gt;
+    &lt;fieldset class=&quot;rp-sec&quot;&gt;&lt;legend&gt;Rubriques&lt;/legend&gt;&lt;div class=&quot;rp-g&quot;&gt;${RP_SEC.map(([k,l])=&gt;{const ok=av.includes(k);return`&lt;label class=&quot;recap-opt${ok?&quot;&quot;:&quot; off&quot;}&quot;&gt;&lt;input type=&quot;checkbox&quot; data-rps=&quot;${k}&quot; ${ok&amp;&amp;on(k)?&quot;checked&quot;:&quot;&quot;} ${ok?&quot;&quot;:&quot;disabled&quot;}&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;${l}${ok?&quot;&quot;:` &lt;small class=&quot;hint&quot;&gt;· rien dans ce projet&lt;/small&gt;`}&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/label&gt;`}).join(&quot;&quot;)}&lt;/div&gt;&lt;/fieldset&gt;`,
+    `&lt;button class=&quot;btn&quot; data-m=&quot;cancel&quot;&gt;Annuler&lt;/button&gt;&lt;button class=&quot;btn primary&quot; id=&quot;rp-pdf&quot;&gt;Créer le PDF&lt;/button&gt;`,{wide:true,help:&quot;&quot;});
+  const get=()=&gt;{const o={titre:$(&quot;#rp-t&quot;).value.trim()||&quot;Rapport de projet&quot;,du:$(&quot;#rp-du&quot;).value,au:$(&quot;#rp-au&quot;).value,sec:[...document.querySelectorAll(&quot;[data-rps]&quot;)].filter(x=&gt;x.checked).map(x=&gt;x.dataset.rps)};
+    if(o.du&amp;&amp;o.au&amp;&amp;o.du&gt;o.au){toast(&quot;La période est inversée.&quot;,3000);return null}if(!o.sec.length){toast(&quot;Cochez au moins une rubrique.&quot;,3000);return null}
+    S.rapport={titre:o.titre,du:o.du,au:o.au,sec:o.sec};save();return o};
+  const run=async f=&gt;{const o=get();if(!o)return;closeModal();toast(&quot;Préparation du rapport…&quot;,60000);try{const x=await f(o);$(&quot;#toast&quot;).hidden=true;if(x)await saveMany([x])}catch(e){$(&quot;#toast&quot;).hidden=true;toast(&quot;Rapport impossible : &quot;+(e&amp;&amp;e.message||e),6000)}};
+  $(&quot;#rp-pdf&quot;).onclick=()=&gt;run(rpPdf);
+}
+
 /* ======================================================================
    Menu Fichier, écran d&#x27;accueil (Fermer), fenêtre séparée des comptes rendus
    ====================================================================== */
@@ -10698,7 +10901,17 @@ const SOON={note:[&quot;Notation des offres&quot;,&quot;Noter et classer les off
   cr:[&quot;Comptes rendus de chantier&quot;,&quot;Préparer et diffuser les comptes rendus de réunion : présences, observations par lot, échéances, photos, reprise automatique des points non levés.&quot;],
   rc:[&quot;Réception des travaux&quot;,&quot;Relever les réserves lot par lot, établir les procès-verbaux de réception et de levée, suivre les levées jusqu&#x27;à la fin de la garantie de parfait achèvement.&quot;]};
 const PRO_URL=&quot;https://prescrire.pro/#tarifs&quot;,PRO_IMG={note:&quot;captures/notation.jpg&quot;,plan:&quot;captures/calendrier.jpg&quot;,ch:&quot;captures/suivi-financier.jpg&quot;,cr:&quot;captures/comptes-rendus-chantier.jpg&quot;,rc:&quot;captures/reception.jpg&quot;};
-Object.entries(SOON).forEach(([k,[t]])=&gt;{const b=$(&quot;#b-ws-&quot;+k);if(!b)return;b.classList.add(&quot;lockd&quot;);b.title=t+&quot; · disponible dans Prescrire Pro&quot;;b.setAttribute(&quot;aria-label&quot;,t+&quot; (disponible dans Prescrire Pro)&quot;);b.onclick=()=&gt;proPop(k)});
+Object.entries(SOON).forEach(([k,[t]])=&gt;{const b=$(&quot;#b-ws-&quot;+k);if(!b)return;b.classList.add(&quot;lockd&quot;);b.title=t+&quot; · disponible dans Prescrire Pro&quot;;b.setAttribute(&quot;aria-label&quot;,t+&quot; (disponible dans Prescrire Pro)&quot;);b.onclick=()=&gt;PRO_CH.includes(k)&amp;&amp;!S.proEssai?proTrial(k):proPop(k)});
+/* Passage en chantier (#41) : au passage en EXE, DET ou AOR, ou au premier clic sur un outil du chantier verrouillé,
+   Prescrire propose une fois par projet d&#x27;essayer Prescrire Pro. Les outils du chantier restent verrouillés. */
+const PRO_CH=[&quot;ch&quot;,&quot;cr&quot;,&quot;rc&quot;],PRO_BEN=[[&quot;Situations et avenants&quot;,&quot;Les marchés figés, l&#x27;avancement, les états d&#x27;acompte et le décompte général, lot par lot.&quot;],[&quot;Courriers et délais&quot;,&quot;Ordres de service, mises en demeure et réclamations, avec le calcul des délais et des pénalités.&quot;],[&quot;Réception&quot;,&quot;Les réserves lot par lot, les procès-verbaux et formulaires EXE, le suivi des levées jusqu&#x27;à la fin de la garantie.&quot;]];
+function proTrial(k){S.proEssai=isoD(rcToday());save();
+  openModal(&quot;Votre projet passe en chantier&quot;,`&lt;div class=&quot;pro-pop&quot;&gt;&lt;span class=&quot;pro-b&quot;&gt;&lt;svg width=&quot;13&quot; height=&quot;13&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z&quot;/&gt;&lt;/svg&gt;30 jours d&#x27;essai gratuit&lt;/span&gt;
+    &lt;p class=&quot;pro-tt&quot;&gt;Essayez Prescrire Pro gratuitement pendant 30 jours&lt;/p&gt;
+    &lt;ul class=&quot;pro-ben&quot;&gt;${PRO_BEN.map(([t,d])=&gt;`&lt;li&gt;&lt;b&gt;${t}&lt;/b&gt;&lt;span&gt;${d}&lt;/span&gt;&lt;/li&gt;`).join(&quot;&quot;)}&lt;/ul&gt;
+    &lt;p class=&quot;hint&quot;&gt;Prescrire Pro ouvre directement ce projet (.caz) : descriptif, offres, comptes rendus et notes sont repris tels quels. L&#x27;essai est complet, sans carte bancaire.&lt;/p&gt;&lt;/div&gt;`,
+    `&lt;button class=&quot;btn&quot; data-m=&quot;close&quot;&gt;Plus tard&lt;/button&gt;&lt;button class=&quot;btn primary&quot; id=&quot;pro-go&quot;&gt;Essayer Prescrire Pro gratuitement&lt;/button&gt;`,{wide:true,help:&quot;&quot;});
+  $(&quot;#pro-go&quot;).onclick=()=&gt;{const o=T&amp;&amp;T.opener;if(o&amp;&amp;o.openUrl)o.openUrl(PRO_URL).catch(()=&gt;{});else window.open(PRO_URL,&quot;_blank&quot;,&quot;noopener&quot;);closeModal()}}
 document.addEventListener(&quot;click&quot;,e=&gt;{const b=e.target.closest(&quot;[data-propop]&quot;);if(b)proPop(b.dataset.propop)});
 function proPop(k){const[t,d]=SOON[k];
   openModal(t,`&lt;div class=&quot;pro-pop&quot;&gt;&lt;span class=&quot;pro-b&quot;&gt;&lt;svg width=&quot;13&quot; height=&quot;13&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect x=&quot;5&quot; y=&quot;11&quot; width=&quot;14&quot; height=&quot;10&quot; rx=&quot;2&quot;/&gt;&lt;path d=&quot;M8 11V8a4 4 0 0 1 8 0v3&quot;/&gt;&lt;/svg&gt;Disponible dans Prescrire Pro&lt;/span&gt;&lt;p&gt;${esc(d)}&lt;/p&gt;${PRO_IMG[k]?`&lt;img src=&quot;${PRO_IMG[k]}&quot; alt=&quot;Capture d&#x27;écran : ${esc(t)} dans Prescrire Pro&quot;&gt;`:&quot;&quot;}&lt;p class=&quot;hint&quot;&gt;Prescrire Pro est la version complète de Prescrire : aux outils de conception et de consultation, elle ajoute la notation des offres, le calendrier des travaux et le suivi du chantier, jusqu&#x27;à la réception.&lt;/p&gt;&lt;/div&gt;`,
@@ -11140,6 +11353,7 @@ const HELP=[
   &lt;li&gt;Un projet s&#x27;enregistre dans un fichier &lt;b&gt;.caz&lt;/b&gt;. Une pastille orange sur le bouton Enregistrer signale des modifications non enregistrées.&lt;/li&gt;
   &lt;li&gt;On peut aussi glisser un fichier .caz sur la fenêtre pour l&#x27;ouvrir.&lt;/li&gt;&lt;/ul&gt;
   &lt;h4&gt;La fenêtre Projet&lt;/h4&gt;&lt;p&gt;Nom de l&#x27;opération, maître d&#x27;ouvrage, adresse, maître d&#x27;œuvre, phase, TVA par défaut, surface de référence, dispositions générales (en tête du CCTP), .&lt;/p&gt;
+  &lt;h4&gt;Rapport de projet&lt;/h4&gt;&lt;p&gt;Dans le &lt;b&gt;Tableau de bord&lt;/b&gt;, le bouton &lt;b&gt;Rapport&lt;/b&gt; (en haut à droite) prépare un PDF de synthèse à remettre au maître d&#x27;ouvrage ou à garder pour l&#x27;agence : opération et intervenants, phase et indices, estimation par lot, offres reçues, comptes rendus et notes, actions faites et à faire. Cochez les rubriques et choisissez une période si besoin ; le logo de l&#x27;agence (fenêtre Agence) figure en tête.&lt;/p&gt;
   &lt;h4&gt;Phases et indices&lt;/h4&gt;&lt;p&gt;L&#x27;étiquette en haut à gauche (par exemple &lt;b&gt;APD · ind. A&lt;/b&gt;) indique la phase et l&#x27;indice en cours ; sa petite barre situe le projet entre conception, consultation, chantier et réception. Cliquez dessus pour &lt;b&gt;changer de phase&lt;/b&gt; : l&#x27;indice en cours est figé (une copie du dossier est gardée) et la nouvelle phase repart au premier indice.&lt;/p&gt;&lt;p&gt;Dans une même phase, &lt;b&gt;figez l&#x27;indice&lt;/b&gt; depuis la fenêtre Projet avant de diffuser un dossier : Prescrire garde une copie et passe à l&#x27;indice suivant.&lt;/p&gt;&lt;p&gt;Les indices peuvent être des &lt;b&gt;lettres&lt;/b&gt; (A, B, C…) ou des &lt;b&gt;chiffres&lt;/b&gt; (1, 2, 3…) : le choix se fait dans la fenêtre Projet, rubrique « Indices du dossier ». Il vaut pour le projet, et les nouveaux projets reprennent le dernier format choisi.&lt;/p&gt;&lt;p&gt;Le bouton &lt;b&gt;Comparer deux indices&lt;/b&gt;, au-dessus du CCTP et de la DPGF, montre les prestations ajoutées, supprimées et modifiées entre deux dossiers, avec l&#x27;écart de prix. La recherche (&lt;b&gt;Cmd+K&lt;/b&gt;) retrouve une prestation ou un lot au clavier.&lt;/p&gt;`],
  [&quot;rediger&quot;,&quot;Rédiger les prestations&quot;,`&lt;h4&gt;L&#x27;arbre&lt;/h4&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;+ Prestation&lt;/b&gt; ajoute une prestation dans le lot sélectionné ; &lt;b&gt;+ Lot, sous-lot&lt;/b&gt; crée un lot ou un sous-lot.&lt;/li&gt;
   &lt;li&gt;Glissez une ligne pour la déplacer. Cmd+clic et Maj+clic sélectionnent plusieurs prestations pour les déplacer ou les supprimer ensemble.&lt;/li&gt;
@@ -12410,6 +12624,7 @@ function aboutHTML(){
       &lt;button class=&quot;link&quot; id=&quot;ab-more&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;ab-clip&quot;&gt;Lire plus&lt;/button&gt;&lt;/section&gt;&lt;/div&gt;`;
 }
 const CHANGES=[
+ [&quot;0.19.7&quot;,&quot;11 décembre 2026&quot;,[&quot;Rapport de projet : dans le tableau de bord, le bouton Rapport prépare un PDF de synthèse (opération et intervenants, phase et indices, estimation par lot, offres reçues, comptes rendus et notes, actions faites et à faire), avec les rubriques à cocher, une période et le logo de l&#x27;agence&quot;,&quot;Passage en chantier : au passage en EXE, DET ou AOR, ou au premier clic sur un outil du chantier, Prescrire propose une fois par projet d&#x27;essayer Prescrire Pro gratuitement pendant 30 jours ; les outils du chantier restent verrouillés&quot;]],
  [&quot;0.19.6&quot;,&quot;11 décembre 2026&quot;,[&quot;Lieux du projet : le nom des niveaux s&#x27;affiche à nouveau en entier (la case était réduite à quelques lettres)&quot;]],
  [&quot;0.19.5&quot;,&quot;10 décembre 2026&quot;,[&quot;Nouvelle barre d&#x27;outils : les outils sont rangés par phase (Projet, Conception, Consultation, Chantier) et placés à droite de la barre, pour laisser ressortir le nom de l&#x27;opération. Seul l&#x27;outil ouvert affiche son nom sous l&#x27;icône ; les autres le montrent au survol. Nouvelles icônes : un livre ouvert pour le Descriptif, un euro et un tampon pour le Suivi financier, une clé pour la Réception. Un clic sur le logo Prescrire, en haut à gauche, ouvre « À propos de Prescrire ».&quot;,&quot;Le menu Fichier ne garde que Nouveau, Ouvrir, Fermer, Enregistrer et Enregistrer sous. Le nouveau menu Données regroupe la fiche Projet, l&#x27;Agence, l&#x27;annuaire de l&#x27;opération, les Lieux, les Catégories et la Bibliothèque.&quot;,&quot;Tableau de bord : la carte Tâches et actions montre une petite carte par tâche ouverte, dans l&#x27;ordre de création, en bleu pour les comptes rendus et en jaune pour les notes. Un clic ouvre le document concerné.&quot;,&quot;Relancer : sur une action de compte rendu ou une tâche de note en retard, le bouton « Relancer » ouvre un e-mail pré-rempli au responsable, et la relance est notée. Le message type se modifie dans la fenêtre Agence.&quot;,&quot;Les responsables des actions et des tâches sont reliés à l&#x27;annuaire de l&#x27;opération : un nom absent de l&#x27;annuaire est signalé, et un contact renommé est suivi automatiquement.&quot;]],
  [&quot;0.19.4&quot;,&quot;8 décembre 2026&quot;,[&quot;DPGF en PDF : dans Publier, la DPGF se publie en Excel ou en PDF, pour le maître d&#x27;ouvrage (avec les prix) ou pour les entreprises (cases à remplir).&quot;,&quot;Un seul lot publié : le récapitulatif n&#x27;est plus ajouté, il ne servait à rien.&quot;,&quot;Ordre du jour : chaque point peut être supprimé (bouton ✕), et un point écrit crée automatiquement le point du même titre dans le développement ; renommer le point renomme aussi celui du développement.&quot;,&quot;Tâches faites : la date de validation est notée ; les tâches faites des notes se retrouvent dans « Tâches faites », avec leur date, et peuvent être rouvertes. Les actions faites affichent aussi leur date.&quot;,&quot;Compte rendu en PDF : les e-mails et téléphones des participants et des contacts en diffusion sont imprimés.&quot;,&quot;Cloche : les actions des comptes rendus et les tâches des notes encore ouvertes sont signalées, en rouge quand l&#x27;échéance est dépassée.&quot;,&quot;Tableau de bord : nouvelle carte « Tâches et actions », qui liste ce qui reste à faire ; un clic ouvre le compte rendu ou la note.&quot;,&quot;Comptes rendus de réunion : écrire un point de l&#x27;ordre du jour crée aussitôt le point du même titre dans le développement, sans attendre de quitter le champ.&quot;,&quot;Ordre du jour : les points se réorganisent par glissé-déposer (poignée à gauche du numéro) ou avec Alt + ↑ / ↓ ; le développement suit le même ordre.&quot;,&quot;Développement et notes : mise en forme simple (gras, italique, souligné) et listes à puces ou numérotées, avec une petite barre d&#x27;outils au-dessus du champ ; « - » ou « 1. » suivis d&#x27;une espace en début de ligne commencent une liste. Le PDF reprend la mise en forme.&quot;,&quot;Espace Comptes rendus et notes : présentation harmonisée avec le reste de l&#x27;application (cadres, titres, onglets, listes).&quot;,&quot;DPGF : le récapitulatif est maintenant en première page du PDF et en premier onglet du classeur Excel, avant les lots.&quot;,&quot;Indices : au choix en lettres (A, B, C…) ou en chiffres (1, 2, 3…), dans la fenêtre Projet ; les nouveaux projets reprennent le dernier format choisi.&quot;,&quot;Tableau de bord : les cartes se déplacent par glissé-déposer (poignée ⋮⋮ de leur titre) et changent de largeur (bouton ↔ : un tiers, deux tiers ou toute la largeur). Le réglage se fait aussi dans « Personnaliser… ».&quot;,&quot;Une erreur inattendue s&#x27;affiche maintenant à l&#x27;écran avec son message, pour pouvoir la signaler.&quot;]],
@@ -12754,10 +12969,10 @@ if(T){initApp();if(window.PRESCRIRE_MODE!==&quot;bib&quot;){setTimeout(pingEnvoi
             <figure class="cslide"><img src="captures/offres.jpg" alt="Analyse des offres — écarts et moins-disant par lot." loading="lazy" onclick="ouvrirShot('captures/offres.jpg','Analyse des offres : comparatif des entreprises, écarts à l\'estimation, moins-disant et prix manquants, lot par lot.')"><figcaption>Analyse des offres — écarts et moins-disant par lot.</figcaption></figure>
             <figure class="cslide"><img src="captures/sombre.jpg" alt="Mode sombre, au choix." loading="lazy" onclick="ouvrirShot('captures/sombre.jpg','Mode sombre : la même interface, reposante pour les longues séances de rédaction.')"><figcaption>Mode sombre, au choix.</figcaption></figure>
             <figure class="cslide"><img src="captures/aide.jpg" alt="Aide intégrée et visite guidée." loading="lazy" onclick="ouvrirShot('captures/aide.jpg','Aide intégrée et visite guidée pour prendre l\'outil en main rapidement.')"><figcaption>Aide intégrée et visite guidée.</figcaption></figure>
-            <figure class="cslide"><span class="shot-pro">Pro</span><img src="captures/planning.jpg" alt="Planning — enchaînement des lots, export Excel et PDF A3." loading="lazy" onclick="ouvrirShot('captures/planning.jpg','Planning des travaux : enchaînement des lots en diagramme de Gantt, calé sur les jours ouvrés, export Excel et PDF A3.')"><figcaption>Planning — enchaînement des lots, export Excel et PDF A3.</figcaption></figure>
-            <figure class="cslide"><span class="shot-pro">Pro</span><img src="captures/chantier.jpg" alt="Suivi de chantier — avancement, situations et avenants." loading="lazy" onclick="ouvrirShot('captures/chantier.jpg','Suivi financier du chantier : situations d\'acompte avec délais de visa et de paiement, avance, sous-traitants (DC4), avenants et courbe des dépenses.')"><figcaption>Suivi de chantier — avancement, situations et avenants.</figcaption></figure>
-            <figure class="cslide"><span class="shot-pro">Pro</span><img src="captures/comptes-rendus.jpg" alt="Comptes rendus — présences et observations par lot." loading="lazy" onclick="ouvrirShot('captures/comptes-rendus.jpg','Comptes rendus de chantier : présences, diffusion et observations par lot, reprise des points non levés, export PDF.')"><figcaption>Comptes rendus — présences et observations par lot.</figcaption></figure>
-            <figure class="cslide"><span class="shot-pro">Pro</span><img src="captures/reception.jpg" alt="Réception — réserves, PV et procédure CCAG (EXE)." loading="lazy" onclick="ouvrirShot('captures/reception.jpg','Réception des travaux : réserves par lot, procès-verbaux et procédure du CCAG (formulaires EXE4 à EXE9) pour les marchés publics.')"><figcaption>Réception — réserves, PV et procédure CCAG (EXE).</figcaption></figure>
+            <figure class="cslide"><span class="shot-pro">Pro</span><img src="captures/calendrier.jpg" alt="Planning — enchaînement des lots, jours ouvrés, prévu et réel." loading="lazy" onclick="ouvrirShot('captures/calendrier.jpg','Planning des travaux : enchaînement des lots en diagramme de Gantt, calé sur les jours ouvrés, avec le planning réel, export Excel et PDF A3.')"><figcaption>Planning — enchaînement des lots, jours ouvrés, prévu et réel.</figcaption></figure>
+            <figure class="cslide"><span class="shot-pro">Pro</span><img src="captures/suivi-financier.jpg" alt="Suivi financier — situations de travaux, lot par lot." loading="lazy" onclick="ouvrirShot('captures/suivi-financier.jpg','Situations de travaux : avancement par prestation, état d\'acompte, délais de visa et de paiement, historique et compte du lot.')"><figcaption>Suivi financier — situations de travaux, lot par lot.</figcaption></figure>
+            <figure class="cslide"><span class="shot-pro">Pro</span><img src="captures/comptes-rendus-chantier.jpg" alt="Comptes rendus — présences, diffusion et points à suivre." loading="lazy" onclick="ouvrirShot('captures/comptes-rendus-chantier.jpg','Comptes rendus de chantier : présences et diffusion, points à suivre par lot, reprise des points non levés, marché du lot.')"><figcaption>Comptes rendus — présences, diffusion et points à suivre.</figcaption></figure>
+            <figure class="cslide"><span class="shot-pro">Pro</span><img src="captures/reception.jpg" alt="Réception — synthèse, réserves et procédure CCAG (EXE)." loading="lazy" onclick="ouvrirShot('captures/reception.jpg','Réception des travaux : synthèse des lots, opérations préalables, réserves et formulaires EXE4 à EXE9 pour les marchés publics.')"><figcaption>Réception — synthèse, réserves et procédure CCAG (EXE).</figcaption></figure>
           </div></div>
           <button class="car-btn car-next" type="button" aria-label="Suivant" onclick="carGo(1)">›</button>
           <div class="car-dots" id="car-dots"></div>
@@ -12765,10 +12980,88 @@ if(T){initApp();if(window.PRESCRIRE_MODE!==&quot;bib&quot;){setTimeout(pingEnvoi
         </div>
       </div>
       <div id="shot-lightbox" class="shot-lightbox" onclick="fermerShot()" hidden>
+        <button id="lb-prev" class="lb-nav lb-prev" type="button" aria-label="Image précédente" onclick="event.stopPropagation();lbGo(-1)" hidden>‹</button>
+        <button id="lb-next" class="lb-nav lb-next" type="button" aria-label="Image suivante" onclick="event.stopPropagation();lbGo(1)" hidden>›</button>
         <figure>
           <img id="shot-lightbox-img" src="" alt="">
           <figcaption id="shot-lightbox-cap"></figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section id="pro" class="bloc blanc">
+      <div class="conteneur">
+        <div class="entete centre">
+          <span class="etiquette">Édition professionnelle</span>
+          <h2>Prescrire Pro, pilotez vos projets de A à Z</h2>
+          <p class="lead">Tout ce que fait l'édition libre, plus les outils pour noter les offres, conduire le chantier et le réceptionner, avec les documents prêts à envoyer aux entreprises et au maître d'ouvrage.</p>
+        </div>
+        <div class="grille3">
+          <article class="pro-c">
+            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><span class="pro-ph">ACT</span></div>
+            <h3>Notation des offres</h3>
+            <p>Notez et classez les offres selon vos critères, puis publiez le rapport d'analyse.</p>
+            <ul class="coches"><li>Grille de critères pondérés (prix, valeur technique, délai…), modèles réutilisables</li><li>Offres écartées avec leur motif, proposition d'attribution par lot</li><li>Rapport d'analyse en Word, PDF ou Excel ; contrats de marché par lot</li></ul>
+          </article>
+          <article class="pro-c">
+            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h5M10 17h7"/></svg></span><span class="pro-ph">EXE · DET</span></div>
+            <h3>Planning des travaux</h3>
+            <p>Le calendrier se calcule à partir des durées et des enchaînements entre lots.</p>
+            <ul class="coches"><li>Diagramme de Gantt calé sur les jours ouvrés</li><li>Jours fériés et congés de chantier sautés</li><li>Planning prévu et réel, export Excel et PDF A3</li></ul>
+          </article>
+          <article class="pro-c">
+            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M17 7.5A6 6 0 1 0 17 16.5M4 10.5h9M4 13.5h9"/></svg></span><span class="pro-ph">DET</span></div>
+            <h3>Suivi administratif et financier</h3>
+            <p>Les marchés figés, puis chaque euro payé, lot par lot, jusqu'au solde.</p>
+            <ul class="coches"><li>Avenants en Word ou PDF, avance forfaitaire, sous-traitants (DC4)</li><li>Situations avec délais de visa et de paiement, intérêts moratoires, pénalités</li><li>Décompte général par lot et de toute l'opération, retenue de garantie</li></ul>
+          </article>
+          <article class="pro-c">
+            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="pro-ph">DET</span></div>
+            <h3>Courriers et démarches</h3>
+            <p>Les courriers du chantier pré-remplis avec les données du marché.</p>
+            <ul class="coches"><li>Ordres de service qui recalculent les délais et les pénalités</li><li>Mises en demeure, réclamations suivies avec leur délai de réponse</li><li>Registre numéroté par lot, démarches administratives à suivre</li></ul>
+          </article>
+          <article class="pro-c">
+            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/></svg></span><span class="pro-ph">DET</span></div>
+            <h3>Comptes rendus de chantier</h3>
+            <p>Préparer et diffuser le compte rendu de chaque réunion de chantier.</p>
+            <ul class="coches"><li>Présences, observations par lot, échéances, photos</li><li>Reprise automatique des points non levés</li><li>Météo remplie d'après l'adresse du chantier</li></ul>
+          </article>
+          <article class="pro-c">
+            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></span><span class="pro-ph">AOR</span></div>
+            <h3>Réception des travaux</h3>
+            <p>Des opérations préalables à la fin de la garantie de parfait achèvement.</p>
+            <ul class="coches"><li>Formulaires EXE4 à EXE9 (public), convocation et PV (privé)</li><li>Réserves de toute l'opération, filtres par lot, lieu et état</li><li>Levée d'un clic, mise en demeure préparée si besoin</li></ul>
+          </article>
+          <article class="pro-c">
+            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 18h2"/></svg></span><span class="pro-ph">SUR PLACE</span></div>
+            <h3>Tablette de chantier</h3>
+            <p>L'application Prescrire Chantier sur iPad ou iPhone, reliée au projet par un QR code.</p>
+            <ul class="coches"><li>Compte rendu, levées, présences et photos, même sans réseau</li><li>Notes, descriptif et intervenants consultables sur place</li><li>Tout revient dans le projet au bureau, automatiquement</li></ul>
+          </article>
+          <article class="pro-c">
+            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></span><span class="pro-ph">TOUTES PHASES</span></div>
+            <h3>Envoi et rapport de projet</h3>
+            <p>Les documents partent sans quitter Prescrire.</p>
+            <ul class="coches"><li>Bouton Envoyer : le PDF joint dans Outlook ou Mail, destinataires repris de l'annuaire</li><li>Rapport de projet en PDF ou Word, rubriques dans l'ordre voulu</li><li>Chaque envoi noté dans le journal du projet</li></ul>
+          </article>
+          <article class="pro-c">
+            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6M3 21h18"/></svg></span><span class="pro-ph">AGENCE</span></div>
+            <h3>Aux couleurs de l'agence</h3>
+            <p>Des documents qui ressemblent aux vôtres, et un projet partagé sans risque.</p>
+            <ul class="coches"><li>Modèles Word de l'agence, signature scannée, ID-affaire</li><li>Journal : qui a modifié quoi, et quand</li><li>Projet ouvert par un collègue : lecture seule, mise à jour en direct</li></ul>
+          </article>
+        </div>
+        <div class="pro-cta">
+          <div class="txt">
+            <h3>Essayez Prescrire Pro gratuitement pendant 30 jours</h3>
+            <div class="pro-puces"><span>30 jours d'essai complet</span><span>Une licence pour 3 postes</span><span>12 mois de mises à jour inclus</span></div>
+          </div>
+          <div class="acts">
+            <a class="btn btn-primaire" href="#tarifs">Essayer Prescrire Pro</a>
+            <button class="btn btn-contour" type="button" onclick="ouvrirPro(0)">Voir les écrans</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -12814,7 +13107,7 @@ if(T){initApp();if(window.PRESCRIRE_MODE!==&quot;bib&quot;){setTimeout(pingEnvoi
         <div class="entete centre">
           <span class="etiquette">Téléchargement</span>
           <h2>Installez Prescrire en quelques minutes</h2>
-          <p class="lead">Version 0.19.6. Aucune connaissance en programmation n'est nécessaire.</p>
+          <p class="lead">Version 0.19.7. Aucune connaissance en programmation n'est nécessaire.</p>
         </div>
         <div class="grille3">
           <article class="carte">
@@ -12921,8 +13214,32 @@ if(T){initApp();if(window.PRESCRIRE_MODE!==&quot;bib&quot;){setTimeout(pingEnvoi
 
   <script>
     // Galerie : ouverture/fermeture de l'agrandissement
-    function ouvrirShot(src,cap){var b=document.getElementById("shot-lightbox");document.getElementById("shot-lightbox-img").src=src;document.getElementById("shot-lightbox-img").alt=cap;document.getElementById("shot-lightbox-cap").textContent=cap;b.hidden=false;}
-    function fermerShot(){document.getElementById("shot-lightbox").hidden=true;}
+    var PRO_SHOTS=[
+      ["captures/pro-tableau-de-bord.jpg","Tableau de bord en chantier : marchés et avenants, avancement, fin des travaux, prochaine réunion et tout ce qui est à faire."],
+      ["captures/notation.jpg","Notation des offres : classement général et classement par lot selon la grille de critères pondérés."],
+      ["captures/calendrier.jpg","Planning des travaux : enchaînement des lots en diagramme de Gantt, jours ouvrés, planning prévu et réel."],
+      ["captures/suivi-financier.jpg","Situations de travaux : avancement par prestation, état d'acompte, délais de visa et de paiement, compte du lot."],
+      ["captures/decompte.jpg","Synthèse des décomptes : courbe des dépenses, montants définitifs, acomptes, retenues et soldes de tous les lots."],
+      ["captures/courriers.jpg","Courriers : ordres de service et courriers du lot, registre et délai contractuel recalculé."],
+      ["captures/comptes-rendus-chantier.jpg","Comptes rendus de chantier : présences et diffusion, points à suivre, marché du lot."],
+      ["captures/reception.jpg","Réception des travaux : synthèse des lots, opérations préalables communes, réserves et levées."],
+      ["captures/reserves.jpg","Toutes les réserves de l'opération, avec filtres par état, lot et lieu, et la liste à emporter pour la visite."],
+      ["captures/envoyer.jpg","Envoyer : destinataires repris de l'annuaire, message prêt, PDF joint dans Outlook ou Mail."],
+      ["captures/rapport.jpg","Rapport de projet : titre, période et rubriques à remettre dans l'ordre voulu, en PDF ou en Word."],
+      ["captures/pdf-cr-chantier.jpg","PDF produit : compte rendu de chantier, présences et observations lot par lot."],
+      ["captures/pdf-cr-reunion.jpg","PDF produit : compte rendu de réunion, ordre du jour, développement, décisions et actions."],
+      ["captures/pdf-courrier.jpg","PDF produit : ordre de service, avec les cadres de signature."],
+      ["captures/pdf-rapport.jpg","PDF produit : rapport de projet, opération, intervenants, indices, estimation et offres."],
+      ["captures/pdf-exe6.jpg","PDF produit : formulaire EXE6, décision de réception d'un marché public, rempli par Prescrire."]
+    ],LB=-1;
+    function lbShow(){var x=PRO_SHOTS[LB],b=document.getElementById("shot-lightbox"),im=document.getElementById("shot-lightbox-img");im.src=x[0];im.alt=x[1];
+      var c=document.getElementById("shot-lightbox-cap");c.textContent=x[1];var n=document.createElement("span");n.className="lb-n";n.textContent=(LB+1)+" / "+PRO_SHOTS.length;c.appendChild(n);
+      document.getElementById("lb-prev").hidden=document.getElementById("lb-next").hidden=false;b.hidden=false;}
+    function ouvrirPro(i){LB=i;lbShow();}
+    function lbGo(d){if(LB<0)return;LB=(LB+d+PRO_SHOTS.length)%PRO_SHOTS.length;lbShow();}
+    window.addEventListener("keydown",function(e){if(LB<0||document.getElementById("shot-lightbox").hidden)return;if(e.key==="ArrowLeft")lbGo(-1);if(e.key==="ArrowRight")lbGo(1);});
+    function ouvrirShot(src,cap){LB=-1;document.getElementById("lb-prev").hidden=document.getElementById("lb-next").hidden=true;var b=document.getElementById("shot-lightbox");document.getElementById("shot-lightbox-img").src=src;document.getElementById("shot-lightbox-img").alt=cap;document.getElementById("shot-lightbox-cap").textContent=cap;b.hidden=false;}
+    function fermerShot(){document.getElementById("shot-lightbox").hidden=true;LB=-1;}
     window.addEventListener("keydown",function(e){if(e.key==="Escape")fermerShot();});
   </script>
 
