@@ -308,7 +308,7 @@
           <div class="fenetre">
             <div class="fenetre-barre">
               <span class="pastilles" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="fenetre-titre">Prescrire 0.19.5 — essai dans le navigateur</span>
+              <span class="fenetre-titre">Prescrire 0.19.6 — essai dans le navigateur</span>
             </div>
             <iframe class="fenetre-app" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;fr&quot;&gt;
@@ -1116,8 +1116,8 @@ table.lieux{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
 .lieux td.act{white-space:nowrap}
 .lieux td.lx-nom{display:flex;align-items:center;gap:4px}
 .lieux tr.lx-in td.lx-nom{padding-left:28px}
-.lieux tr.lx-lv td{background:var(--accent-soft);border-top:1px solid var(--line)}
-.lieux tr.lx-lv input[data-k=&quot;nom&quot;]{font-weight:600}
+.lieux tr.lx-niv td{background:var(--accent-soft);border-top:1px solid var(--line)}
+.lieux tr.lx-niv input[data-k=&quot;nom&quot;]{font-weight:600}
 .lieux .lx-grip{cursor:grab;color:var(--muted);padding:0 4px;user-select:none;font-size:14px;line-height:1}
 .lieux tr.drag{opacity:.4}
 .lieux tr.drop-b td{box-shadow:inset 0 2px 0 var(--accent)}
@@ -1745,7 +1745,7 @@ let CATS=null,CATS_MAJ=0;
 /* Phrases types du paragraphe « Limites de prestation » : modifiables, gardées dans la bibliothèque (#43) */
 let PHR=null,PHR_MAJ=0;
 const phrList=()=&gt;Array.isArray(PHR)?PHR:PHRASES_DEF;
-const APP_VERSION=&quot;0.19.5&quot;,GITHUB_REPO=&quot;caschauvin-star/prescrire&quot;;
+const APP_VERSION=&quot;0.19.6&quot;,GITHUB_REPO=&quot;caschauvin-star/prescrire&quot;;
 /* Copie gratuite et signal d&#x27;utilisation.
    - Clé gratuite : obtenue par une commande Creem à 0 € (site ou bouton ci-dessous), saisie une fois.
      Elle n&#x27;ouvre ni ne ferme rien : Prescrire libre fonctionne entièrement sans elle.
@@ -5085,7 +5085,7 @@ const lxUniq=b=&gt;{let k=b,i=2;while(S.lieux.some(z=&gt;z.nom===k))k=b+&quot; &
 function openLieux(){
   const murs=l=&gt;num(l.p)&amp;&amp;num(l.h)?qf.format(r2(num(l.p)*num(l.h))):&quot;&quot;;
   const row=(l,i)=&gt;{const used=flatP(S.tree).filter(n=&gt;n.lieux.includes(l.nom)).length,lv=!!l.lv,sum=lv?lvSum(l.nom):0,nk=lv?S.lieux.filter(z=&gt;!z.lv&amp;&amp;z.niv===l.nom).length:0;
-    return`&lt;tr data-i=&quot;${i}&quot; class=&quot;${lv?&quot;lx-lv&quot;:l.niv?&quot;lx-in&quot;:&quot;&quot;}&quot;&gt;
+    return`&lt;tr data-i=&quot;${i}&quot; class=&quot;${lv?&quot;lx-niv&quot;:l.niv?&quot;lx-in&quot;:&quot;&quot;}&quot;&gt;
       &lt;td class=&quot;lx-nom&quot;&gt;&lt;span class=&quot;lx-grip&quot; title=&quot;Glisser pour déplacer${lv?&quot; le niveau et ses pièces&quot;:&quot;&quot;}&quot;&gt;⠿&lt;/span&gt;&lt;input type=&quot;text&quot; data-k=&quot;nom&quot; value=&quot;${esc(l.nom)}&quot; aria-label=&quot;${lv?&quot;Nom du niveau&quot;:&quot;Nom du lieu&quot;}&quot;&gt;&lt;/td&gt;
       &lt;td&gt;&lt;input type=&quot;text&quot; inputmode=&quot;decimal&quot; class=&quot;numin&quot; data-k=&quot;s&quot; value=&quot;${esc(fmtIn(l.s))}&quot; aria-label=&quot;Surface&quot;${lv?` placeholder=&quot;${sum?&quot;Σ &quot;+esc(qf.format(sum)):&quot;&quot;}&quot; title=&quot;Laissé vide, la surface du niveau est la somme de celles de ses pièces&quot;`:&quot;&quot;}&gt;&lt;/td&gt;
       &lt;td&gt;&lt;input type=&quot;text&quot; inputmode=&quot;decimal&quot; class=&quot;numin&quot; data-k=&quot;p&quot; value=&quot;${esc(fmtIn(l.p))}&quot; aria-label=&quot;Périmètre&quot;&gt;&lt;/td&gt;
@@ -6152,6 +6152,7 @@ function aboutHTML(){
       &lt;button class=&quot;link&quot; id=&quot;ab-more&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;ab-clip&quot;&gt;Lire plus&lt;/button&gt;&lt;/section&gt;&lt;/div&gt;`;
 }
 const CHANGES=[
+ [&quot;0.19.6&quot;,&quot;11 décembre 2026&quot;,[&quot;Lieux du projet : le nom des niveaux s&#x27;affiche à nouveau en entier (la case était réduite à quelques lettres)&quot;]],
  [&quot;0.19.5&quot;,&quot;10 décembre 2026&quot;,[&quot;Nouvelle barre d&#x27;outils : les outils sont rangés par phase (Projet, Conception, Consultation, Chantier) et placés à droite de la barre, pour laisser ressortir le nom de l&#x27;opération. Seul l&#x27;outil ouvert affiche son nom sous l&#x27;icône ; les autres le montrent au survol. Nouvelles icônes : un livre ouvert pour le Descriptif, un euro et un tampon pour le Suivi financier, une clé pour la Réception. Un clic sur le logo Prescrire, en haut à gauche, ouvre « À propos de Prescrire ».&quot;,&quot;Le menu Fichier ne garde que Nouveau, Ouvrir, Fermer, Enregistrer et Enregistrer sous. Le nouveau menu Données regroupe la fiche Projet, l&#x27;Agence, l&#x27;annuaire de l&#x27;opération, les Lieux, les Catégories et la Bibliothèque.&quot;,&quot;Tableau de bord : la carte Tâches et actions montre une petite carte par tâche ouverte, dans l&#x27;ordre de création, en bleu pour les comptes rendus et en jaune pour les notes. Un clic ouvre le document concerné.&quot;,&quot;Relancer : sur une action de compte rendu ou une tâche de note en retard, le bouton « Relancer » ouvre un e-mail pré-rempli au responsable, et la relance est notée. Le message type se modifie dans la fenêtre Agence.&quot;,&quot;Les responsables des actions et des tâches sont reliés à l&#x27;annuaire de l&#x27;opération : un nom absent de l&#x27;annuaire est signalé, et un contact renommé est suivi automatiquement.&quot;]],
  [&quot;0.19.4&quot;,&quot;8 décembre 2026&quot;,[&quot;DPGF en PDF : dans Publier, la DPGF se publie en Excel ou en PDF, pour le maître d&#x27;ouvrage (avec les prix) ou pour les entreprises (cases à remplir).&quot;,&quot;Un seul lot publié : le récapitulatif n&#x27;est plus ajouté, il ne servait à rien.&quot;,&quot;Ordre du jour : chaque point peut être supprimé (bouton ✕), et un point écrit crée automatiquement le point du même titre dans le développement ; renommer le point renomme aussi celui du développement.&quot;,&quot;Tâches faites : la date de validation est notée ; les tâches faites des notes se retrouvent dans « Tâches faites », avec leur date, et peuvent être rouvertes. Les actions faites affichent aussi leur date.&quot;,&quot;Compte rendu en PDF : les e-mails et téléphones des participants et des contacts en diffusion sont imprimés.&quot;,&quot;Cloche : les actions des comptes rendus et les tâches des notes encore ouvertes sont signalées, en rouge quand l&#x27;échéance est dépassée.&quot;,&quot;Tableau de bord : nouvelle carte « Tâches et actions », qui liste ce qui reste à faire ; un clic ouvre le compte rendu ou la note.&quot;,&quot;Comptes rendus de réunion : écrire un point de l&#x27;ordre du jour crée aussitôt le point du même titre dans le développement, sans attendre de quitter le champ.&quot;,&quot;Ordre du jour : les points se réorganisent par glissé-déposer (poignée à gauche du numéro) ou avec Alt + ↑ / ↓ ; le développement suit le même ordre.&quot;,&quot;Développement et notes : mise en forme simple (gras, italique, souligné) et listes à puces ou numérotées, avec une petite barre d&#x27;outils au-dessus du champ ; « - » ou « 1. » suivis d&#x27;une espace en début de ligne commencent une liste. Le PDF reprend la mise en forme.&quot;,&quot;Espace Comptes rendus et notes : présentation harmonisée avec le reste de l&#x27;application (cadres, titres, onglets, listes).&quot;,&quot;DPGF : le récapitulatif est maintenant en première page du PDF et en premier onglet du classeur Excel, avant les lots.&quot;,&quot;Indices : au choix en lettres (A, B, C…) ou en chiffres (1, 2, 3…), dans la fenêtre Projet ; les nouveaux projets reprennent le dernier format choisi.&quot;,&quot;Tableau de bord : les cartes se déplacent par glissé-déposer (poignée ⋮⋮ de leur titre) et changent de largeur (bouton ↔ : un tiers, deux tiers ou toute la largeur). Le réglage se fait aussi dans « Personnaliser… ».&quot;,&quot;Une erreur inattendue s&#x27;affiche maintenant à l&#x27;écran avec son message, pour pouvoir la signaler.&quot;]],
  [&quot;0.19.3&quot;,&quot;6 décembre 2026&quot;,[&quot;Analyse des offres : nouvel onglet Notation, verrouillé, pour découvrir la notation des offres de Prescrire Pro (critères pondérés, classement et rapport d&#x27;analyse)&quot;]],
@@ -6519,7 +6520,7 @@ if(T){initApp();if(window.PRESCRIRE_MODE!==&quot;bib&quot;){setTimeout(pingEnvoi
             </div>
             <div>
               <div class="livrables" id="mopLibre">
-                <span class="tag vert">Version libre 0.19.5</span>
+                <span class="tag vert">Version libre 0.19.6</span>
                 <ul id="mopLibreListe"></ul>
               </div>
               <div class="livrables avenir" id="mopAvenir">
@@ -7370,8 +7371,8 @@ table.lieux{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
 .lieux td.act{white-space:nowrap}
 .lieux td.lx-nom{display:flex;align-items:center;gap:4px}
 .lieux tr.lx-in td.lx-nom{padding-left:28px}
-.lieux tr.lx-lv td{background:var(--accent-soft);border-top:1px solid var(--line)}
-.lieux tr.lx-lv input[data-k=&quot;nom&quot;]{font-weight:600}
+.lieux tr.lx-niv td{background:var(--accent-soft);border-top:1px solid var(--line)}
+.lieux tr.lx-niv input[data-k=&quot;nom&quot;]{font-weight:600}
 .lieux .lx-grip{cursor:grab;color:var(--muted);padding:0 4px;user-select:none;font-size:14px;line-height:1}
 .lieux tr.drag{opacity:.4}
 .lieux tr.drop-b td{box-shadow:inset 0 2px 0 var(--accent)}
@@ -8002,7 +8003,7 @@ let CATS=null,CATS_MAJ=0;
 /* Phrases types du paragraphe « Limites de prestation » : modifiables, gardées dans la bibliothèque (#43) */
 let PHR=null,PHR_MAJ=0;
 const phrList=()=&gt;Array.isArray(PHR)?PHR:PHRASES_DEF;
-const APP_VERSION=&quot;0.19.5&quot;,GITHUB_REPO=&quot;caschauvin-star/prescrire&quot;;
+const APP_VERSION=&quot;0.19.6&quot;,GITHUB_REPO=&quot;caschauvin-star/prescrire&quot;;
 /* Copie gratuite et signal d&#x27;utilisation.
    - Clé gratuite : obtenue par une commande Creem à 0 € (site ou bouton ci-dessous), saisie une fois.
      Elle n&#x27;ouvre ni ne ferme rien : Prescrire libre fonctionne entièrement sans elle.
@@ -11342,7 +11343,7 @@ const lxUniq=b=&gt;{let k=b,i=2;while(S.lieux.some(z=&gt;z.nom===k))k=b+&quot; &
 function openLieux(){
   const murs=l=&gt;num(l.p)&amp;&amp;num(l.h)?qf.format(r2(num(l.p)*num(l.h))):&quot;&quot;;
   const row=(l,i)=&gt;{const used=flatP(S.tree).filter(n=&gt;n.lieux.includes(l.nom)).length,lv=!!l.lv,sum=lv?lvSum(l.nom):0,nk=lv?S.lieux.filter(z=&gt;!z.lv&amp;&amp;z.niv===l.nom).length:0;
-    return`&lt;tr data-i=&quot;${i}&quot; class=&quot;${lv?&quot;lx-lv&quot;:l.niv?&quot;lx-in&quot;:&quot;&quot;}&quot;&gt;
+    return`&lt;tr data-i=&quot;${i}&quot; class=&quot;${lv?&quot;lx-niv&quot;:l.niv?&quot;lx-in&quot;:&quot;&quot;}&quot;&gt;
       &lt;td class=&quot;lx-nom&quot;&gt;&lt;span class=&quot;lx-grip&quot; title=&quot;Glisser pour déplacer${lv?&quot; le niveau et ses pièces&quot;:&quot;&quot;}&quot;&gt;⠿&lt;/span&gt;&lt;input type=&quot;text&quot; data-k=&quot;nom&quot; value=&quot;${esc(l.nom)}&quot; aria-label=&quot;${lv?&quot;Nom du niveau&quot;:&quot;Nom du lieu&quot;}&quot;&gt;&lt;/td&gt;
       &lt;td&gt;&lt;input type=&quot;text&quot; inputmode=&quot;decimal&quot; class=&quot;numin&quot; data-k=&quot;s&quot; value=&quot;${esc(fmtIn(l.s))}&quot; aria-label=&quot;Surface&quot;${lv?` placeholder=&quot;${sum?&quot;Σ &quot;+esc(qf.format(sum)):&quot;&quot;}&quot; title=&quot;Laissé vide, la surface du niveau est la somme de celles de ses pièces&quot;`:&quot;&quot;}&gt;&lt;/td&gt;
       &lt;td&gt;&lt;input type=&quot;text&quot; inputmode=&quot;decimal&quot; class=&quot;numin&quot; data-k=&quot;p&quot; value=&quot;${esc(fmtIn(l.p))}&quot; aria-label=&quot;Périmètre&quot;&gt;&lt;/td&gt;
@@ -12409,6 +12410,7 @@ function aboutHTML(){
       &lt;button class=&quot;link&quot; id=&quot;ab-more&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;ab-clip&quot;&gt;Lire plus&lt;/button&gt;&lt;/section&gt;&lt;/div&gt;`;
 }
 const CHANGES=[
+ [&quot;0.19.6&quot;,&quot;11 décembre 2026&quot;,[&quot;Lieux du projet : le nom des niveaux s&#x27;affiche à nouveau en entier (la case était réduite à quelques lettres)&quot;]],
  [&quot;0.19.5&quot;,&quot;10 décembre 2026&quot;,[&quot;Nouvelle barre d&#x27;outils : les outils sont rangés par phase (Projet, Conception, Consultation, Chantier) et placés à droite de la barre, pour laisser ressortir le nom de l&#x27;opération. Seul l&#x27;outil ouvert affiche son nom sous l&#x27;icône ; les autres le montrent au survol. Nouvelles icônes : un livre ouvert pour le Descriptif, un euro et un tampon pour le Suivi financier, une clé pour la Réception. Un clic sur le logo Prescrire, en haut à gauche, ouvre « À propos de Prescrire ».&quot;,&quot;Le menu Fichier ne garde que Nouveau, Ouvrir, Fermer, Enregistrer et Enregistrer sous. Le nouveau menu Données regroupe la fiche Projet, l&#x27;Agence, l&#x27;annuaire de l&#x27;opération, les Lieux, les Catégories et la Bibliothèque.&quot;,&quot;Tableau de bord : la carte Tâches et actions montre une petite carte par tâche ouverte, dans l&#x27;ordre de création, en bleu pour les comptes rendus et en jaune pour les notes. Un clic ouvre le document concerné.&quot;,&quot;Relancer : sur une action de compte rendu ou une tâche de note en retard, le bouton « Relancer » ouvre un e-mail pré-rempli au responsable, et la relance est notée. Le message type se modifie dans la fenêtre Agence.&quot;,&quot;Les responsables des actions et des tâches sont reliés à l&#x27;annuaire de l&#x27;opération : un nom absent de l&#x27;annuaire est signalé, et un contact renommé est suivi automatiquement.&quot;]],
  [&quot;0.19.4&quot;,&quot;8 décembre 2026&quot;,[&quot;DPGF en PDF : dans Publier, la DPGF se publie en Excel ou en PDF, pour le maître d&#x27;ouvrage (avec les prix) ou pour les entreprises (cases à remplir).&quot;,&quot;Un seul lot publié : le récapitulatif n&#x27;est plus ajouté, il ne servait à rien.&quot;,&quot;Ordre du jour : chaque point peut être supprimé (bouton ✕), et un point écrit crée automatiquement le point du même titre dans le développement ; renommer le point renomme aussi celui du développement.&quot;,&quot;Tâches faites : la date de validation est notée ; les tâches faites des notes se retrouvent dans « Tâches faites », avec leur date, et peuvent être rouvertes. Les actions faites affichent aussi leur date.&quot;,&quot;Compte rendu en PDF : les e-mails et téléphones des participants et des contacts en diffusion sont imprimés.&quot;,&quot;Cloche : les actions des comptes rendus et les tâches des notes encore ouvertes sont signalées, en rouge quand l&#x27;échéance est dépassée.&quot;,&quot;Tableau de bord : nouvelle carte « Tâches et actions », qui liste ce qui reste à faire ; un clic ouvre le compte rendu ou la note.&quot;,&quot;Comptes rendus de réunion : écrire un point de l&#x27;ordre du jour crée aussitôt le point du même titre dans le développement, sans attendre de quitter le champ.&quot;,&quot;Ordre du jour : les points se réorganisent par glissé-déposer (poignée à gauche du numéro) ou avec Alt + ↑ / ↓ ; le développement suit le même ordre.&quot;,&quot;Développement et notes : mise en forme simple (gras, italique, souligné) et listes à puces ou numérotées, avec une petite barre d&#x27;outils au-dessus du champ ; « - » ou « 1. » suivis d&#x27;une espace en début de ligne commencent une liste. Le PDF reprend la mise en forme.&quot;,&quot;Espace Comptes rendus et notes : présentation harmonisée avec le reste de l&#x27;application (cadres, titres, onglets, listes).&quot;,&quot;DPGF : le récapitulatif est maintenant en première page du PDF et en premier onglet du classeur Excel, avant les lots.&quot;,&quot;Indices : au choix en lettres (A, B, C…) ou en chiffres (1, 2, 3…), dans la fenêtre Projet ; les nouveaux projets reprennent le dernier format choisi.&quot;,&quot;Tableau de bord : les cartes se déplacent par glissé-déposer (poignée ⋮⋮ de leur titre) et changent de largeur (bouton ↔ : un tiers, deux tiers ou toute la largeur). Le réglage se fait aussi dans « Personnaliser… ».&quot;,&quot;Une erreur inattendue s&#x27;affiche maintenant à l&#x27;écran avec son message, pour pouvoir la signaler.&quot;]],
  [&quot;0.19.3&quot;,&quot;6 décembre 2026&quot;,[&quot;Analyse des offres : nouvel onglet Notation, verrouillé, pour découvrir la notation des offres de Prescrire Pro (critères pondérés, classement et rapport d&#x27;analyse)&quot;]],
@@ -12812,7 +12814,7 @@ if(T){initApp();if(window.PRESCRIRE_MODE!==&quot;bib&quot;){setTimeout(pingEnvoi
         <div class="entete centre">
           <span class="etiquette">Téléchargement</span>
           <h2>Installez Prescrire en quelques minutes</h2>
-          <p class="lead">Version 0.19.5. Aucune connaissance en programmation n'est nécessaire.</p>
+          <p class="lead">Version 0.19.6. Aucune connaissance en programmation n'est nécessaire.</p>
         </div>
         <div class="grille3">
           <article class="carte">
