@@ -12,7 +12,7 @@ Prescrire réunit en un seul outil la bibliothèque de prescriptions, le CCTP et
 
 - **Lots, sous-lots et prestations** organisés par glisser-déposer, numérotation automatique.
 - **Tranches de travaux** : une tranche ferme et des tranches optionnelles, présentées dans le CCTP, la DPGF, les exports et l'analyse des offres.
-- **Fiche prestation** reliée à une bibliothèque d'articles, avec autocomplétion. Toute nouvelle prestation y est ajoutée.
+- **Fiche prestation** reliée à une bibliothèque d'articles, avec autocomplétion. Une nouvelle prestation reste propre au projet ; on l'ajoute à la bibliothèque au cas par cas. Un projet peut avoir sa propre bibliothèque.
 - **Descriptif détaillé** en clauses (préalables, exécution, limites de prestation), imprimées en alinéas a), b), c)… ; pour chaque lot ou sous-lot, les DTU de référence et des clauses générales imprimées une seule fois.
 - **Notes internes** datées et signées, jamais imprimées.
 - **État de rédaction** de chaque prestation (en rédaction, à relire, validée, à réviser), visible en couleur dans l'arborescence et reporté sur les lots.
