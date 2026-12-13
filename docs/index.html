@@ -334,7 +334,7 @@
           <div class="fenetre">
             <div class="fenetre-barre">
               <span class="pastilles" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="fenetre-titre">Prescrire 0.19.7 — essai dans le navigateur</span>
+              <span class="fenetre-titre">Prescrire 0.19.8 — essai dans le navigateur</span>
             </div>
             <iframe class="fenetre-app" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;fr&quot;&gt;
@@ -472,6 +472,8 @@ ul.tree ul{list-style:none;margin:0;padding:0}
 .idea:hover{border-color:var(--accent);background:var(--accent-soft)}
 .finchk{display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;user-select:none}
 .dpgf td.fin{font-size:12.5px}
+.lbadd-t{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}.lbadd-t td{padding:6px 8px;border-bottom:1px solid var(--line-soft);vertical-align:top}.lbadd-t td.r{text-align:right;white-space:nowrap}.lbadd-t td.n{color:var(--muted);white-space:nowrap}
+.lbadd-t tr.lbadd-g td{font-family:var(--f-label);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--bg);padding-top:10px}.lbadd-t tr.ign{opacity:.55}.lbadd-t .link{margin-left:8px}
 .xcheck{border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:13px}
 .xcheck.ok{color:var(--ok);border-color:var(--line-soft)}
 .xcheck summary{cursor:pointer;font-weight:600;color:var(--warn)}
@@ -1631,6 +1633,8 @@ body.pil-solo header.top,body.pil-solo #upd{display:none!important}
 .bib-gh .bib-warn{font-size:11.5px}
 .bib-tg{border:0;background:none;color:var(--muted);cursor:pointer;padding:2px;display:inline-flex;transition:transform .15s}
 .bib-tg[aria-expanded=false]{transform:rotate(-90deg)}
+.bib-t tr.bib-g[draggable=&quot;true&quot;] td,.bib-t tr.bib-sg[draggable=&quot;true&quot;] td{cursor:grab}.bib-t tr.bib-g:hover .bib-gh b{text-decoration:underline}.bib-t tr[data-ba]{user-select:none}
+.bib-t tr.bib-g.drop-b td,.bib-t tr.bib-sg.drop-b td{box-shadow:inset 0 2px 0 var(--accent)}.bib-t tr.bib-g.drop-a td,.bib-t tr.bib-sg.drop-a td{box-shadow:inset 0 -2px 0 var(--accent)}
 .bib-t tr.bib-sg td{padding:6px 6px 3px 22px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--line-soft)}
 .bib-t tr.bib-sg td span{color:var(--muted);font-weight:400}
 .bib-t tr.bib-none td{font-size:12px;color:var(--muted);font-style:italic}
@@ -1773,8 +1777,13 @@ const CATS_DEF=[&quot;Fourniture et pose&quot;,&quot;Fourniture seule&quot;,&quo
 let CATS=null,CATS_MAJ=0;
 /* Phrases types du paragraphe « Limites de prestation » : modifiables, gardées dans la bibliothèque (#43) */
 let PHR=null,PHR_MAJ=0;
+/* ordre des lots et sous-lots de la bibliothèque (BIB, glisser-déposer) : clés normalisées, « lot » ou « lot›sous-lot » */
+let ORD=[],ORD_MAJ=0;
+const ordIdx=k=&gt;{const i=ORD.indexOf(k);return i&lt;0?1e9:i};
+const slKey=(lot,sl)=&gt;norm(lot||&quot;&quot;)+&quot;\u203a&quot;+norm(sl||&quot;&quot;);
+function saveOrd(){ORD_MAJ=Date.now();saveBase()}
 const phrList=()=&gt;Array.isArray(PHR)?PHR:PHRASES_DEF;
-const APP_VERSION=&quot;0.19.7&quot;,GITHUB_REPO=&quot;caschauvin-star/prescrire&quot;;
+const APP_VERSION=&quot;0.19.8&quot;,GITHUB_REPO=&quot;caschauvin-star/prescrire&quot;;
 /* Copie gratuite et signal d&#x27;utilisation.
    - Clé gratuite : obtenue par une commande Creem à 0 € (site ou bouton ci-dessous), saisie une fois.
      Elle n&#x27;ouvre ni ne ferme rien : Prescrire libre fonctionne entièrement sans elle.
@@ -2023,7 +2032,32 @@ function bibMove(ids,lot,sl,pos){const moving=ids.map(id=&gt;BASE.find(a=&gt;a.i
   grp.splice(at,0,...moving);grp.forEach((a,i)=&gt;{a.o=(i+1)*10});
   BIB.col.delete(lot||&quot;__none&quot;);saveBase();bibRender(true);
   if(moving.length&gt;1)toast(`${moving.length} articles déplacés dans « ${lot||&quot;Sans lot&quot;}${sl?&quot; › &quot;+sl:&quot;&quot;} ».`)}
-const bibLotNames=()=&gt;{const m=new Map();LOTB.forEach(L=&gt;m.set(norm(L.nom),L.nom));BASE.forEach(a=&gt;{if(a.lot&amp;&amp;!m.has(norm(a.lot)))m.set(norm(a.lot),a.lot)});return[...m.values()].sort((a,b)=&gt;a.localeCompare(b,&quot;fr&quot;))};
+const bibLotNames=()=&gt;{const m=new Map();LOTB.forEach(L=&gt;m.set(norm(L.nom),L.nom));BASE.forEach(a=&gt;{if(a.lot&amp;&amp;!m.has(norm(a.lot)))m.set(norm(a.lot),a.lot)});return[...m.values()].sort((a,b)=&gt;ordIdx(norm(a))-ordIdx(norm(b))||a.localeCompare(b,&quot;fr&quot;))};
+const bibSls=(lot,arts)=&gt;[...new Set(arts.map(a=&gt;a.sl).filter(Boolean))].sort((a,b)=&gt;ordIdx(slKey(lot,a))-ordIdx(slKey(lot,b))||a.localeCompare(b,&quot;fr&quot;));
+/* glisser-déposer d&#x27;un lot ou d&#x27;un sous-lot : nouvel ordre gardé dans la bibliothèque */
+let BIB_G=null;
+function bibMoveLot(nm,tgt,after){const L=bibLotNames().filter(x=&gt;norm(x)!==norm(nm));let i=L.findIndex(x=&gt;norm(x)===norm(tgt));if(i&lt;0)return bibRender(true);if(after)i++;L.splice(i,0,nm);
+  ORD=[...L.map(norm),...ORD.filter(k=&gt;k.includes(&quot;\u203a&quot;))];saveOrd();bibRender(true)}
+function bibMoveSl(lot,sl,tlot,tsl,after){const arts=BASE.filter(a=&gt;norm(a.lot||&quot;&quot;)===norm(lot)&amp;&amp;norm(a.sl||&quot;&quot;)===norm(sl));
+  if(norm(tlot)!==norm(lot)){arts.forEach(a=&gt;a.lot=tlot);BIB.col.delete(tlot||&quot;__none&quot;)}
+  const all=bibSls(tlot,BASE.filter(a=&gt;norm(a.lot||&quot;&quot;)===norm(tlot))).filter(x=&gt;norm(x)!==norm(sl));let i=tsl?all.findIndex(x=&gt;norm(x)===norm(tsl)):all.length;if(i&lt;0)i=all.length;else if(after&amp;&amp;tsl)i++;all.splice(i,0,sl);
+  const pre=norm(tlot||&quot;&quot;)+&quot;\u203a&quot;;ORD=[...ORD.filter(k=&gt;!k.startsWith(pre)),...all.map(x=&gt;slKey(tlot,x))];ORD_MAJ=Date.now();saveBase();bibRender(true);
+  if(norm(tlot)!==norm(lot))toast(`Sous-lot « ${sl} » rangé dans « ${tlot||&quot;Sans lot&quot;} » (${arts.length} article${arts.length&gt;1?&quot;s&quot;:&quot;&quot;}).`)}
+/* export de fiches, avec ou sans les prix, comme le partage de fiche de Prescrire */
+function bibExport(arts,lots,base){if(!arts.length&amp;&amp;!lots.length)return toast(&quot;Rien à exporter.&quot;);
+  openModal(&quot;Exporter des fiches&quot;,`&lt;p style=&quot;margin:0&quot;&gt;&lt;b&gt;${esc(base)}&lt;/b&gt; · ${arts.length} fiche${arts.length&gt;1?&quot;s&quot;:&quot;&quot;} article${lots.length?` et ${lots.length} fiche${lots.length&gt;1?&quot;s&quot;:&quot;&quot;} lot`:&quot;&quot;}. Le fichier (.cazb) s&#x27;importe dans Prescrire ou dans BIB.&lt;/p&gt;
+    &lt;label class=&quot;chk&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;bx-prix&quot; ${SH.prix?&quot;checked&quot;:&quot;&quot;}&gt; Inclure les prix unitaires&lt;/label&gt;`,
+    `&lt;button class=&quot;btn&quot; data-m=&quot;cancel&quot;&gt;Annuler&lt;/button&gt;&lt;button class=&quot;btn primary&quot; id=&quot;bx-go&quot;&gt;Enregistrer…&lt;/button&gt;`,{focus:false});
+  $(&quot;#bx-go&quot;).onclick=async()=&gt;{const wp=$(&quot;#bx-prix&quot;).checked;SH.prix=wp;closeModal();
+    const A=arts.map(a=&gt;{const c=JSON.parse(JSON.stringify(a));if(!wp){delete c.prix;delete c.prixMaj}delete c.o;return c});
+    await saveFile(`${arts.length===1&amp;&amp;!lots.length?&quot;Fiche&quot;:&quot;Fiches&quot;} - ${slug(base).slice(0,60)}.cazb`,new Blob([JSON.stringify({format:&quot;prescrire-fiches&quot;,version:2,cree:new Date().toISOString(),articles:A,lots},null,1)],{type:&quot;application/json&quot;}))}}
+/* nouvelle bibliothèque vide, à enregistrer où l&#x27;on veut */
+function bibNewEmpty(){const go=()=&gt;{if(!BIB_HOME)BIB_HOME={base:BASE,lots:LOTB,cats:CATS,catsMaj:CATS_MAJ,phr:PHR,phrMaj:PHR_MAJ,ord:ORD,ordMaj:ORD_MAJ};
+    BIB.file={name:&quot;Nouvelle bibliothèque.cazb&quot;,path:null,mtime:0,dirty:true};BASE=[];LOTB=[];ORD=[];ORD_MAJ=0;TOMB=[];resnap();BIB.lot=&quot;*&quot;;BIB.sl=&quot;&quot;;BIB.kind=&quot;&quot;;BIB.sel=null;BIB.chk.clear();BIB.tab=&quot;fic&quot;;bibRender();
+    toast(&quot;Nouvelle bibliothèque vide : créez un lot ou un article, puis « Enregistrer ». Les catégories de la bibliothèque du poste sont reprises.&quot;,5500)};
+  if(!(BIB.file&amp;&amp;BIB.file.dirty))return go();
+  openModal(&quot;Modifications non enregistrées&quot;,`&lt;p&gt;Les modifications de « ${esc(BIB.file.name)} » ne sont pas enregistrées.&lt;/p&gt;`,`&lt;button class=&quot;btn&quot; data-m=&quot;cancel&quot;&gt;Annuler&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;bn-drop&quot;&gt;Continuer sans enregistrer&lt;/button&gt;&lt;button class=&quot;btn primary&quot; id=&quot;bn-save&quot;&gt;Enregistrer d&#x27;abord&lt;/button&gt;`);
+  $(&quot;#bn-drop&quot;).onclick=()=&gt;{closeModal();go()};$(&quot;#bn-save&quot;).onclick=async()=&gt;{closeModal();await bibSaveFile();if(!BIB.file.dirty)go()}}
 const bibArts=lot=&gt;lot===&quot;*&quot;?BASE:lot===&quot;__none&quot;?BASE.filter(a=&gt;!a.lot):BASE.filter(a=&gt;norm(a.lot)===norm(lot));
 const bibEt=a=&gt;ETATS.some(e=&gt;e[0]===a.etat)?a.etat:&quot;redaction&quot;;
 const bibInc=a=&gt;{const r=[];if(!(a.desc||&quot;&quot;).trim())r.push(&quot;sans descriptif&quot;);if(!num(a.prix))r.push(&quot;sans prix&quot;);else if(prixAge(a))r.push(&quot;prix à revoir&quot;);return r};
@@ -2037,7 +2071,7 @@ function bibStart(){BIB.on=true;document.body.classList.add(&quot;bib-mode&quot;
   const d=document.createElement(&quot;div&quot;);d.id=&quot;bib&quot;;document.body.insertBefore(d,document.body.firstChild);
   d.innerHTML=`&lt;header class=&quot;bib-h&quot;&gt;&lt;img src=&quot;${window.BIB_LOGO||&quot;&quot;}&quot; alt=&quot;&quot; class=&quot;bib-logo&quot;&gt;&lt;div class=&quot;bib-tt&quot;&gt;&lt;b&gt;Prescrire &lt;span&gt;BIB&lt;/span&gt;&lt;/b&gt;&lt;small id=&quot;bib-src&quot;&gt;&lt;/small&gt;&lt;/div&gt;
       &lt;nav class=&quot;bib-tabs&quot; role=&quot;tablist&quot;&gt;&lt;button role=&quot;tab&quot; data-bt=&quot;fic&quot;&gt;Fiches&lt;/button&gt;&lt;button role=&quot;tab&quot; data-bt=&quot;dbl&quot;&gt;Doublons &lt;span class=&quot;cnt&quot; id=&quot;lb-ndbl&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;/nav&gt;&lt;span style=&quot;flex:1&quot;&gt;&lt;/span&gt;
-      &lt;button class=&quot;btn&quot; id=&quot;bib-open&quot; title=&quot;Travailler sur un autre fichier de bibliothèque, sans toucher à celle du poste&quot;&gt;Ouvrir un fichier…&lt;/button&gt;&lt;button class=&quot;btn primary&quot; id=&quot;bib-save&quot; hidden&gt;Enregistrer&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;bib-home&quot; hidden&gt;Revenir à la bibliothèque du poste&lt;/button&gt;
+      &lt;button class=&quot;btn&quot; id=&quot;bib-new&quot; title=&quot;Commencer une bibliothèque vide, enregistrée dans un fichier à part&quot;&gt;Nouvelle bibliothèque vide…&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;bib-open&quot; title=&quot;Travailler sur un autre fichier de bibliothèque, sans toucher à celle du poste&quot;&gt;Ouvrir un fichier…&lt;/button&gt;&lt;button class=&quot;btn primary&quot; id=&quot;bib-save&quot; hidden&gt;Enregistrer&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;bib-home&quot; hidden&gt;Revenir à la bibliothèque du poste&lt;/button&gt;
       &lt;span class=&quot;bib-sep&quot;&gt;&lt;/span&gt;&lt;button class=&quot;btn&quot; id=&quot;bib-imp&quot; title=&quot;Fiches ou bibliothèque (.cazb ou .json), bordereau (.xlsx)&quot;&gt;Importer…&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;bib-xlsx&quot;&gt;Excel&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;bib-json&quot; title=&quot;Enregistrer une copie de la bibliothèque (.cazb)&quot;&gt;Exporter&lt;/button&gt;&lt;/header&gt;
     &lt;div class=&quot;bib-b&quot; id=&quot;bib-fic&quot;&gt;&lt;div class=&quot;bib-col&quot; id=&quot;bcol1&quot;&gt;&lt;button class=&quot;vbar&quot; data-bunfold=&quot;1&quot; title=&quot;Afficher la colonne&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M9 6l6 6-6 6&quot;/&gt;&lt;/svg&gt;&lt;span&gt;Bibliothèque&lt;/span&gt;&lt;/button&gt;&lt;main class=&quot;bib-c&quot; id=&quot;bib-c&quot;&gt;&lt;/main&gt;&lt;/div&gt;&lt;div class=&quot;split&quot; data-bsplit=&quot;1&quot; role=&quot;separator&quot; aria-orientation=&quot;vertical&quot; aria-label=&quot;Largeur de la fiche&quot; tabindex=&quot;0&quot;&gt;&lt;/div&gt;&lt;div class=&quot;bib-col&quot; id=&quot;bcol2&quot;&gt;&lt;button class=&quot;vbar&quot; data-bunfold=&quot;2&quot; title=&quot;Afficher la colonne&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M9 6l6 6-6 6&quot;/&gt;&lt;/svg&gt;&lt;span&gt;Fiche&lt;/span&gt;&lt;/button&gt;&lt;section class=&quot;bib-r&quot; id=&quot;bib-r&quot;&gt;&lt;/section&gt;&lt;/div&gt;&lt;div class=&quot;split&quot; data-bsplit=&quot;2&quot; role=&quot;separator&quot; aria-orientation=&quot;vertical&quot; aria-label=&quot;Largeur de l&#x27;aperçu&quot; tabindex=&quot;0&quot;&gt;&lt;/div&gt;&lt;div class=&quot;bib-col&quot; id=&quot;bcol3&quot;&gt;&lt;button class=&quot;vbar&quot; data-bunfold=&quot;3&quot; title=&quot;Afficher la colonne&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M15 6l-6 6 6 6&quot;/&gt;&lt;/svg&gt;&lt;span&gt;Aperçu du CCTP&lt;/span&gt;&lt;/button&gt;&lt;section class=&quot;bib-p&quot; id=&quot;bib-p&quot; aria-label=&quot;Aperçu du CCTP&quot;&gt;&lt;/section&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;div class=&quot;bib-d&quot; id=&quot;bib-dbl&quot; hidden&gt;&lt;div class=&quot;dbl&quot; id=&quot;lb-dbl&quot;&gt;&lt;/div&gt;&lt;/div&gt;`;
@@ -2049,7 +2083,7 @@ function bibStart(){BIB.on=true;document.body.classList.add(&quot;bib-mode&quot;
   $(&quot;#bib-r&quot;).addEventListener(&quot;input&quot;,e=&gt;{if(e.target.tagName===&quot;TEXTAREA&quot;)grow(e.target)});
   new MutationObserver(()=&gt;requestAnimationFrame(()=&gt;$(&quot;#bib-r&quot;).querySelectorAll(&quot;textarea&quot;).forEach(grow))).observe($(&quot;#bib-r&quot;),{childList:true,subtree:true});
   window.addEventListener(&quot;resize&quot;,()=&gt;$(&quot;#bib-r&quot;).querySelectorAll(&quot;textarea&quot;).forEach(grow));
-  $(&quot;#bib-open&quot;).onclick=bibOpenFile;$(&quot;#bib-save&quot;).onclick=()=&gt;bibSaveFile();$(&quot;#bib-home&quot;).onclick=()=&gt;bibHome();
+  $(&quot;#bib-open&quot;).onclick=bibOpenFile;$(&quot;#bib-new&quot;).onclick=bibNewEmpty;$(&quot;#bib-save&quot;).onclick=()=&gt;bibSaveFile();$(&quot;#bib-home&quot;).onclick=()=&gt;bibHome();
   $(&quot;#bib-imp&quot;).onclick=()=&gt;pickFile(&quot;.cazb,.json,.xlsx&quot;,f=&gt;{if(/\.xlsx$/i.test(f.name))importLibXlsx(f).then(()=&gt;bibRender()).catch(err=&gt;toast(&quot;Import impossible : &quot;+(err&amp;&amp;err.message||err)));else{const r=new FileReader();r.onload=()=&gt;{importLibText(r.result);bibRender()};r.readAsText(f)}});
   $(&quot;#bib-xlsx&quot;).onclick=()=&gt;bibXlsx().catch(err=&gt;toast(&quot;Export impossible : &quot;+(err&amp;&amp;err.message||err)));
   $(&quot;#bib-json&quot;).onclick=()=&gt;saveFile(`${BIB.file?BIB.file.name.replace(/\.(json|cazb)$/i,&quot;&quot;):&quot;Bibliothèque Prescrire &quot;+today().replace(/\//g,&quot;-&quot;)}.cazb`,new Blob([bibDoc()],{type:&quot;application/json&quot;}));
@@ -2089,7 +2123,7 @@ function bibColsInit(){const g=$(&quot;#bib-fic&quot;);
     sp.addEventListener(&quot;keydown&quot;,e=&gt;{if(e.key!==&quot;ArrowLeft&quot;&amp;&amp;e.key!==&quot;ArrowRight&quot;)return;e.preventDefault();bibSplitMove(which,e.key===&quot;ArrowRight&quot;?16:-16,BUI.wr,BUI.wp);saveBUI();bibLayout()})});
   window.addEventListener(&quot;resize&quot;,()=&gt;{if(BIB.on){bibClamp();bibLayout()}});
   bibClamp();bibLayout()}
-const bibDoc=()=&gt;JSON.stringify({format:&quot;prescrire-bibliotheque&quot;,version:10,categories:catList(),...(Array.isArray(PHR)?{phrases:PHR,phrMaj:PHR_MAJ}:{}),articles:BASE,lots:LOTB},null,1);
+const bibDoc=()=&gt;JSON.stringify({format:&quot;prescrire-bibliotheque&quot;,version:10,categories:catList(),...(Array.isArray(PHR)?{phrases:PHR,phrMaj:PHR_MAJ}:{}),...(ORD.length?{ordre:ORD,ordMaj:ORD_MAJ}:{}),articles:BASE,lots:LOTB},null,1);
 let bibT=null;function bibChanged(){if(!BIB.on)return;if(BIB.file){BIB.file.dirty=true}clearTimeout(bibT);bibT=setTimeout(()=&gt;bibRender(true),250)}
 function bibRender(keepEdit){if(!BIB.on)return;
   $(&quot;#bib-src&quot;).innerHTML=bibSrc();$(&quot;#bib-save&quot;).hidden=!BIB.file;$(&quot;#bib-home&quot;).hidden=!BIB.file;
@@ -2114,7 +2148,7 @@ function bibPrevHTML(){
   const art=(x,n)=&gt;`&lt;div class=&quot;c-art ${a&amp;&amp;x.id===a.id?&quot;sel&quot;:&quot;&quot;}&quot; data-pa=&quot;${x.id}&quot;&gt;&lt;div class=&quot;c-h&quot;&gt;&lt;span class=&quot;c-n&quot;&gt;${n}&lt;/span&gt;&lt;h4&gt;${esc(x.nom||&quot;Prestation sans nom&quot;)}&lt;/h4&gt;&lt;/div&gt;&lt;div class=&quot;c-body&quot;&gt;${x.desc?`&lt;p&gt;${esc(x.desc)}&lt;/p&gt;`:&quot;&quot;}${clHTML(x)}&lt;p class=&quot;c-meta&quot;&gt;&lt;b&gt;Unité de compte :&lt;/b&gt; ${esc(x.u)}&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;`;
   let h=`&lt;div class=&quot;c-h c-lot&quot;&gt;&lt;span class=&quot;c-n&quot;&gt;${nr}&lt;/span&gt;&lt;h2&gt;${esc(lot||&quot;Sans lot&quot;)}&lt;/h2&gt;&lt;/div&gt;${FL?genHTML(FL,true):&quot;&quot;}`;
   h+=arts.filter(x=&gt;!x.sl).map(x=&gt;art(x,`${nr}.${++k}`)).join(&quot;&quot;);
-  [...new Set(arts.map(x=&gt;x.sl).filter(Boolean))].sort((p,q)=&gt;p.localeCompare(q,&quot;fr&quot;)).forEach(sl=&gt;{const sn=`${nr}.${++k}`;let j=0;
+  bibSls(arts[0]?arts[0].lot||&quot;&quot;:&quot;&quot;,arts).forEach(sl=&gt;{const sn=`${nr}.${++k}`;let j=0;
     h+=`&lt;div class=&quot;c-h c-sl&quot;&gt;&lt;span class=&quot;c-n&quot;&gt;${sn}&lt;/span&gt;&lt;h3&gt;${esc(sl)}&lt;/h3&gt;&lt;/div&gt;`+arts.filter(x=&gt;x.sl===sl).map(x=&gt;art(x,`${sn}.${++j}`)).join(&quot;&quot;)});
   if(!arts.length)h+=`&lt;p class=&quot;hint&quot;&gt;Aucun article dans ce lot.&lt;/p&gt;`;
   return`&lt;div class=&quot;bib-ph&quot;&gt;Aperçu du CCTP &lt;span&gt;· mise en forme de Prescrire&lt;/span&gt;&lt;button class=&quot;colhide&quot; data-bfold-col=&quot;3&quot; aria-label=&quot;Masquer la colonne Aperçu du CCTP&quot; title=&quot;Masquer la colonne&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M9 6l6 6-6 6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;&lt;article class=&quot;cctp bib-cctp&quot;&gt;${h}&lt;/article&gt;`}
@@ -2130,7 +2164,7 @@ function bibCenterHTML(){
       &lt;select id=&quot;bib-et&quot; aria-label=&quot;Filtrer par état&quot;&gt;&lt;option value=&quot;&quot;&gt;Tous les états&lt;/option&gt;${ETATS.map(([k2,l])=&gt;`&lt;option value=&quot;${k2}&quot; ${BIB.et===k2?&quot;selected&quot;:&quot;&quot;}&gt;${l}&lt;/option&gt;`).join(&quot;&quot;)}&lt;/select&gt;
       &lt;label class=&quot;bib-chk&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;bib-inc&quot; ${BIB.inc?&quot;checked&quot;:&quot;&quot;}&gt; Incomplets&lt;/label&gt;
       &lt;select id=&quot;bib-sort&quot; aria-label=&quot;Trier&quot;&gt;&lt;option value=&quot;man&quot; ${BIB.sort===&quot;man&quot;?&quot;selected&quot;:&quot;&quot;}&gt;Ordre de la bibliothèque&lt;/option&gt;&lt;option value=&quot;az&quot; ${BIB.sort===&quot;az&quot;?&quot;selected&quot;:&quot;&quot;}&gt;Désignation (A → Z)&lt;/option&gt;&lt;option value=&quot;plus&quot; ${BIB.sort===&quot;plus&quot;?&quot;selected&quot;:&quot;&quot;}&gt;Plus complets d&#x27;abord&lt;/option&gt;&lt;option value=&quot;moins&quot; ${BIB.sort===&quot;moins&quot;?&quot;selected&quot;:&quot;&quot;}&gt;Moins complets d&#x27;abord&lt;/option&gt;&lt;/select&gt;&lt;span style=&quot;flex:1&quot;&gt;&lt;/span&gt;&lt;button class=&quot;link&quot; data-bact=&quot;fold&quot;&gt;Tout replier&lt;/button&gt;&lt;button class=&quot;link&quot; data-bact=&quot;unfold&quot;&gt;Tout déplier&lt;/button&gt;&lt;/div&gt;`;
-  if(BIB.chk.size)h+=`&lt;div class=&quot;bib-bulk&quot;&gt;&lt;b&gt;${BIB.chk.size} sélectionné${BIB.chk.size&gt;1?&quot;s&quot;:&quot;&quot;}&lt;/b&gt;&lt;span&gt;Ranger dans&lt;/span&gt;&lt;input type=&quot;text&quot; id=&quot;bib-mvl&quot; list=&quot;bib-lots&quot; placeholder=&quot;Lot&quot; value=&quot;${BIB.lot!==&quot;*&quot;&amp;&amp;BIB.lot!==&quot;__none&quot;?esc(BIB.lot):&quot;&quot;}&quot;&gt;&lt;input type=&quot;text&quot; id=&quot;bib-mvs&quot; list=&quot;bib-sls&quot; placeholder=&quot;Sous-lot (facultatif)&quot;&gt;&lt;button class=&quot;btn&quot; data-bact=&quot;mv&quot;&gt;Ranger&lt;/button&gt;&lt;span class=&quot;bib-sep&quot;&gt;&lt;/span&gt;&lt;select id=&quot;bib-mve&quot; aria-label=&quot;État&quot;&gt;&lt;option value=&quot;&quot;&gt;État…&lt;/option&gt;${ETATS.map(([k2,l])=&gt;`&lt;option value=&quot;${k2}&quot;&gt;${l}&lt;/option&gt;`).join(&quot;&quot;)}&lt;/select&gt;&lt;button class=&quot;btn&quot; data-bact=&quot;mve&quot;&gt;Appliquer&lt;/button&gt;&lt;span style=&quot;flex:1&quot;&gt;&lt;/span&gt;&lt;button class=&quot;link&quot; data-bact=&quot;unchk&quot;&gt;Désélectionner&lt;/button&gt;&lt;/div&gt;
+  if(BIB.chk.size)h+=`&lt;div class=&quot;bib-bulk&quot;&gt;&lt;b&gt;${BIB.chk.size} sélectionné${BIB.chk.size&gt;1?&quot;s&quot;:&quot;&quot;}&lt;/b&gt;&lt;span&gt;Ranger dans&lt;/span&gt;&lt;input type=&quot;text&quot; id=&quot;bib-mvl&quot; list=&quot;bib-lots&quot; placeholder=&quot;Lot&quot; value=&quot;${BIB.lot!==&quot;*&quot;&amp;&amp;BIB.lot!==&quot;__none&quot;?esc(BIB.lot):&quot;&quot;}&quot;&gt;&lt;input type=&quot;text&quot; id=&quot;bib-mvs&quot; list=&quot;bib-sls&quot; placeholder=&quot;Sous-lot (facultatif)&quot;&gt;&lt;button class=&quot;btn&quot; data-bact=&quot;mv&quot;&gt;Ranger&lt;/button&gt;&lt;span class=&quot;bib-sep&quot;&gt;&lt;/span&gt;&lt;select id=&quot;bib-mve&quot; aria-label=&quot;État&quot;&gt;&lt;option value=&quot;&quot;&gt;État…&lt;/option&gt;${ETATS.map(([k2,l])=&gt;`&lt;option value=&quot;${k2}&quot;&gt;${l}&lt;/option&gt;`).join(&quot;&quot;)}&lt;/select&gt;&lt;button class=&quot;btn&quot; data-bact=&quot;mve&quot;&gt;Appliquer&lt;/button&gt;&lt;span class=&quot;bib-sep&quot;&gt;&lt;/span&gt;&lt;button class=&quot;btn&quot; data-bact=&quot;exp&quot;&gt;Exporter…&lt;/button&gt;&lt;span style=&quot;flex:1&quot;&gt;&lt;/span&gt;&lt;button class=&quot;link&quot; data-bact=&quot;unchk&quot;&gt;Désélectionner&lt;/button&gt;&lt;/div&gt;
     &lt;datalist id=&quot;bib-lots&quot;&gt;${names.map(n=&gt;`&lt;option value=&quot;${esc(n)}&quot;&gt;`).join(&quot;&quot;)}&lt;/datalist&gt;&lt;datalist id=&quot;bib-sls&quot;&gt;${[...new Set(BASE.map(a=&gt;a.sl).filter(Boolean))].sort().map(n=&gt;`&lt;option value=&quot;${esc(n)}&quot;&gt;`).join(&quot;&quot;)}&lt;/datalist&gt;`;
   const groups=BIB.lot===&quot;*&quot;?[...names,...(BASE.some(a=&gt;!a.lot)?[&quot;__none&quot;]:[])]:[BIB.lot];
   const dr=BIB.sort===&quot;man&quot;;
@@ -2139,12 +2173,13 @@ function bibCenterHTML(){
   groups.forEach(nm=&gt;{const arts=list.filter(a=&gt;nm===&quot;__none&quot;?!a.lot:norm(a.lot)===norm(nm));if(filt&amp;&amp;!arts.length)return;
     const all=bibArts(nm),s=bibStats(all),L=nm===&quot;__none&quot;?null:lotbByName(nm),open=filt||!BIB.col.has(nm),on=BIB.kind===&quot;lot&quot;&amp;&amp;L&amp;&amp;LIB.lsel===L.id;
     const flag=nm===&quot;__none&quot;?&quot;&quot;:!L?&#x27;&lt;span class=&quot;bib-flag&quot; title=&quot;Pas encore de fiche lot (DTU, clauses communes)&quot;&gt;sans fiche lot&lt;/span&gt;&#x27;:verifOld(L)?`&lt;span class=&quot;bib-warn&quot; title=&quot;${esc(verifTxt(L))}&quot;&gt;⚠ références à vérifier&lt;/span&gt;`:`&lt;span class=&quot;bib-ok&quot;&gt;${esc(verifTxt(L))}&lt;/span&gt;`;
-    body+=`&lt;tbody class=&quot;bib-gb&quot;&gt;&lt;tr class=&quot;bib-g ${on?&quot;on&quot;:&quot;&quot;}&quot; data-bg=&quot;${esc(nm)}&quot;&gt;&lt;td class=&quot;ck&quot;&gt;&lt;button class=&quot;bib-tg&quot; data-bfold=&quot;${esc(nm)}&quot; aria-expanded=&quot;${open}&quot; aria-label=&quot;${open?&quot;Replier&quot;:&quot;Déplier&quot;} ${esc(nm)}&quot;&gt;${CLX_DN}&lt;/button&gt;&lt;/td&gt;&lt;td colspan=&quot;7&quot;&gt;&lt;div class=&quot;bib-gh&quot;&gt;&lt;b&gt;${nm===&quot;__none&quot;?&quot;Sans lot&quot;:esc(nm)}&lt;/b&gt;${flag}&lt;span class=&quot;bib-gc&quot;&gt;${all.length} article${all.length&gt;1?&quot;s&quot;:&quot;&quot;} · ${Math.round(s.pv)} % validés&lt;/span&gt;&lt;span class=&quot;bib-bar&quot;&gt;&lt;i style=&quot;width:${s.pv}%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span style=&quot;flex:1&quot;&gt;&lt;/span&gt;${nm===&quot;__none&quot;?&quot;&quot;:`${L?`&lt;button class=&quot;btn mini2&quot; data-bfl=&quot;${L.id}&quot;&gt;Fiche lot&lt;/button&gt;`:`&lt;button class=&quot;btn mini2&quot; data-bmk=&quot;${esc(nm)}&quot;&gt;Créer la fiche lot&lt;/button&gt;`}&lt;button class=&quot;link&quot; data-bexp=&quot;${esc(nm)}&quot; title=&quot;Fiche lot et articles de ce lot, à partager (.cazb)&quot;&gt;Exporter&lt;/button&gt;`}&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;`;
+    const gdr=dr&amp;&amp;BIB.lot===&quot;*&quot;&amp;&amp;nm!==&quot;__none&quot;;
+    body+=`&lt;tbody class=&quot;bib-gb&quot;&gt;&lt;tr class=&quot;bib-g ${on?&quot;on&quot;:&quot;&quot;}&quot; data-bg=&quot;${esc(nm)}&quot; draggable=&quot;${gdr}&quot; title=&quot;${nm===&quot;__none&quot;?&quot;&quot;:L?&quot;Cliquer pour ouvrir la fiche du lot&quot;:&quot;Cliquer pour créer la fiche du lot&quot;}&quot;&gt;&lt;td class=&quot;ck&quot;&gt;&lt;button class=&quot;bib-tg&quot; data-bfold=&quot;${esc(nm)}&quot; aria-expanded=&quot;${open}&quot; aria-label=&quot;${open?&quot;Replier&quot;:&quot;Déplier&quot;} ${esc(nm)}&quot;&gt;${CLX_DN}&lt;/button&gt;&lt;/td&gt;&lt;td colspan=&quot;7&quot;&gt;&lt;div class=&quot;bib-gh&quot;&gt;&lt;b&gt;${nm===&quot;__none&quot;?&quot;Sans lot&quot;:esc(nm)}&lt;/b&gt;${flag}&lt;span class=&quot;bib-gc&quot;&gt;${all.length} article${all.length&gt;1?&quot;s&quot;:&quot;&quot;} · ${Math.round(s.pv)} % validés&lt;/span&gt;&lt;span class=&quot;bib-bar&quot;&gt;&lt;i style=&quot;width:${s.pv}%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span style=&quot;flex:1&quot;&gt;&lt;/span&gt;${nm===&quot;__none&quot;?&quot;&quot;:`${L?&quot;&quot;:`&lt;button class=&quot;btn mini2&quot; data-bmk=&quot;${esc(nm)}&quot;&gt;Créer la fiche lot&lt;/button&gt;`}&lt;button class=&quot;link&quot; data-bexp=&quot;${esc(nm)}&quot; title=&quot;Fiche lot et articles de ce lot, avec ou sans les prix (.cazb)&quot;&gt;Exporter&lt;/button&gt;`}&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;`;
     if(open){const noSl=arts.filter(a=&gt;!a.sl);body+=noSl.map(row).join(&quot;&quot;);
-      [...new Set(arts.map(a=&gt;a.sl).filter(Boolean))].sort((a,b)=&gt;a.localeCompare(b,&quot;fr&quot;)).forEach(sl=&gt;{const sa=arts.filter(a=&gt;a.sl===sl);body+=`&lt;tr class=&quot;bib-sg&quot; data-bsg=&quot;${esc(JSON.stringify([nm===&quot;__none&quot;?&quot;&quot;:nm,sl]))}&quot;&gt;&lt;td&gt;&lt;/td&gt;&lt;td colspan=&quot;7&quot;&gt;${esc(sl)} &lt;span&gt;· ${sa.length}&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;`+sa.map(row).join(&quot;&quot;)});
+      bibSls(nm===&quot;__none&quot;?&quot;&quot;:nm,arts).forEach(sl=&gt;{const sa=arts.filter(a=&gt;a.sl===sl);body+=`&lt;tr class=&quot;bib-sg&quot; data-bsg=&quot;${esc(JSON.stringify([nm===&quot;__none&quot;?&quot;&quot;:nm,sl]))}&quot; draggable=&quot;${dr}&quot;&gt;&lt;td&gt;&lt;/td&gt;&lt;td colspan=&quot;7&quot;&gt;${esc(sl)} &lt;span&gt;· ${sa.length}&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;`+sa.map(row).join(&quot;&quot;)});
       if(!arts.length)body+=`&lt;tr class=&quot;bib-none&quot;&gt;&lt;td&gt;&lt;/td&gt;&lt;td colspan=&quot;7&quot;&gt;Aucun article dans ce lot. Rangez-en avec la sélection, ou « + Article ».&lt;/td&gt;&lt;/tr&gt;`}
     body+=&quot;&lt;/tbody&gt;&quot;});
-  h+=body?`&lt;table class=&quot;bib-t&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th class=&quot;ck&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;bib-all&quot; aria-label=&quot;Tout sélectionner&quot; ${list.length&amp;&amp;list.every(a=&gt;BIB.chk.has(a.id))?&quot;checked&quot;:&quot;&quot;}&gt;&lt;/th&gt;&lt;th&gt;Article&lt;/th&gt;&lt;th&gt;U&lt;/th&gt;&lt;th class=&quot;r&quot;&gt;Prix HT&lt;/th&gt;&lt;th&gt;État&lt;/th&gt;&lt;th class=&quot;c&quot; title=&quot;Clauses du descriptif détaillé&quot;&gt;Clauses&lt;/th&gt;&lt;th title=&quot;Descriptif, prix, clauses et état de rédaction&quot;&gt;Complétude&lt;/th&gt;&lt;th&gt;À compléter&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;${body}&lt;/table&gt;${dr?&#x27;&lt;p class=&quot;hint&quot; style=&quot;margin:8px 2px&quot;&gt;Glissez un article (ou les articles cochés) sur un autre article, un lot ou un sous-lot pour le réorganiser.&lt;/p&gt;&#x27;:&#x27;&lt;p class=&quot;hint&quot; style=&quot;margin:8px 2px&quot;&gt;Revenez à « Ordre de la bibliothèque » pour réorganiser les articles par glisser-déposer.&lt;/p&gt;&#x27;}`
+  h+=body?`&lt;table class=&quot;bib-t&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th class=&quot;ck&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;bib-all&quot; aria-label=&quot;Tout sélectionner&quot; ${list.length&amp;&amp;list.every(a=&gt;BIB.chk.has(a.id))?&quot;checked&quot;:&quot;&quot;}&gt;&lt;/th&gt;&lt;th&gt;Article&lt;/th&gt;&lt;th&gt;U&lt;/th&gt;&lt;th class=&quot;r&quot;&gt;Prix HT&lt;/th&gt;&lt;th&gt;État&lt;/th&gt;&lt;th class=&quot;c&quot; title=&quot;Clauses du descriptif détaillé&quot;&gt;Clauses&lt;/th&gt;&lt;th title=&quot;Descriptif, prix, clauses et état de rédaction&quot;&gt;Complétude&lt;/th&gt;&lt;th&gt;À compléter&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;${body}&lt;/table&gt;${dr?&#x27;&lt;p class=&quot;hint&quot; style=&quot;margin:8px 2px&quot;&gt;Glissez un article (ou les articles cochés) sur un autre article, un lot ou un sous-lot pour le réorganiser ; glissez un lot ou un sous-lot par son titre pour changer leur ordre. Maj+clic coche une plage d\&#x27;articles, Ctrl+clic (Cmd+clic sur Mac) en coche un de plus.&lt;/p&gt;&#x27;:&#x27;&lt;p class=&quot;hint&quot; style=&quot;margin:8px 2px&quot;&gt;Revenez à « Ordre de la bibliothèque » pour réorganiser les articles par glisser-déposer.&lt;/p&gt;&#x27;}`
     :`&lt;div class=&quot;empty&quot;&gt;${BASE.length?&quot;Aucun article ne correspond aux filtres.&quot;:&quot;La bibliothèque est vide : commencez par « + Lot » ou « + Article ».&quot;}&lt;/div&gt;`;
   return h}
 function bindBibCenter(c){
@@ -2157,6 +2192,17 @@ function bindBibCenter(c){
   c.querySelectorAll(&#x27;tr[data-ba][draggable=&quot;true&quot;]&#x27;).forEach(tr=&gt;{
     tr.ondragstart=e=&gt;{const id=tr.dataset.ba;BIB_DRAG=BIB.chk.has(id)?[...BIB.chk]:[id];e.dataTransfer.effectAllowed=&quot;move&quot;;e.dataTransfer.setData(&quot;text/plain&quot;,id);tr.classList.add(&quot;drag&quot;)};
     tr.ondragend=()=&gt;{BIB_DRAG=null;clr();c.querySelectorAll(&quot;.drag&quot;).forEach(x=&gt;x.classList.remove(&quot;drag&quot;))}});
+  c.querySelectorAll(&#x27;tr[data-bg][draggable=&quot;true&quot;],tr[data-bsg][draggable=&quot;true&quot;]&#x27;).forEach(tr=&gt;{
+    tr.ondragstart=e=&gt;{if(tr.dataset.bg)BIB_G={k:&quot;lot&quot;,nm:tr.dataset.bg};else{const[l,s]=JSON.parse(tr.dataset.bsg);BIB_G={k:&quot;sl&quot;,lot:l,sl:s}}e.dataTransfer.effectAllowed=&quot;move&quot;;e.dataTransfer.setData(&quot;text/plain&quot;,&quot;g&quot;);tr.classList.add(&quot;drag&quot;)};
+    tr.ondragend=()=&gt;{BIB_G=null;clr();c.querySelectorAll(&quot;.drag&quot;).forEach(x=&gt;x.classList.remove(&quot;drag&quot;))}});
+  const half=(tr,e)=&gt;{const r=tr.getBoundingClientRect();return e.clientY&lt;r.top+r.height/2?&quot;b&quot;:&quot;a&quot;};
+  c.querySelectorAll(&quot;tr[data-bg],tr[data-bsg]&quot;).forEach(tr=&gt;{tr.addEventListener(&quot;dragover&quot;,e=&gt;{if(!BIB_G)return;
+      const okL=BIB_G.k===&quot;lot&quot;&amp;&amp;tr.dataset.bg&amp;&amp;tr.dataset.bg!==&quot;__none&quot;,okS=BIB_G.k===&quot;sl&quot;;if(!okL&amp;&amp;!okS)return;e.preventDefault();e.stopImmediatePropagation();clr();
+      tr.classList.add(BIB_G.k===&quot;sl&quot;&amp;&amp;tr.dataset.bg?&quot;drop-in&quot;:&quot;drop-&quot;+half(tr,e))},true);
+    tr.addEventListener(&quot;drop&quot;,e=&gt;{if(!BIB_G)return;e.preventDefault();e.stopImmediatePropagation();const G=BIB_G;BIB_G=null;clr();
+      if(G.k===&quot;lot&quot;){if(tr.dataset.bg&amp;&amp;tr.dataset.bg!==&quot;__none&quot;&amp;&amp;tr.dataset.bg!==G.nm)bibMoveLot(G.nm,tr.dataset.bg,half(tr,e)===&quot;a&quot;);return}
+      if(tr.dataset.bg)return bibMoveSl(G.lot,G.sl,tr.dataset.bg===&quot;__none&quot;?&quot;&quot;:tr.dataset.bg,&quot;&quot;,false);
+      const[l,s]=JSON.parse(tr.dataset.bsg);if(norm(l)===norm(G.lot)&amp;&amp;norm(s)===norm(G.sl))return;bibMoveSl(G.lot,G.sl,l,s,half(tr,e)===&quot;a&quot;)},true)});
   c.querySelectorAll(&quot;tr[data-ba],tr[data-bg],tr[data-bsg]&quot;).forEach(tr=&gt;{
     tr.ondragover=e=&gt;{if(!BIB_DRAG)return;e.preventDefault();e.dataTransfer.dropEffect=&quot;move&quot;;clr();if(tr.dataset.ba){const r=tr.getBoundingClientRect();tr.classList.add(e.clientY&lt;r.top+r.height/2?&quot;drop-b&quot;:&quot;drop-a&quot;)}else tr.classList.add(&quot;drop-in&quot;)};
     tr.ondragleave=e=&gt;{if(!tr.contains(e.relatedTarget))tr.classList.remove(&quot;drop-b&quot;,&quot;drop-a&quot;,&quot;drop-in&quot;)};
@@ -2166,14 +2212,21 @@ function bindBibCenter(c){
       else[lot,sl]=JSON.parse(tr.dataset.bsg);
       bibMove(ids,lot,sl,pos)}});
   {const e=c.querySelector(&quot;#bib-all&quot;);if(e)e.onchange=()=&gt;{bibList().forEach(a=&gt;e.checked?BIB.chk.add(a.id):BIB.chk.delete(a.id));bibRender(true)}}
-  c.querySelectorAll(&quot;[data-bck]&quot;).forEach(x=&gt;{x.onclick=ev=&gt;ev.stopPropagation();x.onchange=()=&gt;{x.checked?BIB.chk.add(x.dataset.bck):BIB.chk.delete(x.dataset.bck);bibRender(true)}});
-  c.querySelectorAll(&quot;tr[data-ba]&quot;).forEach(tr=&gt;tr.onclick=()=&gt;{BIB.kind=&quot;art&quot;;BIB.sel=tr.dataset.ba;bibRender()});
+  const range=(from,to,on)=&gt;{const ids=[...c.querySelectorAll(&quot;tr[data-ba]&quot;)].map(t=&gt;t.dataset.ba);let i=ids.indexOf(from),j=ids.indexOf(to);if(i&lt;0)i=j;const[x,y]=i&lt;j?[i,j]:[j,i];ids.slice(x,y+1).forEach(z=&gt;on?BIB.chk.add(z):BIB.chk.delete(z))};
+  c.querySelectorAll(&quot;[data-bck]&quot;).forEach(x=&gt;{x.onclick=ev=&gt;{ev.stopPropagation();const id=x.dataset.bck;if(ev.shiftKey&amp;&amp;BIB.anchor){range(BIB.anchor,id,x.checked);BIB.anchor=id;bibRender(true);return}BIB.anchor=id};
+    x.onchange=()=&gt;{x.checked?BIB.chk.add(x.dataset.bck):BIB.chk.delete(x.dataset.bck);bibRender(true)}});
+  c.querySelectorAll(&quot;tr[data-ba]&quot;).forEach(tr=&gt;tr.onclick=e=&gt;{const id=tr.dataset.ba;
+    if(e.shiftKey&amp;&amp;BIB.anchor){range(BIB.anchor,id,true);{const s=window.getSelection();if(s)s.removeAllRanges()}return bibRender(true)}
+    if(e.metaKey||e.ctrlKey){BIB.chk.has(id)?BIB.chk.delete(id):BIB.chk.add(id);BIB.anchor=id;return bibRender(true)}
+    BIB.anchor=id;BIB.kind=&quot;art&quot;;BIB.sel=id;bibRender()});
   const openLot=id=&gt;{BIB.kind=&quot;lot&quot;;LIB.lsel=id;bibRender()};
-  c.querySelectorAll(&quot;tr[data-bg]&quot;).forEach(tr=&gt;tr.onclick=e=&gt;{if(e.target.closest(&quot;button&quot;))return;const nm=tr.dataset.bg;BIB.col.has(nm)?BIB.col.delete(nm):BIB.col.add(nm);bibRender(true)});
+  c.querySelectorAll(&quot;tr[data-bg]&quot;).forEach(tr=&gt;tr.onclick=e=&gt;{if(e.target.closest(&quot;button&quot;))return;const nm=tr.dataset.bg;
+    if(nm===&quot;__none&quot;){BIB.col.has(nm)?BIB.col.delete(nm):BIB.col.add(nm);return bibRender(true)}
+    const L=lotbByName(nm);if(L)return openLot(L.id);BIB.kind=&quot;lotnew&quot;;BIB.lotNew=nm;bibRender()});
   c.querySelectorAll(&quot;[data-bfold]&quot;).forEach(b=&gt;b.onclick=()=&gt;{const nm=b.dataset.bfold;BIB.col.has(nm)?BIB.col.delete(nm):BIB.col.add(nm);bibRender(true)});
   c.querySelectorAll(&quot;[data-bfl]&quot;).forEach(b=&gt;b.onclick=()=&gt;openLot(b.dataset.bfl));
   c.querySelectorAll(&quot;[data-bmk]&quot;).forEach(b=&gt;b.onclick=()=&gt;{const N={id:uid(),nom:b.dataset.bmk,dtu:&quot;&quot;,intro:&quot;&quot;,verif:0};LOTB.push(N);saveBase();openLot(N.id);const i=$(&quot;#lbl-dtu&quot;);if(i)i.focus()});
-  c.querySelectorAll(&quot;[data-bexp]&quot;).forEach(b=&gt;b.onclick=()=&gt;{const nm=b.dataset.bexp,L=lotbByName(nm);saveFile(`Fiches ${nm}.cazb`,new Blob([JSON.stringify({format:&quot;prescrire-fiches&quot;,version:2,cree:new Date().toISOString(),articles:bibArts(nm),lots:L?[L]:[]},null,1)],{type:&quot;application/json&quot;}))});
+  c.querySelectorAll(&quot;[data-bexp]&quot;).forEach(b=&gt;b.onclick=()=&gt;{const nm=b.dataset.bexp,L=lotbByName(nm);bibExport(bibArts(nm),L?[L]:[],nm)});
   c.querySelectorAll(&quot;[data-bact]&quot;).forEach(b=&gt;b.onclick=()=&gt;{const k=b.dataset.bact,real=BIB.lot!==&quot;*&quot;&amp;&amp;BIB.lot!==&quot;__none&quot;;
     if(k===&quot;newlot&quot;){const L={id:uid(),nom:&quot;Nouveau lot&quot;,dtu:&quot;&quot;,intro:&quot;&quot;,verif:0};LOTB.push(L);saveBase();BIB.col.delete(L.nom);openLot(L.id);const i=$(&quot;#lbl-nom&quot;);if(i){i.focus();i.select()}}
     else if(k===&quot;new&quot;){const a={id:uid(),nom:&quot;Nouvel article&quot;,lot:real?BIB.lot:&quot;&quot;,cat:catList()[0],u:&quot;U&quot;,prix:0,desc:&quot;&quot;,etat:&quot;redaction&quot;};BASE.unshift(a);saveBase();BIB.kind=&quot;art&quot;;BIB.sel=a.id;BIB.q=&quot;&quot;;BIB.et=&quot;&quot;;BIB.inc=false;bibRender();const i=$(&quot;#bib-nom&quot;);if(i){i.focus();i.select()}}
@@ -2181,10 +2234,13 @@ function bindBibCenter(c){
     else if(k===&quot;unfold&quot;){BIB.col.clear();bibRender(true)}
     else if(k===&quot;mv&quot;){const lot=($(&quot;#bib-mvl&quot;).value||&quot;&quot;).trim(),sl=($(&quot;#bib-mvs&quot;).value||&quot;&quot;).trim();let n=0;BASE.forEach(a=&gt;{if(BIB.chk.has(a.id)){a.lot=lot;if(sl)a.sl=sl;else delete a.sl;n++}});BIB.chk.clear();BIB.col.delete(lot);saveBase();bibRender();toast(`${n} article${n&gt;1?&quot;s&quot;:&quot;&quot;} rangé${n&gt;1?&quot;s&quot;:&quot;&quot;} dans « ${lot||&quot;Sans lot&quot;}${sl?&quot; › &quot;+sl:&quot;&quot;} ».`)}
     else if(k===&quot;mve&quot;){const v=$(&quot;#bib-mve&quot;).value;if(!v)return;let n=0;BASE.forEach(a=&gt;{if(BIB.chk.has(a.id)){a.etat=v;n++}});saveBase();bibRender();toast(`État appliqué à ${n} article${n&gt;1?&quot;s&quot;:&quot;&quot;}.`)}
-    else if(k===&quot;unchk&quot;){BIB.chk.clear();bibRender(true)}})}
+    else if(k===&quot;unchk&quot;){BIB.chk.clear();bibRender(true)}
+    else if(k===&quot;exp&quot;){const A=BASE.filter(a=&gt;BIB.chk.has(a.id));bibExport(A,[],A.length===1?A[0].nom:`${A.length} fiches`)}})}
 /* ---------- colonne de droite : article ou fiche lot ---------- */
 function bibEdit(){const box=$(&quot;#bib-r&quot;);
   if(BIB.kind===&quot;lot&quot;&amp;&amp;LOTB.some(L=&gt;L.id===LIB.lsel)){box.innerHTML=`&lt;div class=&quot;bib-rh&quot;&gt;Fiche lot&lt;button class=&quot;colhide&quot; data-bfold-col=&quot;2&quot; aria-label=&quot;Masquer la colonne Fiche&quot; title=&quot;Masquer la colonne&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M15 6l-6 6 6 6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;lib-edit&quot; id=&quot;lb-ledit&quot;&gt;&lt;/div&gt;`;lotbEdit();return}
+  if(BIB.kind===&quot;lotnew&quot;&amp;&amp;BIB.lotNew){const nm=BIB.lotNew;box.innerHTML=`&lt;div class=&quot;bib-rh&quot;&gt;Fiche lot&lt;/div&gt;&lt;div class=&quot;empty&quot;&gt;&lt;b&gt;${esc(nm)}&lt;/b&gt;&lt;br&gt;&lt;br&gt;Ce lot n&#x27;a pas encore de fiche lot : DTU et normes de référence, clauses générales et clauses communes à ses articles.&lt;br&gt;&lt;br&gt;&lt;button class=&quot;btn primary&quot; id=&quot;bib-mkl&quot;&gt;Créer la fiche lot&lt;/button&gt;&lt;/div&gt;`;
+    $(&quot;#bib-mkl&quot;).onclick=()=&gt;{const N={id:uid(),nom:nm,dtu:&quot;&quot;,intro:&quot;&quot;,verif:0};LOTB.push(N);saveBase();BIB.kind=&quot;lot&quot;;LIB.lsel=N.id;bibRender();const i=$(&quot;#lbl-dtu&quot;);if(i)i.focus()};return}
   const a=BIB.kind===&quot;art&quot;&amp;&amp;BASE.find(x=&gt;x.id===BIB.sel);
   if(!a){box.innerHTML=`&lt;div class=&quot;bib-rh&quot;&gt;Fiche&lt;button class=&quot;colhide&quot; data-bfold-col=&quot;2&quot; aria-label=&quot;Masquer la colonne Fiche&quot; title=&quot;Masquer la colonne&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M15 6l-6 6 6 6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;empty&quot;&gt;Choisissez un article dans la liste, ou ouvrez la fiche d&#x27;un lot.&lt;br&gt;&lt;br&gt;Rangez les articles par lot et sous-lot (cases à cocher, puis « Ranger dans »), suivez leur état de rédaction et complétez ceux qui sont signalés. Prescrire voit les modifications dès qu&#x27;elles sont faites.&lt;/div&gt;`;return}
   const sls=[...new Set(BASE.filter(x=&gt;norm(x.lot)===norm(a.lot)).map(x=&gt;x.sl).filter(Boolean))].sort();
@@ -2200,7 +2256,7 @@ function bibEdit(){const box=$(&quot;#bib-r&quot;);
     &lt;div class=&quot;f&quot;&gt;&lt;span class=&quot;lab&quot;&gt;Descriptif détaillé&lt;/span&gt;&lt;div id=&quot;bib-clx&quot;&gt;${clEdHTML(clList(a),{tpl:true})}&lt;/div&gt;&lt;/div&gt;
     ${a.prixMaj?`&lt;p class=&quot;hint&quot; style=&quot;margin:0&quot;&gt;${prixAge(a)?&#x27;&lt;span class=&quot;oldp&quot;&gt;⚠ &#x27;+prixAge(a)+&#x27; mois&lt;/span&gt; &#x27;:&quot;&quot;}Prix révisé le ${esc(dateFr(a.prixMaj))}. &lt;button class=&quot;link&quot; id=&quot;bib-prixok&quot;&gt;Prix vérifié aujourd&#x27;hui&lt;/button&gt;&lt;/p&gt;`:&quot;&quot;}
     ${a.maj?`&lt;p class=&quot;hint&quot; style=&quot;margin:0&quot;&gt;Modifié${a.par?&quot; par &quot;+esc(a.par):&quot;&quot;} le ${esc(new Date(a.maj).toLocaleString(&quot;fr-FR&quot;,{day:&quot;numeric&quot;,month:&quot;long&quot;,year:&quot;numeric&quot;,hour:&quot;2-digit&quot;,minute:&quot;2-digit&quot;}))}.&lt;/p&gt;`:&quot;&quot;}
-    &lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;btn&quot; id=&quot;bib-dup&quot;&gt;Dupliquer&lt;/button&gt;&lt;span style=&quot;flex:1&quot;&gt;&lt;/span&gt;&lt;button class=&quot;btn danger&quot; id=&quot;bib-del&quot;&gt;Supprimer l&#x27;article&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`;
+    &lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;btn&quot; id=&quot;bib-dup&quot;&gt;Dupliquer&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;bib-exp1&quot; title=&quot;Fiche à partager, avec ou sans le prix (.cazb)&quot;&gt;Exporter la fiche…&lt;/button&gt;&lt;span style=&quot;flex:1&quot;&gt;&lt;/span&gt;&lt;button class=&quot;btn danger&quot; id=&quot;bib-del&quot;&gt;Supprimer l&#x27;article&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`;
   const set=(k,v)=&gt;{if(v===&quot;&quot;&amp;&amp;(k===&quot;sl&quot;))delete a[k];else a[k]=v;saveBase()};
   $(&quot;#bib-nom&quot;).oninput=e=&gt;set(&quot;nom&quot;,e.target.value);$(&quot;#bib-lot&quot;).onchange=e=&gt;set(&quot;lot&quot;,e.target.value.trim());$(&quot;#bib-sl&quot;).onchange=e=&gt;set(&quot;sl&quot;,e.target.value.trim());
   $(&quot;#bib-cat&quot;).onchange=e=&gt;set(&quot;cat&quot;,e.target.value);$(&quot;#bib-u&quot;).onchange=e=&gt;set(&quot;u&quot;,e.target.value);
@@ -2208,14 +2264,15 @@ function bibEdit(){const box=$(&quot;#bib-r&quot;);
   box.querySelectorAll(&quot;[data-bet]&quot;).forEach(b=&gt;b.onclick=()=&gt;{a.etat=b.dataset.bet;box.querySelectorAll(&quot;[data-bet]&quot;).forEach(z=&gt;z.setAttribute(&quot;aria-checked&quot;,z===b));saveBase()});
   {const h=$(&quot;#bib-clx&quot;);const o={get:()=&gt;clList(a),set:L=&gt;{a.cls=L},after:()=&gt;saveBase(),struct:()=&gt;saveBase(),redraw:()=&gt;{h.innerHTML=clEdHTML(clList(a),{tpl:true});clEdBind(h,o)}};clEdBind(h,o)}
   {const b=$(&quot;#bib-prixok&quot;);if(b)b.onclick=()=&gt;{prixOk(a);saveBase();bibEdit();toast(&quot;Prix confirmé.&quot;)}}
+  $(&quot;#bib-exp1&quot;).onclick=()=&gt;bibExport([a],[],a.nom);
   $(&quot;#bib-dup&quot;).onclick=()=&gt;{const c=JSON.parse(JSON.stringify(a));c.id=uid();c.nom=a.nom+&quot; (copie)&quot;;delete c.maj;delete c.par;BASE.splice(BASE.indexOf(a)+1,0,c);saveBase();BIB.sel=c.id;bibRender();const i=$(&quot;#bib-nom&quot;);if(i){i.focus();i.select()}};
   $(&quot;#bib-del&quot;).onclick=e=&gt;{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent=&quot;Confirmer la suppression&quot;;return}const i=BASE.indexOf(a);if(i&gt;=0)BASE.splice(i,1);BIB.sel=null;BIB.kind=&quot;&quot;;saveBase();bibRender()}}
 
 /* ---------- fichier ouvert à part (autre bibliothèque) ---------- */
 let BIB_HOME=null;
-function bibLoad(txt,name,path,mtime){const d=parseLib(txt);if(!d||(!d.articles.length&amp;&amp;!(d.lots||[]).length))return toast(&quot;Ce fichier n&#x27;est pas une bibliothèque Prescrire.&quot;);
-    if(!BIB_HOME)BIB_HOME={base:BASE,lots:LOTB,cats:CATS,catsMaj:CATS_MAJ,phr:PHR,phrMaj:PHR_MAJ};
-    BIB.file={name,path:path||null,mtime:mtime||0,dirty:false};BASE=normBase(d.articles);LOTB=normLots(d.lots);if(Array.isArray(d.categories)&amp;&amp;d.categories.length){CATS=d.categories}TOMB=[];resnap();
+function bibLoad(txt,name,path,mtime){const d=parseLib(txt);if(!d||(!d.articles.length&amp;&amp;!(d.lots||[]).length&amp;&amp;!/^prescrire-/.test(d.fmt)))return toast(&quot;Ce fichier n&#x27;est pas une bibliothèque Prescrire.&quot;);
+    if(!BIB_HOME)BIB_HOME={base:BASE,lots:LOTB,cats:CATS,catsMaj:CATS_MAJ,phr:PHR,phrMaj:PHR_MAJ,ord:ORD,ordMaj:ORD_MAJ};
+    BIB.file={name,path:path||null,mtime:mtime||0,dirty:false};BASE=normBase(d.articles);LOTB=normLots(d.lots);if(Array.isArray(d.categories)&amp;&amp;d.categories.length){CATS=d.categories}ORD=d.ordre||[];ORD_MAJ=d.ordMaj||0;TOMB=[];resnap();
     BIB.lot=&quot;*&quot;;BIB.sl=&quot;&quot;;BIB.kind=&quot;&quot;;BIB.sel=null;BIB.chk.clear();bibRender();toast(`Fichier ouvert : ${name}. La bibliothèque du poste n&#x27;est pas touchée.`,4000)}
 /* double-clic sur un fichier .cazb : ouverture dans BIB */
 async function bibOpenPath(p){
@@ -2233,8 +2290,10 @@ async function bibSaveFile(force){const F=BIB.file;if(!F)return;
       $(&quot;#bs-over&quot;).onclick=()=&gt;{closeModal();bibSaveFile(true)};
       $(&quot;#bs-merge&quot;).onclick=async()=&gt;{closeModal();const d=parseLib(await inv(&quot;read_text&quot;,{path:F.path}));if(d)applyMerge(mergeLib(d));bibSaveFile(true)};return}
     await inv(&quot;write_text&quot;,{path:F.path,content:bibDoc()});F.mtime=await inv(&quot;mtime&quot;,{path:F.path}).catch(()=&gt;0);F.dirty=false;bibRender(true);return toast(&quot;Bibliothèque enregistrée.&quot;)}
+  if(T&amp;&amp;T.dialog&amp;&amp;!F.path){const p=await T.dialog.save({defaultPath:pjoin(LASTDIR||(DIRS&amp;&amp;DIRS.documents)||&quot;&quot;,F.name),filters:[{name:&quot;Bibliothèque Prescrire&quot;,extensions:[&quot;cazb&quot;,&quot;json&quot;]}]});if(!p)return;
+    try{await inv(&quot;write_text&quot;,{path:p,content:bibDoc()})}catch(e){return toast(&quot;Enregistrement impossible : &quot;+e,6000)}F.path=p;F.name=pbase(p);F.mtime=await inv(&quot;mtime&quot;,{path:p}).catch(()=&gt;0);F.dirty=false;bibRender(true);return toast(&quot;Bibliothèque enregistrée : &quot;+F.name)}
   const ok=await saveFile(F.name,new Blob([bibDoc()],{type:&quot;application/json&quot;}));if(ok){F.dirty=false;bibRender(true)}}
-function bibHome(){const back=()=&gt;{BIB.file=null;if(BIB_HOME){BASE=BIB_HOME.base;LOTB=BIB_HOME.lots;CATS=BIB_HOME.cats;CATS_MAJ=BIB_HOME.catsMaj;PHR=BIB_HOME.phr;PHR_MAJ=BIB_HOME.phrMaj;BIB_HOME=null}TOMB=[];resnap();BIB.lot=&quot;*&quot;;BIB.sl=&quot;&quot;;BIB.kind=&quot;&quot;;BIB.sel=null;bibRender()};
+function bibHome(){const back=()=&gt;{BIB.file=null;if(BIB_HOME){BASE=BIB_HOME.base;LOTB=BIB_HOME.lots;CATS=BIB_HOME.cats;CATS_MAJ=BIB_HOME.catsMaj;PHR=BIB_HOME.phr;PHR_MAJ=BIB_HOME.phrMaj;ORD=BIB_HOME.ord||[];ORD_MAJ=BIB_HOME.ordMaj||0;BIB_HOME=null}TOMB=[];resnap();BIB.lot=&quot;*&quot;;BIB.sl=&quot;&quot;;BIB.kind=&quot;&quot;;BIB.sel=null;bibRender()};
   if(BIB.file&amp;&amp;BIB.file.dirty){openModal(&quot;Modifications non enregistrées&quot;,`&lt;p&gt;Les modifications de « ${esc(BIB.file.name)} » ne sont pas enregistrées.&lt;/p&gt;`,`&lt;button class=&quot;btn&quot; data-m=&quot;cancel&quot;&gt;Annuler&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;bh-drop&quot;&gt;Abandonner les modifications&lt;/button&gt;&lt;button class=&quot;btn primary&quot; id=&quot;bh-save&quot;&gt;Enregistrer&lt;/button&gt;`);
     $(&quot;#bh-drop&quot;).onclick=()=&gt;{closeModal();back()};$(&quot;#bh-save&quot;).onclick=async()=&gt;{closeModal();await bibSaveFile();if(!BIB.file||!BIB.file.dirty)back()};return}
   back()}
@@ -2455,6 +2514,7 @@ function loadAll(){
   const arts=b?(Array.isArray(b)?b:b.articles):null;
   if(b&amp;&amp;!Array.isArray(b)&amp;&amp;Array.isArray(b.categories)&amp;&amp;b.categories.length){CATS=b.categories;CATS_MAJ=b.catsMaj||0}
   if(b&amp;&amp;!Array.isArray(b)&amp;&amp;Array.isArray(b.phrases)){PHR=b.phrases;PHR_MAJ=b.phrMaj||0}
+  if(b&amp;&amp;!Array.isArray(b)&amp;&amp;Array.isArray(b.ordre)){ORD=b.ordre;ORD_MAJ=b.ordMaj||0}
   LOTB=b&amp;&amp;!Array.isArray(b)&amp;&amp;Array.isArray(b.lots)?normLots(b.lots):(arts&amp;&amp;arts.length?[]:lotbDef());
   BASE=arts&amp;&amp;arts.length?normBase(arts):baseDef();resnap();
   const src=p||old;
@@ -2482,16 +2542,17 @@ function mergeLib(disk){
   const lmap=new Map();[...normLots(disk.lots||[]),...LOTB].forEach(L=&gt;{const c=lmap.get(L.id);if(!c||(L.maj||0)&gt;=(c.maj||0))lmap.set(L.id,L)});
   const cutoff=Date.now()-120*864e5;
   const dc=Array.isArray(disk.categories)&amp;&amp;disk.categories.length&amp;&amp;(disk.catsMaj||0)&gt;CATS_MAJ;
-  const dp=Array.isArray(disk.phrases)&amp;&amp;(disk.phrMaj||0)&gt;PHR_MAJ;
-  return{phrases:dp?disk.phrases:PHR,phrMaj:dp?disk.phrMaj:PHR_MAJ,categories:dc?disk.categories:catList(),catsMaj:dc?disk.catsMaj:CATS_MAJ,articles:[...map.values()].filter(a=&gt;!(tomb.has(a.id)&amp;&amp;tomb.get(a.id)&gt;=(a.maj||0))),lots:[...lmap.values()].filter(L=&gt;!(tomb.has(L.id)&amp;&amp;tomb.get(L.id)&gt;=(L.maj||0))),suppr:[...tomb].filter(([,m])=&gt;m&gt;cutoff).map(([id,maj])=&gt;({id,maj}))};
+  const dp=Array.isArray(disk.phrases)&amp;&amp;(disk.phrMaj||0)&gt;PHR_MAJ,dor=Array.isArray(disk.ordre)&amp;&amp;(disk.ordMaj||0)&gt;ORD_MAJ;
+  return{ordre:dor?disk.ordre:ORD,ordMaj:dor?disk.ordMaj:ORD_MAJ,phrases:dp?disk.phrases:PHR,phrMaj:dp?disk.phrMaj:PHR_MAJ,categories:dc?disk.categories:catList(),catsMaj:dc?disk.catsMaj:CATS_MAJ,articles:[...map.values()].filter(a=&gt;!(tomb.has(a.id)&amp;&amp;tomb.get(a.id)&gt;=(a.maj||0))),lots:[...lmap.values()].filter(L=&gt;!(tomb.has(L.id)&amp;&amp;tomb.get(L.id)&gt;=(L.maj||0))),suppr:[...tomb].filter(([,m])=&gt;m&gt;cutoff).map(([id,maj])=&gt;({id,maj}))};
 }
 function applyMerge(m){const byId=new Map(BASE.map(a=&gt;[a.id,a]));
   if(m.categories&amp;&amp;m.categories.length){CATS=m.categories;CATS_MAJ=m.catsMaj||0}
   if(Array.isArray(m.phrases)){PHR=m.phrases;PHR_MAJ=m.phrMaj||0}
+  if(Array.isArray(m.ordre)){ORD=m.ordre;ORD_MAJ=m.ordMaj||0}
   BASE=m.articles.map(a=&gt;{const l=byId.get(a.id);if(l){if(l!==a)Object.assign(l,a);return l}return a});
   if(m.lots){const lb=new Map(LOTB.map(L=&gt;[L.id,L]));LOTB=m.lots.map(L=&gt;{const l=lb.get(L.id);if(l){if(l!==L)Object.assign(l,L);return l}return L})}resnap()}
-const libDoc=m=&gt;JSON.stringify({format:&quot;prescrire-bibliotheque&quot;,version:10,categories:m.categories||catList(),catsMaj:m.catsMaj||CATS_MAJ,...(Array.isArray(m.phrases)?{phrases:m.phrases,phrMaj:m.phrMaj||PHR_MAJ}:{}),articles:m.articles,lots:m.lots||LOTB,suppr:m.suppr});
-function parseLib(txt){try{const d=JSON.parse(txt);return Array.isArray(d)?{articles:d,suppr:[]}:{articles:d.articles||[],lots:d.lots||[],suppr:d.suppr||[],categories:d.categories,catsMaj:d.catsMaj||0,phrases:Array.isArray(d.phrases)?d.phrases:undefined,phrMaj:d.phrMaj||0}}catch(e){return null}}
+const libDoc=m=&gt;JSON.stringify({format:&quot;prescrire-bibliotheque&quot;,version:10,categories:m.categories||catList(),catsMaj:m.catsMaj||CATS_MAJ,...(Array.isArray(m.phrases)?{phrases:m.phrases,phrMaj:m.phrMaj||PHR_MAJ}:{}),...(Array.isArray(m.ordre)&amp;&amp;m.ordre.length?{ordre:m.ordre,ordMaj:m.ordMaj||ORD_MAJ}:{}),articles:m.articles,lots:m.lots||LOTB,suppr:m.suppr});
+function parseLib(txt){try{const d=JSON.parse(txt);return Array.isArray(d)?{articles:d,suppr:[]}:{articles:d.articles||[],lots:d.lots||[],suppr:d.suppr||[],categories:d.categories,catsMaj:d.catsMaj||0,phrases:Array.isArray(d.phrases)?d.phrases:undefined,phrMaj:d.phrMaj||0,ordre:Array.isArray(d.ordre)?d.ordre:undefined,ordMaj:d.ordMaj||0,fmt:d.format||&quot;&quot;}}catch(e){return null}}
 let sbT=null;
 function saveBase(){stamp();bibChanged();if(BIB.file)return;clearTimeout(sbT);sbT=setTimeout(flushBase,T?400:50)}
 async function flushBase(){
@@ -2811,7 +2872,6 @@ function openImportLots(text,fname){
     const nodes=pick(src.tree);if(!nodes.length)return;
     const inLot=(document.querySelector(&#x27;input[name=&quot;il-dest&quot;]:checked&#x27;)||{}).value===&quot;in&quot;&amp;&amp;lot;
     if(inLot){lot.children.push(...nodes);S.open[lot.id]=true}else S.tree.push(...nodes);
-    let added=0;lib.forEach(a=&gt;{if(!BASE.some(z=&gt;norm(z.nom)===norm(a.nom))){BASE.push(a);added++}});if(added)saveBase();
     let np=0;nodes.forEach(n=&gt;walkAll(n,z=&gt;{if(z.kind===&quot;p&quot;)np++}));
     closeModal();select(nodes[0].id,true);toast(`${np} prestation${np&gt;1?&quot;s&quot;:&quot;&quot;} importée${np&gt;1?&quot;s&quot;:&quot;&quot;}${inLot?&quot; dans le lot &quot;+IDX[lot.id].nr:&quot;&quot;}. Les quantités et la localisation sont à saisir.`,5000)};
 }
@@ -2879,14 +2939,16 @@ function prixOk(a){a.prixMaj=Date.now();a.maj=Date.now();a.par=ME||a.par||&quot;
 function byName(nm){const k=norm(nm);if(!k)return null;return BASE.find(a=&gt;norm(a.nom)===k)||BASE.find(a=&gt;(a.al||[]).some(x=&gt;norm(x.nom)===k))||null}
 function baseOf(n){return(n.bid&amp;&amp;(BASE.find(a=&gt;a.id===n.bid)||BASE.find(a=&gt;(a.al||[]).some(x=&gt;x.id===n.bid))))||byName(n.nom)||null}
 function baseDiff(n,a){if(!a)return[];const d=[];if(a.cat!==n.cat)d.push(&quot;catégorie&quot;);if(a.u!==n.u)d.push(&quot;unité&quot;);if(r2(num(a.prix))!==r2(num(n.prix)))d.push(&quot;prix&quot;);if((a.desc||&quot;&quot;)!==(n.desc||&quot;&quot;))d.push(&quot;descriptif&quot;);if(clSig(a)!==clSig(n))d.push(&quot;descriptif détaillé&quot;);return d}
+/* une prestation nouvelle n&#x27;entre pas seule dans la bibliothèque : on l&#x27;y ajoute au cas par cas (fiche ou fenêtre Bibliothèque) */
 function autoBase(n){
   const nm=(n.nom||&quot;&quot;).trim();if(!nm)return;
-  let a=byName(nm);
-  if(a){n.bid=a.id;libHint(n);return}
-  a={id:uid(),nom:nm,lot:lotNameOf(n),cat:n.cat,u:n.u,prix:num(n.prix),desc:n.desc||&quot;&quot;,cls:clCopy(n)};
-  BASE.push(a);saveBase();n.bid=a.id;n.prixBase=a.prix;LIVE=n.id;save();
-  toast(`« ${nm} » est ajoutée à la bibliothèque.`);libHint(n);
+  const a=byName(nm);if(a)n.bid=a.id;libHint(n);
 }
+function addToBase(n,quiet){const nm=(n.nom||&quot;&quot;).trim();if(!nm)return null;let a=byName(nm);if(a){n.bid=a.id;return a}
+  a={id:uid(),nom:nm,lot:lotNameOf(n),cat:n.cat,u:n.u,prix:num(n.prix),desc:n.desc||&quot;&quot;,cls:clCopy(n)};if(n.sl)a.sl=n.sl;
+  BASE.push(a);n.bid=a.id;n.prixBase=a.prix;delete n.noLib;saveBase();save();if(!quiet)toast(`« ${nm} » est ajoutée à la bibliothèque.`);return a}
+/* prestations du projet absentes de la bibliothèque */
+function horsBase(all){const out=[];walkP(S.tree,n=&gt;{if(n.suppr||!(n.nom||&quot;&quot;).trim()||baseOf(n)||(n.noLib&amp;&amp;!all))return;out.push(n)});return out}
 function syncLive(n){
   if(LIVE!==n.id)return;
   const a=BASE.find(z=&gt;z.id===n.bid);if(!a){LIVE=null;return}
@@ -2895,8 +2957,9 @@ function syncLive(n){
 function libHint(n){
   const h=$(&quot;#f-lib&quot;);if(!h)return;
   const a=baseOf(n);
-  if(!(n.nom||&quot;&quot;).trim()){h.className=&quot;libhint&quot;;h.innerHTML=`&lt;span&gt;Choisissez un article de la bibliothèque ou saisissez un nouveau nom : il y sera ajouté.&lt;/span&gt;`;return}
-  if(!a){h.className=&quot;libhint new&quot;;h.innerHTML=`&lt;span class=&quot;dotc&quot;&gt;&lt;/span&gt;&lt;span&gt;Nouvel article : ajouté à la bibliothèque en quittant ce champ.&lt;/span&gt;`;return}
+  if(!(n.nom||&quot;&quot;).trim()){h.className=&quot;libhint&quot;;h.innerHTML=`&lt;span&gt;Choisissez un article de la bibliothèque ou saisissez un nouveau nom.&lt;/span&gt;`;return}
+  if(!a){h.className=&quot;libhint new&quot;;h.innerHTML=`&lt;span class=&quot;dotc&quot;&gt;&lt;/span&gt;&lt;span&gt;Prestation propre à ce projet : elle n&#x27;est pas dans la bibliothèque.&lt;/span&gt;&lt;button class=&quot;link&quot; id=&quot;f-addb&quot;&gt;Ajouter à la bibliothèque&lt;/button&gt;`;
+    $(&quot;#f-addb&quot;).onclick=()=&gt;{if(addToBase(n))libHint(n)};return}
   if(LIVE===n.id){h.className=&quot;libhint new&quot;;h.innerHTML=`&lt;span class=&quot;dotc&quot;&gt;&lt;/span&gt;&lt;span&gt;Nouvel article de la bibliothèque : vos saisies y sont reportées.&lt;/span&gt;`;return}
   const d=baseDiff(n,a);
   if(!d.length){h.className=&quot;libhint&quot;;h.innerHTML=`&lt;span class=&quot;dotc&quot;&gt;&lt;/span&gt;&lt;span&gt;Conforme à la bibliothèque.&lt;/span&gt;`;return}
@@ -4873,11 +4936,11 @@ function openProjectText(text,name,path){
     let d;try{d=JSON.parse(text)}catch(e){return toast(&quot;Ce fichier n&#x27;est pas un projet Prescrire lisible.&quot;)}
     const p=d&amp;&amp;d.format===&quot;prescrire-projet&quot;?d.projet:d;
     if(!p||!Array.isArray(p.tree))return toast(&quot;Ce fichier n&#x27;est pas un projet Prescrire.&quot;);
-    let added=0;normBase(d.bibliotheque||p.db||[]).forEach(a=&gt;{if(!BASE.some(z=&gt;norm(z.nom)===norm(a.nom))){BASE.push(a);added++}});
-    normLots(d.fichesLot||[]).forEach(L=&gt;{if(!LOTB.some(z=&gt;z.id===L.id||norm(z.nom)===norm(L.nom))){LOTB.push(L);added++}});
-    if(added)saveBase();
+    /* les fiches lot liées au projet restent reprises ; les articles s&#x27;ajoutent au cas par cas (onglet « À ajouter ») */
+    let fl=0;normLots(d.fichesLot||[]).forEach(L=&gt;{if(!LOTB.some(z=&gt;z.id===L.id||norm(z.nom)===norm(L.nom))){LOTB.push(L);fl++}});if(fl)saveBase();
     S=migrate(p);S.fichier=name;S.chemin=path||null;S.dirty=false;LIVE=null;boot();
-    toast(`Projet ouvert : ${S.projet.nom}${added?` · ${added} article${added&gt;1?&quot;s&quot;:&quot;&quot;} ajouté${added&gt;1?&quot;s&quot;:&quot;&quot;} à votre bibliothèque`:&quot;&quot;}`,4000);
+    const hb=horsBase().length;
+    toast(`Projet ouvert : ${S.projet.nom}${hb?` · ${hb} prestation${hb&gt;1?&quot;s&quot;:&quot;&quot;} absente${hb&gt;1?&quot;s&quot;:&quot;&quot;} de votre bibliothèque (fenêtre Bibliothèque, onglet « À ajouter »)`:&quot;&quot;}`,hb?5500:4000);
   }
 }
 /* Nouveau projet à partir d&#x27;un projet existant (ou d&#x27;un projet modèle de l&#x27;agence) */
@@ -4885,7 +4948,7 @@ async function newFromText(text,name){
   let d;try{d=JSON.parse(text)}catch(e){return toast(&quot;Ce fichier n&#x27;est pas un projet Prescrire lisible.&quot;)}
   const p=d&amp;&amp;d.format===&quot;prescrire-projet&quot;?d.projet:d;
   if(!p||!Array.isArray(p.tree))return toast(&quot;Ce fichier n&#x27;est pas un projet Prescrire.&quot;);
-  let added=0;normBase(d.bibliotheque||p.db||[]).forEach(a=&gt;{if(!BASE.some(z=&gt;norm(z.nom)===norm(a.nom))){BASE.push(a);added++}});normLots(d.fichesLot||[]).forEach(L=&gt;{if(!LOTB.some(z=&gt;z.id===L.id||norm(z.nom)===norm(L.nom))){LOTB.push(L);added++}});if(added)saveBase();
+  {let fl=0;normLots(d.fichesLot||[]).forEach(L=&gt;{if(!LOTB.some(z=&gt;z.id===L.id||norm(z.nom)===norm(L.nom))){LOTB.push(L);fl++}});if(fl)saveBase()}
   const s=migrate(JSON.parse(JSON.stringify(p)));
   const src=s.projet.nom||name;
   s.projet=Object.assign({},s.projet,{nom:&quot;Nouvelle opération&quot;,adresse:&quot;&quot;,moa:&quot;&quot;,indice:indFirst(s.projet.indFmt),surf:&quot;&quot;});
@@ -5028,12 +5091,15 @@ const HELP=[
   &lt;li&gt;Un &lt;b&gt;coefficient&lt;/b&gt; peut s&#x27;appliquer à tous les prix d&#x27;un lot (fiche du lot) ou du projet (fenêtre Projet), pour actualiser une estimation.&lt;/li&gt;&lt;/ul&gt;`],
  [&quot;biblio&quot;,&quot;La bibliothèque&quot;,`&lt;p&gt;La bibliothèque rassemble vos articles types : nom, catégorie, unité, prix, descriptif et clauses. Elle est commune à tous vos projets.&lt;/p&gt;
   &lt;ul&gt;&lt;li&gt;Quand vous modifiez une prestation, Prescrire indique si elle est conforme à la bibliothèque, et propose d&#x27;y enregistrer vos changements.&lt;/li&gt;
+  &lt;li&gt;Une &lt;b&gt;nouvelle prestation&lt;/b&gt; reste propre au projet : elle n&#x27;entre pas seule dans la bibliothèque. Ajoutez-la depuis sa fiche (« Ajouter à la bibliothèque »), ou depuis l&#x27;onglet &lt;b&gt;À ajouter&lt;/b&gt; de la fenêtre Bibliothèque, qui liste les prestations du projet absentes de la bibliothèque : une par une, ou par sélection. « Écarter » retire de la liste celles qui n&#x27;ont pas à y figurer.&lt;/li&gt;
   &lt;li&gt;Dans l&#x27;application, la bibliothèque peut être un fichier placé dans un dossier partagé de l&#x27;agence : chacun l&#x27;enrichit, les modifications sont fusionnées article par article.&lt;/li&gt;
   &lt;li&gt;L&#x27;outil &lt;b&gt;Doublons&lt;/b&gt; repère les articles aux noms proches, les compare champ par champ et les fusionne.&lt;/li&gt;
   &lt;li&gt;&lt;b&gt;Importer des fiches&lt;/b&gt; reprend des fiches partagées par un confrère ou un recueil (.cazb).&lt;/li&gt;&lt;/ul&gt;
   &lt;p&gt;Pour mettre une fiche reçue (.cazb ou .json) &lt;b&gt;directement dans le projet&lt;/b&gt;, utilisez le bouton d&#x27;import de la colonne des lots (celui qui importe aussi des lots d&#x27;un autre projet) : chaque fiche cochée devient une prestation, dans le lot sélectionné ou dans le lot de la fiche.&lt;/p&gt;
+  &lt;h4&gt;Bibliothèque du projet&lt;/h4&gt;&lt;p&gt;Dans l&#x27;application, &lt;b&gt;Nouvelle bibliothèque vide…&lt;/b&gt; (en haut de la fenêtre Bibliothèque) crée un fichier de bibliothèque à l&#x27;endroit choisi et le relie au projet ouvert : vide, ou avec les articles déjà utilisés dans le projet. Les catégories et les phrases types sont reprises. « Relier une bibliothèque existante » fait de même avec un fichier déjà prêt. Le projet garde le lien : à son ouverture, c&#x27;est sa bibliothèque qui est utilisée ; en ouvrant un autre projet, vous retrouvez celle de l&#x27;agence ou du poste. « Délier le projet » y revient tout de suite. Si le fichier a été déplacé ou si le disque réseau manque, Prescrire le signale, travaille en attendant avec la bibliothèque habituelle et propose de rechercher le fichier ; rien n&#x27;est perdu.&lt;/p&gt;
   &lt;h4&gt;Fiches lot&lt;/h4&gt;&lt;p&gt;L&#x27;onglet &lt;b&gt;Fiches lot&lt;/b&gt; garde, pour chaque lot, les DTU et normes de référence, les clauses générales et les clauses communes, avec la date de la dernière vérification des références. Dans un projet, la fiche d&#x27;un lot propose d&#x27;appliquer la fiche lot de la bibliothèque ; si l&#x27;une ou l&#x27;autre change ensuite, l&#x27;écart est signalé, avec « Reporter dans la bibliothèque » ou « Revenir à la bibliothèque ». « Enregistrer comme fiche lot » crée une fiche à partir d&#x27;un lot du projet : c&#x27;est toujours un geste volontaire, pour que rien de propre à une opération ne remonte dans la bibliothèque.&lt;/p&gt;
-  &lt;h4&gt;Prescrire BIB&lt;/h4&gt;&lt;p&gt;Pour entretenir la bibliothèque au calme, sans projet ouvert, utilisez l&#x27;application gratuite &lt;b&gt;Prescrire BIB&lt;/b&gt; : classement par lots et sous-lots, état de rédaction de chaque article, articles incomplets signalés, fiches lot, doublons, exports Excel et JSON. Elle travaille sur la même bibliothèque que Prescrire.&lt;/p&gt;`],
+  &lt;h4&gt;Prescrire BIB&lt;/h4&gt;&lt;p&gt;Pour entretenir la bibliothèque au calme, sans projet ouvert, utilisez l&#x27;application gratuite &lt;b&gt;Prescrire BIB&lt;/b&gt; : classement par lots et sous-lots, état de rédaction de chaque article, articles incomplets signalés, fiches lot, doublons, exports Excel et JSON. Elle travaille sur la même bibliothèque que Prescrire.&lt;/p&gt;
+  &lt;p&gt;Dans BIB, un clic sur le titre d&#x27;un lot ouvre sa fiche lot (ou propose de la créer). Les lots et les sous-lots se réordonnent par glisser-déposer de leur titre ; un sous-lot glissé sur un autre lot y part avec ses articles. Maj+clic coche une plage d&#x27;articles, Ctrl+clic (Cmd+clic sur Mac) en coche un de plus. Une fiche, la sélection ou un lot s&#x27;exportent en .cazb, avec ou sans les prix. &lt;b&gt;Nouvelle bibliothèque vide…&lt;/b&gt; commence une bibliothèque à part, enregistrée où vous voulez, sans toucher à celle du poste.&lt;/p&gt;`],
  [&quot;offres&quot;,&quot;Analyser les offres&quot;,`&lt;ol&gt;&lt;li&gt;Publiez la DPGF &lt;b&gt;Entreprises&lt;/b&gt; en Excel et envoyez-la aux entreprises consultées.&lt;/li&gt;
   &lt;li&gt;Quand elles la renvoient remplie, &lt;b&gt;importez&lt;/b&gt; chaque fichier dans l&#x27;espace &lt;b&gt;Analyse des offres&lt;/b&gt; (icône de la balance dans la barre du haut). Les prix sont reconnus par le numéro d&#x27;article.&lt;/li&gt;
   &lt;li&gt;La synthèse compare chaque lot à l&#x27;estimation : vert pour le moins-disant, rouge au-delà de 20 % sous l&#x27;estimation, ocre au-delà de 20 % au-dessus, jaune pour un prix manquant. Le menu de vue détaille un lot prix par prix.&lt;/li&gt;&lt;/ol&gt;
@@ -5274,11 +5340,11 @@ function openLib(){
     &lt;span class=&quot;sep&quot; style=&quot;width:1px;align-self:stretch;background:var(--line)&quot;&gt;&lt;/span&gt;
     &lt;button class=&quot;btn&quot; id=&quot;lb-save&quot;&gt;Sauvegarder la bibliothèque&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;lb-load&quot; title=&quot;Fiche partagée, recueil de fiches ou sauvegarde de bibliothèque&quot;&gt;Importer des fiches ou une sauvegarde…&lt;/button&gt;
     &lt;span style=&quot;flex:1&quot;&gt;&lt;/span&gt;&lt;button class=&quot;btn primary&quot; data-m=&quot;close&quot;&gt;Fermer&lt;/button&gt;`,{wide:true,focus:false,onClose:()=&gt;{renderFiche()}});
-  $(&quot;#m-body&quot;).innerHTML=`&lt;div class=&quot;libloc&quot; id=&quot;lb-loc&quot;&gt;&lt;/div&gt;&lt;div class=&quot;fx-tabs lbtabs&quot; role=&quot;tablist&quot; aria-label=&quot;Bibliothèque&quot;&gt;&lt;button class=&quot;fx-tab&quot; role=&quot;tab&quot; data-lt=&quot;art&quot; aria-selected=&quot;true&quot;&gt;Articles &lt;span class=&quot;cnt&quot; id=&quot;lb-nart&quot;&gt;${BASE.length}&lt;/span&gt;&lt;/button&gt;&lt;button class=&quot;fx-tab&quot; role=&quot;tab&quot; data-lt=&quot;lot&quot; aria-selected=&quot;false&quot;&gt;Fiches lot &lt;span class=&quot;cnt&quot; id=&quot;lb-nlot&quot;&gt;${LOTB.length}&lt;/span&gt;&lt;/button&gt;&lt;button class=&quot;fx-tab&quot; role=&quot;tab&quot; data-lt=&quot;dbl&quot; aria-selected=&quot;false&quot;&gt;Doublons &lt;span class=&quot;cnt&quot; id=&quot;lb-ndbl&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+  $(&quot;#m-body&quot;).innerHTML=`&lt;div class=&quot;libloc&quot; id=&quot;lb-loc&quot;&gt;&lt;/div&gt;&lt;div class=&quot;fx-tabs lbtabs&quot; role=&quot;tablist&quot; aria-label=&quot;Bibliothèque&quot;&gt;&lt;button class=&quot;fx-tab&quot; role=&quot;tab&quot; data-lt=&quot;art&quot; aria-selected=&quot;true&quot;&gt;Articles &lt;span class=&quot;cnt&quot; id=&quot;lb-nart&quot;&gt;${BASE.length}&lt;/span&gt;&lt;/button&gt;&lt;button class=&quot;fx-tab&quot; role=&quot;tab&quot; data-lt=&quot;lot&quot; aria-selected=&quot;false&quot;&gt;Fiches lot &lt;span class=&quot;cnt&quot; id=&quot;lb-nlot&quot;&gt;${LOTB.length}&lt;/span&gt;&lt;/button&gt;&lt;button class=&quot;fx-tab&quot; role=&quot;tab&quot; data-lt=&quot;dbl&quot; aria-selected=&quot;false&quot;&gt;Doublons &lt;span class=&quot;cnt&quot; id=&quot;lb-ndbl&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;button class=&quot;fx-tab&quot; role=&quot;tab&quot; data-lt=&quot;add&quot; aria-selected=&quot;false&quot; title=&quot;Prestations du projet absentes de la bibliothèque&quot;&gt;À ajouter &lt;span class=&quot;cnt&quot; id=&quot;lb-nadd&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
     &lt;div class=&quot;lbart&quot; id=&quot;lb-art&quot;&gt;&lt;div class=&quot;lib-tools&quot;&gt;&lt;input type=&quot;search&quot; id=&quot;lb-q&quot; placeholder=&quot;Rechercher un article…&quot; value=&quot;${esc(LIB.q)}&quot; aria-label=&quot;Rechercher&quot;&gt;&lt;select id=&quot;lb-lot&quot; aria-label=&quot;Filtrer par lot&quot;&gt;&lt;/select&gt;&lt;button class=&quot;btn primary&quot; id=&quot;lb-new&quot;&gt;+ Nouvel article&lt;/button&gt;&lt;/div&gt;
     &lt;div class=&quot;lib&quot;&gt;&lt;div class=&quot;lib-list&quot; id=&quot;lb-list&quot;&gt;&lt;/div&gt;&lt;div class=&quot;lib-edit&quot; id=&quot;lb-edit&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;lbart&quot; id=&quot;lb-lotp&quot; hidden&gt;&lt;div class=&quot;lib-tools&quot;&gt;&lt;input type=&quot;search&quot; id=&quot;lb-lq&quot; placeholder=&quot;Rechercher une fiche lot…&quot; aria-label=&quot;Rechercher une fiche lot&quot;&gt;&lt;span style=&quot;flex:1&quot;&gt;&lt;/span&gt;&lt;button class=&quot;btn primary&quot; id=&quot;lb-lnew&quot;&gt;+ Nouvelle fiche lot&lt;/button&gt;&lt;/div&gt;
-    &lt;div class=&quot;lib&quot;&gt;&lt;div class=&quot;lib-list&quot; id=&quot;lb-llist&quot;&gt;&lt;/div&gt;&lt;div class=&quot;lib-edit&quot; id=&quot;lb-ledit&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;dbl&quot; id=&quot;lb-dbl&quot; hidden&gt;&lt;/div&gt;`;
-  bindLotbTab();
+    &lt;div class=&quot;lib&quot;&gt;&lt;div class=&quot;lib-list&quot; id=&quot;lb-llist&quot;&gt;&lt;/div&gt;&lt;div class=&quot;lib-edit&quot; id=&quot;lb-ledit&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;dbl&quot; id=&quot;lb-dbl&quot; hidden&gt;&lt;/div&gt;&lt;div class=&quot;lbadd&quot; id=&quot;lb-add&quot; hidden&gt;&lt;/div&gt;`;
+  bindLotbTab();addCount();
   libList();libEdit();libStatus();reloadLib();dblCount();
   $(&quot;#m-body&quot;).querySelectorAll(&quot;[data-lt]&quot;).forEach(b=&gt;b.onclick=()=&gt;libTab(b.dataset.lt));
   $(&quot;#lb-q&quot;).oninput=e=&gt;{LIB.q=e.target.value;libList()};
@@ -5291,6 +5357,27 @@ function openLib(){
   $(&quot;#lb-load&quot;).onclick=()=&gt;pickFile(&quot;.cazb,.json&quot;,f=&gt;{const r=new FileReader();r.onload=()=&gt;{importLibText(r.result);libList();libEdit()};r.readAsText(f)});
 }
 $(&quot;#b-lib&quot;).onclick=openLib;
+/* onglet « À ajouter » : prestations du projet absentes de la bibliothèque, ajoutées au cas par cas */
+const ADD={all:false};
+function addCount(){const c=$(&quot;#lb-nadd&quot;);if(!c)return;const n=horsBase().length;c.textContent=n||&quot;&quot;;c.hidden=!n}
+function addView(){const el=$(&quot;#lb-add&quot;);if(!el)return;reindex();const L=horsBase(ADD.all),nIgn=horsBase(true).filter(n=&gt;n.noLib).length;
+  const byLot=new Map();L.forEach(n=&gt;{const l=rootOf(n.id);if(!byLot.has(l))byLot.set(l,[]);byLot.get(l).push(n)});
+  el.innerHTML=`&lt;p class=&quot;hint&quot; style=&quot;margin:0 0 10px&quot;&gt;Une prestation créée dans le projet n&#x27;entre pas seule dans la bibliothèque : ajoutez ici celles qui méritent d&#x27;y figurer, une par une ou par sélection. Elles gardent leur lot, leur unité, leur prix et leur descriptif.&lt;/p&gt;
+    &lt;div class=&quot;lib-tools&quot;&gt;&lt;label class=&quot;hint&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;ad-all&quot; ${L.length&amp;&amp;L.every(n=&gt;ADD.sel&amp;&amp;ADD.sel.has(n.id))?&quot;checked&quot;:&quot;&quot;}&gt; Tout cocher&lt;/label&gt;&lt;button class=&quot;btn primary&quot; id=&quot;ad-go&quot; disabled&gt;Ajouter la sélection&lt;/button&gt;&lt;span style=&quot;flex:1&quot;&gt;&lt;/span&gt;
+      ${nIgn||ADD.all?`&lt;label class=&quot;hint&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;ad-ign&quot; ${ADD.all?&quot;checked&quot;:&quot;&quot;}&gt; Montrer les ${nIgn} prestation${nIgn&gt;1?&quot;s&quot;:&quot;&quot;} écartée${nIgn&gt;1?&quot;s&quot;:&quot;&quot;}&lt;/label&gt;`:&quot;&quot;}&lt;/div&gt;
+    ${L.length?`&lt;table class=&quot;lbadd-t&quot;&gt;&lt;tbody&gt;${[...byLot].map(([l,a])=&gt;`&lt;tr class=&quot;lbadd-g&quot;&gt;&lt;td colspan=&quot;5&quot;&gt;Lot ${esc(IDX[l.id].nr)} — ${esc(l.nom||&quot;&quot;)}&lt;/td&gt;&lt;/tr&gt;`+a.map(n=&gt;`&lt;tr data-n=&quot;${n.id}&quot; class=&quot;${n.noLib?&quot;ign&quot;:&quot;&quot;}&quot;&gt;&lt;td&gt;&lt;input type=&quot;checkbox&quot; data-adc=&quot;${n.id}&quot; ${ADD.sel&amp;&amp;ADD.sel.has(n.id)?&quot;checked&quot;:&quot;&quot;} aria-label=&quot;Choisir ${esc(ttl(n))}&quot;&gt;&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;${esc(IDX[n.id].nr)}&lt;/td&gt;&lt;td&gt;&lt;b&gt;${esc(ttl(n))}&lt;/b&gt;${n.desc?`&lt;div class=&quot;hint&quot;&gt;${esc(n.desc.slice(0,140))}${n.desc.length&gt;140?&quot;…&quot;:&quot;&quot;}&lt;/div&gt;`:&quot;&quot;}&lt;/td&gt;&lt;td class=&quot;r&quot;&gt;${esc(n.u||&quot;&quot;)} · ${eur(num(n.prix))}&lt;/td&gt;
+      &lt;td class=&quot;r&quot;&gt;&lt;button class=&quot;btn&quot; data-ada=&quot;${n.id}&quot;&gt;Ajouter&lt;/button&gt;${n.noLib?`&lt;button class=&quot;link&quot; data-adr=&quot;${n.id}&quot;&gt;reproposer&lt;/button&gt;`:`&lt;button class=&quot;link&quot; data-adi=&quot;${n.id}&quot; title=&quot;Ne plus proposer cette prestation&quot;&gt;écarter&lt;/button&gt;`}&lt;/td&gt;&lt;/tr&gt;`).join(&quot;&quot;)).join(&quot;&quot;)}&lt;/tbody&gt;&lt;/table&gt;`
+      :`&lt;p class=&quot;hint&quot; style=&quot;margin:14px 0&quot;&gt;✓ Toutes les prestations du projet sont dans la bibliothèque${nIgn?`, sauf ${nIgn} écartée${nIgn&gt;1?&quot;s&quot;:&quot;&quot;}`:&quot;&quot;}.&lt;/p&gt;`}`;
+  ADD.sel=ADD.sel||new Set();const go=$(&quot;#ad-go&quot;);const upd=()=&gt;{go.disabled=!ADD.sel.size;go.textContent=ADD.sel.size?`Ajouter la sélection (${ADD.sel.size})`:&quot;Ajouter la sélection&quot;};upd();
+  const done=k=&gt;{ADD.sel.clear();libList();addCount();addView();{const c=$(&quot;#lb-nart&quot;);if(c)c.textContent=BASE.length}if(k)toast(`${k} prestation${k&gt;1?&quot;s&quot;:&quot;&quot;} ajoutée${k&gt;1?&quot;s&quot;:&quot;&quot;} à la bibliothèque.`,3000)};
+  el.onchange=e=&gt;{const t=e.target;if(t.dataset.adc){t.checked?ADD.sel.add(t.dataset.adc):ADD.sel.delete(t.dataset.adc);upd()}
+    else if(t.id===&quot;ad-all&quot;){L.forEach(n=&gt;t.checked?ADD.sel.add(n.id):ADD.sel.delete(n.id));el.querySelectorAll(&quot;[data-adc]&quot;).forEach(c=&gt;c.checked=t.checked);upd()}
+    else if(t.id===&quot;ad-ign&quot;){ADD.all=t.checked;addView()}};
+  el.onclick=e=&gt;{const b=e.target.closest(&quot;button&quot;);if(!b)return;
+    if(b.id===&quot;ad-go&quot;){let k=0;[...ADD.sel].forEach(id=&gt;{if(IDX[id]&amp;&amp;addToBase(IDX[id].n,true))k++});done(k)}
+    else if(b.dataset.ada){if(addToBase(IDX[b.dataset.ada].n,true))done(1)}
+    else if(b.dataset.adi){IDX[b.dataset.adi].n.noLib=true;save();ADD.sel.delete(b.dataset.adi);addCount();addView()}
+    else if(b.dataset.adr){delete IDX[b.dataset.adr].n.noLib;save();addCount();addView()}}}
 /* ======================================================================
    Doublons de la bibliothèque : repérage, comparaison, fusion
    ====================================================================== */
@@ -5452,8 +5539,11 @@ $(&quot;#b-cats&quot;).onclick=openCats;
 function libStatus(){
   const el=$(&quot;#lb-loc&quot;);if(!el)return;
   if(!T){el.innerHTML=`&lt;span class=&quot;hint&quot;&gt;Bibliothèque conservée dans ce navigateur · ${BASE.length} articles. Dans l&#x27;application Prescrire, elle peut être partagée entre les postes.&lt;/span&gt;`;return}
-  el.innerHTML=`&lt;span class=&quot;dotc ${LIB_ERR?&quot;bad&quot;:&quot;&quot;}&quot;&gt;&lt;/span&gt;&lt;span class=&quot;hint&quot; style=&quot;flex:1;min-width:0;overflow-wrap:anywhere&quot;&gt;${LIB_ERR?&quot;Dossier injoignable : &quot;+esc(LIB_ERR)+&quot; · &quot;:&quot;&quot;}Bibliothèque ${CFG.libDir?&quot;partagée&quot;:&quot;de ce poste&quot;} : &lt;b&gt;${esc(LIB_PATH||&quot;&quot;)}&lt;/b&gt; · ${BASE.length} articles&lt;/span&gt;&lt;button class=&quot;btn&quot; id=&quot;lb-dir&quot;&gt;Changer de dossier…&lt;/button&gt;${CFG.libDir?&#x27;&lt;button class=&quot;btn&quot; id=&quot;lb-local&quot;&gt;Revenir à la bibliothèque de ce poste&lt;/button&gt;&#x27;:&quot;&quot;}`;
-  $(&quot;#lb-dir&quot;).onclick=chooseLibDir;
+  const bib=window.PRESCRIRE_MODE===&quot;bib&quot;;
+  if(PROJLIB){el.innerHTML=`&lt;span class=&quot;dotc ${LIB_ERR?&quot;bad&quot;:&quot;&quot;}&quot; style=&quot;background:var(--accent)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;hint&quot; style=&quot;flex:1;min-width:0;overflow-wrap:anywhere&quot;&gt;${LIB_ERR?&quot;Fichier injoignable : &quot;+esc(LIB_ERR)+&quot; · &quot;:&quot;&quot;}&lt;b&gt;Bibliothèque du projet&lt;/b&gt; : &lt;b&gt;${esc(PROJLIB)}&lt;/b&gt; · ${BASE.length} articles&lt;/span&gt;&lt;button class=&quot;btn&quot; id=&quot;lb-unl&quot; title=&quot;Revenir à la bibliothèque ${CFG.libDir?&quot;de l&#x27;agence&quot;:&quot;de ce poste&quot;}&quot;&gt;Délier le projet&lt;/button&gt;`;
+    $(&quot;#lb-unl&quot;).onclick=unlinkProjLib;return}
+  el.innerHTML=`&lt;span class=&quot;dotc ${LIB_ERR?&quot;bad&quot;:&quot;&quot;}&quot;&gt;&lt;/span&gt;&lt;span class=&quot;hint&quot; style=&quot;flex:1;min-width:0;overflow-wrap:anywhere&quot;&gt;${LIB_ERR?&quot;Dossier injoignable : &quot;+esc(LIB_ERR)+&quot; · &quot;:&quot;&quot;}Bibliothèque ${CFG.libDir?&quot;partagée&quot;:&quot;de ce poste&quot;} : &lt;b&gt;${esc(LIB_PATH||&quot;&quot;)}&lt;/b&gt; · ${BASE.length} articles&lt;/span&gt;&lt;button class=&quot;btn&quot; id=&quot;lb-dir&quot;&gt;Changer de dossier…&lt;/button&gt;${CFG.libDir?&#x27;&lt;button class=&quot;btn&quot; id=&quot;lb-local&quot;&gt;Revenir à la bibliothèque de ce poste&lt;/button&gt;&#x27;:&quot;&quot;}${bib?&quot;&quot;:&#x27;&lt;button class=&quot;btn&quot; id=&quot;lb-pnew&quot; title=&quot;Bibliothèque propre au projet ouvert&quot;&gt;Nouvelle bibliothèque vide…&lt;/button&gt;&lt;button class=&quot;link&quot; id=&quot;lb-plink&quot;&gt;relier une bibliothèque existante au projet&lt;/button&gt;&#x27;}`;
+  $(&quot;#lb-dir&quot;).onclick=chooseLibDir;{const b=$(&quot;#lb-pnew&quot;);if(b)b.onclick=openNewProjLib;const k=$(&quot;#lb-plink&quot;);if(k)k.onclick=linkProjLib}
   const lo=$(&quot;#lb-local&quot;);if(lo)lo.onclick=()=&gt;setLibDir(null,&quot;keep&quot;);
 }
 async function chooseLibDir(){
@@ -5479,7 +5569,7 @@ async function setLibDir(dir,mode){
 let EXTRA_MT={},EXTRA_N=0;
 const libHash=t=&gt;{let h=2166136261;for(let i=0;i&lt;t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return(h&gt;&gt;&gt;0).toString(36)};
 async function libExtras(force){
-  if(!T||!LIB_PATH)return 0;const dir=CFG.libDir||DIRS.data;let names;
+  if(!T||!LIB_PATH||PROJLIB)return 0;const dir=CFG.libDir||DIRS.data;let names;
   try{names=await inv(&quot;list_dir&quot;,{path:dir})}catch(e){return 0}
   const main=LIB_PATH.split(/[\\/]/).pop().toLowerCase();let n=0,cnt=0;
   for(const nm of names||[]){
@@ -5493,17 +5583,53 @@ async function libExtras(force){
     applyMerge(mergeLib({articles:A,lots:L}));EXTRA_MT[p+&quot;#n&quot;]=1;n++;cnt++}
   EXTRA_N=cnt;return n}
 async function loadSharedLib(mode){
-  LIB_PATH=pjoin(CFG.libDir||DIRS.data,&quot;bibliotheque-prescrire.json&quot;);
+  LIB_PATH=PROJLIB||pjoin(CFG.libDir||DIRS.data,&quot;bibliotheque-prescrire.json&quot;);
   const txt=await inv(&quot;read_text&quot;,{path:LIB_PATH}).catch(()=&gt;null);
   const d=txt?parseLib(txt):null;
-  if(d&amp;&amp;mode!==&quot;push&quot;&amp;&amp;mode!==&quot;merge&quot;){BASE=normBase(d.articles);LOTB=normLots(d.lots);if(Array.isArray(d.categories)&amp;&amp;d.categories.length){CATS=d.categories;CATS_MAJ=d.catsMaj||0}if(Array.isArray(d.phrases)){PHR=d.phrases;PHR_MAJ=d.phrMaj||0}TOMB=[];resnap();LIB_MTIME=await inv(&quot;mtime&quot;,{path:LIB_PATH}).catch(()=&gt;0)||0;LIB_ERR=&quot;&quot;;
+  if(d&amp;&amp;mode!==&quot;push&quot;&amp;&amp;mode!==&quot;merge&quot;){BASE=normBase(d.articles);LOTB=normLots(d.lots);if(Array.isArray(d.categories)&amp;&amp;d.categories.length){CATS=d.categories;CATS_MAJ=d.catsMaj||0}if(Array.isArray(d.phrases)){PHR=d.phrases;PHR_MAJ=d.phrMaj||0}ORD=Array.isArray(d.ordre)?d.ordre:[];ORD_MAJ=d.ordMaj||0;TOMB=[];resnap();LIB_MTIME=await inv(&quot;mtime&quot;,{path:LIB_PATH}).catch(()=&gt;0)||0;LIB_ERR=&quot;&quot;;
     if(await libExtras(true)){resnap();if(!covers(d))await flushBase()}return}
   if(d&amp;&amp;mode===&quot;merge&quot;){BASE.forEach(a=&gt;{a.maj=a.maj||Date.now();a.par=a.par||ME})}
   resnap();await flushBase();
 }
+/* Bibliothèque du projet : un fichier de bibliothèque propre au projet (S.projet.biblio), chargé à l&#x27;ouverture
+   du projet à la place de celle du poste ou de l&#x27;agence ; on y revient en fermant le projet ou en le déliant. */
+let PROJLIB=null,PLSYNC=false;
+async function libSwitch(path){if(sbT){clearTimeout(sbT);await flushBase()}while(FLUSHING)await new Promise(r=&gt;setTimeout(r,50));
+  PROJLIB=path||null;EXTRA_MT={};await loadSharedLib(null);libStatus();if($(&quot;#lb-list&quot;)){libList();libEdit();addCount()}
+  const n=S.sel&amp;&amp;IDX[S.sel]&amp;&amp;IDX[S.sel].n;if(n&amp;&amp;n.kind===&quot;p&quot;)libHint(n)}
+async function projLibSync(){if(!T||!DIRS||window.PRESCRIRE_MODE===&quot;bib&quot;||PLSYNC)return;PLSYNC=true;
+  try{const want=S&amp;&amp;S.projet&amp;&amp;S.projet.biblio||null;
+    if(!want){if(PROJLIB){await libSwitch(null);toast(&quot;Retour à la bibliothèque &quot;+(CFG.libDir?&quot;de l&#x27;agence.&quot;:&quot;de ce poste.&quot;),3000)}return}
+    if(want===PROJLIB)return;
+    let p=want;if(!await inv(&quot;mtime&quot;,{path:p}).catch(()=&gt;null)){const near=S.chemin?pjoin(pdir(S.chemin),pbase(want)):null;
+      if(near&amp;&amp;await inv(&quot;mtime&quot;,{path:near}).catch(()=&gt;null)){p=near;S.projet.biblio=near;save()}else{if(PROJLIB)await libSwitch(null);return projLibMissing(want)}}
+    await libSwitch(p);toast(`Bibliothèque du projet : ${pbase(p)} (${BASE.length} article${BASE.length&gt;1?&quot;s&quot;:&quot;&quot;}).`,3500)}
+  finally{PLSYNC=false}}
+function projLibMissing(p){openModal(&quot;Bibliothèque du projet introuvable&quot;,`&lt;p&gt;Ce projet est relié à la bibliothèque &lt;b&gt;${esc(pbase(p))}&lt;/b&gt;, mais le fichier n&#x27;est plus à cet endroit :&lt;/p&gt;&lt;p class=&quot;hint&quot; style=&quot;word-break:break-all&quot;&gt;${esc(p)}&lt;/p&gt;
+    &lt;p&gt;Le fichier a peut-être été déplacé, ou le disque réseau n&#x27;est pas accessible. En attendant, Prescrire utilise la bibliothèque ${CFG.libDir?&quot;de l&#x27;agence&quot;:&quot;de ce poste&quot;} ; le lien du projet est conservé et rien n&#x27;est perdu.&lt;/p&gt;`,
+    `&lt;button class=&quot;btn&quot; id=&quot;pm-unl&quot;&gt;Délier le projet&lt;/button&gt;&lt;span style=&quot;flex:1&quot;&gt;&lt;/span&gt;&lt;button class=&quot;btn&quot; data-m=&quot;cancel&quot;&gt;Plus tard&lt;/button&gt;&lt;button class=&quot;btn primary&quot; id=&quot;pm-find&quot;&gt;Rechercher le fichier…&lt;/button&gt;`);
+  $(&quot;#pm-find&quot;).onclick=async()=&gt;{const f=await T.dialog.open({multiple:false,title:&quot;Bibliothèque du projet&quot;,filters:[{name:&quot;Bibliothèque&quot;,extensions:[&quot;json&quot;,&quot;cazb&quot;]}]});if(!f)return;closeModal();S.projet.biblio=f;save();projLibSync()};
+  $(&quot;#pm-unl&quot;).onclick=()=&gt;{closeModal();delete S.projet.biblio;save();toast(&quot;Projet délié : il utilise la bibliothèque &quot;+(CFG.libDir?&quot;de l&#x27;agence.&quot;:&quot;de ce poste.&quot;),3500)}}
+/* « Nouvelle bibliothèque vide… » : fichier neuf, relié au projet ouvert */
+function openNewProjLib(){reindex();const used=new Set(),ul=new Set();walkP(S.tree,n=&gt;{const a=baseOf(n);if(a)used.add(a.id)});(function w(a){a.forEach(g=&gt;{if(g.kind===&quot;g&quot;){if(g.blot)ul.add(g.blot);w(g.children)}})})(S.tree);
+  openModal(&quot;Nouvelle bibliothèque pour ce projet&quot;,`&lt;p&gt;Prescrire crée un fichier de bibliothèque et le relie au projet &lt;b&gt;${esc(S.projet.nom||&quot;&quot;)}&lt;/b&gt;. À chaque ouverture du projet, c&#x27;est elle qui est utilisée ; en le fermant, vous retrouvez la bibliothèque ${CFG.libDir?&quot;de l&#x27;agence&quot;:&quot;de ce poste&quot;}.&lt;/p&gt;
+    &lt;fieldset&gt;&lt;legend&gt;Contenu de départ&lt;/legend&gt;&lt;div class=&quot;optrow&quot;&gt;
+      &lt;label class=&quot;opt&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;pl-src&quot; value=&quot;vide&quot; checked&gt;&lt;span&gt;&lt;b&gt;Vide&lt;/b&gt;&lt;small&gt;Aucun article : une bibliothèque ex nihilo&lt;/small&gt;&lt;/span&gt;&lt;/label&gt;
+      &lt;label class=&quot;opt&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;pl-src&quot; value=&quot;proj&quot; ${used.size?&quot;&quot;:&quot;disabled&quot;}&gt;&lt;span&gt;&lt;b&gt;Articles utilisés dans ce projet&lt;/b&gt;&lt;small&gt;${used.size} article${used.size&gt;1?&quot;s&quot;:&quot;&quot;}${ul.size?` et ${ul.size} fiche${ul.size&gt;1?&quot;s&quot;:&quot;&quot;} lot`:&quot;&quot;}, copiés&lt;/small&gt;&lt;/span&gt;&lt;/label&gt;&lt;/div&gt;&lt;/fieldset&gt;
+    &lt;p class=&quot;hint&quot; style=&quot;margin:8px 0 0&quot;&gt;Les catégories et les phrases types de la bibliothèque actuelle sont reprises, pour garder le même classement. Les prestations du projet absentes de la nouvelle bibliothèque restent dans le projet ; l&#x27;onglet « À ajouter » permet de les y verser au cas par cas.&lt;/p&gt;`,
+    `&lt;button class=&quot;btn&quot; data-m=&quot;cancel&quot;&gt;Annuler&lt;/button&gt;&lt;button class=&quot;btn primary&quot; id=&quot;pl-go&quot;&gt;Choisir l&#x27;emplacement…&lt;/button&gt;`,{focus:false});
+  $(&quot;#pl-go&quot;).onclick=async()=&gt;{const proj=$(&quot;#m-body&quot;).querySelector(&#x27;input[name=&quot;pl-src&quot;]:checked&#x27;).value===&quot;proj&quot;;
+    const path=await T.dialog.save({defaultPath:pjoin(S.chemin?pdir(S.chemin):(LASTDIR||DIRS.documents||&quot;&quot;),`Bibliothèque - ${slug(S.projet.nom)}.json`),filters:[{name:&quot;Bibliothèque Prescrire&quot;,extensions:[&quot;json&quot;]}]});if(!path)return;
+    const now=Date.now(),A=proj?BASE.filter(a=&gt;used.has(a.id)).map(a=&gt;Object.assign(JSON.parse(JSON.stringify(a)),{maj:now})):[],L=proj?LOTB.filter(x=&gt;ul.has(x.id)).map(x=&gt;Object.assign(JSON.parse(JSON.stringify(x)),{maj:now})):[];
+    try{await inv(&quot;write_text&quot;,{path,content:libDoc({categories:catList(),catsMaj:CATS_MAJ,phrases:PHR,phrMaj:PHR_MAJ,articles:A,lots:L,suppr:[]})})}catch(e){return toast(&quot;Création impossible : &quot;+e,6000)}
+    closeModal();S.projet.biblio=path;save();await libSwitch(path);openLib();toast(`Bibliothèque du projet créée : ${pbase(path)}. Enregistrez le projet pour garder le lien.`,5000)}}
+async function linkProjLib(){const f=await T.dialog.open({multiple:false,title:&quot;Relier une bibliothèque à ce projet&quot;,filters:[{name:&quot;Bibliothèque&quot;,extensions:[&quot;json&quot;,&quot;cazb&quot;]}]});if(!f)return;
+  const d=parseLib(await inv(&quot;read_text&quot;,{path:f}).catch(()=&gt;&quot;&quot;)||&quot;&quot;);if(!d)return toast(&quot;Ce fichier n&#x27;est pas une bibliothèque Prescrire.&quot;,4000);
+  S.projet.biblio=f;save();await libSwitch(f);openLib();toast(`Projet relié à ${pbase(f)}. Enregistrez le projet pour garder le lien.`,4500)}
+async function unlinkProjLib(){delete S.projet.biblio;save();await libSwitch(null);openLib();toast(&quot;Projet délié : retour à la bibliothèque &quot;+(CFG.libDir?&quot;de l&#x27;agence.&quot;:&quot;de ce poste.&quot;),3500)}
 function libLots(){return[...new Set(BASE.map(a=&gt;a.lot).filter(Boolean))].sort((a,b)=&gt;a.localeCompare(b,&quot;fr&quot;))}
 function libTab(t){const mb=$(&quot;#m-body&quot;);mb.querySelectorAll(&quot;[data-lt]&quot;).forEach(z=&gt;z.setAttribute(&quot;aria-selected&quot;,z.dataset.lt===t));
-  $(&quot;#lb-art&quot;).hidden=t!==&quot;art&quot;;$(&quot;#lb-dbl&quot;).hidden=t!==&quot;dbl&quot;;$(&quot;#lb-lotp&quot;).hidden=t!==&quot;lot&quot;;if(t===&quot;dbl&quot;)dblView();else if(t===&quot;lot&quot;){lotbList();lotbEdit()}else{libList();libEdit()}dblCount()}
+  $(&quot;#lb-art&quot;).hidden=t!==&quot;art&quot;;$(&quot;#lb-dbl&quot;).hidden=t!==&quot;dbl&quot;;$(&quot;#lb-lotp&quot;).hidden=t!==&quot;lot&quot;;$(&quot;#lb-add&quot;).hidden=t!==&quot;add&quot;;if(t===&quot;add&quot;)addView();else if(t===&quot;dbl&quot;)dblView();else if(t===&quot;lot&quot;){lotbList();lotbEdit()}else{libList();libEdit()}dblCount()}
 function libList(){
   {const c=$(&quot;#lb-nart&quot;);if(c)c.textContent=BASE.length}
   const sel=$(&quot;#lb-lot&quot;);if(sel){const lots=libLots();sel.innerHTML=`&lt;option value=&quot;&quot;&gt;Tous les lots (${BASE.length})&lt;/option&gt;`+lots.map(l=&gt;`&lt;option ${l===LIB.lot?&quot;selected&quot;:&quot;&quot;} value=&quot;${esc(l)}&quot;&gt;${esc(l)} (${BASE.filter(a=&gt;a.lot===l).length})&lt;/option&gt;`).join(&quot;&quot;)+`&lt;option value=&quot;__none&quot; ${LIB.lot===&quot;__none&quot;?&quot;selected&quot;:&quot;&quot;}&gt;Sans lot&lt;/option&gt;`}
@@ -6272,6 +6398,7 @@ function aboutHTML(){
       &lt;button class=&quot;link&quot; id=&quot;ab-more&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;ab-clip&quot;&gt;Lire plus&lt;/button&gt;&lt;/section&gt;&lt;/div&gt;`;
 }
 const CHANGES=[
+ [&quot;0.19.8&quot;,&quot;13 décembre 2026&quot;,[&quot;Une nouvelle prestation n&#x27;entre plus seule dans la bibliothèque : on l&#x27;ajoute au cas par cas, depuis sa fiche ou depuis l&#x27;onglet « À ajouter » de la fenêtre Bibliothèque (prestations du projet absentes de la bibliothèque). Ouvrir un projet n&#x27;y verse plus ses articles.&quot;,&quot;Bibliothèque du projet : « Nouvelle bibliothèque vide… » crée un fichier relié au projet (vide ou avec les articles du projet), chargé à chaque ouverture du projet ; « Délier le projet » revient à la bibliothèque de l&#x27;agence. Fichier introuvable : alerte, recherche, rien n&#x27;est perdu.&quot;,&quot;Prescrire BIB : nouvelle bibliothèque vide, lots et sous-lots réordonnés par glisser-déposer, clic sur un lot pour ouvrir sa fiche lot, Maj+clic et Ctrl+clic pour cocher, export d&#x27;une fiche, de la sélection ou d&#x27;un lot avec ou sans les prix.&quot;]],
  [&quot;0.19.7&quot;,&quot;11 décembre 2026&quot;,[&quot;Rapport de projet : dans le tableau de bord, le bouton Rapport prépare un PDF de synthèse (opération et intervenants, phase et indices, estimation par lot, offres reçues, comptes rendus et notes, actions faites et à faire), avec les rubriques à cocher, une période et le logo de l&#x27;agence&quot;,&quot;Passage en chantier : au passage en EXE, DET ou AOR, ou au premier clic sur un outil du chantier, Prescrire propose une fois par projet de demander un essai gratuit de 30 jours de Prescrire Pro ; les outils du chantier restent verrouillés&quot;]],
  [&quot;0.19.6&quot;,&quot;11 décembre 2026&quot;,[&quot;Lieux du projet : le nom des niveaux s&#x27;affiche à nouveau en entier (la case était réduite à quelques lettres)&quot;]],
  [&quot;0.19.5&quot;,&quot;10 décembre 2026&quot;,[&quot;Nouvelle barre d&#x27;outils : les outils sont rangés par phase (Projet, Conception, Consultation, Chantier) et placés à droite de la barre, pour laisser ressortir le nom de l&#x27;opération. Seul l&#x27;outil ouvert affiche son nom sous l&#x27;icône ; les autres le montrent au survol. Nouvelles icônes : un livre ouvert pour le Descriptif, un euro et un tampon pour le Suivi financier, une clé pour la Réception. Un clic sur le logo Prescrire, en haut à gauche, ouvre « À propos de Prescrire ».&quot;,&quot;Le menu Fichier ne garde que Nouveau, Ouvrir, Fermer, Enregistrer et Enregistrer sous. Le nouveau menu Données regroupe la fiche Projet, l&#x27;Agence, l&#x27;annuaire de l&#x27;opération, les Lieux, les Catégories et la Bibliothèque.&quot;,&quot;Tableau de bord : la carte Tâches et actions montre une petite carte par tâche ouverte, dans l&#x27;ordre de création, en bleu pour les comptes rendus et en jaune pour les notes. Un clic ouvre le document concerné.&quot;,&quot;Relancer : sur une action de compte rendu ou une tâche de note en retard, le bouton « Relancer » ouvre un e-mail pré-rempli au responsable, et la relance est notée. Le message type se modifie dans la fenêtre Agence.&quot;,&quot;Les responsables des actions et des tâches sont reliés à l&#x27;annuaire de l&#x27;opération : un nom absent de l&#x27;annuaire est signalé, et un contact renommé est suivi automatiquement.&quot;]],
@@ -6512,7 +6639,7 @@ document.querySelectorAll(&quot;.split&quot;).forEach(sp=&gt;{
     if(which===1)UI.w1+=d;else UI.w3-=d;clampW();saveUI();layoutCols()});
 });
 window.addEventListener(&quot;resize&quot;,()=&gt;{clampW();layoutCols()});
-function boot(){homeHide();setTimeout(hReset,0);reindex();recalcAll();renderHead();renderTree();$(&quot;#v-lots&quot;).setAttribute(&quot;aria-pressed&quot;,S.view===&quot;lots&quot;);$(&quot;#v-lieux&quot;).setAttribute(&quot;aria-pressed&quot;,S.view===&quot;lieux&quot;);setTab(&quot;dash&quot;);renderFiche();persist()}
+function boot(){homeHide();setTimeout(hReset,0);reindex();recalcAll();renderHead();renderTree();$(&quot;#v-lots&quot;).setAttribute(&quot;aria-pressed&quot;,S.view===&quot;lots&quot;);$(&quot;#v-lieux&quot;).setAttribute(&quot;aria-pressed&quot;,S.view===&quot;lieux&quot;);setTab(&quot;dash&quot;);renderFiche();persist();if(T&amp;&amp;DIRS)setTimeout(projLibSync,0)}
 async function drainPending(){const list=await inv(&quot;take_pending&quot;).catch(()=&gt;[]);const p=list&amp;&amp;list[list.length-1];if(!p)return;
   if(window.PRESCRIRE_MODE===&quot;bib&quot;){if(/\.(cazb|json)$/i.test(p))bibOpenPath(p);return}
   if(/\.cazb$/i.test(p))return inv(&quot;read_text&quot;,{path:p}).then(importLibText).catch(e=&gt;toast(&quot;Lecture impossible : &quot;+e,6000));
@@ -6541,7 +6668,7 @@ async function initApp(){
   try{
     DIRS=await inv(&quot;app_dirs&quot;);if(window.PRESCRIRE_MODE===&quot;bib&quot;)[&quot;config&quot;,&quot;data&quot;].forEach(k=&gt;{DIRS[k]=DIRS[k].replace(/fr\.prescrire\.bib/g,&quot;fr.prescrire.app&quot;)});ME=await inv(&quot;whoami&quot;);CFG_PATH=pjoin(DIRS.config,&quot;reglages.json&quot;);
     CFG=JSON.parse(await inv(&quot;read_text&quot;,{path:CFG_PATH}).catch(()=&gt;&quot;{}&quot;)||&quot;{}&quot;);if(CFG.nom)ME=CFG.nom;
-    await loadSharedLib(null);
+    await loadSharedLib(null);await projLibSync();
     if(S.chemin)takeLock(S.chemin);
   }catch(e){LIB_ERR=String(e);toast(&quot;Bibliothèque injoignable : &quot;+e,8000)}
   setInterval(()=&gt;reloadLib(false),15000);
@@ -6641,7 +6768,7 @@ if(T){initApp();if(window.PRESCRIRE_MODE!==&quot;bib&quot;){setTimeout(pingEnvoi
             </div>
             <div>
               <div class="livrables" id="mopLibre">
-                <span class="tag vert">Version libre 0.19.7</span>
+                <span class="tag vert">Version libre 0.19.8</span>
                 <ul id="mopLibreListe"></ul>
               </div>
               <div class="livrables avenir" id="mopAvenir">
@@ -6822,6 +6949,8 @@ ul.tree ul{list-style:none;margin:0;padding:0}
 .idea:hover{border-color:var(--accent);background:var(--accent-soft)}
 .finchk{display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;user-select:none}
 .dpgf td.fin{font-size:12.5px}
+.lbadd-t{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}.lbadd-t td{padding:6px 8px;border-bottom:1px solid var(--line-soft);vertical-align:top}.lbadd-t td.r{text-align:right;white-space:nowrap}.lbadd-t td.n{color:var(--muted);white-space:nowrap}
+.lbadd-t tr.lbadd-g td{font-family:var(--f-label);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--bg);padding-top:10px}.lbadd-t tr.ign{opacity:.55}.lbadd-t .link{margin-left:8px}
 .xcheck{border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:13px}
 .xcheck.ok{color:var(--ok);border-color:var(--line-soft)}
 .xcheck summary{cursor:pointer;font-weight:600;color:var(--warn)}
@@ -7981,6 +8110,8 @@ body.pil-solo header.top,body.pil-solo #upd{display:none!important}
 .bib-gh .bib-warn{font-size:11.5px}
 .bib-tg{border:0;background:none;color:var(--muted);cursor:pointer;padding:2px;display:inline-flex;transition:transform .15s}
 .bib-tg[aria-expanded=false]{transform:rotate(-90deg)}
+.bib-t tr.bib-g[draggable=&quot;true&quot;] td,.bib-t tr.bib-sg[draggable=&quot;true&quot;] td{cursor:grab}.bib-t tr.bib-g:hover .bib-gh b{text-decoration:underline}.bib-t tr[data-ba]{user-select:none}
+.bib-t tr.bib-g.drop-b td,.bib-t tr.bib-sg.drop-b td{box-shadow:inset 0 2px 0 var(--accent)}.bib-t tr.bib-g.drop-a td,.bib-t tr.bib-sg.drop-a td{box-shadow:inset 0 -2px 0 var(--accent)}
 .bib-t tr.bib-sg td{padding:6px 6px 3px 22px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--line-soft)}
 .bib-t tr.bib-sg td span{color:var(--muted);font-weight:400}
 .bib-t tr.bib-none td{font-size:12px;color:var(--muted);font-style:italic}
@@ -8126,8 +8257,13 @@ const CATS_DEF=[&quot;Fourniture et pose&quot;,&quot;Fourniture seule&quot;,&quo
 let CATS=null,CATS_MAJ=0;
 /* Phrases types du paragraphe « Limites de prestation » : modifiables, gardées dans la bibliothèque (#43) */
 let PHR=null,PHR_MAJ=0;
+/* ordre des lots et sous-lots de la bibliothèque (BIB, glisser-déposer) : clés normalisées, « lot » ou « lot›sous-lot » */
+let ORD=[],ORD_MAJ=0;
+const ordIdx=k=&gt;{const i=ORD.indexOf(k);return i&lt;0?1e9:i};
+const slKey=(lot,sl)=&gt;norm(lot||&quot;&quot;)+&quot;\u203a&quot;+norm(sl||&quot;&quot;);
+function saveOrd(){ORD_MAJ=Date.now();saveBase()}
 const phrList=()=&gt;Array.isArray(PHR)?PHR:PHRASES_DEF;
-const APP_VERSION=&quot;0.19.7&quot;,GITHUB_REPO=&quot;caschauvin-star/prescrire&quot;;
+const APP_VERSION=&quot;0.19.8&quot;,GITHUB_REPO=&quot;caschauvin-star/prescrire&quot;;
 /* Copie gratuite et signal d&#x27;utilisation.
    - Clé gratuite : obtenue par une commande Creem à 0 € (site ou bouton ci-dessous), saisie une fois.
      Elle n&#x27;ouvre ni ne ferme rien : Prescrire libre fonctionne entièrement sans elle.
@@ -8376,7 +8512,32 @@ function bibMove(ids,lot,sl,pos){const moving=ids.map(id=&gt;BASE.find(a=&gt;a.i
   grp.splice(at,0,...moving);grp.forEach((a,i)=&gt;{a.o=(i+1)*10});
   BIB.col.delete(lot||&quot;__none&quot;);saveBase();bibRender(true);
   if(moving.length&gt;1)toast(`${moving.length} articles déplacés dans « ${lot||&quot;Sans lot&quot;}${sl?&quot; › &quot;+sl:&quot;&quot;} ».`)}
-const bibLotNames=()=&gt;{const m=new Map();LOTB.forEach(L=&gt;m.set(norm(L.nom),L.nom));BASE.forEach(a=&gt;{if(a.lot&amp;&amp;!m.has(norm(a.lot)))m.set(norm(a.lot),a.lot)});return[...m.values()].sort((a,b)=&gt;a.localeCompare(b,&quot;fr&quot;))};
+const bibLotNames=()=&gt;{const m=new Map();LOTB.forEach(L=&gt;m.set(norm(L.nom),L.nom));BASE.forEach(a=&gt;{if(a.lot&amp;&amp;!m.has(norm(a.lot)))m.set(norm(a.lot),a.lot)});return[...m.values()].sort((a,b)=&gt;ordIdx(norm(a))-ordIdx(norm(b))||a.localeCompare(b,&quot;fr&quot;))};
+const bibSls=(lot,arts)=&gt;[...new Set(arts.map(a=&gt;a.sl).filter(Boolean))].sort((a,b)=&gt;ordIdx(slKey(lot,a))-ordIdx(slKey(lot,b))||a.localeCompare(b,&quot;fr&quot;));
+/* glisser-déposer d&#x27;un lot ou d&#x27;un sous-lot : nouvel ordre gardé dans la bibliothèque */
+let BIB_G=null;
+function bibMoveLot(nm,tgt,after){const L=bibLotNames().filter(x=&gt;norm(x)!==norm(nm));let i=L.findIndex(x=&gt;norm(x)===norm(tgt));if(i&lt;0)return bibRender(true);if(after)i++;L.splice(i,0,nm);
+  ORD=[...L.map(norm),...ORD.filter(k=&gt;k.includes(&quot;\u203a&quot;))];saveOrd();bibRender(true)}
+function bibMoveSl(lot,sl,tlot,tsl,after){const arts=BASE.filter(a=&gt;norm(a.lot||&quot;&quot;)===norm(lot)&amp;&amp;norm(a.sl||&quot;&quot;)===norm(sl));
+  if(norm(tlot)!==norm(lot)){arts.forEach(a=&gt;a.lot=tlot);BIB.col.delete(tlot||&quot;__none&quot;)}
+  const all=bibSls(tlot,BASE.filter(a=&gt;norm(a.lot||&quot;&quot;)===norm(tlot))).filter(x=&gt;norm(x)!==norm(sl));let i=tsl?all.findIndex(x=&gt;norm(x)===norm(tsl)):all.length;if(i&lt;0)i=all.length;else if(after&amp;&amp;tsl)i++;all.splice(i,0,sl);
+  const pre=norm(tlot||&quot;&quot;)+&quot;\u203a&quot;;ORD=[...ORD.filter(k=&gt;!k.startsWith(pre)),...all.map(x=&gt;slKey(tlot,x))];ORD_MAJ=Date.now();saveBase();bibRender(true);
+  if(norm(tlot)!==norm(lot))toast(`Sous-lot « ${sl} » rangé dans « ${tlot||&quot;Sans lot&quot;} » (${arts.length} article${arts.length&gt;1?&quot;s&quot;:&quot;&quot;}).`)}
+/* export de fiches, avec ou sans les prix, comme le partage de fiche de Prescrire */
+function bibExport(arts,lots,base){if(!arts.length&amp;&amp;!lots.length)return toast(&quot;Rien à exporter.&quot;);
+  openModal(&quot;Exporter des fiches&quot;,`&lt;p style=&quot;margin:0&quot;&gt;&lt;b&gt;${esc(base)}&lt;/b&gt; · ${arts.length} fiche${arts.length&gt;1?&quot;s&quot;:&quot;&quot;} article${lots.length?` et ${lots.length} fiche${lots.length&gt;1?&quot;s&quot;:&quot;&quot;} lot`:&quot;&quot;}. Le fichier (.cazb) s&#x27;importe dans Prescrire ou dans BIB.&lt;/p&gt;
+    &lt;label class=&quot;chk&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;bx-prix&quot; ${SH.prix?&quot;checked&quot;:&quot;&quot;}&gt; Inclure les prix unitaires&lt;/label&gt;`,
+    `&lt;button class=&quot;btn&quot; data-m=&quot;cancel&quot;&gt;Annuler&lt;/button&gt;&lt;button class=&quot;btn primary&quot; id=&quot;bx-go&quot;&gt;Enregistrer…&lt;/button&gt;`,{focus:false});
+  $(&quot;#bx-go&quot;).onclick=async()=&gt;{const wp=$(&quot;#bx-prix&quot;).checked;SH.prix=wp;closeModal();
+    const A=arts.map(a=&gt;{const c=JSON.parse(JSON.stringify(a));if(!wp){delete c.prix;delete c.prixMaj}delete c.o;return c});
+    await saveFile(`${arts.length===1&amp;&amp;!lots.length?&quot;Fiche&quot;:&quot;Fiches&quot;} - ${slug(base).slice(0,60)}.cazb`,new Blob([JSON.stringify({format:&quot;prescrire-fiches&quot;,version:2,cree:new Date().toISOString(),articles:A,lots},null,1)],{type:&quot;application/json&quot;}))}}
+/* nouvelle bibliothèque vide, à enregistrer où l&#x27;on veut */
+function bibNewEmpty(){const go=()=&gt;{if(!BIB_HOME)BIB_HOME={base:BASE,lots:LOTB,cats:CATS,catsMaj:CATS_MAJ,phr:PHR,phrMaj:PHR_MAJ,ord:ORD,ordMaj:ORD_MAJ};
+    BIB.file={name:&quot;Nouvelle bibliothèque.cazb&quot;,path:null,mtime:0,dirty:true};BASE=[];LOTB=[];ORD=[];ORD_MAJ=0;TOMB=[];resnap();BIB.lot=&quot;*&quot;;BIB.sl=&quot;&quot;;BIB.kind=&quot;&quot;;BIB.sel=null;BIB.chk.clear();BIB.tab=&quot;fic&quot;;bibRender();
+    toast(&quot;Nouvelle bibliothèque vide : créez un lot ou un article, puis « Enregistrer ». Les catégories de la bibliothèque du poste sont reprises.&quot;,5500)};
+  if(!(BIB.file&amp;&amp;BIB.file.dirty))return go();
+  openModal(&quot;Modifications non enregistrées&quot;,`&lt;p&gt;Les modifications de « ${esc(BIB.file.name)} » ne sont pas enregistrées.&lt;/p&gt;`,`&lt;button class=&quot;btn&quot; data-m=&quot;cancel&quot;&gt;Annuler&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;bn-drop&quot;&gt;Continuer sans enregistrer&lt;/button&gt;&lt;button class=&quot;btn primary&quot; id=&quot;bn-save&quot;&gt;Enregistrer d&#x27;abord&lt;/button&gt;`);
+  $(&quot;#bn-drop&quot;).onclick=()=&gt;{closeModal();go()};$(&quot;#bn-save&quot;).onclick=async()=&gt;{closeModal();await bibSaveFile();if(!BIB.file.dirty)go()}}
 const bibArts=lot=&gt;lot===&quot;*&quot;?BASE:lot===&quot;__none&quot;?BASE.filter(a=&gt;!a.lot):BASE.filter(a=&gt;norm(a.lot)===norm(lot));
 const bibEt=a=&gt;ETATS.some(e=&gt;e[0]===a.etat)?a.etat:&quot;redaction&quot;;
 const bibInc=a=&gt;{const r=[];if(!(a.desc||&quot;&quot;).trim())r.push(&quot;sans descriptif&quot;);if(!num(a.prix))r.push(&quot;sans prix&quot;);else if(prixAge(a))r.push(&quot;prix à revoir&quot;);return r};
@@ -8390,7 +8551,7 @@ function bibStart(){BIB.on=true;document.body.classList.add(&quot;bib-mode&quot;
   const d=document.createElement(&quot;div&quot;);d.id=&quot;bib&quot;;document.body.insertBefore(d,document.body.firstChild);
   d.innerHTML=`&lt;header class=&quot;bib-h&quot;&gt;&lt;img src=&quot;${window.BIB_LOGO||&quot;&quot;}&quot; alt=&quot;&quot; class=&quot;bib-logo&quot;&gt;&lt;div class=&quot;bib-tt&quot;&gt;&lt;b&gt;Prescrire &lt;span&gt;BIB&lt;/span&gt;&lt;/b&gt;&lt;small id=&quot;bib-src&quot;&gt;&lt;/small&gt;&lt;/div&gt;
       &lt;nav class=&quot;bib-tabs&quot; role=&quot;tablist&quot;&gt;&lt;button role=&quot;tab&quot; data-bt=&quot;fic&quot;&gt;Fiches&lt;/button&gt;&lt;button role=&quot;tab&quot; data-bt=&quot;dbl&quot;&gt;Doublons &lt;span class=&quot;cnt&quot; id=&quot;lb-ndbl&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;/nav&gt;&lt;span style=&quot;flex:1&quot;&gt;&lt;/span&gt;
-      &lt;button class=&quot;btn&quot; id=&quot;bib-open&quot; title=&quot;Travailler sur un autre fichier de bibliothèque, sans toucher à celle du poste&quot;&gt;Ouvrir un fichier…&lt;/button&gt;&lt;button class=&quot;btn primary&quot; id=&quot;bib-save&quot; hidden&gt;Enregistrer&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;bib-home&quot; hidden&gt;Revenir à la bibliothèque du poste&lt;/button&gt;
+      &lt;button class=&quot;btn&quot; id=&quot;bib-new&quot; title=&quot;Commencer une bibliothèque vide, enregistrée dans un fichier à part&quot;&gt;Nouvelle bibliothèque vide…&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;bib-open&quot; title=&quot;Travailler sur un autre fichier de bibliothèque, sans toucher à celle du poste&quot;&gt;Ouvrir un fichier…&lt;/button&gt;&lt;button class=&quot;btn primary&quot; id=&quot;bib-save&quot; hidden&gt;Enregistrer&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;bib-home&quot; hidden&gt;Revenir à la bibliothèque du poste&lt;/button&gt;
       &lt;span class=&quot;bib-sep&quot;&gt;&lt;/span&gt;&lt;button class=&quot;btn&quot; id=&quot;bib-imp&quot; title=&quot;Fiches ou bibliothèque (.cazb ou .json), bordereau (.xlsx)&quot;&gt;Importer…&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;bib-xlsx&quot;&gt;Excel&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;bib-json&quot; title=&quot;Enregistrer une copie de la bibliothèque (.cazb)&quot;&gt;Exporter&lt;/button&gt;&lt;/header&gt;
     &lt;div class=&quot;bib-b&quot; id=&quot;bib-fic&quot;&gt;&lt;div class=&quot;bib-col&quot; id=&quot;bcol1&quot;&gt;&lt;button class=&quot;vbar&quot; data-bunfold=&quot;1&quot; title=&quot;Afficher la colonne&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M9 6l6 6-6 6&quot;/&gt;&lt;/svg&gt;&lt;span&gt;Bibliothèque&lt;/span&gt;&lt;/button&gt;&lt;main class=&quot;bib-c&quot; id=&quot;bib-c&quot;&gt;&lt;/main&gt;&lt;/div&gt;&lt;div class=&quot;split&quot; data-bsplit=&quot;1&quot; role=&quot;separator&quot; aria-orientation=&quot;vertical&quot; aria-label=&quot;Largeur de la fiche&quot; tabindex=&quot;0&quot;&gt;&lt;/div&gt;&lt;div class=&quot;bib-col&quot; id=&quot;bcol2&quot;&gt;&lt;button class=&quot;vbar&quot; data-bunfold=&quot;2&quot; title=&quot;Afficher la colonne&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M9 6l6 6-6 6&quot;/&gt;&lt;/svg&gt;&lt;span&gt;Fiche&lt;/span&gt;&lt;/button&gt;&lt;section class=&quot;bib-r&quot; id=&quot;bib-r&quot;&gt;&lt;/section&gt;&lt;/div&gt;&lt;div class=&quot;split&quot; data-bsplit=&quot;2&quot; role=&quot;separator&quot; aria-orientation=&quot;vertical&quot; aria-label=&quot;Largeur de l&#x27;aperçu&quot; tabindex=&quot;0&quot;&gt;&lt;/div&gt;&lt;div class=&quot;bib-col&quot; id=&quot;bcol3&quot;&gt;&lt;button class=&quot;vbar&quot; data-bunfold=&quot;3&quot; title=&quot;Afficher la colonne&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M15 6l-6 6 6 6&quot;/&gt;&lt;/svg&gt;&lt;span&gt;Aperçu du CCTP&lt;/span&gt;&lt;/button&gt;&lt;section class=&quot;bib-p&quot; id=&quot;bib-p&quot; aria-label=&quot;Aperçu du CCTP&quot;&gt;&lt;/section&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;div class=&quot;bib-d&quot; id=&quot;bib-dbl&quot; hidden&gt;&lt;div class=&quot;dbl&quot; id=&quot;lb-dbl&quot;&gt;&lt;/div&gt;&lt;/div&gt;`;
@@ -8402,7 +8563,7 @@ function bibStart(){BIB.on=true;document.body.classList.add(&quot;bib-mode&quot;
   $(&quot;#bib-r&quot;).addEventListener(&quot;input&quot;,e=&gt;{if(e.target.tagName===&quot;TEXTAREA&quot;)grow(e.target)});
   new MutationObserver(()=&gt;requestAnimationFrame(()=&gt;$(&quot;#bib-r&quot;).querySelectorAll(&quot;textarea&quot;).forEach(grow))).observe($(&quot;#bib-r&quot;),{childList:true,subtree:true});
   window.addEventListener(&quot;resize&quot;,()=&gt;$(&quot;#bib-r&quot;).querySelectorAll(&quot;textarea&quot;).forEach(grow));
-  $(&quot;#bib-open&quot;).onclick=bibOpenFile;$(&quot;#bib-save&quot;).onclick=()=&gt;bibSaveFile();$(&quot;#bib-home&quot;).onclick=()=&gt;bibHome();
+  $(&quot;#bib-open&quot;).onclick=bibOpenFile;$(&quot;#bib-new&quot;).onclick=bibNewEmpty;$(&quot;#bib-save&quot;).onclick=()=&gt;bibSaveFile();$(&quot;#bib-home&quot;).onclick=()=&gt;bibHome();
   $(&quot;#bib-imp&quot;).onclick=()=&gt;pickFile(&quot;.cazb,.json,.xlsx&quot;,f=&gt;{if(/\.xlsx$/i.test(f.name))importLibXlsx(f).then(()=&gt;bibRender()).catch(err=&gt;toast(&quot;Import impossible : &quot;+(err&amp;&amp;err.message||err)));else{const r=new FileReader();r.onload=()=&gt;{importLibText(r.result);bibRender()};r.readAsText(f)}});
   $(&quot;#bib-xlsx&quot;).onclick=()=&gt;bibXlsx().catch(err=&gt;toast(&quot;Export impossible : &quot;+(err&amp;&amp;err.message||err)));
   $(&quot;#bib-json&quot;).onclick=()=&gt;saveFile(`${BIB.file?BIB.file.name.replace(/\.(json|cazb)$/i,&quot;&quot;):&quot;Bibliothèque Prescrire &quot;+today().replace(/\//g,&quot;-&quot;)}.cazb`,new Blob([bibDoc()],{type:&quot;application/json&quot;}));
@@ -8442,7 +8603,7 @@ function bibColsInit(){const g=$(&quot;#bib-fic&quot;);
     sp.addEventListener(&quot;keydown&quot;,e=&gt;{if(e.key!==&quot;ArrowLeft&quot;&amp;&amp;e.key!==&quot;ArrowRight&quot;)return;e.preventDefault();bibSplitMove(which,e.key===&quot;ArrowRight&quot;?16:-16,BUI.wr,BUI.wp);saveBUI();bibLayout()})});
   window.addEventListener(&quot;resize&quot;,()=&gt;{if(BIB.on){bibClamp();bibLayout()}});
   bibClamp();bibLayout()}
-const bibDoc=()=&gt;JSON.stringify({format:&quot;prescrire-bibliotheque&quot;,version:10,categories:catList(),...(Array.isArray(PHR)?{phrases:PHR,phrMaj:PHR_MAJ}:{}),articles:BASE,lots:LOTB},null,1);
+const bibDoc=()=&gt;JSON.stringify({format:&quot;prescrire-bibliotheque&quot;,version:10,categories:catList(),...(Array.isArray(PHR)?{phrases:PHR,phrMaj:PHR_MAJ}:{}),...(ORD.length?{ordre:ORD,ordMaj:ORD_MAJ}:{}),articles:BASE,lots:LOTB},null,1);
 let bibT=null;function bibChanged(){if(!BIB.on)return;if(BIB.file){BIB.file.dirty=true}clearTimeout(bibT);bibT=setTimeout(()=&gt;bibRender(true),250)}
 function bibRender(keepEdit){if(!BIB.on)return;
   $(&quot;#bib-src&quot;).innerHTML=bibSrc();$(&quot;#bib-save&quot;).hidden=!BIB.file;$(&quot;#bib-home&quot;).hidden=!BIB.file;
@@ -8467,7 +8628,7 @@ function bibPrevHTML(){
   const art=(x,n)=&gt;`&lt;div class=&quot;c-art ${a&amp;&amp;x.id===a.id?&quot;sel&quot;:&quot;&quot;}&quot; data-pa=&quot;${x.id}&quot;&gt;&lt;div class=&quot;c-h&quot;&gt;&lt;span class=&quot;c-n&quot;&gt;${n}&lt;/span&gt;&lt;h4&gt;${esc(x.nom||&quot;Prestation sans nom&quot;)}&lt;/h4&gt;&lt;/div&gt;&lt;div class=&quot;c-body&quot;&gt;${x.desc?`&lt;p&gt;${esc(x.desc)}&lt;/p&gt;`:&quot;&quot;}${clHTML(x)}&lt;p class=&quot;c-meta&quot;&gt;&lt;b&gt;Unité de compte :&lt;/b&gt; ${esc(x.u)}&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;`;
   let h=`&lt;div class=&quot;c-h c-lot&quot;&gt;&lt;span class=&quot;c-n&quot;&gt;${nr}&lt;/span&gt;&lt;h2&gt;${esc(lot||&quot;Sans lot&quot;)}&lt;/h2&gt;&lt;/div&gt;${FL?genHTML(FL,true):&quot;&quot;}`;
   h+=arts.filter(x=&gt;!x.sl).map(x=&gt;art(x,`${nr}.${++k}`)).join(&quot;&quot;);
-  [...new Set(arts.map(x=&gt;x.sl).filter(Boolean))].sort((p,q)=&gt;p.localeCompare(q,&quot;fr&quot;)).forEach(sl=&gt;{const sn=`${nr}.${++k}`;let j=0;
+  bibSls(arts[0]?arts[0].lot||&quot;&quot;:&quot;&quot;,arts).forEach(sl=&gt;{const sn=`${nr}.${++k}`;let j=0;
     h+=`&lt;div class=&quot;c-h c-sl&quot;&gt;&lt;span class=&quot;c-n&quot;&gt;${sn}&lt;/span&gt;&lt;h3&gt;${esc(sl)}&lt;/h3&gt;&lt;/div&gt;`+arts.filter(x=&gt;x.sl===sl).map(x=&gt;art(x,`${sn}.${++j}`)).join(&quot;&quot;)});
   if(!arts.length)h+=`&lt;p class=&quot;hint&quot;&gt;Aucun article dans ce lot.&lt;/p&gt;`;
   return`&lt;div class=&quot;bib-ph&quot;&gt;Aperçu du CCTP &lt;span&gt;· mise en forme de Prescrire&lt;/span&gt;&lt;button class=&quot;colhide&quot; data-bfold-col=&quot;3&quot; aria-label=&quot;Masquer la colonne Aperçu du CCTP&quot; title=&quot;Masquer la colonne&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M9 6l6 6-6 6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;&lt;article class=&quot;cctp bib-cctp&quot;&gt;${h}&lt;/article&gt;`}
@@ -8483,7 +8644,7 @@ function bibCenterHTML(){
       &lt;select id=&quot;bib-et&quot; aria-label=&quot;Filtrer par état&quot;&gt;&lt;option value=&quot;&quot;&gt;Tous les états&lt;/option&gt;${ETATS.map(([k2,l])=&gt;`&lt;option value=&quot;${k2}&quot; ${BIB.et===k2?&quot;selected&quot;:&quot;&quot;}&gt;${l}&lt;/option&gt;`).join(&quot;&quot;)}&lt;/select&gt;
       &lt;label class=&quot;bib-chk&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;bib-inc&quot; ${BIB.inc?&quot;checked&quot;:&quot;&quot;}&gt; Incomplets&lt;/label&gt;
       &lt;select id=&quot;bib-sort&quot; aria-label=&quot;Trier&quot;&gt;&lt;option value=&quot;man&quot; ${BIB.sort===&quot;man&quot;?&quot;selected&quot;:&quot;&quot;}&gt;Ordre de la bibliothèque&lt;/option&gt;&lt;option value=&quot;az&quot; ${BIB.sort===&quot;az&quot;?&quot;selected&quot;:&quot;&quot;}&gt;Désignation (A → Z)&lt;/option&gt;&lt;option value=&quot;plus&quot; ${BIB.sort===&quot;plus&quot;?&quot;selected&quot;:&quot;&quot;}&gt;Plus complets d&#x27;abord&lt;/option&gt;&lt;option value=&quot;moins&quot; ${BIB.sort===&quot;moins&quot;?&quot;selected&quot;:&quot;&quot;}&gt;Moins complets d&#x27;abord&lt;/option&gt;&lt;/select&gt;&lt;span style=&quot;flex:1&quot;&gt;&lt;/span&gt;&lt;button class=&quot;link&quot; data-bact=&quot;fold&quot;&gt;Tout replier&lt;/button&gt;&lt;button class=&quot;link&quot; data-bact=&quot;unfold&quot;&gt;Tout déplier&lt;/button&gt;&lt;/div&gt;`;
-  if(BIB.chk.size)h+=`&lt;div class=&quot;bib-bulk&quot;&gt;&lt;b&gt;${BIB.chk.size} sélectionné${BIB.chk.size&gt;1?&quot;s&quot;:&quot;&quot;}&lt;/b&gt;&lt;span&gt;Ranger dans&lt;/span&gt;&lt;input type=&quot;text&quot; id=&quot;bib-mvl&quot; list=&quot;bib-lots&quot; placeholder=&quot;Lot&quot; value=&quot;${BIB.lot!==&quot;*&quot;&amp;&amp;BIB.lot!==&quot;__none&quot;?esc(BIB.lot):&quot;&quot;}&quot;&gt;&lt;input type=&quot;text&quot; id=&quot;bib-mvs&quot; list=&quot;bib-sls&quot; placeholder=&quot;Sous-lot (facultatif)&quot;&gt;&lt;button class=&quot;btn&quot; data-bact=&quot;mv&quot;&gt;Ranger&lt;/button&gt;&lt;span class=&quot;bib-sep&quot;&gt;&lt;/span&gt;&lt;select id=&quot;bib-mve&quot; aria-label=&quot;État&quot;&gt;&lt;option value=&quot;&quot;&gt;État…&lt;/option&gt;${ETATS.map(([k2,l])=&gt;`&lt;option value=&quot;${k2}&quot;&gt;${l}&lt;/option&gt;`).join(&quot;&quot;)}&lt;/select&gt;&lt;button class=&quot;btn&quot; data-bact=&quot;mve&quot;&gt;Appliquer&lt;/button&gt;&lt;span style=&quot;flex:1&quot;&gt;&lt;/span&gt;&lt;button class=&quot;link&quot; data-bact=&quot;unchk&quot;&gt;Désélectionner&lt;/button&gt;&lt;/div&gt;
+  if(BIB.chk.size)h+=`&lt;div class=&quot;bib-bulk&quot;&gt;&lt;b&gt;${BIB.chk.size} sélectionné${BIB.chk.size&gt;1?&quot;s&quot;:&quot;&quot;}&lt;/b&gt;&lt;span&gt;Ranger dans&lt;/span&gt;&lt;input type=&quot;text&quot; id=&quot;bib-mvl&quot; list=&quot;bib-lots&quot; placeholder=&quot;Lot&quot; value=&quot;${BIB.lot!==&quot;*&quot;&amp;&amp;BIB.lot!==&quot;__none&quot;?esc(BIB.lot):&quot;&quot;}&quot;&gt;&lt;input type=&quot;text&quot; id=&quot;bib-mvs&quot; list=&quot;bib-sls&quot; placeholder=&quot;Sous-lot (facultatif)&quot;&gt;&lt;button class=&quot;btn&quot; data-bact=&quot;mv&quot;&gt;Ranger&lt;/button&gt;&lt;span class=&quot;bib-sep&quot;&gt;&lt;/span&gt;&lt;select id=&quot;bib-mve&quot; aria-label=&quot;État&quot;&gt;&lt;option value=&quot;&quot;&gt;État…&lt;/option&gt;${ETATS.map(([k2,l])=&gt;`&lt;option value=&quot;${k2}&quot;&gt;${l}&lt;/option&gt;`).join(&quot;&quot;)}&lt;/select&gt;&lt;button class=&quot;btn&quot; data-bact=&quot;mve&quot;&gt;Appliquer&lt;/button&gt;&lt;span class=&quot;bib-sep&quot;&gt;&lt;/span&gt;&lt;button class=&quot;btn&quot; data-bact=&quot;exp&quot;&gt;Exporter…&lt;/button&gt;&lt;span style=&quot;flex:1&quot;&gt;&lt;/span&gt;&lt;button class=&quot;link&quot; data-bact=&quot;unchk&quot;&gt;Désélectionner&lt;/button&gt;&lt;/div&gt;
     &lt;datalist id=&quot;bib-lots&quot;&gt;${names.map(n=&gt;`&lt;option value=&quot;${esc(n)}&quot;&gt;`).join(&quot;&quot;)}&lt;/datalist&gt;&lt;datalist id=&quot;bib-sls&quot;&gt;${[...new Set(BASE.map(a=&gt;a.sl).filter(Boolean))].sort().map(n=&gt;`&lt;option value=&quot;${esc(n)}&quot;&gt;`).join(&quot;&quot;)}&lt;/datalist&gt;`;
   const groups=BIB.lot===&quot;*&quot;?[...names,...(BASE.some(a=&gt;!a.lot)?[&quot;__none&quot;]:[])]:[BIB.lot];
   const dr=BIB.sort===&quot;man&quot;;
@@ -8492,12 +8653,13 @@ function bibCenterHTML(){
   groups.forEach(nm=&gt;{const arts=list.filter(a=&gt;nm===&quot;__none&quot;?!a.lot:norm(a.lot)===norm(nm));if(filt&amp;&amp;!arts.length)return;
     const all=bibArts(nm),s=bibStats(all),L=nm===&quot;__none&quot;?null:lotbByName(nm),open=filt||!BIB.col.has(nm),on=BIB.kind===&quot;lot&quot;&amp;&amp;L&amp;&amp;LIB.lsel===L.id;
     const flag=nm===&quot;__none&quot;?&quot;&quot;:!L?&#x27;&lt;span class=&quot;bib-flag&quot; title=&quot;Pas encore de fiche lot (DTU, clauses communes)&quot;&gt;sans fiche lot&lt;/span&gt;&#x27;:verifOld(L)?`&lt;span class=&quot;bib-warn&quot; title=&quot;${esc(verifTxt(L))}&quot;&gt;⚠ références à vérifier&lt;/span&gt;`:`&lt;span class=&quot;bib-ok&quot;&gt;${esc(verifTxt(L))}&lt;/span&gt;`;
-    body+=`&lt;tbody class=&quot;bib-gb&quot;&gt;&lt;tr class=&quot;bib-g ${on?&quot;on&quot;:&quot;&quot;}&quot; data-bg=&quot;${esc(nm)}&quot;&gt;&lt;td class=&quot;ck&quot;&gt;&lt;button class=&quot;bib-tg&quot; data-bfold=&quot;${esc(nm)}&quot; aria-expanded=&quot;${open}&quot; aria-label=&quot;${open?&quot;Replier&quot;:&quot;Déplier&quot;} ${esc(nm)}&quot;&gt;${CLX_DN}&lt;/button&gt;&lt;/td&gt;&lt;td colspan=&quot;7&quot;&gt;&lt;div class=&quot;bib-gh&quot;&gt;&lt;b&gt;${nm===&quot;__none&quot;?&quot;Sans lot&quot;:esc(nm)}&lt;/b&gt;${flag}&lt;span class=&quot;bib-gc&quot;&gt;${all.length} article${all.length&gt;1?&quot;s&quot;:&quot;&quot;} · ${Math.round(s.pv)} % validés&lt;/span&gt;&lt;span class=&quot;bib-bar&quot;&gt;&lt;i style=&quot;width:${s.pv}%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span style=&quot;flex:1&quot;&gt;&lt;/span&gt;${nm===&quot;__none&quot;?&quot;&quot;:`${L?`&lt;button class=&quot;btn mini2&quot; data-bfl=&quot;${L.id}&quot;&gt;Fiche lot&lt;/button&gt;`:`&lt;button class=&quot;btn mini2&quot; data-bmk=&quot;${esc(nm)}&quot;&gt;Créer la fiche lot&lt;/button&gt;`}&lt;button class=&quot;link&quot; data-bexp=&quot;${esc(nm)}&quot; title=&quot;Fiche lot et articles de ce lot, à partager (.cazb)&quot;&gt;Exporter&lt;/button&gt;`}&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;`;
+    const gdr=dr&amp;&amp;BIB.lot===&quot;*&quot;&amp;&amp;nm!==&quot;__none&quot;;
+    body+=`&lt;tbody class=&quot;bib-gb&quot;&gt;&lt;tr class=&quot;bib-g ${on?&quot;on&quot;:&quot;&quot;}&quot; data-bg=&quot;${esc(nm)}&quot; draggable=&quot;${gdr}&quot; title=&quot;${nm===&quot;__none&quot;?&quot;&quot;:L?&quot;Cliquer pour ouvrir la fiche du lot&quot;:&quot;Cliquer pour créer la fiche du lot&quot;}&quot;&gt;&lt;td class=&quot;ck&quot;&gt;&lt;button class=&quot;bib-tg&quot; data-bfold=&quot;${esc(nm)}&quot; aria-expanded=&quot;${open}&quot; aria-label=&quot;${open?&quot;Replier&quot;:&quot;Déplier&quot;} ${esc(nm)}&quot;&gt;${CLX_DN}&lt;/button&gt;&lt;/td&gt;&lt;td colspan=&quot;7&quot;&gt;&lt;div class=&quot;bib-gh&quot;&gt;&lt;b&gt;${nm===&quot;__none&quot;?&quot;Sans lot&quot;:esc(nm)}&lt;/b&gt;${flag}&lt;span class=&quot;bib-gc&quot;&gt;${all.length} article${all.length&gt;1?&quot;s&quot;:&quot;&quot;} · ${Math.round(s.pv)} % validés&lt;/span&gt;&lt;span class=&quot;bib-bar&quot;&gt;&lt;i style=&quot;width:${s.pv}%&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;span style=&quot;flex:1&quot;&gt;&lt;/span&gt;${nm===&quot;__none&quot;?&quot;&quot;:`${L?&quot;&quot;:`&lt;button class=&quot;btn mini2&quot; data-bmk=&quot;${esc(nm)}&quot;&gt;Créer la fiche lot&lt;/button&gt;`}&lt;button class=&quot;link&quot; data-bexp=&quot;${esc(nm)}&quot; title=&quot;Fiche lot et articles de ce lot, avec ou sans les prix (.cazb)&quot;&gt;Exporter&lt;/button&gt;`}&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;`;
     if(open){const noSl=arts.filter(a=&gt;!a.sl);body+=noSl.map(row).join(&quot;&quot;);
-      [...new Set(arts.map(a=&gt;a.sl).filter(Boolean))].sort((a,b)=&gt;a.localeCompare(b,&quot;fr&quot;)).forEach(sl=&gt;{const sa=arts.filter(a=&gt;a.sl===sl);body+=`&lt;tr class=&quot;bib-sg&quot; data-bsg=&quot;${esc(JSON.stringify([nm===&quot;__none&quot;?&quot;&quot;:nm,sl]))}&quot;&gt;&lt;td&gt;&lt;/td&gt;&lt;td colspan=&quot;7&quot;&gt;${esc(sl)} &lt;span&gt;· ${sa.length}&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;`+sa.map(row).join(&quot;&quot;)});
+      bibSls(nm===&quot;__none&quot;?&quot;&quot;:nm,arts).forEach(sl=&gt;{const sa=arts.filter(a=&gt;a.sl===sl);body+=`&lt;tr class=&quot;bib-sg&quot; data-bsg=&quot;${esc(JSON.stringify([nm===&quot;__none&quot;?&quot;&quot;:nm,sl]))}&quot; draggable=&quot;${dr}&quot;&gt;&lt;td&gt;&lt;/td&gt;&lt;td colspan=&quot;7&quot;&gt;${esc(sl)} &lt;span&gt;· ${sa.length}&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;`+sa.map(row).join(&quot;&quot;)});
       if(!arts.length)body+=`&lt;tr class=&quot;bib-none&quot;&gt;&lt;td&gt;&lt;/td&gt;&lt;td colspan=&quot;7&quot;&gt;Aucun article dans ce lot. Rangez-en avec la sélection, ou « + Article ».&lt;/td&gt;&lt;/tr&gt;`}
     body+=&quot;&lt;/tbody&gt;&quot;});
-  h+=body?`&lt;table class=&quot;bib-t&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th class=&quot;ck&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;bib-all&quot; aria-label=&quot;Tout sélectionner&quot; ${list.length&amp;&amp;list.every(a=&gt;BIB.chk.has(a.id))?&quot;checked&quot;:&quot;&quot;}&gt;&lt;/th&gt;&lt;th&gt;Article&lt;/th&gt;&lt;th&gt;U&lt;/th&gt;&lt;th class=&quot;r&quot;&gt;Prix HT&lt;/th&gt;&lt;th&gt;État&lt;/th&gt;&lt;th class=&quot;c&quot; title=&quot;Clauses du descriptif détaillé&quot;&gt;Clauses&lt;/th&gt;&lt;th title=&quot;Descriptif, prix, clauses et état de rédaction&quot;&gt;Complétude&lt;/th&gt;&lt;th&gt;À compléter&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;${body}&lt;/table&gt;${dr?&#x27;&lt;p class=&quot;hint&quot; style=&quot;margin:8px 2px&quot;&gt;Glissez un article (ou les articles cochés) sur un autre article, un lot ou un sous-lot pour le réorganiser.&lt;/p&gt;&#x27;:&#x27;&lt;p class=&quot;hint&quot; style=&quot;margin:8px 2px&quot;&gt;Revenez à « Ordre de la bibliothèque » pour réorganiser les articles par glisser-déposer.&lt;/p&gt;&#x27;}`
+  h+=body?`&lt;table class=&quot;bib-t&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th class=&quot;ck&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;bib-all&quot; aria-label=&quot;Tout sélectionner&quot; ${list.length&amp;&amp;list.every(a=&gt;BIB.chk.has(a.id))?&quot;checked&quot;:&quot;&quot;}&gt;&lt;/th&gt;&lt;th&gt;Article&lt;/th&gt;&lt;th&gt;U&lt;/th&gt;&lt;th class=&quot;r&quot;&gt;Prix HT&lt;/th&gt;&lt;th&gt;État&lt;/th&gt;&lt;th class=&quot;c&quot; title=&quot;Clauses du descriptif détaillé&quot;&gt;Clauses&lt;/th&gt;&lt;th title=&quot;Descriptif, prix, clauses et état de rédaction&quot;&gt;Complétude&lt;/th&gt;&lt;th&gt;À compléter&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;${body}&lt;/table&gt;${dr?&#x27;&lt;p class=&quot;hint&quot; style=&quot;margin:8px 2px&quot;&gt;Glissez un article (ou les articles cochés) sur un autre article, un lot ou un sous-lot pour le réorganiser ; glissez un lot ou un sous-lot par son titre pour changer leur ordre. Maj+clic coche une plage d\&#x27;articles, Ctrl+clic (Cmd+clic sur Mac) en coche un de plus.&lt;/p&gt;&#x27;:&#x27;&lt;p class=&quot;hint&quot; style=&quot;margin:8px 2px&quot;&gt;Revenez à « Ordre de la bibliothèque » pour réorganiser les articles par glisser-déposer.&lt;/p&gt;&#x27;}`
     :`&lt;div class=&quot;empty&quot;&gt;${BASE.length?&quot;Aucun article ne correspond aux filtres.&quot;:&quot;La bibliothèque est vide : commencez par « + Lot » ou « + Article ».&quot;}&lt;/div&gt;`;
   return h}
 function bindBibCenter(c){
@@ -8510,6 +8672,17 @@ function bindBibCenter(c){
   c.querySelectorAll(&#x27;tr[data-ba][draggable=&quot;true&quot;]&#x27;).forEach(tr=&gt;{
     tr.ondragstart=e=&gt;{const id=tr.dataset.ba;BIB_DRAG=BIB.chk.has(id)?[...BIB.chk]:[id];e.dataTransfer.effectAllowed=&quot;move&quot;;e.dataTransfer.setData(&quot;text/plain&quot;,id);tr.classList.add(&quot;drag&quot;)};
     tr.ondragend=()=&gt;{BIB_DRAG=null;clr();c.querySelectorAll(&quot;.drag&quot;).forEach(x=&gt;x.classList.remove(&quot;drag&quot;))}});
+  c.querySelectorAll(&#x27;tr[data-bg][draggable=&quot;true&quot;],tr[data-bsg][draggable=&quot;true&quot;]&#x27;).forEach(tr=&gt;{
+    tr.ondragstart=e=&gt;{if(tr.dataset.bg)BIB_G={k:&quot;lot&quot;,nm:tr.dataset.bg};else{const[l,s]=JSON.parse(tr.dataset.bsg);BIB_G={k:&quot;sl&quot;,lot:l,sl:s}}e.dataTransfer.effectAllowed=&quot;move&quot;;e.dataTransfer.setData(&quot;text/plain&quot;,&quot;g&quot;);tr.classList.add(&quot;drag&quot;)};
+    tr.ondragend=()=&gt;{BIB_G=null;clr();c.querySelectorAll(&quot;.drag&quot;).forEach(x=&gt;x.classList.remove(&quot;drag&quot;))}});
+  const half=(tr,e)=&gt;{const r=tr.getBoundingClientRect();return e.clientY&lt;r.top+r.height/2?&quot;b&quot;:&quot;a&quot;};
+  c.querySelectorAll(&quot;tr[data-bg],tr[data-bsg]&quot;).forEach(tr=&gt;{tr.addEventListener(&quot;dragover&quot;,e=&gt;{if(!BIB_G)return;
+      const okL=BIB_G.k===&quot;lot&quot;&amp;&amp;tr.dataset.bg&amp;&amp;tr.dataset.bg!==&quot;__none&quot;,okS=BIB_G.k===&quot;sl&quot;;if(!okL&amp;&amp;!okS)return;e.preventDefault();e.stopImmediatePropagation();clr();
+      tr.classList.add(BIB_G.k===&quot;sl&quot;&amp;&amp;tr.dataset.bg?&quot;drop-in&quot;:&quot;drop-&quot;+half(tr,e))},true);
+    tr.addEventListener(&quot;drop&quot;,e=&gt;{if(!BIB_G)return;e.preventDefault();e.stopImmediatePropagation();const G=BIB_G;BIB_G=null;clr();
+      if(G.k===&quot;lot&quot;){if(tr.dataset.bg&amp;&amp;tr.dataset.bg!==&quot;__none&quot;&amp;&amp;tr.dataset.bg!==G.nm)bibMoveLot(G.nm,tr.dataset.bg,half(tr,e)===&quot;a&quot;);return}
+      if(tr.dataset.bg)return bibMoveSl(G.lot,G.sl,tr.dataset.bg===&quot;__none&quot;?&quot;&quot;:tr.dataset.bg,&quot;&quot;,false);
+      const[l,s]=JSON.parse(tr.dataset.bsg);if(norm(l)===norm(G.lot)&amp;&amp;norm(s)===norm(G.sl))return;bibMoveSl(G.lot,G.sl,l,s,half(tr,e)===&quot;a&quot;)},true)});
   c.querySelectorAll(&quot;tr[data-ba],tr[data-bg],tr[data-bsg]&quot;).forEach(tr=&gt;{
     tr.ondragover=e=&gt;{if(!BIB_DRAG)return;e.preventDefault();e.dataTransfer.dropEffect=&quot;move&quot;;clr();if(tr.dataset.ba){const r=tr.getBoundingClientRect();tr.classList.add(e.clientY&lt;r.top+r.height/2?&quot;drop-b&quot;:&quot;drop-a&quot;)}else tr.classList.add(&quot;drop-in&quot;)};
     tr.ondragleave=e=&gt;{if(!tr.contains(e.relatedTarget))tr.classList.remove(&quot;drop-b&quot;,&quot;drop-a&quot;,&quot;drop-in&quot;)};
@@ -8519,14 +8692,21 @@ function bindBibCenter(c){
       else[lot,sl]=JSON.parse(tr.dataset.bsg);
       bibMove(ids,lot,sl,pos)}});
   {const e=c.querySelector(&quot;#bib-all&quot;);if(e)e.onchange=()=&gt;{bibList().forEach(a=&gt;e.checked?BIB.chk.add(a.id):BIB.chk.delete(a.id));bibRender(true)}}
-  c.querySelectorAll(&quot;[data-bck]&quot;).forEach(x=&gt;{x.onclick=ev=&gt;ev.stopPropagation();x.onchange=()=&gt;{x.checked?BIB.chk.add(x.dataset.bck):BIB.chk.delete(x.dataset.bck);bibRender(true)}});
-  c.querySelectorAll(&quot;tr[data-ba]&quot;).forEach(tr=&gt;tr.onclick=()=&gt;{BIB.kind=&quot;art&quot;;BIB.sel=tr.dataset.ba;bibRender()});
+  const range=(from,to,on)=&gt;{const ids=[...c.querySelectorAll(&quot;tr[data-ba]&quot;)].map(t=&gt;t.dataset.ba);let i=ids.indexOf(from),j=ids.indexOf(to);if(i&lt;0)i=j;const[x,y]=i&lt;j?[i,j]:[j,i];ids.slice(x,y+1).forEach(z=&gt;on?BIB.chk.add(z):BIB.chk.delete(z))};
+  c.querySelectorAll(&quot;[data-bck]&quot;).forEach(x=&gt;{x.onclick=ev=&gt;{ev.stopPropagation();const id=x.dataset.bck;if(ev.shiftKey&amp;&amp;BIB.anchor){range(BIB.anchor,id,x.checked);BIB.anchor=id;bibRender(true);return}BIB.anchor=id};
+    x.onchange=()=&gt;{x.checked?BIB.chk.add(x.dataset.bck):BIB.chk.delete(x.dataset.bck);bibRender(true)}});
+  c.querySelectorAll(&quot;tr[data-ba]&quot;).forEach(tr=&gt;tr.onclick=e=&gt;{const id=tr.dataset.ba;
+    if(e.shiftKey&amp;&amp;BIB.anchor){range(BIB.anchor,id,true);{const s=window.getSelection();if(s)s.removeAllRanges()}return bibRender(true)}
+    if(e.metaKey||e.ctrlKey){BIB.chk.has(id)?BIB.chk.delete(id):BIB.chk.add(id);BIB.anchor=id;return bibRender(true)}
+    BIB.anchor=id;BIB.kind=&quot;art&quot;;BIB.sel=id;bibRender()});
   const openLot=id=&gt;{BIB.kind=&quot;lot&quot;;LIB.lsel=id;bibRender()};
-  c.querySelectorAll(&quot;tr[data-bg]&quot;).forEach(tr=&gt;tr.onclick=e=&gt;{if(e.target.closest(&quot;button&quot;))return;const nm=tr.dataset.bg;BIB.col.has(nm)?BIB.col.delete(nm):BIB.col.add(nm);bibRender(true)});
+  c.querySelectorAll(&quot;tr[data-bg]&quot;).forEach(tr=&gt;tr.onclick=e=&gt;{if(e.target.closest(&quot;button&quot;))return;const nm=tr.dataset.bg;
+    if(nm===&quot;__none&quot;){BIB.col.has(nm)?BIB.col.delete(nm):BIB.col.add(nm);return bibRender(true)}
+    const L=lotbByName(nm);if(L)return openLot(L.id);BIB.kind=&quot;lotnew&quot;;BIB.lotNew=nm;bibRender()});
   c.querySelectorAll(&quot;[data-bfold]&quot;).forEach(b=&gt;b.onclick=()=&gt;{const nm=b.dataset.bfold;BIB.col.has(nm)?BIB.col.delete(nm):BIB.col.add(nm);bibRender(true)});
   c.querySelectorAll(&quot;[data-bfl]&quot;).forEach(b=&gt;b.onclick=()=&gt;openLot(b.dataset.bfl));
   c.querySelectorAll(&quot;[data-bmk]&quot;).forEach(b=&gt;b.onclick=()=&gt;{const N={id:uid(),nom:b.dataset.bmk,dtu:&quot;&quot;,intro:&quot;&quot;,verif:0};LOTB.push(N);saveBase();openLot(N.id);const i=$(&quot;#lbl-dtu&quot;);if(i)i.focus()});
-  c.querySelectorAll(&quot;[data-bexp]&quot;).forEach(b=&gt;b.onclick=()=&gt;{const nm=b.dataset.bexp,L=lotbByName(nm);saveFile(`Fiches ${nm}.cazb`,new Blob([JSON.stringify({format:&quot;prescrire-fiches&quot;,version:2,cree:new Date().toISOString(),articles:bibArts(nm),lots:L?[L]:[]},null,1)],{type:&quot;application/json&quot;}))});
+  c.querySelectorAll(&quot;[data-bexp]&quot;).forEach(b=&gt;b.onclick=()=&gt;{const nm=b.dataset.bexp,L=lotbByName(nm);bibExport(bibArts(nm),L?[L]:[],nm)});
   c.querySelectorAll(&quot;[data-bact]&quot;).forEach(b=&gt;b.onclick=()=&gt;{const k=b.dataset.bact,real=BIB.lot!==&quot;*&quot;&amp;&amp;BIB.lot!==&quot;__none&quot;;
     if(k===&quot;newlot&quot;){const L={id:uid(),nom:&quot;Nouveau lot&quot;,dtu:&quot;&quot;,intro:&quot;&quot;,verif:0};LOTB.push(L);saveBase();BIB.col.delete(L.nom);openLot(L.id);const i=$(&quot;#lbl-nom&quot;);if(i){i.focus();i.select()}}
     else if(k===&quot;new&quot;){const a={id:uid(),nom:&quot;Nouvel article&quot;,lot:real?BIB.lot:&quot;&quot;,cat:catList()[0],u:&quot;U&quot;,prix:0,desc:&quot;&quot;,etat:&quot;redaction&quot;};BASE.unshift(a);saveBase();BIB.kind=&quot;art&quot;;BIB.sel=a.id;BIB.q=&quot;&quot;;BIB.et=&quot;&quot;;BIB.inc=false;bibRender();const i=$(&quot;#bib-nom&quot;);if(i){i.focus();i.select()}}
@@ -8534,10 +8714,13 @@ function bindBibCenter(c){
     else if(k===&quot;unfold&quot;){BIB.col.clear();bibRender(true)}
     else if(k===&quot;mv&quot;){const lot=($(&quot;#bib-mvl&quot;).value||&quot;&quot;).trim(),sl=($(&quot;#bib-mvs&quot;).value||&quot;&quot;).trim();let n=0;BASE.forEach(a=&gt;{if(BIB.chk.has(a.id)){a.lot=lot;if(sl)a.sl=sl;else delete a.sl;n++}});BIB.chk.clear();BIB.col.delete(lot);saveBase();bibRender();toast(`${n} article${n&gt;1?&quot;s&quot;:&quot;&quot;} rangé${n&gt;1?&quot;s&quot;:&quot;&quot;} dans « ${lot||&quot;Sans lot&quot;}${sl?&quot; › &quot;+sl:&quot;&quot;} ».`)}
     else if(k===&quot;mve&quot;){const v=$(&quot;#bib-mve&quot;).value;if(!v)return;let n=0;BASE.forEach(a=&gt;{if(BIB.chk.has(a.id)){a.etat=v;n++}});saveBase();bibRender();toast(`État appliqué à ${n} article${n&gt;1?&quot;s&quot;:&quot;&quot;}.`)}
-    else if(k===&quot;unchk&quot;){BIB.chk.clear();bibRender(true)}})}
+    else if(k===&quot;unchk&quot;){BIB.chk.clear();bibRender(true)}
+    else if(k===&quot;exp&quot;){const A=BASE.filter(a=&gt;BIB.chk.has(a.id));bibExport(A,[],A.length===1?A[0].nom:`${A.length} fiches`)}})}
 /* ---------- colonne de droite : article ou fiche lot ---------- */
 function bibEdit(){const box=$(&quot;#bib-r&quot;);
   if(BIB.kind===&quot;lot&quot;&amp;&amp;LOTB.some(L=&gt;L.id===LIB.lsel)){box.innerHTML=`&lt;div class=&quot;bib-rh&quot;&gt;Fiche lot&lt;button class=&quot;colhide&quot; data-bfold-col=&quot;2&quot; aria-label=&quot;Masquer la colonne Fiche&quot; title=&quot;Masquer la colonne&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M15 6l-6 6 6 6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;lib-edit&quot; id=&quot;lb-ledit&quot;&gt;&lt;/div&gt;`;lotbEdit();return}
+  if(BIB.kind===&quot;lotnew&quot;&amp;&amp;BIB.lotNew){const nm=BIB.lotNew;box.innerHTML=`&lt;div class=&quot;bib-rh&quot;&gt;Fiche lot&lt;/div&gt;&lt;div class=&quot;empty&quot;&gt;&lt;b&gt;${esc(nm)}&lt;/b&gt;&lt;br&gt;&lt;br&gt;Ce lot n&#x27;a pas encore de fiche lot : DTU et normes de référence, clauses générales et clauses communes à ses articles.&lt;br&gt;&lt;br&gt;&lt;button class=&quot;btn primary&quot; id=&quot;bib-mkl&quot;&gt;Créer la fiche lot&lt;/button&gt;&lt;/div&gt;`;
+    $(&quot;#bib-mkl&quot;).onclick=()=&gt;{const N={id:uid(),nom:nm,dtu:&quot;&quot;,intro:&quot;&quot;,verif:0};LOTB.push(N);saveBase();BIB.kind=&quot;lot&quot;;LIB.lsel=N.id;bibRender();const i=$(&quot;#lbl-dtu&quot;);if(i)i.focus()};return}
   const a=BIB.kind===&quot;art&quot;&amp;&amp;BASE.find(x=&gt;x.id===BIB.sel);
   if(!a){box.innerHTML=`&lt;div class=&quot;bib-rh&quot;&gt;Fiche&lt;button class=&quot;colhide&quot; data-bfold-col=&quot;2&quot; aria-label=&quot;Masquer la colonne Fiche&quot; title=&quot;Masquer la colonne&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M15 6l-6 6 6 6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;empty&quot;&gt;Choisissez un article dans la liste, ou ouvrez la fiche d&#x27;un lot.&lt;br&gt;&lt;br&gt;Rangez les articles par lot et sous-lot (cases à cocher, puis « Ranger dans »), suivez leur état de rédaction et complétez ceux qui sont signalés. Prescrire voit les modifications dès qu&#x27;elles sont faites.&lt;/div&gt;`;return}
   const sls=[...new Set(BASE.filter(x=&gt;norm(x.lot)===norm(a.lot)).map(x=&gt;x.sl).filter(Boolean))].sort();
@@ -8553,7 +8736,7 @@ function bibEdit(){const box=$(&quot;#bib-r&quot;);
     &lt;div class=&quot;f&quot;&gt;&lt;span class=&quot;lab&quot;&gt;Descriptif détaillé&lt;/span&gt;&lt;div id=&quot;bib-clx&quot;&gt;${clEdHTML(clList(a),{tpl:true})}&lt;/div&gt;&lt;/div&gt;
     ${a.prixMaj?`&lt;p class=&quot;hint&quot; style=&quot;margin:0&quot;&gt;${prixAge(a)?&#x27;&lt;span class=&quot;oldp&quot;&gt;⚠ &#x27;+prixAge(a)+&#x27; mois&lt;/span&gt; &#x27;:&quot;&quot;}Prix révisé le ${esc(dateFr(a.prixMaj))}. &lt;button class=&quot;link&quot; id=&quot;bib-prixok&quot;&gt;Prix vérifié aujourd&#x27;hui&lt;/button&gt;&lt;/p&gt;`:&quot;&quot;}
     ${a.maj?`&lt;p class=&quot;hint&quot; style=&quot;margin:0&quot;&gt;Modifié${a.par?&quot; par &quot;+esc(a.par):&quot;&quot;} le ${esc(new Date(a.maj).toLocaleString(&quot;fr-FR&quot;,{day:&quot;numeric&quot;,month:&quot;long&quot;,year:&quot;numeric&quot;,hour:&quot;2-digit&quot;,minute:&quot;2-digit&quot;}))}.&lt;/p&gt;`:&quot;&quot;}
-    &lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;btn&quot; id=&quot;bib-dup&quot;&gt;Dupliquer&lt;/button&gt;&lt;span style=&quot;flex:1&quot;&gt;&lt;/span&gt;&lt;button class=&quot;btn danger&quot; id=&quot;bib-del&quot;&gt;Supprimer l&#x27;article&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`;
+    &lt;div class=&quot;actions&quot;&gt;&lt;button class=&quot;btn&quot; id=&quot;bib-dup&quot;&gt;Dupliquer&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;bib-exp1&quot; title=&quot;Fiche à partager, avec ou sans le prix (.cazb)&quot;&gt;Exporter la fiche…&lt;/button&gt;&lt;span style=&quot;flex:1&quot;&gt;&lt;/span&gt;&lt;button class=&quot;btn danger&quot; id=&quot;bib-del&quot;&gt;Supprimer l&#x27;article&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`;
   const set=(k,v)=&gt;{if(v===&quot;&quot;&amp;&amp;(k===&quot;sl&quot;))delete a[k];else a[k]=v;saveBase()};
   $(&quot;#bib-nom&quot;).oninput=e=&gt;set(&quot;nom&quot;,e.target.value);$(&quot;#bib-lot&quot;).onchange=e=&gt;set(&quot;lot&quot;,e.target.value.trim());$(&quot;#bib-sl&quot;).onchange=e=&gt;set(&quot;sl&quot;,e.target.value.trim());
   $(&quot;#bib-cat&quot;).onchange=e=&gt;set(&quot;cat&quot;,e.target.value);$(&quot;#bib-u&quot;).onchange=e=&gt;set(&quot;u&quot;,e.target.value);
@@ -8561,14 +8744,15 @@ function bibEdit(){const box=$(&quot;#bib-r&quot;);
   box.querySelectorAll(&quot;[data-bet]&quot;).forEach(b=&gt;b.onclick=()=&gt;{a.etat=b.dataset.bet;box.querySelectorAll(&quot;[data-bet]&quot;).forEach(z=&gt;z.setAttribute(&quot;aria-checked&quot;,z===b));saveBase()});
   {const h=$(&quot;#bib-clx&quot;);const o={get:()=&gt;clList(a),set:L=&gt;{a.cls=L},after:()=&gt;saveBase(),struct:()=&gt;saveBase(),redraw:()=&gt;{h.innerHTML=clEdHTML(clList(a),{tpl:true});clEdBind(h,o)}};clEdBind(h,o)}
   {const b=$(&quot;#bib-prixok&quot;);if(b)b.onclick=()=&gt;{prixOk(a);saveBase();bibEdit();toast(&quot;Prix confirmé.&quot;)}}
+  $(&quot;#bib-exp1&quot;).onclick=()=&gt;bibExport([a],[],a.nom);
   $(&quot;#bib-dup&quot;).onclick=()=&gt;{const c=JSON.parse(JSON.stringify(a));c.id=uid();c.nom=a.nom+&quot; (copie)&quot;;delete c.maj;delete c.par;BASE.splice(BASE.indexOf(a)+1,0,c);saveBase();BIB.sel=c.id;bibRender();const i=$(&quot;#bib-nom&quot;);if(i){i.focus();i.select()}};
   $(&quot;#bib-del&quot;).onclick=e=&gt;{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent=&quot;Confirmer la suppression&quot;;return}const i=BASE.indexOf(a);if(i&gt;=0)BASE.splice(i,1);BIB.sel=null;BIB.kind=&quot;&quot;;saveBase();bibRender()}}
 
 /* ---------- fichier ouvert à part (autre bibliothèque) ---------- */
 let BIB_HOME=null;
-function bibLoad(txt,name,path,mtime){const d=parseLib(txt);if(!d||(!d.articles.length&amp;&amp;!(d.lots||[]).length))return toast(&quot;Ce fichier n&#x27;est pas une bibliothèque Prescrire.&quot;);
-    if(!BIB_HOME)BIB_HOME={base:BASE,lots:LOTB,cats:CATS,catsMaj:CATS_MAJ,phr:PHR,phrMaj:PHR_MAJ};
-    BIB.file={name,path:path||null,mtime:mtime||0,dirty:false};BASE=normBase(d.articles);LOTB=normLots(d.lots);if(Array.isArray(d.categories)&amp;&amp;d.categories.length){CATS=d.categories}TOMB=[];resnap();
+function bibLoad(txt,name,path,mtime){const d=parseLib(txt);if(!d||(!d.articles.length&amp;&amp;!(d.lots||[]).length&amp;&amp;!/^prescrire-/.test(d.fmt)))return toast(&quot;Ce fichier n&#x27;est pas une bibliothèque Prescrire.&quot;);
+    if(!BIB_HOME)BIB_HOME={base:BASE,lots:LOTB,cats:CATS,catsMaj:CATS_MAJ,phr:PHR,phrMaj:PHR_MAJ,ord:ORD,ordMaj:ORD_MAJ};
+    BIB.file={name,path:path||null,mtime:mtime||0,dirty:false};BASE=normBase(d.articles);LOTB=normLots(d.lots);if(Array.isArray(d.categories)&amp;&amp;d.categories.length){CATS=d.categories}ORD=d.ordre||[];ORD_MAJ=d.ordMaj||0;TOMB=[];resnap();
     BIB.lot=&quot;*&quot;;BIB.sl=&quot;&quot;;BIB.kind=&quot;&quot;;BIB.sel=null;BIB.chk.clear();bibRender();toast(`Fichier ouvert : ${name}. La bibliothèque du poste n&#x27;est pas touchée.`,4000)}
 /* double-clic sur un fichier .cazb : ouverture dans BIB */
 async function bibOpenPath(p){
@@ -8586,8 +8770,10 @@ async function bibSaveFile(force){const F=BIB.file;if(!F)return;
       $(&quot;#bs-over&quot;).onclick=()=&gt;{closeModal();bibSaveFile(true)};
       $(&quot;#bs-merge&quot;).onclick=async()=&gt;{closeModal();const d=parseLib(await inv(&quot;read_text&quot;,{path:F.path}));if(d)applyMerge(mergeLib(d));bibSaveFile(true)};return}
     await inv(&quot;write_text&quot;,{path:F.path,content:bibDoc()});F.mtime=await inv(&quot;mtime&quot;,{path:F.path}).catch(()=&gt;0);F.dirty=false;bibRender(true);return toast(&quot;Bibliothèque enregistrée.&quot;)}
+  if(T&amp;&amp;T.dialog&amp;&amp;!F.path){const p=await T.dialog.save({defaultPath:pjoin(LASTDIR||(DIRS&amp;&amp;DIRS.documents)||&quot;&quot;,F.name),filters:[{name:&quot;Bibliothèque Prescrire&quot;,extensions:[&quot;cazb&quot;,&quot;json&quot;]}]});if(!p)return;
+    try{await inv(&quot;write_text&quot;,{path:p,content:bibDoc()})}catch(e){return toast(&quot;Enregistrement impossible : &quot;+e,6000)}F.path=p;F.name=pbase(p);F.mtime=await inv(&quot;mtime&quot;,{path:p}).catch(()=&gt;0);F.dirty=false;bibRender(true);return toast(&quot;Bibliothèque enregistrée : &quot;+F.name)}
   const ok=await saveFile(F.name,new Blob([bibDoc()],{type:&quot;application/json&quot;}));if(ok){F.dirty=false;bibRender(true)}}
-function bibHome(){const back=()=&gt;{BIB.file=null;if(BIB_HOME){BASE=BIB_HOME.base;LOTB=BIB_HOME.lots;CATS=BIB_HOME.cats;CATS_MAJ=BIB_HOME.catsMaj;PHR=BIB_HOME.phr;PHR_MAJ=BIB_HOME.phrMaj;BIB_HOME=null}TOMB=[];resnap();BIB.lot=&quot;*&quot;;BIB.sl=&quot;&quot;;BIB.kind=&quot;&quot;;BIB.sel=null;bibRender()};
+function bibHome(){const back=()=&gt;{BIB.file=null;if(BIB_HOME){BASE=BIB_HOME.base;LOTB=BIB_HOME.lots;CATS=BIB_HOME.cats;CATS_MAJ=BIB_HOME.catsMaj;PHR=BIB_HOME.phr;PHR_MAJ=BIB_HOME.phrMaj;ORD=BIB_HOME.ord||[];ORD_MAJ=BIB_HOME.ordMaj||0;BIB_HOME=null}TOMB=[];resnap();BIB.lot=&quot;*&quot;;BIB.sl=&quot;&quot;;BIB.kind=&quot;&quot;;BIB.sel=null;bibRender()};
   if(BIB.file&amp;&amp;BIB.file.dirty){openModal(&quot;Modifications non enregistrées&quot;,`&lt;p&gt;Les modifications de « ${esc(BIB.file.name)} » ne sont pas enregistrées.&lt;/p&gt;`,`&lt;button class=&quot;btn&quot; data-m=&quot;cancel&quot;&gt;Annuler&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;bh-drop&quot;&gt;Abandonner les modifications&lt;/button&gt;&lt;button class=&quot;btn primary&quot; id=&quot;bh-save&quot;&gt;Enregistrer&lt;/button&gt;`);
     $(&quot;#bh-drop&quot;).onclick=()=&gt;{closeModal();back()};$(&quot;#bh-save&quot;).onclick=async()=&gt;{closeModal();await bibSaveFile();if(!BIB.file||!BIB.file.dirty)back()};return}
   back()}
@@ -8808,6 +8994,7 @@ function loadAll(){
   const arts=b?(Array.isArray(b)?b:b.articles):null;
   if(b&amp;&amp;!Array.isArray(b)&amp;&amp;Array.isArray(b.categories)&amp;&amp;b.categories.length){CATS=b.categories;CATS_MAJ=b.catsMaj||0}
   if(b&amp;&amp;!Array.isArray(b)&amp;&amp;Array.isArray(b.phrases)){PHR=b.phrases;PHR_MAJ=b.phrMaj||0}
+  if(b&amp;&amp;!Array.isArray(b)&amp;&amp;Array.isArray(b.ordre)){ORD=b.ordre;ORD_MAJ=b.ordMaj||0}
   LOTB=b&amp;&amp;!Array.isArray(b)&amp;&amp;Array.isArray(b.lots)?normLots(b.lots):(arts&amp;&amp;arts.length?[]:lotbDef());
   BASE=arts&amp;&amp;arts.length?normBase(arts):baseDef();resnap();
   const src=p||old;
@@ -8835,16 +9022,17 @@ function mergeLib(disk){
   const lmap=new Map();[...normLots(disk.lots||[]),...LOTB].forEach(L=&gt;{const c=lmap.get(L.id);if(!c||(L.maj||0)&gt;=(c.maj||0))lmap.set(L.id,L)});
   const cutoff=Date.now()-120*864e5;
   const dc=Array.isArray(disk.categories)&amp;&amp;disk.categories.length&amp;&amp;(disk.catsMaj||0)&gt;CATS_MAJ;
-  const dp=Array.isArray(disk.phrases)&amp;&amp;(disk.phrMaj||0)&gt;PHR_MAJ;
-  return{phrases:dp?disk.phrases:PHR,phrMaj:dp?disk.phrMaj:PHR_MAJ,categories:dc?disk.categories:catList(),catsMaj:dc?disk.catsMaj:CATS_MAJ,articles:[...map.values()].filter(a=&gt;!(tomb.has(a.id)&amp;&amp;tomb.get(a.id)&gt;=(a.maj||0))),lots:[...lmap.values()].filter(L=&gt;!(tomb.has(L.id)&amp;&amp;tomb.get(L.id)&gt;=(L.maj||0))),suppr:[...tomb].filter(([,m])=&gt;m&gt;cutoff).map(([id,maj])=&gt;({id,maj}))};
+  const dp=Array.isArray(disk.phrases)&amp;&amp;(disk.phrMaj||0)&gt;PHR_MAJ,dor=Array.isArray(disk.ordre)&amp;&amp;(disk.ordMaj||0)&gt;ORD_MAJ;
+  return{ordre:dor?disk.ordre:ORD,ordMaj:dor?disk.ordMaj:ORD_MAJ,phrases:dp?disk.phrases:PHR,phrMaj:dp?disk.phrMaj:PHR_MAJ,categories:dc?disk.categories:catList(),catsMaj:dc?disk.catsMaj:CATS_MAJ,articles:[...map.values()].filter(a=&gt;!(tomb.has(a.id)&amp;&amp;tomb.get(a.id)&gt;=(a.maj||0))),lots:[...lmap.values()].filter(L=&gt;!(tomb.has(L.id)&amp;&amp;tomb.get(L.id)&gt;=(L.maj||0))),suppr:[...tomb].filter(([,m])=&gt;m&gt;cutoff).map(([id,maj])=&gt;({id,maj}))};
 }
 function applyMerge(m){const byId=new Map(BASE.map(a=&gt;[a.id,a]));
   if(m.categories&amp;&amp;m.categories.length){CATS=m.categories;CATS_MAJ=m.catsMaj||0}
   if(Array.isArray(m.phrases)){PHR=m.phrases;PHR_MAJ=m.phrMaj||0}
+  if(Array.isArray(m.ordre)){ORD=m.ordre;ORD_MAJ=m.ordMaj||0}
   BASE=m.articles.map(a=&gt;{const l=byId.get(a.id);if(l){if(l!==a)Object.assign(l,a);return l}return a});
   if(m.lots){const lb=new Map(LOTB.map(L=&gt;[L.id,L]));LOTB=m.lots.map(L=&gt;{const l=lb.get(L.id);if(l){if(l!==L)Object.assign(l,L);return l}return L})}resnap()}
-const libDoc=m=&gt;JSON.stringify({format:&quot;prescrire-bibliotheque&quot;,version:10,categories:m.categories||catList(),catsMaj:m.catsMaj||CATS_MAJ,...(Array.isArray(m.phrases)?{phrases:m.phrases,phrMaj:m.phrMaj||PHR_MAJ}:{}),articles:m.articles,lots:m.lots||LOTB,suppr:m.suppr});
-function parseLib(txt){try{const d=JSON.parse(txt);return Array.isArray(d)?{articles:d,suppr:[]}:{articles:d.articles||[],lots:d.lots||[],suppr:d.suppr||[],categories:d.categories,catsMaj:d.catsMaj||0,phrases:Array.isArray(d.phrases)?d.phrases:undefined,phrMaj:d.phrMaj||0}}catch(e){return null}}
+const libDoc=m=&gt;JSON.stringify({format:&quot;prescrire-bibliotheque&quot;,version:10,categories:m.categories||catList(),catsMaj:m.catsMaj||CATS_MAJ,...(Array.isArray(m.phrases)?{phrases:m.phrases,phrMaj:m.phrMaj||PHR_MAJ}:{}),...(Array.isArray(m.ordre)&amp;&amp;m.ordre.length?{ordre:m.ordre,ordMaj:m.ordMaj||ORD_MAJ}:{}),articles:m.articles,lots:m.lots||LOTB,suppr:m.suppr});
+function parseLib(txt){try{const d=JSON.parse(txt);return Array.isArray(d)?{articles:d,suppr:[]}:{articles:d.articles||[],lots:d.lots||[],suppr:d.suppr||[],categories:d.categories,catsMaj:d.catsMaj||0,phrases:Array.isArray(d.phrases)?d.phrases:undefined,phrMaj:d.phrMaj||0,ordre:Array.isArray(d.ordre)?d.ordre:undefined,ordMaj:d.ordMaj||0,fmt:d.format||&quot;&quot;}}catch(e){return null}}
 let sbT=null;
 function saveBase(){stamp();bibChanged();if(BIB.file)return;clearTimeout(sbT);sbT=setTimeout(flushBase,T?400:50)}
 async function flushBase(){
@@ -9164,7 +9352,6 @@ function openImportLots(text,fname){
     const nodes=pick(src.tree);if(!nodes.length)return;
     const inLot=(document.querySelector(&#x27;input[name=&quot;il-dest&quot;]:checked&#x27;)||{}).value===&quot;in&quot;&amp;&amp;lot;
     if(inLot){lot.children.push(...nodes);S.open[lot.id]=true}else S.tree.push(...nodes);
-    let added=0;lib.forEach(a=&gt;{if(!BASE.some(z=&gt;norm(z.nom)===norm(a.nom))){BASE.push(a);added++}});if(added)saveBase();
     let np=0;nodes.forEach(n=&gt;walkAll(n,z=&gt;{if(z.kind===&quot;p&quot;)np++}));
     closeModal();select(nodes[0].id,true);toast(`${np} prestation${np&gt;1?&quot;s&quot;:&quot;&quot;} importée${np&gt;1?&quot;s&quot;:&quot;&quot;}${inLot?&quot; dans le lot &quot;+IDX[lot.id].nr:&quot;&quot;}. Les quantités et la localisation sont à saisir.`,5000)};
 }
@@ -9232,14 +9419,16 @@ function prixOk(a){a.prixMaj=Date.now();a.maj=Date.now();a.par=ME||a.par||&quot;
 function byName(nm){const k=norm(nm);if(!k)return null;return BASE.find(a=&gt;norm(a.nom)===k)||BASE.find(a=&gt;(a.al||[]).some(x=&gt;norm(x.nom)===k))||null}
 function baseOf(n){return(n.bid&amp;&amp;(BASE.find(a=&gt;a.id===n.bid)||BASE.find(a=&gt;(a.al||[]).some(x=&gt;x.id===n.bid))))||byName(n.nom)||null}
 function baseDiff(n,a){if(!a)return[];const d=[];if(a.cat!==n.cat)d.push(&quot;catégorie&quot;);if(a.u!==n.u)d.push(&quot;unité&quot;);if(r2(num(a.prix))!==r2(num(n.prix)))d.push(&quot;prix&quot;);if((a.desc||&quot;&quot;)!==(n.desc||&quot;&quot;))d.push(&quot;descriptif&quot;);if(clSig(a)!==clSig(n))d.push(&quot;descriptif détaillé&quot;);return d}
+/* une prestation nouvelle n&#x27;entre pas seule dans la bibliothèque : on l&#x27;y ajoute au cas par cas (fiche ou fenêtre Bibliothèque) */
 function autoBase(n){
   const nm=(n.nom||&quot;&quot;).trim();if(!nm)return;
-  let a=byName(nm);
-  if(a){n.bid=a.id;libHint(n);return}
-  a={id:uid(),nom:nm,lot:lotNameOf(n),cat:n.cat,u:n.u,prix:num(n.prix),desc:n.desc||&quot;&quot;,cls:clCopy(n)};
-  BASE.push(a);saveBase();n.bid=a.id;n.prixBase=a.prix;LIVE=n.id;save();
-  toast(`« ${nm} » est ajoutée à la bibliothèque.`);libHint(n);
+  const a=byName(nm);if(a)n.bid=a.id;libHint(n);
 }
+function addToBase(n,quiet){const nm=(n.nom||&quot;&quot;).trim();if(!nm)return null;let a=byName(nm);if(a){n.bid=a.id;return a}
+  a={id:uid(),nom:nm,lot:lotNameOf(n),cat:n.cat,u:n.u,prix:num(n.prix),desc:n.desc||&quot;&quot;,cls:clCopy(n)};if(n.sl)a.sl=n.sl;
+  BASE.push(a);n.bid=a.id;n.prixBase=a.prix;delete n.noLib;saveBase();save();if(!quiet)toast(`« ${nm} » est ajoutée à la bibliothèque.`);return a}
+/* prestations du projet absentes de la bibliothèque */
+function horsBase(all){const out=[];walkP(S.tree,n=&gt;{if(n.suppr||!(n.nom||&quot;&quot;).trim()||baseOf(n)||(n.noLib&amp;&amp;!all))return;out.push(n)});return out}
 function syncLive(n){
   if(LIVE!==n.id)return;
   const a=BASE.find(z=&gt;z.id===n.bid);if(!a){LIVE=null;return}
@@ -9248,8 +9437,9 @@ function syncLive(n){
 function libHint(n){
   const h=$(&quot;#f-lib&quot;);if(!h)return;
   const a=baseOf(n);
-  if(!(n.nom||&quot;&quot;).trim()){h.className=&quot;libhint&quot;;h.innerHTML=`&lt;span&gt;Choisissez un article de la bibliothèque ou saisissez un nouveau nom : il y sera ajouté.&lt;/span&gt;`;return}
-  if(!a){h.className=&quot;libhint new&quot;;h.innerHTML=`&lt;span class=&quot;dotc&quot;&gt;&lt;/span&gt;&lt;span&gt;Nouvel article : ajouté à la bibliothèque en quittant ce champ.&lt;/span&gt;`;return}
+  if(!(n.nom||&quot;&quot;).trim()){h.className=&quot;libhint&quot;;h.innerHTML=`&lt;span&gt;Choisissez un article de la bibliothèque ou saisissez un nouveau nom.&lt;/span&gt;`;return}
+  if(!a){h.className=&quot;libhint new&quot;;h.innerHTML=`&lt;span class=&quot;dotc&quot;&gt;&lt;/span&gt;&lt;span&gt;Prestation propre à ce projet : elle n&#x27;est pas dans la bibliothèque.&lt;/span&gt;&lt;button class=&quot;link&quot; id=&quot;f-addb&quot;&gt;Ajouter à la bibliothèque&lt;/button&gt;`;
+    $(&quot;#f-addb&quot;).onclick=()=&gt;{if(addToBase(n))libHint(n)};return}
   if(LIVE===n.id){h.className=&quot;libhint new&quot;;h.innerHTML=`&lt;span class=&quot;dotc&quot;&gt;&lt;/span&gt;&lt;span&gt;Nouvel article de la bibliothèque : vos saisies y sont reportées.&lt;/span&gt;`;return}
   const d=baseDiff(n,a);
   if(!d.length){h.className=&quot;libhint&quot;;h.innerHTML=`&lt;span class=&quot;dotc&quot;&gt;&lt;/span&gt;&lt;span&gt;Conforme à la bibliothèque.&lt;/span&gt;`;return}
@@ -11226,11 +11416,11 @@ function openProjectText(text,name,path){
     let d;try{d=JSON.parse(text)}catch(e){return toast(&quot;Ce fichier n&#x27;est pas un projet Prescrire lisible.&quot;)}
     const p=d&amp;&amp;d.format===&quot;prescrire-projet&quot;?d.projet:d;
     if(!p||!Array.isArray(p.tree))return toast(&quot;Ce fichier n&#x27;est pas un projet Prescrire.&quot;);
-    let added=0;normBase(d.bibliotheque||p.db||[]).forEach(a=&gt;{if(!BASE.some(z=&gt;norm(z.nom)===norm(a.nom))){BASE.push(a);added++}});
-    normLots(d.fichesLot||[]).forEach(L=&gt;{if(!LOTB.some(z=&gt;z.id===L.id||norm(z.nom)===norm(L.nom))){LOTB.push(L);added++}});
-    if(added)saveBase();
+    /* les fiches lot liées au projet restent reprises ; les articles s&#x27;ajoutent au cas par cas (onglet « À ajouter ») */
+    let fl=0;normLots(d.fichesLot||[]).forEach(L=&gt;{if(!LOTB.some(z=&gt;z.id===L.id||norm(z.nom)===norm(L.nom))){LOTB.push(L);fl++}});if(fl)saveBase();
     S=migrate(p);S.fichier=name;S.chemin=path||null;S.dirty=false;LIVE=null;boot();
-    toast(`Projet ouvert : ${S.projet.nom}${added?` · ${added} article${added&gt;1?&quot;s&quot;:&quot;&quot;} ajouté${added&gt;1?&quot;s&quot;:&quot;&quot;} à votre bibliothèque`:&quot;&quot;}`,4000);
+    const hb=horsBase().length;
+    toast(`Projet ouvert : ${S.projet.nom}${hb?` · ${hb} prestation${hb&gt;1?&quot;s&quot;:&quot;&quot;} absente${hb&gt;1?&quot;s&quot;:&quot;&quot;} de votre bibliothèque (fenêtre Bibliothèque, onglet « À ajouter »)`:&quot;&quot;}`,hb?5500:4000);
   }
 }
 /* Nouveau projet à partir d&#x27;un projet existant (ou d&#x27;un projet modèle de l&#x27;agence) */
@@ -11238,7 +11428,7 @@ async function newFromText(text,name){
   let d;try{d=JSON.parse(text)}catch(e){return toast(&quot;Ce fichier n&#x27;est pas un projet Prescrire lisible.&quot;)}
   const p=d&amp;&amp;d.format===&quot;prescrire-projet&quot;?d.projet:d;
   if(!p||!Array.isArray(p.tree))return toast(&quot;Ce fichier n&#x27;est pas un projet Prescrire.&quot;);
-  let added=0;normBase(d.bibliotheque||p.db||[]).forEach(a=&gt;{if(!BASE.some(z=&gt;norm(z.nom)===norm(a.nom))){BASE.push(a);added++}});normLots(d.fichesLot||[]).forEach(L=&gt;{if(!LOTB.some(z=&gt;z.id===L.id||norm(z.nom)===norm(L.nom))){LOTB.push(L);added++}});if(added)saveBase();
+  {let fl=0;normLots(d.fichesLot||[]).forEach(L=&gt;{if(!LOTB.some(z=&gt;z.id===L.id||norm(z.nom)===norm(L.nom))){LOTB.push(L);fl++}});if(fl)saveBase()}
   const s=migrate(JSON.parse(JSON.stringify(p)));
   const src=s.projet.nom||name;
   s.projet=Object.assign({},s.projet,{nom:&quot;Nouvelle opération&quot;,adresse:&quot;&quot;,moa:&quot;&quot;,indice:indFirst(s.projet.indFmt),surf:&quot;&quot;});
@@ -11381,12 +11571,15 @@ const HELP=[
   &lt;li&gt;Un &lt;b&gt;coefficient&lt;/b&gt; peut s&#x27;appliquer à tous les prix d&#x27;un lot (fiche du lot) ou du projet (fenêtre Projet), pour actualiser une estimation.&lt;/li&gt;&lt;/ul&gt;`],
  [&quot;biblio&quot;,&quot;La bibliothèque&quot;,`&lt;p&gt;La bibliothèque rassemble vos articles types : nom, catégorie, unité, prix, descriptif et clauses. Elle est commune à tous vos projets.&lt;/p&gt;
   &lt;ul&gt;&lt;li&gt;Quand vous modifiez une prestation, Prescrire indique si elle est conforme à la bibliothèque, et propose d&#x27;y enregistrer vos changements.&lt;/li&gt;
+  &lt;li&gt;Une &lt;b&gt;nouvelle prestation&lt;/b&gt; reste propre au projet : elle n&#x27;entre pas seule dans la bibliothèque. Ajoutez-la depuis sa fiche (« Ajouter à la bibliothèque »), ou depuis l&#x27;onglet &lt;b&gt;À ajouter&lt;/b&gt; de la fenêtre Bibliothèque, qui liste les prestations du projet absentes de la bibliothèque : une par une, ou par sélection. « Écarter » retire de la liste celles qui n&#x27;ont pas à y figurer.&lt;/li&gt;
   &lt;li&gt;Dans l&#x27;application, la bibliothèque peut être un fichier placé dans un dossier partagé de l&#x27;agence : chacun l&#x27;enrichit, les modifications sont fusionnées article par article.&lt;/li&gt;
   &lt;li&gt;L&#x27;outil &lt;b&gt;Doublons&lt;/b&gt; repère les articles aux noms proches, les compare champ par champ et les fusionne.&lt;/li&gt;
   &lt;li&gt;&lt;b&gt;Importer des fiches&lt;/b&gt; reprend des fiches partagées par un confrère ou un recueil (.cazb).&lt;/li&gt;&lt;/ul&gt;
   &lt;p&gt;Pour mettre une fiche reçue (.cazb ou .json) &lt;b&gt;directement dans le projet&lt;/b&gt;, utilisez le bouton d&#x27;import de la colonne des lots (celui qui importe aussi des lots d&#x27;un autre projet) : chaque fiche cochée devient une prestation, dans le lot sélectionné ou dans le lot de la fiche.&lt;/p&gt;
+  &lt;h4&gt;Bibliothèque du projet&lt;/h4&gt;&lt;p&gt;Dans l&#x27;application, &lt;b&gt;Nouvelle bibliothèque vide…&lt;/b&gt; (en haut de la fenêtre Bibliothèque) crée un fichier de bibliothèque à l&#x27;endroit choisi et le relie au projet ouvert : vide, ou avec les articles déjà utilisés dans le projet. Les catégories et les phrases types sont reprises. « Relier une bibliothèque existante » fait de même avec un fichier déjà prêt. Le projet garde le lien : à son ouverture, c&#x27;est sa bibliothèque qui est utilisée ; en ouvrant un autre projet, vous retrouvez celle de l&#x27;agence ou du poste. « Délier le projet » y revient tout de suite. Si le fichier a été déplacé ou si le disque réseau manque, Prescrire le signale, travaille en attendant avec la bibliothèque habituelle et propose de rechercher le fichier ; rien n&#x27;est perdu.&lt;/p&gt;
   &lt;h4&gt;Fiches lot&lt;/h4&gt;&lt;p&gt;L&#x27;onglet &lt;b&gt;Fiches lot&lt;/b&gt; garde, pour chaque lot, les DTU et normes de référence, les clauses générales et les clauses communes, avec la date de la dernière vérification des références. Dans un projet, la fiche d&#x27;un lot propose d&#x27;appliquer la fiche lot de la bibliothèque ; si l&#x27;une ou l&#x27;autre change ensuite, l&#x27;écart est signalé, avec « Reporter dans la bibliothèque » ou « Revenir à la bibliothèque ». « Enregistrer comme fiche lot » crée une fiche à partir d&#x27;un lot du projet : c&#x27;est toujours un geste volontaire, pour que rien de propre à une opération ne remonte dans la bibliothèque.&lt;/p&gt;
-  &lt;h4&gt;Prescrire BIB&lt;/h4&gt;&lt;p&gt;Pour entretenir la bibliothèque au calme, sans projet ouvert, utilisez l&#x27;application gratuite &lt;b&gt;Prescrire BIB&lt;/b&gt; : classement par lots et sous-lots, état de rédaction de chaque article, articles incomplets signalés, fiches lot, doublons, exports Excel et JSON. Elle travaille sur la même bibliothèque que Prescrire.&lt;/p&gt;`],
+  &lt;h4&gt;Prescrire BIB&lt;/h4&gt;&lt;p&gt;Pour entretenir la bibliothèque au calme, sans projet ouvert, utilisez l&#x27;application gratuite &lt;b&gt;Prescrire BIB&lt;/b&gt; : classement par lots et sous-lots, état de rédaction de chaque article, articles incomplets signalés, fiches lot, doublons, exports Excel et JSON. Elle travaille sur la même bibliothèque que Prescrire.&lt;/p&gt;
+  &lt;p&gt;Dans BIB, un clic sur le titre d&#x27;un lot ouvre sa fiche lot (ou propose de la créer). Les lots et les sous-lots se réordonnent par glisser-déposer de leur titre ; un sous-lot glissé sur un autre lot y part avec ses articles. Maj+clic coche une plage d&#x27;articles, Ctrl+clic (Cmd+clic sur Mac) en coche un de plus. Une fiche, la sélection ou un lot s&#x27;exportent en .cazb, avec ou sans les prix. &lt;b&gt;Nouvelle bibliothèque vide…&lt;/b&gt; commence une bibliothèque à part, enregistrée où vous voulez, sans toucher à celle du poste.&lt;/p&gt;`],
  [&quot;offres&quot;,&quot;Analyser les offres&quot;,`&lt;ol&gt;&lt;li&gt;Publiez la DPGF &lt;b&gt;Entreprises&lt;/b&gt; en Excel et envoyez-la aux entreprises consultées.&lt;/li&gt;
   &lt;li&gt;Quand elles la renvoient remplie, &lt;b&gt;importez&lt;/b&gt; chaque fichier dans l&#x27;espace &lt;b&gt;Analyse des offres&lt;/b&gt; (icône de la balance dans la barre du haut). Les prix sont reconnus par le numéro d&#x27;article.&lt;/li&gt;
   &lt;li&gt;La synthèse compare chaque lot à l&#x27;estimation : vert pour le moins-disant, rouge au-delà de 20 % sous l&#x27;estimation, ocre au-delà de 20 % au-dessus, jaune pour un prix manquant. Le menu de vue détaille un lot prix par prix.&lt;/li&gt;&lt;/ol&gt;
@@ -11627,11 +11820,11 @@ function openLib(){
     &lt;span class=&quot;sep&quot; style=&quot;width:1px;align-self:stretch;background:var(--line)&quot;&gt;&lt;/span&gt;
     &lt;button class=&quot;btn&quot; id=&quot;lb-save&quot;&gt;Sauvegarder la bibliothèque&lt;/button&gt;&lt;button class=&quot;btn&quot; id=&quot;lb-load&quot; title=&quot;Fiche partagée, recueil de fiches ou sauvegarde de bibliothèque&quot;&gt;Importer des fiches ou une sauvegarde…&lt;/button&gt;
     &lt;span style=&quot;flex:1&quot;&gt;&lt;/span&gt;&lt;button class=&quot;btn primary&quot; data-m=&quot;close&quot;&gt;Fermer&lt;/button&gt;`,{wide:true,focus:false,onClose:()=&gt;{renderFiche()}});
-  $(&quot;#m-body&quot;).innerHTML=`&lt;div class=&quot;libloc&quot; id=&quot;lb-loc&quot;&gt;&lt;/div&gt;&lt;div class=&quot;fx-tabs lbtabs&quot; role=&quot;tablist&quot; aria-label=&quot;Bibliothèque&quot;&gt;&lt;button class=&quot;fx-tab&quot; role=&quot;tab&quot; data-lt=&quot;art&quot; aria-selected=&quot;true&quot;&gt;Articles &lt;span class=&quot;cnt&quot; id=&quot;lb-nart&quot;&gt;${BASE.length}&lt;/span&gt;&lt;/button&gt;&lt;button class=&quot;fx-tab&quot; role=&quot;tab&quot; data-lt=&quot;lot&quot; aria-selected=&quot;false&quot;&gt;Fiches lot &lt;span class=&quot;cnt&quot; id=&quot;lb-nlot&quot;&gt;${LOTB.length}&lt;/span&gt;&lt;/button&gt;&lt;button class=&quot;fx-tab&quot; role=&quot;tab&quot; data-lt=&quot;dbl&quot; aria-selected=&quot;false&quot;&gt;Doublons &lt;span class=&quot;cnt&quot; id=&quot;lb-ndbl&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+  $(&quot;#m-body&quot;).innerHTML=`&lt;div class=&quot;libloc&quot; id=&quot;lb-loc&quot;&gt;&lt;/div&gt;&lt;div class=&quot;fx-tabs lbtabs&quot; role=&quot;tablist&quot; aria-label=&quot;Bibliothèque&quot;&gt;&lt;button class=&quot;fx-tab&quot; role=&quot;tab&quot; data-lt=&quot;art&quot; aria-selected=&quot;true&quot;&gt;Articles &lt;span class=&quot;cnt&quot; id=&quot;lb-nart&quot;&gt;${BASE.length}&lt;/span&gt;&lt;/button&gt;&lt;button class=&quot;fx-tab&quot; role=&quot;tab&quot; data-lt=&quot;lot&quot; aria-selected=&quot;false&quot;&gt;Fiches lot &lt;span class=&quot;cnt&quot; id=&quot;lb-nlot&quot;&gt;${LOTB.length}&lt;/span&gt;&lt;/button&gt;&lt;button class=&quot;fx-tab&quot; role=&quot;tab&quot; data-lt=&quot;dbl&quot; aria-selected=&quot;false&quot;&gt;Doublons &lt;span class=&quot;cnt&quot; id=&quot;lb-ndbl&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;button class=&quot;fx-tab&quot; role=&quot;tab&quot; data-lt=&quot;add&quot; aria-selected=&quot;false&quot; title=&quot;Prestations du projet absentes de la bibliothèque&quot;&gt;À ajouter &lt;span class=&quot;cnt&quot; id=&quot;lb-nadd&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
     &lt;div class=&quot;lbart&quot; id=&quot;lb-art&quot;&gt;&lt;div class=&quot;lib-tools&quot;&gt;&lt;input type=&quot;search&quot; id=&quot;lb-q&quot; placeholder=&quot;Rechercher un article…&quot; value=&quot;${esc(LIB.q)}&quot; aria-label=&quot;Rechercher&quot;&gt;&lt;select id=&quot;lb-lot&quot; aria-label=&quot;Filtrer par lot&quot;&gt;&lt;/select&gt;&lt;button class=&quot;btn primary&quot; id=&quot;lb-new&quot;&gt;+ Nouvel article&lt;/button&gt;&lt;/div&gt;
     &lt;div class=&quot;lib&quot;&gt;&lt;div class=&quot;lib-list&quot; id=&quot;lb-list&quot;&gt;&lt;/div&gt;&lt;div class=&quot;lib-edit&quot; id=&quot;lb-edit&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;lbart&quot; id=&quot;lb-lotp&quot; hidden&gt;&lt;div class=&quot;lib-tools&quot;&gt;&lt;input type=&quot;search&quot; id=&quot;lb-lq&quot; placeholder=&quot;Rechercher une fiche lot…&quot; aria-label=&quot;Rechercher une fiche lot&quot;&gt;&lt;span style=&quot;flex:1&quot;&gt;&lt;/span&gt;&lt;button class=&quot;btn primary&quot; id=&quot;lb-lnew&quot;&gt;+ Nouvelle fiche lot&lt;/button&gt;&lt;/div&gt;
-    &lt;div class=&quot;lib&quot;&gt;&lt;div class=&quot;lib-list&quot; id=&quot;lb-llist&quot;&gt;&lt;/div&gt;&lt;div class=&quot;lib-edit&quot; id=&quot;lb-ledit&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;dbl&quot; id=&quot;lb-dbl&quot; hidden&gt;&lt;/div&gt;`;
-  bindLotbTab();
+    &lt;div class=&quot;lib&quot;&gt;&lt;div class=&quot;lib-list&quot; id=&quot;lb-llist&quot;&gt;&lt;/div&gt;&lt;div class=&quot;lib-edit&quot; id=&quot;lb-ledit&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;dbl&quot; id=&quot;lb-dbl&quot; hidden&gt;&lt;/div&gt;&lt;div class=&quot;lbadd&quot; id=&quot;lb-add&quot; hidden&gt;&lt;/div&gt;`;
+  bindLotbTab();addCount();
   libList();libEdit();libStatus();reloadLib();dblCount();
   $(&quot;#m-body&quot;).querySelectorAll(&quot;[data-lt]&quot;).forEach(b=&gt;b.onclick=()=&gt;libTab(b.dataset.lt));
   $(&quot;#lb-q&quot;).oninput=e=&gt;{LIB.q=e.target.value;libList()};
@@ -11644,6 +11837,27 @@ function openLib(){
   $(&quot;#lb-load&quot;).onclick=()=&gt;pickFile(&quot;.cazb,.json&quot;,f=&gt;{const r=new FileReader();r.onload=()=&gt;{importLibText(r.result);libList();libEdit()};r.readAsText(f)});
 }
 $(&quot;#b-lib&quot;).onclick=openLib;
+/* onglet « À ajouter » : prestations du projet absentes de la bibliothèque, ajoutées au cas par cas */
+const ADD={all:false};
+function addCount(){const c=$(&quot;#lb-nadd&quot;);if(!c)return;const n=horsBase().length;c.textContent=n||&quot;&quot;;c.hidden=!n}
+function addView(){const el=$(&quot;#lb-add&quot;);if(!el)return;reindex();const L=horsBase(ADD.all),nIgn=horsBase(true).filter(n=&gt;n.noLib).length;
+  const byLot=new Map();L.forEach(n=&gt;{const l=rootOf(n.id);if(!byLot.has(l))byLot.set(l,[]);byLot.get(l).push(n)});
+  el.innerHTML=`&lt;p class=&quot;hint&quot; style=&quot;margin:0 0 10px&quot;&gt;Une prestation créée dans le projet n&#x27;entre pas seule dans la bibliothèque : ajoutez ici celles qui méritent d&#x27;y figurer, une par une ou par sélection. Elles gardent leur lot, leur unité, leur prix et leur descriptif.&lt;/p&gt;
+    &lt;div class=&quot;lib-tools&quot;&gt;&lt;label class=&quot;hint&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;ad-all&quot; ${L.length&amp;&amp;L.every(n=&gt;ADD.sel&amp;&amp;ADD.sel.has(n.id))?&quot;checked&quot;:&quot;&quot;}&gt; Tout cocher&lt;/label&gt;&lt;button class=&quot;btn primary&quot; id=&quot;ad-go&quot; disabled&gt;Ajouter la sélection&lt;/button&gt;&lt;span style=&quot;flex:1&quot;&gt;&lt;/span&gt;
+      ${nIgn||ADD.all?`&lt;label class=&quot;hint&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;ad-ign&quot; ${ADD.all?&quot;checked&quot;:&quot;&quot;}&gt; Montrer les ${nIgn} prestation${nIgn&gt;1?&quot;s&quot;:&quot;&quot;} écartée${nIgn&gt;1?&quot;s&quot;:&quot;&quot;}&lt;/label&gt;`:&quot;&quot;}&lt;/div&gt;
+    ${L.length?`&lt;table class=&quot;lbadd-t&quot;&gt;&lt;tbody&gt;${[...byLot].map(([l,a])=&gt;`&lt;tr class=&quot;lbadd-g&quot;&gt;&lt;td colspan=&quot;5&quot;&gt;Lot ${esc(IDX[l.id].nr)} — ${esc(l.nom||&quot;&quot;)}&lt;/td&gt;&lt;/tr&gt;`+a.map(n=&gt;`&lt;tr data-n=&quot;${n.id}&quot; class=&quot;${n.noLib?&quot;ign&quot;:&quot;&quot;}&quot;&gt;&lt;td&gt;&lt;input type=&quot;checkbox&quot; data-adc=&quot;${n.id}&quot; ${ADD.sel&amp;&amp;ADD.sel.has(n.id)?&quot;checked&quot;:&quot;&quot;} aria-label=&quot;Choisir ${esc(ttl(n))}&quot;&gt;&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;${esc(IDX[n.id].nr)}&lt;/td&gt;&lt;td&gt;&lt;b&gt;${esc(ttl(n))}&lt;/b&gt;${n.desc?`&lt;div class=&quot;hint&quot;&gt;${esc(n.desc.slice(0,140))}${n.desc.length&gt;140?&quot;…&quot;:&quot;&quot;}&lt;/div&gt;`:&quot;&quot;}&lt;/td&gt;&lt;td class=&quot;r&quot;&gt;${esc(n.u||&quot;&quot;)} · ${eur(num(n.prix))}&lt;/td&gt;
+      &lt;td class=&quot;r&quot;&gt;&lt;button class=&quot;btn&quot; data-ada=&quot;${n.id}&quot;&gt;Ajouter&lt;/button&gt;${n.noLib?`&lt;button class=&quot;link&quot; data-adr=&quot;${n.id}&quot;&gt;reproposer&lt;/button&gt;`:`&lt;button class=&quot;link&quot; data-adi=&quot;${n.id}&quot; title=&quot;Ne plus proposer cette prestation&quot;&gt;écarter&lt;/button&gt;`}&lt;/td&gt;&lt;/tr&gt;`).join(&quot;&quot;)).join(&quot;&quot;)}&lt;/tbody&gt;&lt;/table&gt;`
+      :`&lt;p class=&quot;hint&quot; style=&quot;margin:14px 0&quot;&gt;✓ Toutes les prestations du projet sont dans la bibliothèque${nIgn?`, sauf ${nIgn} écartée${nIgn&gt;1?&quot;s&quot;:&quot;&quot;}`:&quot;&quot;}.&lt;/p&gt;`}`;
+  ADD.sel=ADD.sel||new Set();const go=$(&quot;#ad-go&quot;);const upd=()=&gt;{go.disabled=!ADD.sel.size;go.textContent=ADD.sel.size?`Ajouter la sélection (${ADD.sel.size})`:&quot;Ajouter la sélection&quot;};upd();
+  const done=k=&gt;{ADD.sel.clear();libList();addCount();addView();{const c=$(&quot;#lb-nart&quot;);if(c)c.textContent=BASE.length}if(k)toast(`${k} prestation${k&gt;1?&quot;s&quot;:&quot;&quot;} ajoutée${k&gt;1?&quot;s&quot;:&quot;&quot;} à la bibliothèque.`,3000)};
+  el.onchange=e=&gt;{const t=e.target;if(t.dataset.adc){t.checked?ADD.sel.add(t.dataset.adc):ADD.sel.delete(t.dataset.adc);upd()}
+    else if(t.id===&quot;ad-all&quot;){L.forEach(n=&gt;t.checked?ADD.sel.add(n.id):ADD.sel.delete(n.id));el.querySelectorAll(&quot;[data-adc]&quot;).forEach(c=&gt;c.checked=t.checked);upd()}
+    else if(t.id===&quot;ad-ign&quot;){ADD.all=t.checked;addView()}};
+  el.onclick=e=&gt;{const b=e.target.closest(&quot;button&quot;);if(!b)return;
+    if(b.id===&quot;ad-go&quot;){let k=0;[...ADD.sel].forEach(id=&gt;{if(IDX[id]&amp;&amp;addToBase(IDX[id].n,true))k++});done(k)}
+    else if(b.dataset.ada){if(addToBase(IDX[b.dataset.ada].n,true))done(1)}
+    else if(b.dataset.adi){IDX[b.dataset.adi].n.noLib=true;save();ADD.sel.delete(b.dataset.adi);addCount();addView()}
+    else if(b.dataset.adr){delete IDX[b.dataset.adr].n.noLib;save();addCount();addView()}}}
 /* ======================================================================
    Doublons de la bibliothèque : repérage, comparaison, fusion
    ====================================================================== */
@@ -11805,8 +12019,11 @@ $(&quot;#b-cats&quot;).onclick=openCats;
 function libStatus(){
   const el=$(&quot;#lb-loc&quot;);if(!el)return;
   if(!T){el.innerHTML=`&lt;span class=&quot;hint&quot;&gt;Bibliothèque conservée dans ce navigateur · ${BASE.length} articles. Dans l&#x27;application Prescrire, elle peut être partagée entre les postes.&lt;/span&gt;`;return}
-  el.innerHTML=`&lt;span class=&quot;dotc ${LIB_ERR?&quot;bad&quot;:&quot;&quot;}&quot;&gt;&lt;/span&gt;&lt;span class=&quot;hint&quot; style=&quot;flex:1;min-width:0;overflow-wrap:anywhere&quot;&gt;${LIB_ERR?&quot;Dossier injoignable : &quot;+esc(LIB_ERR)+&quot; · &quot;:&quot;&quot;}Bibliothèque ${CFG.libDir?&quot;partagée&quot;:&quot;de ce poste&quot;} : &lt;b&gt;${esc(LIB_PATH||&quot;&quot;)}&lt;/b&gt; · ${BASE.length} articles&lt;/span&gt;&lt;button class=&quot;btn&quot; id=&quot;lb-dir&quot;&gt;Changer de dossier…&lt;/button&gt;${CFG.libDir?&#x27;&lt;button class=&quot;btn&quot; id=&quot;lb-local&quot;&gt;Revenir à la bibliothèque de ce poste&lt;/button&gt;&#x27;:&quot;&quot;}`;
-  $(&quot;#lb-dir&quot;).onclick=chooseLibDir;
+  const bib=window.PRESCRIRE_MODE===&quot;bib&quot;;
+  if(PROJLIB){el.innerHTML=`&lt;span class=&quot;dotc ${LIB_ERR?&quot;bad&quot;:&quot;&quot;}&quot; style=&quot;background:var(--accent)&quot;&gt;&lt;/span&gt;&lt;span class=&quot;hint&quot; style=&quot;flex:1;min-width:0;overflow-wrap:anywhere&quot;&gt;${LIB_ERR?&quot;Fichier injoignable : &quot;+esc(LIB_ERR)+&quot; · &quot;:&quot;&quot;}&lt;b&gt;Bibliothèque du projet&lt;/b&gt; : &lt;b&gt;${esc(PROJLIB)}&lt;/b&gt; · ${BASE.length} articles&lt;/span&gt;&lt;button class=&quot;btn&quot; id=&quot;lb-unl&quot; title=&quot;Revenir à la bibliothèque ${CFG.libDir?&quot;de l&#x27;agence&quot;:&quot;de ce poste&quot;}&quot;&gt;Délier le projet&lt;/button&gt;`;
+    $(&quot;#lb-unl&quot;).onclick=unlinkProjLib;return}
+  el.innerHTML=`&lt;span class=&quot;dotc ${LIB_ERR?&quot;bad&quot;:&quot;&quot;}&quot;&gt;&lt;/span&gt;&lt;span class=&quot;hint&quot; style=&quot;flex:1;min-width:0;overflow-wrap:anywhere&quot;&gt;${LIB_ERR?&quot;Dossier injoignable : &quot;+esc(LIB_ERR)+&quot; · &quot;:&quot;&quot;}Bibliothèque ${CFG.libDir?&quot;partagée&quot;:&quot;de ce poste&quot;} : &lt;b&gt;${esc(LIB_PATH||&quot;&quot;)}&lt;/b&gt; · ${BASE.length} articles&lt;/span&gt;&lt;button class=&quot;btn&quot; id=&quot;lb-dir&quot;&gt;Changer de dossier…&lt;/button&gt;${CFG.libDir?&#x27;&lt;button class=&quot;btn&quot; id=&quot;lb-local&quot;&gt;Revenir à la bibliothèque de ce poste&lt;/button&gt;&#x27;:&quot;&quot;}${bib?&quot;&quot;:&#x27;&lt;button class=&quot;btn&quot; id=&quot;lb-pnew&quot; title=&quot;Bibliothèque propre au projet ouvert&quot;&gt;Nouvelle bibliothèque vide…&lt;/button&gt;&lt;button class=&quot;link&quot; id=&quot;lb-plink&quot;&gt;relier une bibliothèque existante au projet&lt;/button&gt;&#x27;}`;
+  $(&quot;#lb-dir&quot;).onclick=chooseLibDir;{const b=$(&quot;#lb-pnew&quot;);if(b)b.onclick=openNewProjLib;const k=$(&quot;#lb-plink&quot;);if(k)k.onclick=linkProjLib}
   const lo=$(&quot;#lb-local&quot;);if(lo)lo.onclick=()=&gt;setLibDir(null,&quot;keep&quot;);
 }
 async function chooseLibDir(){
@@ -11832,7 +12049,7 @@ async function setLibDir(dir,mode){
 let EXTRA_MT={},EXTRA_N=0;
 const libHash=t=&gt;{let h=2166136261;for(let i=0;i&lt;t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return(h&gt;&gt;&gt;0).toString(36)};
 async function libExtras(force){
-  if(!T||!LIB_PATH)return 0;const dir=CFG.libDir||DIRS.data;let names;
+  if(!T||!LIB_PATH||PROJLIB)return 0;const dir=CFG.libDir||DIRS.data;let names;
   try{names=await inv(&quot;list_dir&quot;,{path:dir})}catch(e){return 0}
   const main=LIB_PATH.split(/[\\/]/).pop().toLowerCase();let n=0,cnt=0;
   for(const nm of names||[]){
@@ -11846,17 +12063,53 @@ async function libExtras(force){
     applyMerge(mergeLib({articles:A,lots:L}));EXTRA_MT[p+&quot;#n&quot;]=1;n++;cnt++}
   EXTRA_N=cnt;return n}
 async function loadSharedLib(mode){
-  LIB_PATH=pjoin(CFG.libDir||DIRS.data,&quot;bibliotheque-prescrire.json&quot;);
+  LIB_PATH=PROJLIB||pjoin(CFG.libDir||DIRS.data,&quot;bibliotheque-prescrire.json&quot;);
   const txt=await inv(&quot;read_text&quot;,{path:LIB_PATH}).catch(()=&gt;null);
   const d=txt?parseLib(txt):null;
-  if(d&amp;&amp;mode!==&quot;push&quot;&amp;&amp;mode!==&quot;merge&quot;){BASE=normBase(d.articles);LOTB=normLots(d.lots);if(Array.isArray(d.categories)&amp;&amp;d.categories.length){CATS=d.categories;CATS_MAJ=d.catsMaj||0}if(Array.isArray(d.phrases)){PHR=d.phrases;PHR_MAJ=d.phrMaj||0}TOMB=[];resnap();LIB_MTIME=await inv(&quot;mtime&quot;,{path:LIB_PATH}).catch(()=&gt;0)||0;LIB_ERR=&quot;&quot;;
+  if(d&amp;&amp;mode!==&quot;push&quot;&amp;&amp;mode!==&quot;merge&quot;){BASE=normBase(d.articles);LOTB=normLots(d.lots);if(Array.isArray(d.categories)&amp;&amp;d.categories.length){CATS=d.categories;CATS_MAJ=d.catsMaj||0}if(Array.isArray(d.phrases)){PHR=d.phrases;PHR_MAJ=d.phrMaj||0}ORD=Array.isArray(d.ordre)?d.ordre:[];ORD_MAJ=d.ordMaj||0;TOMB=[];resnap();LIB_MTIME=await inv(&quot;mtime&quot;,{path:LIB_PATH}).catch(()=&gt;0)||0;LIB_ERR=&quot;&quot;;
     if(await libExtras(true)){resnap();if(!covers(d))await flushBase()}return}
   if(d&amp;&amp;mode===&quot;merge&quot;){BASE.forEach(a=&gt;{a.maj=a.maj||Date.now();a.par=a.par||ME})}
   resnap();await flushBase();
 }
+/* Bibliothèque du projet : un fichier de bibliothèque propre au projet (S.projet.biblio), chargé à l&#x27;ouverture
+   du projet à la place de celle du poste ou de l&#x27;agence ; on y revient en fermant le projet ou en le déliant. */
+let PROJLIB=null,PLSYNC=false;
+async function libSwitch(path){if(sbT){clearTimeout(sbT);await flushBase()}while(FLUSHING)await new Promise(r=&gt;setTimeout(r,50));
+  PROJLIB=path||null;EXTRA_MT={};await loadSharedLib(null);libStatus();if($(&quot;#lb-list&quot;)){libList();libEdit();addCount()}
+  const n=S.sel&amp;&amp;IDX[S.sel]&amp;&amp;IDX[S.sel].n;if(n&amp;&amp;n.kind===&quot;p&quot;)libHint(n)}
+async function projLibSync(){if(!T||!DIRS||window.PRESCRIRE_MODE===&quot;bib&quot;||PLSYNC)return;PLSYNC=true;
+  try{const want=S&amp;&amp;S.projet&amp;&amp;S.projet.biblio||null;
+    if(!want){if(PROJLIB){await libSwitch(null);toast(&quot;Retour à la bibliothèque &quot;+(CFG.libDir?&quot;de l&#x27;agence.&quot;:&quot;de ce poste.&quot;),3000)}return}
+    if(want===PROJLIB)return;
+    let p=want;if(!await inv(&quot;mtime&quot;,{path:p}).catch(()=&gt;null)){const near=S.chemin?pjoin(pdir(S.chemin),pbase(want)):null;
+      if(near&amp;&amp;await inv(&quot;mtime&quot;,{path:near}).catch(()=&gt;null)){p=near;S.projet.biblio=near;save()}else{if(PROJLIB)await libSwitch(null);return projLibMissing(want)}}
+    await libSwitch(p);toast(`Bibliothèque du projet : ${pbase(p)} (${BASE.length} article${BASE.length&gt;1?&quot;s&quot;:&quot;&quot;}).`,3500)}
+  finally{PLSYNC=false}}
+function projLibMissing(p){openModal(&quot;Bibliothèque du projet introuvable&quot;,`&lt;p&gt;Ce projet est relié à la bibliothèque &lt;b&gt;${esc(pbase(p))}&lt;/b&gt;, mais le fichier n&#x27;est plus à cet endroit :&lt;/p&gt;&lt;p class=&quot;hint&quot; style=&quot;word-break:break-all&quot;&gt;${esc(p)}&lt;/p&gt;
+    &lt;p&gt;Le fichier a peut-être été déplacé, ou le disque réseau n&#x27;est pas accessible. En attendant, Prescrire utilise la bibliothèque ${CFG.libDir?&quot;de l&#x27;agence&quot;:&quot;de ce poste&quot;} ; le lien du projet est conservé et rien n&#x27;est perdu.&lt;/p&gt;`,
+    `&lt;button class=&quot;btn&quot; id=&quot;pm-unl&quot;&gt;Délier le projet&lt;/button&gt;&lt;span style=&quot;flex:1&quot;&gt;&lt;/span&gt;&lt;button class=&quot;btn&quot; data-m=&quot;cancel&quot;&gt;Plus tard&lt;/button&gt;&lt;button class=&quot;btn primary&quot; id=&quot;pm-find&quot;&gt;Rechercher le fichier…&lt;/button&gt;`);
+  $(&quot;#pm-find&quot;).onclick=async()=&gt;{const f=await T.dialog.open({multiple:false,title:&quot;Bibliothèque du projet&quot;,filters:[{name:&quot;Bibliothèque&quot;,extensions:[&quot;json&quot;,&quot;cazb&quot;]}]});if(!f)return;closeModal();S.projet.biblio=f;save();projLibSync()};
+  $(&quot;#pm-unl&quot;).onclick=()=&gt;{closeModal();delete S.projet.biblio;save();toast(&quot;Projet délié : il utilise la bibliothèque &quot;+(CFG.libDir?&quot;de l&#x27;agence.&quot;:&quot;de ce poste.&quot;),3500)}}
+/* « Nouvelle bibliothèque vide… » : fichier neuf, relié au projet ouvert */
+function openNewProjLib(){reindex();const used=new Set(),ul=new Set();walkP(S.tree,n=&gt;{const a=baseOf(n);if(a)used.add(a.id)});(function w(a){a.forEach(g=&gt;{if(g.kind===&quot;g&quot;){if(g.blot)ul.add(g.blot);w(g.children)}})})(S.tree);
+  openModal(&quot;Nouvelle bibliothèque pour ce projet&quot;,`&lt;p&gt;Prescrire crée un fichier de bibliothèque et le relie au projet &lt;b&gt;${esc(S.projet.nom||&quot;&quot;)}&lt;/b&gt;. À chaque ouverture du projet, c&#x27;est elle qui est utilisée ; en le fermant, vous retrouvez la bibliothèque ${CFG.libDir?&quot;de l&#x27;agence&quot;:&quot;de ce poste&quot;}.&lt;/p&gt;
+    &lt;fieldset&gt;&lt;legend&gt;Contenu de départ&lt;/legend&gt;&lt;div class=&quot;optrow&quot;&gt;
+      &lt;label class=&quot;opt&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;pl-src&quot; value=&quot;vide&quot; checked&gt;&lt;span&gt;&lt;b&gt;Vide&lt;/b&gt;&lt;small&gt;Aucun article : une bibliothèque ex nihilo&lt;/small&gt;&lt;/span&gt;&lt;/label&gt;
+      &lt;label class=&quot;opt&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;pl-src&quot; value=&quot;proj&quot; ${used.size?&quot;&quot;:&quot;disabled&quot;}&gt;&lt;span&gt;&lt;b&gt;Articles utilisés dans ce projet&lt;/b&gt;&lt;small&gt;${used.size} article${used.size&gt;1?&quot;s&quot;:&quot;&quot;}${ul.size?` et ${ul.size} fiche${ul.size&gt;1?&quot;s&quot;:&quot;&quot;} lot`:&quot;&quot;}, copiés&lt;/small&gt;&lt;/span&gt;&lt;/label&gt;&lt;/div&gt;&lt;/fieldset&gt;
+    &lt;p class=&quot;hint&quot; style=&quot;margin:8px 0 0&quot;&gt;Les catégories et les phrases types de la bibliothèque actuelle sont reprises, pour garder le même classement. Les prestations du projet absentes de la nouvelle bibliothèque restent dans le projet ; l&#x27;onglet « À ajouter » permet de les y verser au cas par cas.&lt;/p&gt;`,
+    `&lt;button class=&quot;btn&quot; data-m=&quot;cancel&quot;&gt;Annuler&lt;/button&gt;&lt;button class=&quot;btn primary&quot; id=&quot;pl-go&quot;&gt;Choisir l&#x27;emplacement…&lt;/button&gt;`,{focus:false});
+  $(&quot;#pl-go&quot;).onclick=async()=&gt;{const proj=$(&quot;#m-body&quot;).querySelector(&#x27;input[name=&quot;pl-src&quot;]:checked&#x27;).value===&quot;proj&quot;;
+    const path=await T.dialog.save({defaultPath:pjoin(S.chemin?pdir(S.chemin):(LASTDIR||DIRS.documents||&quot;&quot;),`Bibliothèque - ${slug(S.projet.nom)}.json`),filters:[{name:&quot;Bibliothèque Prescrire&quot;,extensions:[&quot;json&quot;]}]});if(!path)return;
+    const now=Date.now(),A=proj?BASE.filter(a=&gt;used.has(a.id)).map(a=&gt;Object.assign(JSON.parse(JSON.stringify(a)),{maj:now})):[],L=proj?LOTB.filter(x=&gt;ul.has(x.id)).map(x=&gt;Object.assign(JSON.parse(JSON.stringify(x)),{maj:now})):[];
+    try{await inv(&quot;write_text&quot;,{path,content:libDoc({categories:catList(),catsMaj:CATS_MAJ,phrases:PHR,phrMaj:PHR_MAJ,articles:A,lots:L,suppr:[]})})}catch(e){return toast(&quot;Création impossible : &quot;+e,6000)}
+    closeModal();S.projet.biblio=path;save();await libSwitch(path);openLib();toast(`Bibliothèque du projet créée : ${pbase(path)}. Enregistrez le projet pour garder le lien.`,5000)}}
+async function linkProjLib(){const f=await T.dialog.open({multiple:false,title:&quot;Relier une bibliothèque à ce projet&quot;,filters:[{name:&quot;Bibliothèque&quot;,extensions:[&quot;json&quot;,&quot;cazb&quot;]}]});if(!f)return;
+  const d=parseLib(await inv(&quot;read_text&quot;,{path:f}).catch(()=&gt;&quot;&quot;)||&quot;&quot;);if(!d)return toast(&quot;Ce fichier n&#x27;est pas une bibliothèque Prescrire.&quot;,4000);
+  S.projet.biblio=f;save();await libSwitch(f);openLib();toast(`Projet relié à ${pbase(f)}. Enregistrez le projet pour garder le lien.`,4500)}
+async function unlinkProjLib(){delete S.projet.biblio;save();await libSwitch(null);openLib();toast(&quot;Projet délié : retour à la bibliothèque &quot;+(CFG.libDir?&quot;de l&#x27;agence.&quot;:&quot;de ce poste.&quot;),3500)}
 function libLots(){return[...new Set(BASE.map(a=&gt;a.lot).filter(Boolean))].sort((a,b)=&gt;a.localeCompare(b,&quot;fr&quot;))}
 function libTab(t){const mb=$(&quot;#m-body&quot;);mb.querySelectorAll(&quot;[data-lt]&quot;).forEach(z=&gt;z.setAttribute(&quot;aria-selected&quot;,z.dataset.lt===t));
-  $(&quot;#lb-art&quot;).hidden=t!==&quot;art&quot;;$(&quot;#lb-dbl&quot;).hidden=t!==&quot;dbl&quot;;$(&quot;#lb-lotp&quot;).hidden=t!==&quot;lot&quot;;if(t===&quot;dbl&quot;)dblView();else if(t===&quot;lot&quot;){lotbList();lotbEdit()}else{libList();libEdit()}dblCount()}
+  $(&quot;#lb-art&quot;).hidden=t!==&quot;art&quot;;$(&quot;#lb-dbl&quot;).hidden=t!==&quot;dbl&quot;;$(&quot;#lb-lotp&quot;).hidden=t!==&quot;lot&quot;;$(&quot;#lb-add&quot;).hidden=t!==&quot;add&quot;;if(t===&quot;add&quot;)addView();else if(t===&quot;dbl&quot;)dblView();else if(t===&quot;lot&quot;){lotbList();lotbEdit()}else{libList();libEdit()}dblCount()}
 function libList(){
   {const c=$(&quot;#lb-nart&quot;);if(c)c.textContent=BASE.length}
   const sel=$(&quot;#lb-lot&quot;);if(sel){const lots=libLots();sel.innerHTML=`&lt;option value=&quot;&quot;&gt;Tous les lots (${BASE.length})&lt;/option&gt;`+lots.map(l=&gt;`&lt;option ${l===LIB.lot?&quot;selected&quot;:&quot;&quot;} value=&quot;${esc(l)}&quot;&gt;${esc(l)} (${BASE.filter(a=&gt;a.lot===l).length})&lt;/option&gt;`).join(&quot;&quot;)+`&lt;option value=&quot;__none&quot; ${LIB.lot===&quot;__none&quot;?&quot;selected&quot;:&quot;&quot;}&gt;Sans lot&lt;/option&gt;`}
@@ -12625,6 +12878,7 @@ function aboutHTML(){
       &lt;button class=&quot;link&quot; id=&quot;ab-more&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;ab-clip&quot;&gt;Lire plus&lt;/button&gt;&lt;/section&gt;&lt;/div&gt;`;
 }
 const CHANGES=[
+ [&quot;0.19.8&quot;,&quot;13 décembre 2026&quot;,[&quot;Une nouvelle prestation n&#x27;entre plus seule dans la bibliothèque : on l&#x27;ajoute au cas par cas, depuis sa fiche ou depuis l&#x27;onglet « À ajouter » de la fenêtre Bibliothèque (prestations du projet absentes de la bibliothèque). Ouvrir un projet n&#x27;y verse plus ses articles.&quot;,&quot;Bibliothèque du projet : « Nouvelle bibliothèque vide… » crée un fichier relié au projet (vide ou avec les articles du projet), chargé à chaque ouverture du projet ; « Délier le projet » revient à la bibliothèque de l&#x27;agence. Fichier introuvable : alerte, recherche, rien n&#x27;est perdu.&quot;,&quot;Prescrire BIB : nouvelle bibliothèque vide, lots et sous-lots réordonnés par glisser-déposer, clic sur un lot pour ouvrir sa fiche lot, Maj+clic et Ctrl+clic pour cocher, export d&#x27;une fiche, de la sélection ou d&#x27;un lot avec ou sans les prix.&quot;]],
  [&quot;0.19.7&quot;,&quot;11 décembre 2026&quot;,[&quot;Rapport de projet : dans le tableau de bord, le bouton Rapport prépare un PDF de synthèse (opération et intervenants, phase et indices, estimation par lot, offres reçues, comptes rendus et notes, actions faites et à faire), avec les rubriques à cocher, une période et le logo de l&#x27;agence&quot;,&quot;Passage en chantier : au passage en EXE, DET ou AOR, ou au premier clic sur un outil du chantier, Prescrire propose une fois par projet de demander un essai gratuit de 30 jours de Prescrire Pro ; les outils du chantier restent verrouillés&quot;]],
  [&quot;0.19.6&quot;,&quot;11 décembre 2026&quot;,[&quot;Lieux du projet : le nom des niveaux s&#x27;affiche à nouveau en entier (la case était réduite à quelques lettres)&quot;]],
  [&quot;0.19.5&quot;,&quot;10 décembre 2026&quot;,[&quot;Nouvelle barre d&#x27;outils : les outils sont rangés par phase (Projet, Conception, Consultation, Chantier) et placés à droite de la barre, pour laisser ressortir le nom de l&#x27;opération. Seul l&#x27;outil ouvert affiche son nom sous l&#x27;icône ; les autres le montrent au survol. Nouvelles icônes : un livre ouvert pour le Descriptif, un euro et un tampon pour le Suivi financier, une clé pour la Réception. Un clic sur le logo Prescrire, en haut à gauche, ouvre « À propos de Prescrire ».&quot;,&quot;Le menu Fichier ne garde que Nouveau, Ouvrir, Fermer, Enregistrer et Enregistrer sous. Le nouveau menu Données regroupe la fiche Projet, l&#x27;Agence, l&#x27;annuaire de l&#x27;opération, les Lieux, les Catégories et la Bibliothèque.&quot;,&quot;Tableau de bord : la carte Tâches et actions montre une petite carte par tâche ouverte, dans l&#x27;ordre de création, en bleu pour les comptes rendus et en jaune pour les notes. Un clic ouvre le document concerné.&quot;,&quot;Relancer : sur une action de compte rendu ou une tâche de note en retard, le bouton « Relancer » ouvre un e-mail pré-rempli au responsable, et la relance est notée. Le message type se modifie dans la fenêtre Agence.&quot;,&quot;Les responsables des actions et des tâches sont reliés à l&#x27;annuaire de l&#x27;opération : un nom absent de l&#x27;annuaire est signalé, et un contact renommé est suivi automatiquement.&quot;]],
@@ -12865,7 +13119,7 @@ document.querySelectorAll(&quot;.split&quot;).forEach(sp=&gt;{
     if(which===1)UI.w1+=d;else UI.w3-=d;clampW();saveUI();layoutCols()});
 });
 window.addEventListener(&quot;resize&quot;,()=&gt;{clampW();layoutCols()});
-function boot(){homeHide();setTimeout(hReset,0);reindex();recalcAll();renderHead();renderTree();$(&quot;#v-lots&quot;).setAttribute(&quot;aria-pressed&quot;,S.view===&quot;lots&quot;);$(&quot;#v-lieux&quot;).setAttribute(&quot;aria-pressed&quot;,S.view===&quot;lieux&quot;);setTab(&quot;dash&quot;);renderFiche();persist()}
+function boot(){homeHide();setTimeout(hReset,0);reindex();recalcAll();renderHead();renderTree();$(&quot;#v-lots&quot;).setAttribute(&quot;aria-pressed&quot;,S.view===&quot;lots&quot;);$(&quot;#v-lieux&quot;).setAttribute(&quot;aria-pressed&quot;,S.view===&quot;lieux&quot;);setTab(&quot;dash&quot;);renderFiche();persist();if(T&amp;&amp;DIRS)setTimeout(projLibSync,0)}
 async function drainPending(){const list=await inv(&quot;take_pending&quot;).catch(()=&gt;[]);const p=list&amp;&amp;list[list.length-1];if(!p)return;
   if(window.PRESCRIRE_MODE===&quot;bib&quot;){if(/\.(cazb|json)$/i.test(p))bibOpenPath(p);return}
   if(/\.cazb$/i.test(p))return inv(&quot;read_text&quot;,{path:p}).then(importLibText).catch(e=&gt;toast(&quot;Lecture impossible : &quot;+e,6000));
@@ -12894,7 +13148,7 @@ async function initApp(){
   try{
     DIRS=await inv(&quot;app_dirs&quot;);if(window.PRESCRIRE_MODE===&quot;bib&quot;)[&quot;config&quot;,&quot;data&quot;].forEach(k=&gt;{DIRS[k]=DIRS[k].replace(/fr\.prescrire\.bib/g,&quot;fr.prescrire.app&quot;)});ME=await inv(&quot;whoami&quot;);CFG_PATH=pjoin(DIRS.config,&quot;reglages.json&quot;);
     CFG=JSON.parse(await inv(&quot;read_text&quot;,{path:CFG_PATH}).catch(()=&gt;&quot;{}&quot;)||&quot;{}&quot;);if(CFG.nom)ME=CFG.nom;
-    await loadSharedLib(null);
+    await loadSharedLib(null);await projLibSync();
     if(S.chemin)takeLock(S.chemin);
   }catch(e){LIB_ERR=String(e);toast(&quot;Bibliothèque injoignable : &quot;+e,8000)}
   setInterval(()=&gt;reloadLib(false),15000);
@@ -13109,7 +13363,7 @@ if(T){initApp();if(window.PRESCRIRE_MODE!==&quot;bib&quot;){setTimeout(pingEnvoi
         <div class="entete centre">
           <span class="etiquette">Téléchargement</span>
           <h2>Installez Prescrire en quelques minutes</h2>
-          <p class="lead">Version 0.19.7. Aucune connaissance en programmation n'est nécessaire.</p>
+          <p class="lead">Version 0.19.8. Aucune connaissance en programmation n'est nécessaire.</p>
         </div>
         <div class="grille3">
           <article class="carte">
