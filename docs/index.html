@@ -334,7 +334,7 @@
           <div class="fenetre">
             <div class="fenetre-barre">
               <span class="pastilles" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="fenetre-titre">Prescrire 0.19.8 — essai dans le navigateur</span>
+              <span class="fenetre-titre">Prescrire 0.19.9 — essai dans le navigateur</span>
             </div>
             <iframe class="fenetre-app" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;fr&quot;&gt;
@@ -1334,6 +1334,26 @@ table.lieux{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
 .pil-lk{border:0;background:transparent;padding:0;font:inherit;color:var(--rg-ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left}
 .pil-act .ah .pil-lk{border:0;padding:0;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .pil-tabs.x3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pil-tabs.x4{grid-template-columns:repeat(4,minmax(0,1fr))}.pil-tabs.x4 button{padding-left:2px;padding-right:2px}
+.pil-sv{display:inline-flex;align-items:center;gap:6px;margin:4px 8px 0 0;font:600 12px var(--f-label);color:var(--muted);cursor:pointer}.pil-sv input{margin:0}
+.pil-suite{display:inline-block;margin-top:4px;padding:1px 7px;border-radius:9px;background:#fff4e0;color:#8a5300;font:600 11.5px var(--f-label)}
+.pil-conv{margin:-4px 0 10px;font:600 12px var(--f-label);color:#2c6e3f}
+.pil-tmenu{display:flex;flex-direction:column;gap:2px;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--paper);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.pil-tmenu button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:6px 9px;border:0;border-radius:6px;background:none;color:var(--ink);font:13px var(--f-body);text-align:left;cursor:pointer}
+.pil-tmenu button:hover,.pil-tmenu button:focus-visible{background:var(--hover,#eef4fb)}.pil-tmenu small{color:var(--muted);font-size:11.5px}.pil-tmenu .pil-tm2{border-top:1px solid var(--line);border-radius:0 0 6px 6px;color:var(--muted);font-size:12.5px}
+.pil-rtf{width:100%;font-size:13px}
+.reu-l{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}.reu-r{display:flex;flex-direction:column;gap:5px;padding:8px;border:1px solid var(--line);border-radius:8px}
+.reu-h{display:flex;gap:6px;align-items:center}.reu-h input[data-rk=&quot;l&quot;]{flex:1}.reu-c{width:90px;flex:none}.reu-r textarea{width:100%;font-size:13px}
+.pil-relall{display:flex;align-items:center;justify-content:center;gap:6px;width:calc(100% - 20px);margin:0 10px 8px;min-height:30px;border-radius:6px;border:1px solid #b42318;background:var(--paper);color:#b42318;font:600 12.5px var(--f-body);cursor:pointer}.pil-relall:hover{background:#fdf1ef}
+.rla-l{display:flex;flex-direction:column;gap:8px}.rla-r{padding:8px 10px;border:1px solid var(--line);border-radius:8px}.rla-r.ok{background:#f1f8f3;border-color:#b9d9c2}
+.rla-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rla-r ul{margin:6px 0 0;padding-left:20px;font-size:13px}.rla-ok{color:#2c6e3f;font-weight:600;font-size:13px}
+.pil-decf{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}.pil-decf .f{width:100%;font-size:13px}.pil-dec .ab b{font-weight:600}
+.pil-pj{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;padding:8px;border:1px dashed var(--line);border-radius:8px}.pil-pj.on{border-color:var(--rg-ink,#0050c8);background:#eef4fb}
+.pj-th{position:relative;display:inline-block}.pj-th img{display:block;height:84px;max-width:150px;object-fit:cover;border-radius:5px;cursor:zoom-in}
+.pj-th button{position:absolute;top:3px;right:3px;width:22px;height:22px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;line-height:1}
+.pj-f{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 9px;border:1px solid var(--line);border-radius:6px;font-size:13px}.pj-f small{color:var(--muted)}
+.pil-soon{color:#b45309;font-weight:600}.pil-late{color:#b42318;font-weight:600}.tk-soon{margin-left:auto;padding:0 6px;border-radius:8px;background:#fff1dc;color:#a15c00;font:600 11px var(--f-label)}
+
 .pil-act .ah{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid var(--rg-frame);font-family:var(--f-label);font-size:11.5px}
 .pil-act .ah span{padding:3px 8px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--rg-ink)}
 .pil-act .ah button{border:0;border-left:1px solid var(--rg-frame);background:transparent;font:inherit;font-weight:700;padding:3px 8px;cursor:pointer}
@@ -1783,7 +1803,7 @@ const ordIdx=k=&gt;{const i=ORD.indexOf(k);return i&lt;0?1e9:i};
 const slKey=(lot,sl)=&gt;norm(lot||&quot;&quot;)+&quot;\u203a&quot;+norm(sl||&quot;&quot;);
 function saveOrd(){ORD_MAJ=Date.now();saveBase()}
 const phrList=()=&gt;Array.isArray(PHR)?PHR:PHRASES_DEF;
-const APP_VERSION=&quot;0.19.8&quot;,GITHUB_REPO=&quot;caschauvin-star/prescrire&quot;;
+const APP_VERSION=&quot;0.19.9&quot;,GITHUB_REPO=&quot;caschauvin-star/prescrire&quot;;
 /* Copie gratuite et signal d&#x27;utilisation.
    - Clé gratuite : obtenue par une commande Creem à 0 € (site ou bouton ci-dessous), saisie une fois.
      Elle n&#x27;ouvre ni ne ferme rien : Prescrire libre fonctionne entièrement sans elle.
@@ -3798,16 +3818,16 @@ function dashChart(d){
    actions des comptes rendus (bleu), tâches des notes (jaune) */
 function dashTasks(){pilLinkAll();const out=[],t0=rcToday();
   (S.crs||[]).forEach(c=&gt;(c.act||[]).forEach((a,i)=&gt;{if(a.etat===&quot;ok&quot;||!atPlain(a.x).trim())return;
-    out.push({t:&quot;cr&quot;,d:c.date||&quot;&quot;,o:i,src:`${crCode(c)} · Action ${(a.side||&quot;moe&quot;).toUpperCase()}`,x:atPlain(a.x),who:a.resp,ech:a.ech,late:pilLate(a.ech,c.date),rel:a.rel,go:()=&gt;pilOpenGo({cr:c.id,side:a.side||&quot;moe&quot;})})}));
+    out.push({t:&quot;cr&quot;,d:c.date||&quot;&quot;,o:i,src:`${crCode(c)} · Action ${(a.side||&quot;moe&quot;).toUpperCase()}`,x:atPlain(a.x),who:a.resp,ech:a.ech,late:pilLate(a.ech,c.date),soon:pilSoon(a.ech,c.date),rel:a.rel,go:()=&gt;pilOpenGo({cr:c.id,side:a.side||&quot;moe&quot;})})}));
   (S.pnotes||[]).forEach(n=&gt;(n.suites||[]).forEach((t,i)=&gt;{if(!(t.x||&quot;&quot;).trim()||pilSAct(t)||t.done)return;
-    out.push({t:&quot;nt&quot;,d:n.date||&quot;&quot;,o:i,src:`Note n° ${n.num} · Tâche`,x:t.x,who:t.qui,ech:t.ech,late:pilLate(t.ech,n.date),rel:t.rel,go:()=&gt;pilOpenGo({note:n.id})})}));
+    out.push({t:&quot;nt&quot;,d:n.date||&quot;&quot;,o:i,src:`Note n° ${n.num} · Tâche`,x:t.x,who:t.qui,ech:t.ech,late:pilLate(t.ech,n.date),soon:pilSoon(t.ech,n.date),rel:t.rel,go:()=&gt;pilOpenGo({note:n.id})})}));
   return out.map((x,i)=&gt;({x,i})).sort((p,q)=&gt;(p.x.d&lt;q.x.d?-1:p.x.d&gt;q.x.d?1:0)||p.x.o-q.x.o||p.i-q.i).map(z=&gt;z.x)}
 let DBPIL=[];
 function pilCardHTML(){const L=dashTasks();DBPIL=L;if(!L.length&amp;&amp;!(S.crs||[]).length&amp;&amp;!(S.pnotes||[]).length)return&quot;&quot;;
   const n=k=&gt;L.filter(x=&gt;x.t===k).length,late=L.filter(x=&gt;x.late).length;
   return`&lt;section class=&quot;db-c&quot; data-card=&quot;pil&quot;&gt;&lt;h4&gt;Tâches et actions${L.length?&quot; · &quot;+L.length:&quot;&quot;}&lt;button class=&quot;btn ib db-hb&quot; data-pgo=&quot;-1&quot; title=&quot;Ouvrir les comptes rendus et notes&quot; aria-label=&quot;Ouvrir les comptes rendus et notes&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M7 17L17 7M9 7h8v8&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/h4&gt;
     &lt;div class=&quot;tk-leg&quot;&gt;&lt;span&gt;&lt;i class=&quot;tk-dot cr&quot;&gt;&lt;/i&gt;CR · ${n(&quot;cr&quot;)}&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;tk-dot nt&quot;&gt;&lt;/i&gt;Notes · ${n(&quot;nt&quot;)}&lt;/span&gt;${late?`&lt;b&gt;${late} en retard&lt;/b&gt;`:&quot;&quot;}&lt;/div&gt;
-    &lt;div class=&quot;tk-l&quot;&gt;${L.map((x,i)=&gt;`&lt;button type=&quot;button&quot; class=&quot;tk tk-${x.t}&quot; data-pgo=&quot;${i}&quot; title=&quot;Ouvrir&quot;&gt;&lt;span class=&quot;tk-h&quot;&gt;&lt;span class=&quot;tk-tag&quot;&gt;${esc(x.src)}&lt;/span&gt;${x.late?`&lt;span class=&quot;tk-late&quot;&gt;En retard&lt;/span&gt;`:&quot;&quot;}&lt;/span&gt;&lt;span class=&quot;tk-x&quot;&gt;${esc(x.x)}&lt;/span&gt;&lt;span class=&quot;tk-m&quot;&gt;&lt;span&gt;${esc(x.who||&quot;&quot;)}&lt;/span&gt;&lt;span&gt;${x.ech?esc(x.ech):&quot;—&quot;}&lt;/span&gt;&lt;/span&gt;${(x.rel||[]).length?`&lt;span class=&quot;tk-m&quot;&gt;${relTxt(x.rel)}&lt;/span&gt;`:&quot;&quot;}&lt;/button&gt;`).join(&quot;&quot;)||`&lt;p class=&quot;hint&quot; style=&quot;margin:0&quot;&gt;Rien en attente.&lt;/p&gt;`}&lt;/div&gt;&lt;/section&gt;`}
+    &lt;div class=&quot;tk-l&quot;&gt;${L.map((x,i)=&gt;`&lt;button type=&quot;button&quot; class=&quot;tk tk-${x.t}&quot; data-pgo=&quot;${i}&quot; title=&quot;Ouvrir&quot;&gt;&lt;span class=&quot;tk-h&quot;&gt;&lt;span class=&quot;tk-tag&quot;&gt;${esc(x.src)}&lt;/span&gt;${x.late?`&lt;span class=&quot;tk-late&quot;&gt;En retard&lt;/span&gt;`:x.soon?`&lt;span class=&quot;tk-soon&quot;&gt;Bientôt&lt;/span&gt;`:&quot;&quot;}&lt;/span&gt;&lt;span class=&quot;tk-x&quot;&gt;${esc(x.x)}&lt;/span&gt;&lt;span class=&quot;tk-m&quot;&gt;&lt;span&gt;${esc(x.who||&quot;&quot;)}&lt;/span&gt;&lt;span&gt;${x.ech?esc(x.ech):&quot;—&quot;}&lt;/span&gt;&lt;/span&gt;${(x.rel||[]).length?`&lt;span class=&quot;tk-m&quot;&gt;${relTxt(x.rel)}&lt;/span&gt;`:&quot;&quot;}&lt;/button&gt;`).join(&quot;&quot;)||`&lt;p class=&quot;hint&quot; style=&quot;margin:0&quot;&gt;Rien en attente.&lt;/p&gt;`}&lt;/div&gt;&lt;/section&gt;`}
 function dashHTML(){
   const d=dashData(),P=d.P,EC={redaction:&quot;var(--s-grey)&quot;,relecture:&quot;var(--warn)&quot;,validee:&quot;var(--ok)&quot;,reviser:&quot;var(--danger)&quot;};
   const nP=d.all.length,pv=nP?d.et.validee/nP*100:0;
@@ -3908,7 +3928,7 @@ function wsExp(list){WSX=list||[];const b=$(&quot;#ws-exp&quot;);if(!b)return;co
 document.addEventListener(&quot;click&quot;,e=&gt;{const b=e.target.closest(&quot;[data-wsx]&quot;);if(!b)return;const x=WSX[+b.dataset.wsx];if(!x)return;
   Promise.resolve().then(()=&gt;x.fn()).then(f=&gt;f&amp;&amp;f.blob&amp;&amp;saveMany([f])).catch(er=&gt;toast(&quot;Export impossible : &quot;+(er&amp;&amp;er.message||er),5000))});
 function wsExpFor(){if(S.tab===&quot;pil&quot;){if(PILW.open&amp;&amp;!PIL_CHILD)return[{k:&quot;win&quot;,lbl:&quot;Ramener ici&quot;,t:&quot;Fermer la fenêtre séparée&quot;,fn:pilAttach}];
-    const L=[],c=pilCur();if(S.pilTab!==&quot;nt&quot;&amp;&amp;c)L.push({k:&quot;mail&quot;,lbl:&quot;Envoyer&quot;,t:&quot;Préparer un e-mail aux destinataires du compte rendu&quot;,fn:()=&gt;{pilMail(c)}},{k:&quot;pdf&quot;,lbl:&quot;PDF&quot;,t:&quot;Exporter le compte rendu en PDF&quot;,fn:()=&gt;pilPdf(c)});
+    const L=[],c=pilCur();pilWsx(L,c);if(S.pilTab!==&quot;nt&quot;&amp;&amp;c)L.push({k:&quot;mail&quot;,lbl:&quot;Envoyer&quot;,t:&quot;Préparer un e-mail aux destinataires du compte rendu&quot;,fn:()=&gt;{pilMail(c)}},{k:&quot;pdf&quot;,lbl:&quot;PDF&quot;,t:&quot;Exporter le compte rendu en PDF&quot;,fn:()=&gt;pilPdf(c)});
     L.push(PIL_CHILD?{k:&quot;win&quot;,lbl:&quot;Ramener dans la fenêtre principale&quot;,t:&quot;Fermer cette fenêtre&quot;,fn:pilDetach}:{k:&quot;win&quot;,lbl:&quot;Fenêtre séparée&quot;,t:&quot;Ouvrir les comptes rendus et notes dans une fenêtre à part, sur un autre écran par exemple&quot;,fn:pilDetach});return L}
   if(S.tab===&quot;dash&quot;)return[{k:&quot;pdf&quot;,lbl:&quot;Rapport&quot;,t:&quot;Rapport de projet (PDF), à remettre au maître d&#x27;ouvrage&quot;,fn:()=&gt;{openRapport()}}];
   if(S.tab===&quot;off&quot;)return S.offres&amp;&amp;S.offres.length?[{k:&quot;xlsx&quot;,lbl:&quot;Excel&quot;,t:&quot;Exporter l&#x27;analyse des offres (Excel)&quot;,fn:()=&gt;exportAnalyse()}]:[];return[]}
@@ -4071,7 +4091,7 @@ const PIL_PRES=[[&quot;present&quot;,&quot;Présent&quot;],[&quot;excuse&quot;,&
 const isoToday=()=&gt;{const d=new Date();return d.getFullYear()+&quot;-&quot;+String(d.getMonth()+1).padStart(2,&quot;0&quot;)+&quot;-&quot;+String(d.getDate()).padStart(2,&quot;0&quot;)};
 const nowHM=()=&gt;{const d=new Date();return d.getHours()+&quot; h &quot;+String(d.getMinutes()).padStart(2,&quot;0&quot;)};
 const pilDate=(iso,long)=&gt;{if(!iso)return&quot;&quot;;const d=new Date(iso+&quot;T12:00:00&quot;);if(isNaN(d))return iso;return d.toLocaleDateString(&quot;fr-FR&quot;,long?{weekday:&quot;long&quot;,day:&quot;numeric&quot;,month:&quot;long&quot;,year:&quot;numeric&quot;}:{day:&quot;2-digit&quot;,month:&quot;2-digit&quot;,year:&quot;numeric&quot;})};
-const crCode=c=&gt;&quot;CR-&quot;+String(c.num).padStart(2,&quot;0&quot;);
+const crCode=c=&gt;&quot;CR-&quot;+reuCode(c)+String(c.num).padStart(2,&quot;0&quot;);
 const ctOf=id=&gt;(S.contacts||[]).find(c=&gt;c.id===id);
 const ctName=k=&gt;k?(k.nom||k.org||&quot;&quot;):&quot;&quot;;
 /* ---------- mentions @ ---------- */
@@ -4188,18 +4208,21 @@ const pilNdA=nd=&gt;nd?` nd&quot; title=&quot;Pas dans l&#x27;annuaire de l&#x27
 /* actions des comptes rendus et tâches des notes encore ouvertes (cloche, tableau de bord) */
 function pilOpenItems(){const out=[],now=new Date(),d0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   (S.crs||[]).forEach(c=&gt;c.act.forEach((a,i)=&gt;{if(a.etat===&quot;ok&quot;||!(a.x||&quot;&quot;).trim())return;const e=pilEchD(a.ech,c.date);
-    out.push({k:&quot;Action &quot;+(a.side||&quot;moe&quot;).toUpperCase()+&quot; · &quot;+crCode(c),x:a.x,who:a.resp,ech:a.ech,late:!!(e&amp;&amp;e&lt;d0),side:a.side||&quot;moe&quot;,cr:c.id})}));
+    out.push({k:&quot;Action &quot;+(a.side||&quot;moe&quot;).toUpperCase()+&quot; · &quot;+crCode(c),x:a.x,who:a.resp,ech:a.ech,late:!!(e&amp;&amp;e&lt;d0),soon:!(e&amp;&amp;e&lt;d0)&amp;&amp;pilSoon(a.ech,c.date),side:a.side||&quot;moe&quot;,cr:c.id})}));
   (S.pnotes||[]).forEach(n=&gt;n.suites.forEach(t=&gt;{if(!(t.x||&quot;&quot;).trim()||pilSAct(t)||t.done)return;const e=pilEchD(t.ech,n.date);
-    out.push({k:&quot;Tâche · note n° &quot;+n.num,x:t.x,who:t.qui,ech:t.ech,late:!!(e&amp;&amp;e&lt;d0),note:n.id})}));
+    out.push({k:&quot;Tâche · note n° &quot;+n.num,x:t.x,who:t.qui,ech:t.ech,late:!!(e&amp;&amp;e&lt;d0),soon:!(e&amp;&amp;e&lt;d0)&amp;&amp;pilSoon(t.ech,n.date),note:n.id})}));
   return out.sort((a,b)=&gt;b.late-a.late)}
 function pilOpenGo(x){if(!x){setTab(&quot;pil&quot;);return}if(x.note){S.pilTab=&quot;nt&quot;;S.pilNt=x.note;S.pilSide=&quot;nt&quot;}else{S.pilTab=&quot;cr&quot;;S.pilSel=x.cr;S.pilSide=x.side}persist();if(S.tab===&quot;pil&quot;)renderOut();else setTab(&quot;pil&quot;)}
 function pilTodo(add){const L=pilOpenItems();if(!L.length)return;
   const A=L.filter(x=&gt;!x.note),N=L.filter(x=&gt;x.note),pl=(n,w)=&gt;n+&quot; &quot;+w+(n&gt;1?&quot;s&quot;:&quot;&quot;);
   const lateA=A.filter(x=&gt;x.late),lateN=N.filter(x=&gt;x.late),sub=a=&gt;a.slice(0,2).map(x=&gt;x.x+(x.who?&quot; (&quot;+x.who+&quot;)&quot;:&quot;&quot;)).join(&quot; · &quot;);
   if(lateA.length)add(&quot;ko&quot;,&quot;Comptes rendus&quot;,pl(lateA.length,&quot;action&quot;)+&quot; en retard&quot;,sub(lateA),()=&gt;pilOpenGo(lateA[0]));
-  if(A.length&gt;lateA.length){const r=A.filter(x=&gt;!x.late);add(&quot;info&quot;,&quot;Comptes rendus&quot;,pl(r.length,&quot;action&quot;)+&quot; à mener&quot;,sub(r),()=&gt;pilOpenGo(r[0]))}
+  const soonA=A.filter(x=&gt;x.soon),soonN=N.filter(x=&gt;x.soon);
+  if(soonA.length)add(&quot;warn&quot;,&quot;Comptes rendus&quot;,pl(soonA.length,&quot;action&quot;)+&quot; à échéance proche&quot;,sub(soonA),()=&gt;pilOpenGo(soonA[0]));
+  if(A.length&gt;lateA.length+soonA.length){const r=A.filter(x=&gt;!x.late&amp;&amp;!x.soon);add(&quot;info&quot;,&quot;Comptes rendus&quot;,pl(r.length,&quot;action&quot;)+&quot; à mener&quot;,sub(r),()=&gt;pilOpenGo(r[0]))}
   if(lateN.length)add(&quot;ko&quot;,&quot;Notes&quot;,pl(lateN.length,&quot;tâche&quot;)+&quot; en retard&quot;,sub(lateN),()=&gt;pilOpenGo(lateN[0]));
-  if(N.length&gt;lateN.length){const r=N.filter(x=&gt;!x.late);add(&quot;info&quot;,&quot;Notes&quot;,pl(r.length,&quot;tâche&quot;)+&quot; à faire&quot;,sub(r),()=&gt;pilOpenGo(r[0]))}}
+  if(soonN.length)add(&quot;warn&quot;,&quot;Notes&quot;,pl(soonN.length,&quot;tâche&quot;)+&quot; à échéance proche&quot;,sub(soonN),()=&gt;pilOpenGo(soonN[0]));
+  if(N.length&gt;lateN.length+soonN.length){const r=N.filter(x=&gt;!x.late&amp;&amp;!x.soon);add(&quot;info&quot;,&quot;Notes&quot;,pl(r.length,&quot;tâche&quot;)+&quot; à faire&quot;,sub(r),()=&gt;pilOpenGo(r[0]))}}
 /* tâches faites des notes, avec leur date de validation */
 function pilDoneHTML(){const L=[];(S.pnotes||[]).forEach(n=&gt;n.suites.forEach(t=&gt;{if((t.x||&quot;&quot;).trim()&amp;&amp;pilSDone(t))L.push({n,t,d:pilSDate(t)||&quot;&quot;})}));
   if(!L.length)return&quot;&quot;;L.sort((a,b)=&gt;(b.d||&quot;&quot;).localeCompare(a.d||&quot;&quot;)||(b.n.num||0)-(a.n.num||0));
@@ -4242,11 +4265,6 @@ function pilTodoHTML(){const L=[];(S.pnotes||[]).forEach(n=&gt;n.suites.forEach(
   return L.map(({n,t})=&gt;`&lt;article class=&quot;pil-act&quot;&gt;&lt;div class=&quot;ah&quot;&gt;&lt;span&gt;&lt;button class=&quot;pil-lk&quot; data-opn=&quot;${n.id}&quot; title=&quot;Ouvrir la note&quot;&gt;Note n° ${n.num}&lt;/button&gt;&lt;/span&gt;&lt;button data-tck=&quot;${n.id}:${t.id}&quot; title=&quot;Marquer comme fait&quot;&gt;☐ Fait&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;ab&quot;&gt;&lt;b&gt;${esc(t.x)}&lt;/b&gt;&lt;span&gt;${esc([t.qui,n.titre].filter(Boolean).join(&quot; · &quot;)||&quot;—&quot;)}&lt;/span&gt;&lt;span&gt;${t.ech?&quot;Échéance &quot;+esc(t.ech):&quot;Sans échéance&quot;}&lt;/span&gt;&lt;/div&gt;&lt;/article&gt;`).join(&quot;&quot;)}
 function pilCur(){const L=S.crs||[];return L.find(c=&gt;c.id===S.pilSel)||L[L.length-1]||null}
 function pilNote(){const L=S.pnotes||[];return L.find(n=&gt;n.id===S.pilNt)||L[L.length-1]||null}
-function pilNewCr(){
-  const L=S.crs,prev=L[L.length-1],num=L.reduce((m,c)=&gt;Math.max(m,c.num||0),0)+1;
-  const c={id:uid(),num,phase:S.projet.phase||&quot;&quot;,date:isoToday(),h1:&quot;&quot;,h2:&quot;&quot;,lieu:prev?prev.lieu:&quot;&quot;,redac:prev?prev.redac:(ME||&quot;&quot;),objet:&quot;&quot;,
-    part:prev?prev.part.map(p=&gt;({c:p.c,p:&quot;present&quot;})):[],diff:prev?[...prev.diff]:[],odj:[&quot;&quot;],dev:[{t:&quot;&quot;,x:&quot;&quot;,d:&quot;&quot;}],act:[],prox:&quot;&quot;,clo:&quot;&quot;};
-  L.push(c);S.pilSel=c.id;save();renderOut()}
 function pilNewNote(){
   const L=S.pnotes,num=L.reduce((m,n)=&gt;Math.max(m,n.num||0),0)+1;
   const n={id:uid(),num,phase:S.projet.phase||&quot;&quot;,date:isoToday(),h:nowHM(),nat:&quot;Appel&quot;,titre:&quot;&quot;,avec:&quot;&quot;,auteur:ME||&quot;&quot;,x:&quot;&quot;,suites:[]};
@@ -4258,7 +4276,7 @@ function pilListHTML(nt){
   const cur=nt?pilNote():pilCur();
   const ph=[...PHASES].reverse().concat([&quot;&quot;]).filter((p,i,a)=&gt;a.indexOf(p)===i);
   let h=&quot;&quot;;
-  ph.forEach(p=&gt;{const L=items.filter(x=&gt;(x.phase||&quot;&quot;)===p&amp;&amp;hit(x)).sort((a,b)=&gt;(b.num||0)-(a.num||0));if(!L.length)return;
+  ph.forEach(p=&gt;{const L=items.filter(x=&gt;(x.phase||&quot;&quot;)===p&amp;&amp;hit(x)&amp;&amp;(nt||pilRtOk(x))).sort((a,b)=&gt;(b.num||0)-(a.num||0));if(!L.length)return;
     h+=`&lt;div class=&quot;pil-gh&quot;&gt;&lt;span&gt;${p?&quot;Phase &quot;+esc(p):&quot;Sans phase&quot;}&lt;/span&gt;&lt;span&gt;${L.length}&lt;/span&gt;&lt;/div&gt;`;
     h+=L.map(x=&gt;nt
       ?`&lt;button class=&quot;pil-card&quot; data-pick=&quot;${x.id}&quot; aria-current=&quot;${cur&amp;&amp;cur.id===x.id}&quot;&gt;&lt;span class=&quot;pil-ch&quot;&gt;&lt;span&gt;N° ${x.num}&lt;/span&gt;&lt;span&gt;${esc(pilDate(x.date))}&lt;/span&gt;&lt;span style=&quot;font-weight:700;letter-spacing:.06em;text-transform:uppercase&quot;&gt;${esc(x.nat)}&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;pil-cb&quot;&gt;&lt;b&gt;${esc(x.titre||&quot;Note sans titre&quot;)}&lt;/b&gt;&lt;span&gt;${esc(atPlain(x.x||&quot;&quot;).split(&quot;\n&quot;)[0]||&quot;—&quot;)}&lt;/span&gt;&lt;span&gt;${esc(x.auteur||&quot;&quot;)}${pilTodoOpen(x)?` · ☐ ${pilTodoOpen(x)} à faire`:&quot;&quot;}&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;`
@@ -4267,7 +4285,7 @@ function pilListHTML(nt){
 }
 const pilTa=(f,v,ph,extra)=&gt;`&lt;div class=&quot;f lined ce&quot; contenteditable=&quot;true&quot; role=&quot;textbox&quot; aria-multiline=&quot;true&quot; data-f=&quot;${f}&quot; data-ph=&quot;${esc(ph||&quot;&quot;)}&quot; ${extra||&quot;&quot;}&gt;${atRender(v,/data-fmt/.test(extra||&quot;&quot;))}&lt;/div&gt;`;
 const pilPhaseSel=(f,v)=&gt;`&lt;select class=&quot;f&quot; data-f=&quot;${f}&quot;&gt;${[&quot;&quot;,...PHASES].map(p=&gt;`&lt;option value=&quot;${p}&quot; ${p===(v||&quot;&quot;)?&quot;selected&quot;:&quot;&quot;}&gt;${p||&quot;—&quot;}&lt;/option&gt;`).join(&quot;&quot;)}&lt;/select&gt;`;
-const pilDevHTML=c=&gt;c.dev.map((d,i)=&gt;`&lt;div class=&quot;pil-li&quot;&gt;&lt;div class=&quot;num&quot;&gt;${i+1}&lt;/div&gt;&lt;div class=&quot;txt&quot;&gt;&lt;input class=&quot;f lined pil-dt&quot; data-dv=&quot;${i}:t&quot; value=&quot;${esc(d.t)}&quot; placeholder=&quot;Titre du point&quot; aria-label=&quot;Titre du point ${i+1}&quot;&gt;${pilTa(&quot;dev.&quot;+i,d.x,&quot;Compte rendu du point… (tapez @ pour un lien, « - » pour une liste)&quot;,&#x27;data-fmt=&quot;1&quot;&#x27;)}&lt;label class=&quot;pil-dd&quot;&gt;&lt;span&gt;→ Décision&lt;/span&gt;&lt;input class=&quot;f&quot; data-dv=&quot;${i}:d&quot; value=&quot;${esc(d.d)}&quot; placeholder=&quot;facultatif&quot;&gt;&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;rm&quot;&gt;&lt;button class=&quot;pil-x&quot; data-rmd=&quot;${i}&quot; title=&quot;Supprimer ce point&quot; aria-label=&quot;Supprimer le point ${i+1}&quot;&gt;✕&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`).join(&quot;&quot;);
+const pilDevHTML=c=&gt;c.dev.map((d,i)=&gt;`&lt;div class=&quot;pil-li&quot;&gt;&lt;div class=&quot;num&quot;&gt;${i+1}&lt;/div&gt;&lt;div class=&quot;txt&quot;&gt;&lt;input class=&quot;f lined pil-dt&quot; data-dv=&quot;${i}:t&quot; value=&quot;${esc(d.t)}&quot; placeholder=&quot;Titre du point&quot; aria-label=&quot;Titre du point ${i+1}&quot;&gt;${pilTa(&quot;dev.&quot;+i,d.x,&quot;Compte rendu du point… (tapez @ pour un lien, « - » pour une liste)&quot;,&#x27;data-fmt=&quot;1&quot;&#x27;)}&lt;label class=&quot;pil-dd&quot;&gt;&lt;span&gt;→ Décision&lt;/span&gt;&lt;input class=&quot;f&quot; data-dv=&quot;${i}:d&quot; value=&quot;${esc(d.d)}&quot; placeholder=&quot;facultatif&quot;&gt;&lt;/label&gt;${pilSvHTML(d,i)}&lt;/div&gt;&lt;div class=&quot;rm&quot;&gt;&lt;button class=&quot;pil-x&quot; data-rmd=&quot;${i}&quot; title=&quot;Supprimer ce point&quot; aria-label=&quot;Supprimer le point ${i+1}&quot;&gt;✕&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`).join(&quot;&quot;);
 function pilCrHTML(c){
   if(!c)return`&lt;div class=&quot;pil-c&quot;&gt;&lt;p class=&quot;pil-empty&quot;&gt;Créez un premier compte rendu avec « + Nouveau compte rendu ».&lt;/p&gt;&lt;/div&gt;`;
   const addSel=(kind,lab)=&gt;`&lt;button class=&quot;pil-mini&quot; data-annu=&quot;${kind}&quot;&gt;${lab}&lt;/button&gt;`;
@@ -4277,7 +4295,7 @@ function pilCrHTML(c){
   const parts=c.part.map((p,i)=&gt;{const k=ctOf(p.c);return k?row(k,i,&quot;part&quot;,p):&quot;&quot;}).join(&quot;&quot;),diffs=c.diff.map((id,i)=&gt;{const k=ctOf(id);return k?row(k,i,&quot;diff&quot;):&quot;&quot;}).join(&quot;&quot;);
   const li=(arr,key,ph)=&gt;arr.map((t,i)=&gt;`&lt;div class=&quot;pil-li&quot;&gt;&lt;div class=&quot;num&quot; draggable=&quot;true&quot; data-odrag=&quot;${i}&quot; title=&quot;Glisser pour déplacer ce point (ou Alt + ↑ / ↓ dans le texte)&quot;&gt;${i+1}&lt;/div&gt;&lt;div class=&quot;txt&quot;&gt;${pilTa(key+&quot;.&quot;+i,t,ph)}&lt;/div&gt;&lt;div class=&quot;rm&quot;&gt;&lt;button class=&quot;pil-x&quot; data-rmo=&quot;${i}&quot; title=&quot;Supprimer ce point&quot; aria-label=&quot;Supprimer le point ${i+1} de l&#x27;ordre du jour&quot;&gt;✕&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`).join(&quot;&quot;);
   return`&lt;div class=&quot;pil-c&quot;&gt;
-  &lt;div class=&quot;pil-top&quot;&gt;&lt;span class=&quot;ph&quot;&gt;${esc(c.phase?&quot;Phase &quot;+c.phase:&quot;&quot;)}&lt;/span&gt;&lt;h2&gt;Compte rendu de réunion&lt;/h2&gt;&lt;span class=&quot;no&quot;&gt;N° ${String(c.num).padStart(2,&quot;0&quot;)}&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;pil-top&quot;&gt;&lt;span class=&quot;ph&quot;&gt;${esc(c.phase?&quot;Phase &quot;+c.phase:&quot;&quot;)}&lt;/span&gt;&lt;h2&gt;${esc(pilTitre(c))}&lt;/h2&gt;&lt;span class=&quot;no&quot;&gt;N° ${reuCode(c)}${String(c.num).padStart(2,&quot;0&quot;)}&lt;/span&gt;&lt;/div&gt;${pilConvInfo(c)}
   &lt;div class=&quot;pil-box&quot;&gt;
     &lt;div class=&quot;pil-cells&quot;&gt;
       &lt;label&gt;&lt;span class=&quot;pil-k&quot;&gt;Date&lt;/span&gt;&lt;input class=&quot;f&quot; type=&quot;date&quot; data-f=&quot;date&quot; value=&quot;${esc(c.date)}&quot;&gt;&lt;/label&gt;
@@ -4304,6 +4322,7 @@ function pilCrHTML(c){
     ${c.act.map((a,i)=&gt;`&lt;tr data-ai=&quot;${i}&quot;&gt;&lt;td class=&quot;n&quot;&gt;${i+1}&lt;/td&gt;&lt;td&gt;&lt;input class=&quot;f&quot; data-a=&quot;x&quot; value=&quot;${esc(a.x)}&quot; placeholder=&quot;Action à mener&quot;&gt;&lt;/td&gt;&lt;td&gt;&lt;select class=&quot;f&quot; data-a=&quot;side&quot;&gt;&lt;option value=&quot;moe&quot; ${a.side===&quot;moe&quot;?&quot;selected&quot;:&quot;&quot;}&gt;MOE&lt;/option&gt;&lt;option value=&quot;moa&quot; ${a.side===&quot;moa&quot;?&quot;selected&quot;:&quot;&quot;}&gt;MOA&lt;/option&gt;&lt;/select&gt;&lt;/td&gt;&lt;td&gt;&lt;input class=&quot;f${pilNdA(pilNd(a,&quot;resp&quot;,&quot;rc&quot;))}&quot; data-a=&quot;resp&quot; value=&quot;${esc(a.resp)}&quot; placeholder=&quot;Nom&quot; list=&quot;pil-ct&quot;&gt;&lt;/td&gt;&lt;td&gt;&lt;input class=&quot;f&quot; data-a=&quot;ech&quot; value=&quot;${esc(a.ech)}&quot; placeholder=&quot;jj/mm&quot;&gt;${a.etat!==&quot;ok&quot;&amp;&amp;(pilLate(a.ech,c.date)||(a.rel||[]).length)?`&lt;div class=&quot;pil-relc&quot;&gt;${relCell(a,a.etat!==&quot;ok&quot;&amp;&amp;pilLate(a.ech,c.date),`data-rla=&quot;${i}&quot;`)}&lt;/div&gt;`:&quot;&quot;}&lt;/td&gt;&lt;td&gt;&lt;select class=&quot;f&quot; data-a=&quot;etat&quot;&gt;${PIL_ET.map(([v,l])=&gt;`&lt;option value=&quot;${v}&quot; ${a.etat===v?&quot;selected&quot;:&quot;&quot;}&gt;${l}&lt;/option&gt;`).join(&quot;&quot;)}&lt;/select&gt;&lt;/td&gt;&lt;td&gt;&lt;button class=&quot;pil-x&quot; data-rma=&quot;${i}&quot; aria-label=&quot;Supprimer l&#x27;action&quot;&gt;✕&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;`).join(&quot;&quot;)||`&lt;tr&gt;&lt;td colspan=&quot;7&quot; class=&quot;pil-empty&quot; style=&quot;padding:6px 8px&quot;&gt;Aucune action.&lt;/td&gt;&lt;/tr&gt;`}
   &lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
   &lt;datalist id=&quot;pil-ct&quot;&gt;${(S.contacts||[]).map(k=&gt;`&lt;option value=&quot;${esc(ctName(k))}&quot;&gt;`).join(&quot;&quot;)}&lt;/datalist&gt;
+  ${pjHTML(c,true,!!c.envoye)}
   &lt;div class=&quot;pil-lab&quot;&gt;&lt;span&gt;Clôture&lt;/span&gt;&lt;/div&gt;
   &lt;div class=&quot;pil-box&quot;&gt;&lt;div class=&quot;pil-row2&quot;&gt;&lt;span class=&quot;pil-k&quot;&gt;Prochaine réunion&lt;/span&gt;&lt;input class=&quot;f&quot; data-f=&quot;prox&quot; value=&quot;${esc(c.prox)}&quot; placeholder=&quot;Jeudi 18 décembre 2026 à 10 h 00, à l&#x27;agence&quot; style=&quot;font-size:14px&quot;&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;div class=&quot;pil-ruled pil-lines&quot;&gt;${pilTa(&quot;clo&quot;,c.clo,&quot;Heure de fin de séance, observations…&quot;)}&lt;/div&gt;
@@ -4327,6 +4346,7 @@ function pilNoteHTML(n){
   &lt;datalist id=&quot;pil-ct&quot;&gt;${(S.contacts||[]).map(k=&gt;`&lt;option value=&quot;${esc(ctName(k))}&quot;&gt;`).join(&quot;&quot;)}&lt;/datalist&gt;
   &lt;div class=&quot;pil-lab&quot;&gt;&lt;span&gt;Contenu de la note&lt;/span&gt;&lt;/div&gt;
   &lt;div class=&quot;pil-ruled pil-lines&quot; style=&quot;min-height:256px&quot;&gt;${pilTa(&quot;n:x&quot;,n.x,&quot;Ce qui a été dit, vu ou décidé…&quot;,&#x27;style=&quot;min-height:256px&quot; data-fmt=&quot;1&quot;&#x27;)}&lt;/div&gt;
+  ${pjHTML(n,false,false)}
   &lt;div class=&quot;pil-lab&quot;&gt;&lt;span&gt;À faire&lt;/span&gt;&lt;button class=&quot;pil-mini&quot; data-adds&gt;+ Tâche&lt;/button&gt;&lt;/div&gt;
   &lt;div class=&quot;pil-tw&quot;&gt;&lt;table class=&quot;pil-t pil-todo&quot; style=&quot;min-width:620px&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;width:44px&quot;&gt;Fait&lt;/th&gt;&lt;th&gt;Tâche&lt;/th&gt;&lt;th style=&quot;width:140px&quot;&gt;Qui&lt;/th&gt;&lt;th style=&quot;width:88px&quot;&gt;Échéance&lt;/th&gt;&lt;th style=&quot;width:150px&quot;&gt;Suivi&lt;/th&gt;&lt;th style=&quot;width:30px&quot;&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
     ${n.suites.map((t,i)=&gt;{const r=pilSAct(t),dn=pilSDone(t);return`&lt;tr data-si=&quot;${i}&quot; class=&quot;${dn?&quot;done&quot;:&quot;&quot;}&quot;&gt;&lt;td style=&quot;text-align:center&quot;&gt;&lt;input type=&quot;checkbox&quot; data-s=&quot;done&quot; ${dn?&quot;checked&quot;:&quot;&quot;} aria-label=&quot;Fait&quot;&gt;&lt;/td&gt;&lt;td&gt;&lt;input class=&quot;f&quot; data-s=&quot;x&quot; value=&quot;${esc(t.x)}&quot; placeholder=&quot;Tâche à faire&quot;&gt;&lt;/td&gt;&lt;td&gt;&lt;input class=&quot;f${pilNdA(pilNd(t,&quot;qui&quot;,&quot;qc&quot;))}&quot; data-s=&quot;qui&quot; value=&quot;${esc(t.qui)}&quot; placeholder=&quot;—&quot; list=&quot;pil-ct&quot;&gt;&lt;/td&gt;&lt;td&gt;&lt;input class=&quot;f&quot; data-s=&quot;ech&quot; value=&quot;${esc(t.ech)}&quot; placeholder=&quot;jj/mm&quot;&gt;&lt;/td&gt;&lt;td&gt;${r?`&lt;button class=&quot;pil-lk&quot; data-sgo=&quot;${i}&quot; title=&quot;Ouvrir le compte rendu&quot;&gt;Action ${(r.a.side||&quot;moe&quot;).toUpperCase()} · ${crCode(r.c)}&lt;/button&gt;`:t.w?`&lt;span style=&quot;font-size:12.5px&quot;&gt;${esc(t.w)}&lt;/span&gt;`:dn?`&lt;span style=&quot;font-size:12.5px&quot;&gt;${esc(pilFait(t.fait))}&lt;/span&gt;`:`&lt;button class=&quot;pil-mini&quot; data-s2a=&quot;${i}&quot; title=&quot;En faire une action MOE du dernier compte rendu, suivie avec les autres actions&quot;&gt;→ Action&lt;/button&gt;`}${!r&amp;&amp;!dn&amp;&amp;(pilLate(t.ech,n.date)||(t.rel||[]).length)?`&lt;div class=&quot;pil-relc&quot;&gt;${relCell(t,pilLate(t.ech,n.date),`data-rls=&quot;${i}&quot;`)}&lt;/div&gt;`:&quot;&quot;}&lt;/td&gt;&lt;td&gt;&lt;button class=&quot;pil-x&quot; data-rms=&quot;${i}&quot; aria-label=&quot;Supprimer la tâche&quot;&gt;✕&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;`}).join(&quot;&quot;)||`&lt;tr&gt;&lt;td colspan=&quot;6&quot; class=&quot;pil-empty&quot; style=&quot;padding:6px 8px&quot;&gt;Aucune tâche. « + Tâche » pour commencer la liste.&lt;/td&gt;&lt;/tr&gt;`}
@@ -4337,7 +4357,7 @@ const PIL_I={act:&#x27;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBo
   odj:&#x27;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01&quot;/&gt;&lt;/svg&gt;&#x27;,
   mail:&#x27;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect x=&quot;3&quot; y=&quot;5&quot; width=&quot;18&quot; height=&quot;14&quot; rx=&quot;2&quot;/&gt;&lt;path d=&quot;M3.5 6.5l8.5 6.5 8.5-6.5&quot;/&gt;&lt;/svg&gt;&#x27;,
   pdf:&#x27;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 3v12M7 10l5 5 5-5M5 21h14&quot;/&gt;&lt;/svg&gt;&#x27;};
-function pilRightHTML(nt){
+function pilRightHTML(nt){if(!nt&amp;&amp;S.pilSide===&quot;dec&quot;)return pilDecHTML();
   if(nt){const n=pilNote(),last=(S.crs||[])[S.crs.length-1];
     return`&lt;aside class=&quot;pil-r&quot; style=&quot;display:flex;flex-direction:column;gap:14px&quot;&gt;&lt;section class=&quot;pil-sec&quot;&gt;&lt;h3&gt;Donner suite&lt;/h3&gt;&lt;div class=&quot;pil-in&quot;&gt;
       &lt;button class=&quot;pil-btn&quot; data-nact=&quot;moe&quot; ${n?&quot;&quot;:&quot;disabled&quot;}&gt;${PIL_I.act}Créer une action MOE${last?&quot; dans le &quot;+crCode(last):&quot;&quot;}&lt;/button&gt;
@@ -4347,15 +4367,15 @@ function pilRightHTML(nt){
     &lt;section class=&quot;pil-sec&quot;&gt;&lt;h3&gt;À faire · ${(()=&gt;{let k=0;S.pnotes.forEach(n=&gt;n.suites.forEach(t=&gt;{if((t.x||&quot;&quot;).trim()&amp;&amp;!pilSAct(t)&amp;&amp;!t.done)k++}));return k})()}&lt;/h3&gt;&lt;div class=&quot;pil-in&quot; style=&quot;display:flex;flex-direction:column;gap:8px&quot;&gt;${pilTodoHTML()||`&lt;p class=&quot;pil-empty&quot; style=&quot;margin:0&quot;&gt;Aucune tâche en attente dans les notes.&lt;/p&gt;`}${pilDoneHTML()}&lt;/div&gt;&lt;/section&gt;
     &lt;section class=&quot;pil-sec&quot;&gt;&lt;h3&gt;Registre&lt;/h3&gt;&lt;div class=&quot;pil-in&quot; style=&quot;font-size:13px;color:var(--muted)&quot;&gt;${S.pnotes.length} note${S.pnotes.length&gt;1?&quot;s&quot;:&quot;&quot;} dans le projet. Les notes ne sont jamais diffusées ni imprimées avec les comptes rendus.&lt;/div&gt;&lt;/section&gt;&lt;/aside&gt;`}
   if(S.pilSide===&quot;nt&quot;){const h=pilTodoHTML(),k=(h.match(/&lt;article/g)||[]).length;
-    return`&lt;aside class=&quot;pil-r pil-col&quot;&gt;&lt;h3 class=&quot;pil-hd&quot;&gt;Suivi des actions · ${k} à faire&lt;/h3&gt;
-    &lt;div class=&quot;pil-tabs x3&quot; role=&quot;tablist&quot;&gt;&lt;button role=&quot;tab&quot; data-side=&quot;moe&quot; aria-selected=&quot;false&quot;&gt;MOE&lt;/button&gt;&lt;button role=&quot;tab&quot; data-side=&quot;moa&quot; aria-selected=&quot;false&quot;&gt;MOA&lt;/button&gt;&lt;button role=&quot;tab&quot; data-side=&quot;nt&quot; aria-selected=&quot;true&quot; title=&quot;Tâches des notes&quot;&gt;Notes&lt;/button&gt;&lt;/div&gt;
+    return`&lt;aside class=&quot;pil-r pil-col&quot;&gt;&lt;h3 class=&quot;pil-hd&quot;&gt;Suivi des actions · ${k} à faire&lt;/h3&gt;${pilRelAllBtn()}
+    ${pilSideTabs(&quot;nt&quot;)}
     &lt;div class=&quot;pil-in&quot;&gt;${h||`&lt;p class=&quot;pil-empty&quot;&gt;Aucune tâche en attente dans les notes.&lt;/p&gt;`}${pilDoneHTML()}&lt;/div&gt;&lt;/aside&gt;`}
   const side=S.pilSide===&quot;moa&quot;?&quot;moa&quot;:&quot;moe&quot;,all=[];(S.crs||[]).forEach(c=&gt;c.act.forEach((a,i)=&gt;{if((a.side||&quot;moe&quot;)===side)all.push({c,a,i})}));
   all.sort((x,y)=&gt;(x.a.etat===&quot;ok&quot;)-(y.a.etat===&quot;ok&quot;)||(y.c.num-x.c.num));
   const open=all.filter(x=&gt;x.a.etat!==&quot;ok&quot;).length;
-  return`&lt;aside class=&quot;pil-r pil-col&quot;&gt;&lt;h3 class=&quot;pil-hd&quot;&gt;Suivi des actions · ${open} en cours&lt;/h3&gt;
-    &lt;div class=&quot;pil-tabs x3&quot; role=&quot;tablist&quot;&gt;&lt;button role=&quot;tab&quot; data-side=&quot;moe&quot; aria-selected=&quot;${side===&quot;moe&quot;}&quot;&gt;MOE&lt;/button&gt;&lt;button role=&quot;tab&quot; data-side=&quot;moa&quot; aria-selected=&quot;${side===&quot;moa&quot;}&quot;&gt;MOA&lt;/button&gt;&lt;button role=&quot;tab&quot; data-side=&quot;nt&quot; aria-selected=&quot;false&quot; title=&quot;Tâches des notes&quot;&gt;Notes&lt;/button&gt;&lt;/div&gt;
-    &lt;div class=&quot;pil-in&quot;&gt;${all.map(({c,a,i})=&gt;{const et=PIL_ET.find(e=&gt;e[0]===a.etat)||PIL_ET[0];return`&lt;article class=&quot;pil-act&quot;&gt;&lt;div class=&quot;ah&quot;&gt;&lt;span&gt;Action ${i+1} · ${crCode(c)}&lt;/span&gt;&lt;button class=&quot;st-${et[0]}&quot; data-cyc=&quot;${c.id}:${i}&quot; title=&quot;Changer l&#x27;état&quot;&gt;${et[1]}&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;ab&quot;&gt;&lt;b&gt;${esc(a.x||&quot;Action sans intitulé&quot;)}&lt;/b&gt;&lt;span&gt;${esc([side.toUpperCase(),a.resp].filter(Boolean).join(&quot; · &quot;))}&lt;/span&gt;&lt;span&gt;${a.etat===&quot;ok&quot;?esc(pilFait(a.fait)):a.ech?&quot;Échéance &quot;+esc(a.ech):&quot;Sans échéance&quot;}&lt;/span&gt;${a.etat!==&quot;ok&quot;&amp;&amp;(a.rel||[]).length?`&lt;span&gt;${relTxt(a.rel)}&lt;/span&gt;`:&quot;&quot;}&lt;/div&gt;&lt;/article&gt;`}).join(&quot;&quot;)||`&lt;p class=&quot;pil-empty&quot;&gt;Aucune action ${side===&quot;moe&quot;?&quot;du maître d&#x27;œuvre&quot;:&quot;du maître d&#x27;ouvrage&quot;}.&lt;/p&gt;`}&lt;/div&gt;&lt;/aside&gt;`}
+  return`&lt;aside class=&quot;pil-r pil-col&quot;&gt;&lt;h3 class=&quot;pil-hd&quot;&gt;Suivi des actions · ${open} en cours&lt;/h3&gt;${pilRelAllBtn()}
+    ${pilSideTabs(side)}
+    &lt;div class=&quot;pil-in&quot;&gt;${all.map(({c,a,i})=&gt;{const et=PIL_ET.find(e=&gt;e[0]===a.etat)||PIL_ET[0];return`&lt;article class=&quot;pil-act&quot;&gt;&lt;div class=&quot;ah&quot;&gt;&lt;span&gt;Action ${i+1} · ${crCode(c)}&lt;/span&gt;&lt;button class=&quot;st-${et[0]}&quot; data-cyc=&quot;${c.id}:${i}&quot; title=&quot;Changer l&#x27;état&quot;&gt;${et[1]}&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;ab&quot;&gt;&lt;b&gt;${esc(a.x||&quot;Action sans intitulé&quot;)}&lt;/b&gt;&lt;span&gt;${esc([side.toUpperCase(),a.resp].filter(Boolean).join(&quot; · &quot;))}&lt;/span&gt;&lt;span&gt;${a.etat===&quot;ok&quot;?esc(pilFait(a.fait)):a.ech?`&lt;span class=&quot;${pilLate(a.ech,c.date)?&quot;pil-late&quot;:pilSoon(a.ech,c.date)?&quot;pil-soon&quot;:&quot;&quot;}&quot;&gt;Échéance ${esc(a.ech)}&lt;/span&gt;`:&quot;Sans échéance&quot;}&lt;/span&gt;${a.etat!==&quot;ok&quot;&amp;&amp;(a.rel||[]).length?`&lt;span&gt;${relTxt(a.rel)}&lt;/span&gt;`:&quot;&quot;}&lt;/div&gt;&lt;/article&gt;`}).join(&quot;&quot;)||`&lt;p class=&quot;pil-empty&quot;&gt;Aucune action ${side===&quot;moe&quot;?&quot;du maître d&#x27;œuvre&quot;:&quot;du maître d&#x27;ouvrage&quot;}.&lt;/p&gt;`}&lt;/div&gt;&lt;/aside&gt;`}
 function pilHTML(){
   if(PILW.open&amp;&amp;!PIL_CHILD)return`&lt;div class=&quot;pil-away&quot;&gt;&lt;b&gt;Les comptes rendus et notes sont ouverts dans une fenêtre séparée.&lt;/b&gt;&lt;span&gt;Vous pouvez la placer sur un autre écran. Les modifications s&#x27;enregistrent avec le projet de cette fenêtre-ci.&lt;/span&gt;&lt;button class=&quot;btn primary&quot; data-attach&gt;Ramener ici&lt;/button&gt;&lt;/div&gt;`;
   if(!Array.isArray(S.crs)||!Array.isArray(S.pnotes)||!Array.isArray(S.contacts))pilMig(S);
@@ -4367,7 +4387,7 @@ function pilHTML(){
       &lt;button class=&quot;pil-new&quot; data-pnew&gt;${nt?&quot;+ Nouvelle note&quot;:&quot;+ Nouveau compte rendu&quot;}&lt;/button&gt;
       &lt;button class=&quot;pil-new&quot; data-annu=&quot;&quot; style=&quot;border-style:solid&quot;&gt;Annuaire de l&#x27;opération · ${(S.contacts||[]).length} contact${(S.contacts||[]).length&gt;1?&quot;s&quot;:&quot;&quot;}&lt;/button&gt;
       &lt;label class=&quot;pil-srch&quot;&gt;&lt;svg width=&quot;15&quot; height=&quot;15&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot; style=&quot;color:var(--rg-ink)&quot;&gt;&lt;circle cx=&quot;11&quot; cy=&quot;11&quot; r=&quot;7&quot;/&gt;&lt;path d=&quot;M20 20l-3.5-3.5&quot;/&gt;&lt;/svg&gt;&lt;input id=&quot;pil-q&quot; value=&quot;${esc(S.pilQ||&quot;&quot;)}&quot; placeholder=&quot;${nt?&quot;Rechercher dans les notes…&quot;:&quot;Rechercher un compte rendu…&quot;}&quot; aria-label=&quot;Rechercher&quot;&gt;&lt;/label&gt;
-      &lt;div id=&quot;pil-list&quot; style=&quot;display:flex;flex-direction:column;gap:8px&quot;&gt;${pilListHTML(nt)}&lt;/div&gt;
+      ${nt?&quot;&quot;:pilRtSel()}&lt;div id=&quot;pil-list&quot; style=&quot;display:flex;flex-direction:column;gap:8px&quot;&gt;${pilListHTML(nt)}&lt;/div&gt;
     &lt;/div&gt;
   &lt;/aside&gt;
   ${nt?pilNoteHTML(pilNote()):pilCrHTML(pilCur())}
@@ -4383,12 +4403,217 @@ function pilRefocus(el){const at=[&quot;data-f&quot;,&quot;data-dv&quot;,&quot;d
   if(n.isContentEditable){const r=document.createRange();r.selectNodeContents(n);r.collapse(false);const g=getSelection();g.removeAllRanges();g.addRange(r)}}
 function pilFit(t){t.style.height=&quot;auto&quot;;t.style.height=Math.max(32,Math.ceil(t.scrollHeight/32)*32)+&quot;px&quot;}
 function pilNdUi(t,nd){t.classList.toggle(&quot;nd&quot;,nd);if(nd)t.title=&quot;Pas dans l&#x27;annuaire de l&#x27;opération : choisissez un contact pour pouvoir le relancer par e-mail&quot;;else t.removeAttribute(&quot;title&quot;)}
+/* ======================================================================
+   Pilotage transversal : points à suivre, convocation, relance groupée,
+   registre des décisions, types de réunion, pièces jointes, rappel avant échéance.
+   Données : c.rt (type de réunion), d.s / d.suite (point à suivre), c.conv (convocations),
+   c.pj / n.pj (pièces jointes), c.pjPdf (photos dans le PDF), S.reuTypes (types du projet),
+   getAg().soonJ (rappel avant échéance, en jours).
+   ====================================================================== */
+const REU_T0=[{k:&quot;&quot;,l:&quot;Réunion&quot;,c:&quot;&quot;,odj:[]},{k:&quot;conc&quot;,l:&quot;Réunion de conception&quot;,c:&quot;CONC&quot;,odj:[]},{k:&quot;moa&quot;,l:&quot;Réunion avec le maître d&#x27;ouvrage&quot;,c:&quot;MOA&quot;,odj:[]},
+  {k:&quot;bet&quot;,l:&quot;Réunion avec les bureaux d&#x27;études&quot;,c:&quot;BET&quot;,odj:[]},{k:&quot;copil&quot;,l:&quot;Comité de pilotage&quot;,c:&quot;COPIL&quot;,odj:[]}];
+function reuTypes(){const L=Array.isArray(S.reuTypes)&amp;&amp;S.reuTypes.length?S.reuTypes:REU_T0;return L.some(t=&gt;!t.k)?L:[REU_T0[0],...L]}
+const reuT=k=&gt;reuTypes().find(t=&gt;t.k===(k||&quot;&quot;))||(k?{k,l:&quot;Réunion &quot;+k,c:String(k).toUpperCase(),odj:[]}:REU_T0[0]);
+const reuCode=c=&gt;{const t=c&amp;&amp;c.rt?reuT(c.rt):null;return t&amp;&amp;t.c?t.c+&quot;-&quot;:&quot;&quot;};
+const pilTitre=c=&gt;c&amp;&amp;c.rt?&quot;Compte rendu · &quot;+reuT(c.rt).l:&quot;Compte rendu de réunion&quot;;
+
+/* ---------- #68 points à suivre ---------- */
+const PIL_SUITE_RE=/\s*\(suite du [^()]*\)\s*$/;
+const pilPtTitre=(d,i)=&gt;{const t=atPlain(d.t||&quot;&quot;).replace(PIL_SUITE_RE,&quot;&quot;).trim();if(t)return t;const x=atPlain(d.x||&quot;&quot;).split(&quot;\n&quot;).map(s=&gt;s.trim()).find(Boolean)||&quot;&quot;;return x?(x.length&gt;80?x.slice(0,77)+&quot;…&quot;:x):&quot;Point &quot;+(i+1)};
+/* points marqués « à suivre » d&#x27;un compte rendu, à reprendre dans le suivant */
+const pilSuivre=c=&gt;(c&amp;&amp;c.dev||[]).map((d,i)=&gt;d.s?{t:`${pilPtTitre(d,i)} (suite du ${crCode(c)})`,from:crCode(c)}:null).filter(Boolean);
+const pilSvHTML=(d,i)=&gt;`&lt;label class=&quot;pil-sv&quot; title=&quot;Le point sera repris à l&#x27;ordre du jour du compte rendu suivant&quot;&gt;&lt;input type=&quot;checkbox&quot; data-dvs=&quot;${i}&quot; ${d.s?&quot;checked&quot;:&quot;&quot;}&gt; À suivre&lt;/label&gt;${d.suite?`&lt;span class=&quot;pil-suite&quot;&gt;Suite du ${esc(d.suite)}&lt;/span&gt;`:&quot;&quot;}`;
+function pilNewCr(rt){rt=rt==null?&quot;&quot;:String(rt);
+  const L=S.crs,same=L.filter(c=&gt;(c.rt||&quot;&quot;)===rt),prev=same[same.length-1]||null,prev0=prev||L[L.length-1],num=same.reduce((m,c)=&gt;Math.max(m,c.num||0),0)+1;
+  const T0=reuT(rt),tpl=(T0.odj||[]).map(s=&gt;String(s).trim()).filter(Boolean),car=prev?pilSuivre(prev):[];
+  const odj=[...tpl,...car.map(x=&gt;x.t)],dev=[...tpl.map(t=&gt;({t,x:&quot;&quot;,d:&quot;&quot;})),...car.map(x=&gt;({t:x.t,x:&quot;&quot;,d:&quot;&quot;,s:true,suite:x.from}))];
+  const c={id:uid(),num,phase:S.projet.phase||&quot;&quot;,date:isoToday(),h1:&quot;&quot;,h2:&quot;&quot;,lieu:prev0?prev0.lieu:&quot;&quot;,redac:prev0?prev0.redac:(ME||&quot;&quot;),objet:&quot;&quot;,
+    part:prev0?prev0.part.map(p=&gt;({c:p.c,p:&quot;present&quot;})):[],diff:prev0?[...prev0.diff]:[],odj:odj.length?odj:[&quot;&quot;],dev:dev.length?dev:[{t:&quot;&quot;,x:&quot;&quot;,d:&quot;&quot;}],act:[],prox:&quot;&quot;,clo:&quot;&quot;};
+  if(rt)c.rt=rt;L.push(c);S.pilSel=c.id;save();renderOut();
+  if(car.length)toast(`${car.length} point${car.length&gt;1?&quot;s&quot;:&quot;&quot;} « à suivre » du ${crCode(prev)} repris à l&#x27;ordre du jour.`,4500)}
+/* menu « + Nouveau compte rendu » : type de réunion */
+function pilNewMenu(b){const old=document.querySelector(&quot;.pil-tmenu&quot;);if(old){old.remove();return}
+  const m=document.createElement(&quot;div&quot;);m.className=&quot;pil-tmenu&quot;;m.setAttribute(&quot;role&quot;,&quot;menu&quot;);
+  m.innerHTML=reuTypes().map(t=&gt;{const same=(S.crs||[]).filter(c=&gt;(c.rt||&quot;&quot;)===t.k),num=same.reduce((x,c)=&gt;Math.max(x,c.num||0),0)+1;
+    return`&lt;button role=&quot;menuitem&quot; data-pnewt=&quot;${esc(t.k)}&quot;&gt;&lt;b&gt;${esc(t.l)}&lt;/b&gt;&lt;small&gt;CR-${t.c?esc(t.c)+&quot;-&quot;:&quot;&quot;}${String(num).padStart(2,&quot;0&quot;)}${(t.odj||[]).filter(Boolean).length?&quot; · ordre du jour type&quot;:&quot;&quot;}&lt;/small&gt;&lt;/button&gt;`}).join(&quot;&quot;)+
+    `&lt;button role=&quot;menuitem&quot; data-reutypes class=&quot;pil-tm2&quot;&gt;Types de réunion et ordres du jour types…&lt;/button&gt;`;
+  b.after(m);const close=e=&gt;{if(!m.contains(e.target)&amp;&amp;e.target!==b){m.remove();document.removeEventListener(&quot;mousedown&quot;,close,true)}};setTimeout(()=&gt;document.addEventListener(&quot;mousedown&quot;,close,true),0)}
+/* types de réunion du projet : libellé, code de numérotation, ordre du jour type */
+function openReuTypes(){let L=JSON.parse(JSON.stringify(reuTypes()));
+  const draw=()=&gt;`&lt;p class=&quot;hint&quot; style=&quot;margin:0 0 10px&quot;&gt;Chaque type a sa propre numérotation (CR-MOA-01, CR-MOA-02…). L&#x27;ordre du jour type, un point par ligne, remplit chaque nouveau compte rendu de ce type. Les comptes rendus existants ne changent pas.&lt;/p&gt;
+    &lt;div class=&quot;reu-l&quot;&gt;${L.map((t,i)=&gt;`&lt;div class=&quot;reu-r&quot; data-ri=&quot;${i}&quot;&gt;&lt;div class=&quot;reu-h&quot;&gt;&lt;input class=&quot;f&quot; data-rk=&quot;l&quot; value=&quot;${esc(t.l)}&quot; aria-label=&quot;Libellé du type&quot; placeholder=&quot;Libellé&quot;&gt;${t.k?`&lt;input class=&quot;f reu-c&quot; data-rk=&quot;c&quot; value=&quot;${esc(t.c)}&quot; aria-label=&quot;Code dans la numérotation&quot; placeholder=&quot;Code&quot; maxlength=&quot;8&quot;&gt;&lt;button class=&quot;pil-x&quot; data-rdel=&quot;${i}&quot; title=&quot;Supprimer ce type&quot; aria-label=&quot;Supprimer ce type&quot;&gt;✕&lt;/button&gt;`:`&lt;span class=&quot;hint reu-c&quot;&gt;sans code&lt;/span&gt;&lt;span style=&quot;width:26px&quot;&gt;&lt;/span&gt;`}&lt;/div&gt;
+      &lt;textarea class=&quot;f&quot; data-rk=&quot;odj&quot; rows=&quot;2&quot; placeholder=&quot;Ordre du jour type (facultatif), un point par ligne&quot;&gt;${esc((t.odj||[]).join(&quot;\n&quot;))}&lt;/textarea&gt;&lt;/div&gt;`).join(&quot;&quot;)}&lt;/div&gt;
+    &lt;button class=&quot;pil-mini&quot; data-radd&gt;+ Type de réunion&lt;/button&gt;`;
+  openModal(&quot;Types de réunion&quot;,draw(),`&lt;button class=&quot;btn&quot; data-m=&quot;cancel&quot;&gt;Annuler&lt;/button&gt;&lt;button class=&quot;btn primary&quot; id=&quot;reu-ok&quot;&gt;Enregistrer&lt;/button&gt;`,{focus:false,help:&quot;&quot;});
+  const body=$(&quot;#m-body&quot;);
+  body.oninput=e=&gt;{const t=e.target,r=t.closest(&quot;[data-ri]&quot;);if(!r||!t.dataset.rk)return;const x=L[+r.dataset.ri];if(t.dataset.rk===&quot;odj&quot;)x.odj=t.value.split(&quot;\n&quot;);else x[t.dataset.rk]=t.value};
+  body.onclick=e=&gt;{const b=e.target.closest(&quot;button&quot;);if(!b)return;
+    if(b.dataset.radd!==undefined){L.push({k:&quot;t&quot;+uid().slice(0,6),l:&quot;&quot;,c:&quot;&quot;,odj:[]});body.innerHTML=draw();const i=body.querySelectorAll(&#x27;[data-rk=&quot;l&quot;]&#x27;);i[i.length-1].focus();return}
+    if(b.dataset.rdel){const t=L[+b.dataset.rdel];if((S.crs||[]).some(c=&gt;c.rt===t.k))return toast(`Des comptes rendus sont de ce type : il est gardé.`,3500);L.splice(+b.dataset.rdel,1);body.innerHTML=draw()}};
+  $(&quot;#reu-ok&quot;).onclick=()=&gt;{L=L.filter(t=&gt;!t.k||(t.l||&quot;&quot;).trim());L.forEach(t=&gt;{t.l=(t.l||&quot;&quot;).trim()||&quot;Réunion&quot;;t.c=String(t.c||&quot;&quot;).trim().toUpperCase().replace(/[^A-Z0-9]/g,&quot;&quot;);t.odj=(t.odj||[]).map(s=&gt;s.trim()).filter(Boolean)});
+    const codes=L.filter(t=&gt;t.k).map(t=&gt;t.c);if(codes.some(c=&gt;!c))return toast(&quot;Chaque type a besoin d&#x27;un code (MOA, BET…).&quot;,3500);if(new Set(codes).size&lt;codes.length)return toast(&quot;Deux types ont le même code.&quot;,3500);
+    S.reuTypes=L;closeModal();save();renderOut();toast(&quot;Types de réunion enregistrés.&quot;,2500)}}
+const pilRtOk=x=&gt;S.pilRtF==null||S.pilRtF===&quot;*&quot;||(x.rt||&quot;&quot;)===S.pilRtF;
+function pilRtSel(){const used=[...new Set((S.crs||[]).map(c=&gt;c.rt||&quot;&quot;))];if(used.length&lt;2&amp;&amp;!used.some(Boolean))return&quot;&quot;;
+  return`&lt;select class=&quot;f pil-rtf&quot; id=&quot;pil-rtf&quot; aria-label=&quot;Type de réunion&quot;&gt;&lt;option value=&quot;*&quot;&gt;Tous les types de réunion&lt;/option&gt;${reuTypes().filter(t=&gt;used.includes(t.k)).map(t=&gt;`&lt;option value=&quot;${esc(t.k)}&quot; ${S.pilRtF===t.k?&quot;selected&quot;:&quot;&quot;}&gt;${esc(t.l)}&lt;/option&gt;`).join(&quot;&quot;)}&lt;/select&gt;`}
+
+/* ---------- #69 convocation ---------- */
+const pilHM=s=&gt;{const m=String(s||&quot;&quot;).match(/(\d{1,2})\s*(?:h|:|H)\s*(\d{2})?/);if(!m)return null;const h=+m[1],mi=+(m[2]||0);return h&lt;24&amp;&amp;mi&lt;60?[h,mi]:null};
+const icsEsc=s=&gt;String(s||&quot;&quot;).replace(/\\/g,&quot;\\\\&quot;).replace(/;/g,&quot;\\;&quot;).replace(/,/g,&quot;\\,&quot;).replace(/\r?\n/g,&quot;\\n&quot;);
+const icsFold=l=&gt;{const o=[];let s=l;while(s.length&gt;73){o.push(s.slice(0,73));s=&quot; &quot;+s.slice(73)}o.push(s);return o.join(&quot;\r\n&quot;)};
+function pilIcs(c){const P=S.projet,d=String(c.date||isoToday()).replace(/-/g,&quot;&quot;),p2=n=&gt;String(n).padStart(2,&quot;0&quot;),a=pilHM(c.h1);
+  let st,en;if(a){const b=pilHM(c.h2)||(()=&gt;{const m=a[0]*60+a[1]+90;return[Math.min(23,Math.floor(m/60)),m&gt;=1440?59:m%60]})();st=`DTSTART:${d}T${p2(a[0])}${p2(a[1])}00`;en=`DTEND:${d}T${p2(b[0])}${p2(b[1])}00`}
+  else{const x=new Date((c.date||isoToday())+&quot;T12:00:00&quot;);x.setDate(x.getDate()+1);st=`DTSTART;VALUE=DATE:${d}`;en=`DTEND;VALUE=DATE:${x.getFullYear()}${p2(x.getMonth()+1)}${p2(x.getDate())}`}
+  const now=new Date(),stamp=`${now.getUTCFullYear()}${p2(now.getUTCMonth()+1)}${p2(now.getUTCDate())}T${p2(now.getUTCHours())}${p2(now.getUTCMinutes())}00Z`;
+  const odj=c.odj.map(t=&gt;atPlain(t).trim()).filter(Boolean);
+  const L=[&quot;BEGIN:VCALENDAR&quot;,&quot;VERSION:2.0&quot;,&quot;PRODID:-//Prescrire//Comptes rendus//FR&quot;,&quot;CALSCALE:GREGORIAN&quot;,&quot;METHOD:PUBLISH&quot;,&quot;BEGIN:VEVENT&quot;,`UID:${c.id}@prescrire`,`DTSTAMP:${stamp}`,st,en,
+    `SUMMARY:${icsEsc([P.nom,reuT(c.rt).l+&quot; n° &quot;+c.num].filter(Boolean).join(&quot; – &quot;))}`,...(c.lieu?[`LOCATION:${icsEsc(c.lieu)}`]:[]),
+    `DESCRIPTION:${icsEsc([c.objet,odj.length?&quot;Ordre du jour :\n&quot;+odj.map((t,i)=&gt;`${i+1}. ${t}`).join(&quot;\n&quot;):&quot;&quot;].filter(Boolean).join(&quot;\n\n&quot;))}`,&quot;END:VEVENT&quot;,&quot;END:VCALENDAR&quot;];
+  return L.map(icsFold).join(&quot;\r\n&quot;)+&quot;\r\n&quot;}
+const pilIcsName=c=&gt;`${S.projet.nom?S.projet.nom.replace(/[\\/:*?&quot;&lt;&gt;|]/g,&quot;&quot;)+&quot; - &quot;:&quot;&quot;}${reuT(c.rt).l.toLowerCase()} n° ${c.num} du ${pilDate(c.date).replace(/\//g,&quot;-&quot;)}.ics`;
+function pilConvBody(c){const odj=c.odj.map(t=&gt;atPlain(t).trim()).filter(Boolean),A=typeof getAg===&quot;function&quot;?getAg():{},sig=[c.redac||(typeof myName===&quot;function&quot;?myName():&quot;&quot;),A.nom,A.tel].filter(Boolean).join(&quot;\n&quot;);
+  return`Madame, Monsieur,\n\nVous êtes convié(e) à la ${reuT(c.rt).l.toLowerCase()} n° ${c.num}${S.projet.nom?&quot; de l&#x27;opération &quot;+S.projet.nom:&quot;&quot;}, qui se tiendra le ${pilDate(c.date,true)}${c.h1?&quot; à &quot;+c.h1:&quot;&quot;}${c.lieu?&quot; (&quot;+c.lieu+&quot;)&quot;:&quot;&quot;}.${c.objet?&quot;\n\nObjet : &quot;+c.objet:&quot;&quot;}\n\n${odj.length?&quot;Ordre du jour :\n&quot;+odj.map((t,i)=&gt;`${i+1}. ${t}`).join(&quot;\n&quot;)+&quot;\n\n&quot;:&quot;&quot;}L&#x27;invitation jointe (.ics) ajoute la réunion à votre agenda.\n\nBien cordialement,\n${sig}`}
+function pilConv(c){if(!c)return;const R=c.part.map(p=&gt;ctOf(p.c)).filter(Boolean),subj=`${S.projet.nom||&quot;Projet&quot;} – Convocation : ${reuT(c.rt).l.toLowerCase()} n° ${c.num} du ${pilDate(c.date,true)}${c.h1?&quot; à &quot;+c.h1:&quot;&quot;}`;
+  const ics=()=&gt;({name:pilIcsName(c),blob:new Blob([pilIcs(c)],{type:&quot;text/calendar&quot;})}),done=d=&gt;{(c.conv=c.conv||[]).push(d||isoToday());save();renderOut()};
+  if(!R.length)return toast(&quot;Ajoutez d&#x27;abord les participants à convoquer.&quot;,3500);
+  if(typeof sendDlg===&quot;function&quot;)return sendDlg({titre:&quot;Convoquer à la réunion &quot;+crCode(c),to:R.map(k=&gt;k.email).filter(Boolean),sans:R.filter(k=&gt;!k.email).map(ctName),jk:&quot;nt&quot;,jx:`Convocation ${crCode(c)}`,
+    subj:typeof affSubj===&quot;function&quot;?affSubj(subj):subj,body:pilConvBody(c),files:[{lbl:&quot;Invitation d&#x27;agenda (.ics)&quot;,fn:ics}],onSent:i=&gt;done(i&amp;&amp;i.d)});
+  /* version sans fenêtre d&#x27;envoi : l&#x27;invitation est enregistrée, le message s&#x27;ouvre dans la messagerie */
+  const to=R.map(k=&gt;k.email).filter(Boolean).join(&quot;,&quot;);
+  openModal(&quot;Convoquer à la réunion &quot;+crCode(c),`&lt;p style=&quot;margin:0 0 8px&quot;&gt;Destinataires : ${R.map(k=&gt;`&lt;b&gt;${esc(ctName(k))}&lt;/b&gt;${k.email?&quot;&quot;:` &lt;i class=&quot;hint&quot;&gt;(pas d&#x27;e-mail)&lt;/i&gt;`}`).join(&quot;, &quot;)}&lt;/p&gt;&lt;p class=&quot;hint&quot; style=&quot;margin:0&quot;&gt;L&#x27;invitation d&#x27;agenda (.ics) est d&#x27;abord enregistrée sur votre ordinateur : joignez-la au message qui s&#x27;ouvre.&lt;/p&gt;`,
+    `&lt;button class=&quot;btn&quot; data-m=&quot;cancel&quot;&gt;Annuler&lt;/button&gt;&lt;button class=&quot;btn primary&quot; id=&quot;cv-go&quot;&gt;Préparer la convocation&lt;/button&gt;`,{focus:false,help:&quot;&quot;});
+  $(&quot;#cv-go&quot;).onclick=async()=&gt;{const ok=await saveMany([ics()]);if(ok===false)return;closeModal();
+    openUrlExt(`mailto:${encodeURIComponent(to).replace(/%2C/g,&quot;,&quot;).replace(/%40/g,&quot;@&quot;)}?subject=${encodeURIComponent(subj)}&amp;body=${encodeURIComponent(pilConvBody(c))}`);done()}}
+const pilConvInfo=c=&gt;(c.conv||[]).length?`&lt;div class=&quot;pil-conv&quot;&gt;Convocation envoyée le ${esc(pilDate(c.conv[c.conv.length-1],true))}${c.conv.length&gt;1?` (${c.conv.length} envois)`:&quot;&quot;}&lt;/div&gt;`:&quot;&quot;;
+
+/* ---------- #70 relance groupée ---------- */
+function pilLateAll(){const out=[];
+  (S.crs||[]).forEach(c=&gt;c.act.forEach(a=&gt;{if(a.etat===&quot;ok&quot;||!atPlain(a.x||&quot;&quot;).trim()||!pilLate(a.ech,c.date))return;
+    out.push({o:a,nk:&quot;resp&quot;,ik:&quot;rc&quot;,who:a.resp||&quot;&quot;,x:atPlain(a.x).trim(),src:`${crCode(c)} du ${pilDate(c.date)}`,ech:a.ech})}));
+  (S.pnotes||[]).forEach(n=&gt;n.suites.forEach(t=&gt;{if(!(t.x||&quot;&quot;).trim()||pilSAct(t)||t.done||!pilLate(t.ech,n.date))return;
+    out.push({o:t,nk:&quot;qui&quot;,ik:&quot;qc&quot;,who:t.qui||&quot;&quot;,x:String(t.x).trim(),src:`note n° ${n.num} du ${pilDate(n.date)}`,ech:t.ech})}));
+  const G=new Map();out.forEach(it=&gt;{const k=pilLink(it.o,it.nk,it.ik),key=k?&quot;k:&quot;+k.id:&quot;n:&quot;+norm(it.who);if(key===&quot;n:&quot;)return;
+    if(!G.has(key))G.set(key,{k,nom:k?ctName(k):it.who,mail:k&amp;&amp;k.email||&quot;&quot;,items:[]});G.get(key).items.push(it)});
+  return[...G.values()].sort((a,b)=&gt;b.items.length-a.items.length||String(a.nom).localeCompare(String(b.nom)))}
+const pilRelAllBtn=()=&gt;{const G=pilLateAll();return G.length?`&lt;button class=&quot;pil-relall&quot; data-relall title=&quot;Un seul e-mail par intervenant, avec toutes ses actions et tâches en retard&quot;&gt;${typeof MAILI!==&quot;undefined&quot;?MAILI:&quot;&quot;}Relancer tout le monde · ${G.length}&lt;/button&gt;`:&quot;&quot;};
+function pilRelBody(g){const A=getAg(),sig=[myName(),A.nom,A.tel].filter(Boolean).join(&quot;\n&quot;);
+  return`Bonjour ${g.nom||&quot;Madame, Monsieur&quot;},\n\nSauf erreur de notre part, les points suivants, qui vous concernent${S.projet.nom?&quot; dans l&#x27;opération &quot;+S.projet.nom:&quot;&quot;}, sont toujours en attente :\n\n${g.items.map(it=&gt;`- ${it.x} (${it.src}${it.ech?&quot;, échéance &quot;+it.ech:&quot;&quot;})`).join(&quot;\n&quot;)}\n\nPourriez-vous nous indiquer où ils en sont, ou nous transmettre les éléments au plus vite ?\n\nCordialement,\n\n${sig}`}
+function pilRelAll(){const G=pilLateAll();if(!G.length)return toast(&quot;Aucune action ni tâche en retard.&quot;,2500);const sent=new Set();
+  const subj=g=&gt;{const s=`${S.projet.nom?S.projet.nom+&quot; — &quot;:&quot;&quot;}relance : ${g.items.length} point${g.items.length&gt;1?&quot;s&quot;:&quot;&quot;} en attente`;return typeof affSubj===&quot;function&quot;?affSubj(s):s};
+  const mark=(g,i)=&gt;{const d=isoD(rcToday());g.items.forEach(it=&gt;(it.o.rel=it.o.rel||[]).push(d));sent.add(i);save()};
+  const one=async(g,i)=&gt;{if(!g.mail)return;if(typeof mailDraft===&quot;function&quot;){const v=await mailDraft({to:[g.mail],subj:subj(g),body:pilRelBody(g)});if(!v)return}
+    else openUrlExt(`mailto:${encodeURIComponent(g.mail).replace(/%40/g,&quot;@&quot;)}?subject=${encodeURIComponent(subj(g))}&amp;body=${encodeURIComponent(pilRelBody(g))}`);mark(g,i)};
+  const draw=()=&gt;`&lt;p class=&quot;hint&quot; style=&quot;margin:0 0 10px&quot;&gt;Un e-mail par intervenant, avec toutes ses actions et tâches en retard, comptes rendus et notes confondus. La date de relance est notée sur chaque point.&lt;/p&gt;
+    &lt;div class=&quot;rla-l&quot;&gt;${G.map((g,i)=&gt;`&lt;div class=&quot;rla-r${sent.has(i)?&quot; ok&quot;:&quot;&quot;}&quot;&gt;&lt;div class=&quot;rla-h&quot;&gt;&lt;b&gt;${esc(g.nom)}&lt;/b&gt;&lt;span class=&quot;hint&quot;&gt;${g.mail?esc(g.mail):&quot;pas d&#x27;e-mail dans l&#x27;annuaire&quot;}&lt;/span&gt;&lt;span style=&quot;flex:1&quot;&gt;&lt;/span&gt;${sent.has(i)?`&lt;span class=&quot;rla-ok&quot;&gt;✓ Préparé&lt;/span&gt;`:g.mail?`&lt;button class=&quot;btn&quot; data-rlg=&quot;${i}&quot;&gt;${typeof MAILI!==&quot;undefined&quot;?MAILI:&quot;&quot;} Préparer&lt;/button&gt;`:&quot;&quot;}&lt;/div&gt;
+      &lt;ul&gt;${g.items.map(it=&gt;`&lt;li&gt;${esc(it.x)} &lt;small class=&quot;hint&quot;&gt;${esc(it.src)}${it.ech?&quot; · échéance &quot;+esc(it.ech):&quot;&quot;}&lt;/small&gt;&lt;/li&gt;`).join(&quot;&quot;)}&lt;/ul&gt;&lt;/div&gt;`).join(&quot;&quot;)}&lt;/div&gt;`;
+  const all=typeof mailDraft===&quot;function&quot;&amp;&amp;G.filter(g=&gt;g.mail).length&gt;1;
+  openModal(&quot;Relancer tout le monde&quot;,draw(),`&lt;button class=&quot;btn&quot; data-m=&quot;close&quot;&gt;Fermer&lt;/button&gt;${all?`&lt;button class=&quot;btn primary&quot; id=&quot;rla-all&quot;&gt;Tout préparer&lt;/button&gt;`:&quot;&quot;}`,{wide:true,focus:false,help:&quot;&quot;});
+  const body=$(&quot;#m-body&quot;),fin=()=&gt;{renderOut()};
+  body.onclick=async e=&gt;{const b=e.target.closest(&quot;[data-rlg]&quot;);if(!b)return;const i=+b.dataset.rlg;b.disabled=true;await one(G[i],i);body.innerHTML=draw();fin()};
+  if(all)$(&quot;#rla-all&quot;).onclick=async e=&gt;{e.target.disabled=true;for(let i=0;i&lt;G.length;i++)if(G[i].mail&amp;&amp;!sent.has(i))await one(G[i],i);body.innerHTML=draw();fin()}}
+
+/* ---------- #71 registre des décisions ---------- */
+const pilDecOf=d=&gt;String(d.d||&quot;&quot;).split(&quot;\n&quot;).map(x=&gt;x.trim()).filter(Boolean);
+function pilDecAll(){const out=[];(S.crs||[]).forEach(c=&gt;c.dev.forEach((d,i)=&gt;pilDecOf(d).forEach(x=&gt;out.push({c,i,pt:pilPtTitre(d,i),x}))));
+  return out.sort((a,b)=&gt;String(b.c.date||&quot;&quot;).localeCompare(String(a.c.date||&quot;&quot;))||(b.c.num||0)-(a.c.num||0)||a.i-b.i)}
+function pilDecLots(){return(S.lots||[]).map(l=&gt;({id:l.id,nr:typeof IDX!==&quot;undefined&quot;&amp;&amp;IDX[l.id]?IDX[l.id].nr:&quot;&quot;,nom:l.nom||&quot;&quot;}))}
+function pilDecHit(z){const q=norm(S.pilDq||&quot;&quot;);if(q&amp;&amp;!norm(atPlain(z.x+&quot; &quot;+z.pt+&quot; &quot;+crCode(z.c))).includes(q))return false;
+  if(S.pilDl){const l=pilDecLots().find(x=&gt;x.id===S.pilDl);if(l){const t=norm(atPlain(z.x+&quot; &quot;+z.pt+&quot; &quot;+(z.c.dev[z.i]&amp;&amp;z.c.dev[z.i].x||&quot;&quot;)));
+    if(!((l.nom&amp;&amp;t.includes(norm(l.nom)))||(l.nr&amp;&amp;new RegExp(&quot;\\blot\\s*(n°\\s*)?0*&quot;+String(l.nr).replace(/^0+/,&quot;&quot;)+&quot;\\b&quot;).test(t))))return false}}
+  return true}
+const pilDecList=()=&gt;{const L=pilDecAll().filter(pilDecHit);return L.map(z=&gt;`&lt;article class=&quot;pil-act pil-dec&quot;&gt;&lt;div class=&quot;ah&quot;&gt;&lt;span&gt;&lt;button class=&quot;pil-lk&quot; data-dgo=&quot;${z.c.id}&quot; title=&quot;Ouvrir le compte rendu&quot;&gt;${crCode(z.c)}&lt;/button&gt; · ${esc(pilDate(z.c.date))}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ab&quot;&gt;&lt;b&gt;${esc(z.x)}&lt;/b&gt;&lt;span&gt;${esc(z.pt)}&lt;/span&gt;&lt;/div&gt;&lt;/article&gt;`).join(&quot;&quot;)||`&lt;p class=&quot;pil-empty&quot;&gt;${pilDecAll().length?&quot;Aucune décision ne correspond.&quot;:&quot;Aucune décision pour l&#x27;instant. Elles se notent sous chaque point du développement (→ Décision).&quot;}&lt;/p&gt;`};
+function pilDecHTML(){const n=pilDecAll().length,lots=pilDecLots();
+  return`&lt;aside class=&quot;pil-r pil-col&quot;&gt;&lt;h3 class=&quot;pil-hd&quot;&gt;Registre des décisions · ${n}&lt;/h3&gt;${pilSideTabs(&quot;dec&quot;)}
+    &lt;div class=&quot;pil-in&quot;&gt;&lt;div class=&quot;pil-decf&quot;&gt;&lt;input class=&quot;f&quot; id=&quot;pil-dq&quot; value=&quot;${esc(S.pilDq||&quot;&quot;)}&quot; placeholder=&quot;Rechercher une décision…&quot; aria-label=&quot;Rechercher une décision&quot;&gt;${lots.length?`&lt;select class=&quot;f&quot; id=&quot;pil-dl&quot; aria-label=&quot;Lot&quot;&gt;&lt;option value=&quot;&quot;&gt;Tous les lots&lt;/option&gt;${lots.map(l=&gt;`&lt;option value=&quot;${esc(l.id)}&quot; ${S.pilDl===l.id?&quot;selected&quot;:&quot;&quot;}&gt;${esc((l.nr?&quot;Lot &quot;+l.nr+&quot; &quot;:&quot;&quot;)+l.nom)}&lt;/option&gt;`).join(&quot;&quot;)}&lt;/select&gt;`:&quot;&quot;}
+    ${n?`&lt;button class=&quot;pil-mini&quot; data-decpdf&gt;Exporter en PDF&lt;/button&gt;`:&quot;&quot;}&lt;/div&gt;&lt;div id=&quot;pil-decl&quot; style=&quot;display:flex;flex-direction:column;gap:8px&quot;&gt;${pilDecList()}&lt;/div&gt;&lt;/div&gt;&lt;/aside&gt;`}
+const pilSideTabs=sel=&gt;`&lt;div class=&quot;pil-tabs x4&quot; role=&quot;tablist&quot;&gt;${[[&quot;moe&quot;,&quot;MOE&quot;,&quot;&quot;],[&quot;moa&quot;,&quot;MOA&quot;,&quot;&quot;],[&quot;nt&quot;,&quot;Notes&quot;,&quot;Tâches des notes&quot;],[&quot;dec&quot;,&quot;Décisions&quot;,&quot;Registre des décisions&quot;]].map(([k,l,t])=&gt;`&lt;button role=&quot;tab&quot; data-side=&quot;${k}&quot; aria-selected=&quot;${sel===k}&quot;${t?` title=&quot;${t}&quot;`:&quot;&quot;}&gt;${l}&lt;/button&gt;`).join(&quot;&quot;)}&lt;/div&gt;`;
+async function pilDecPdf(){if(!needLib(&quot;pdfMake&quot;))return null;const P=S.projet,L=pilDecAll().filter(pilDecHit),INK=&quot;#0050c8&quot;,MUT=&quot;#5b6674&quot;,HEAD=&quot;#e2edfa&quot;,RULE=&quot;#c9dcf0&quot;,LINE=&quot;#d6e4f3&quot;;
+  const l=S.pilDl&amp;&amp;pilDecLots().find(x=&gt;x.id===S.pilDl),filt=[S.pilDq?`recherche « ${S.pilDq} »`:&quot;&quot;,l?&quot;lot &quot;+(l.nr?l.nr+&quot; &quot;:&quot;&quot;)+l.nom:&quot;&quot;].filter(Boolean).join(&quot; · &quot;);
+  const th=t=&gt;({text:t,fontSize:8,color:&quot;#3d4754&quot;,fillColor:HEAD});
+  const body=[[th(&quot;Date&quot;),th(&quot;Compte rendu&quot;),th(&quot;Point&quot;),th(&quot;Décision&quot;)],...L.map(z=&gt;[{text:pilDate(z.c.date),noWrap:true},{text:crCode(z.c),color:INK,bold:true,noWrap:true},{text:z.pt,color:MUT},{text:z.x,bold:true}])];
+  const dd={pageSize:&quot;A4&quot;,pageMargins:[40,38,40,44],defaultStyle:{fontSize:9,color:&quot;#1b2430&quot;,lineHeight:1.2},content:[
+    {text:P.nom||&quot;&quot;,fontSize:10,bold:true},{text:&quot;REGISTRE DES DÉCISIONS&quot;,fontSize:16,bold:true,color:INK,margin:[0,14,0,1]},
+    {text:[`${L.length} décision${L.length&gt;1?&quot;s&quot;:&quot;&quot;}`,filt,&quot;au &quot;+pilDate(isoToday(),true)].filter(Boolean).join(&quot; · &quot;),fontSize:9,color:MUT},
+    {canvas:[{type:&quot;line&quot;,x1:0,y1:6,x2:515,y2:6,lineWidth:1.2,lineColor:INK}],margin:[0,0,0,10]},
+    L.length?{table:{headerRows:1,widths:[52,62,120,&quot;*&quot;],body},layout:{hLineColor:i=&gt;i&lt;=1?RULE:LINE,vLineWidth:()=&gt;0,hLineWidth:()=&gt;.6,paddingLeft:()=&gt;5,paddingRight:()=&gt;5,paddingTop:()=&gt;3,paddingBottom:()=&gt;3}}:{text:&quot;Aucune décision.&quot;,color:MUT}],
+    footer:(p,n)=&gt;({columns:[{text:`${P.nom||&quot;&quot;} · registre des décisions`,fontSize:7,color:MUT},{text:`${p} / ${n}`,fontSize:7,color:MUT,alignment:&quot;right&quot;}],margin:[40,14,40,0]})};
+  const blob=await new Promise((ok,ko)=&gt;{try{pdfMake.createPdf(dd).getBlob(ok)}catch(e){ko(e)}});
+  return{name:`${P.nom?P.nom.replace(/[\\/:*?&quot;&lt;&gt;|]/g,&quot;&quot;)+&quot; - &quot;:&quot;&quot;}registre des décisions.pdf`,blob}}
+
+/* ---------- #73 pièces jointes ---------- */
+const PJ_MAX=8e6,pjIsImg=p=&gt;/^image\/(jpeg|png)/.test(p.mime||&quot;&quot;)||/^data:image\/(jpeg|png)/.test(p.data||&quot;&quot;);
+const pjSize=n=&gt;n&gt;=1e6?(n/1e6).toFixed(1).replace(&quot;.&quot;,&quot;,&quot;)+&quot; Mo&quot;:Math.max(1,Math.round(n/1e3))+&quot; ko&quot;;
+function pjRead(file){return new Promise((ok,ko)=&gt;{const r=new FileReader();r.onerror=ko;r.onload=()=&gt;ok(r.result);r.readAsDataURL(file)})}
+/* image : réduite à 1600 px en JPEG, pour ne pas alourdir le projet */
+function pjShrink(src){return new Promise(ok=&gt;{const im=new Image();im.onload=()=&gt;{const k=Math.min(1,1600/Math.max(im.width,im.height)),cv=document.createElement(&quot;canvas&quot;);cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);
+  const g=cv.getContext(&quot;2d&quot;);g.fillStyle=&quot;#fff&quot;;g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);ok(cv.toDataURL(&quot;image/jpeg&quot;,.82))};im.onerror=()=&gt;ok(null);im.src=src})}
+async function pjAdd(o,files){let k=0;for(const f of files){try{
+    if(/^image\//.test(f.type)&amp;&amp;!/svg/.test(f.type)){const d=await pjShrink(await pjRead(f));if(d){(o.pj=o.pj||[]).push({id:uid(),name:f.name,mime:&quot;image/jpeg&quot;,size:Math.round(d.length*.75),data:d});k++;continue}}
+    if(f.size&gt;PJ_MAX){toast(`${f.name} : trop lourd (${pjSize(f.size)}, ${pjSize(PJ_MAX)} au plus). Gardez-le dans le dossier du projet.`,5000);continue}
+    (o.pj=o.pj||[]).push({id:uid(),name:f.name,mime:f.type||&quot;application/octet-stream&quot;,size:f.size,data:await pjRead(f)});k++}catch(e){toast(&quot;Fichier illisible : &quot;+f.name,4000)}}
+  if(k){save();renderOut();toast(`${k} pièce${k&gt;1?&quot;s&quot;:&quot;&quot;} jointe${k&gt;1?&quot;s&quot;:&quot;&quot;}.`,2500)}}
+function pjPick(o){const i=document.createElement(&quot;input&quot;);i.type=&quot;file&quot;;i.multiple=true;i.onchange=()=&gt;{if(i.files&amp;&amp;i.files.length)pjAdd(o,[...i.files])};i.click()}
+const pjBlob=p=&gt;{const s=String(p.data||&quot;&quot;),b=atob(s.slice(s.indexOf(&quot;,&quot;)+1)),u=new Uint8Array(b.length);for(let i=0;i&lt;b.length;i++)u[i]=b.charCodeAt(i);return new Blob([u],{type:p.mime||&quot;application/octet-stream&quot;})};
+function pjView(p){if(typeof crView===&quot;function&quot;)return crView(p.data,p.name);
+  openModal(p.name||&quot;Photo&quot;,`&lt;img src=&quot;${p.data}&quot; alt=&quot;&quot; style=&quot;max-width:100%;max-height:70vh;display:block;margin:auto&quot;&gt;`,`&lt;button class=&quot;btn&quot; id=&quot;pj-sv&quot;&gt;Enregistrer…&lt;/button&gt;&lt;button class=&quot;btn primary&quot; data-m=&quot;close&quot;&gt;Fermer&lt;/button&gt;`,{wide:true,help:&quot;&quot;});$(&quot;#pj-sv&quot;).onclick=()=&gt;saveMany([{name:p.name,blob:pjBlob(p)}])}
+function pjHTML(o,cr,ro){const L=o.pj||[],ph=typeof crPhAll===&quot;function&quot;;
+  return`&lt;div class=&quot;pil-lab&quot;&gt;&lt;span&gt;Pièces jointes${L.length?&quot; · &quot;+L.length:&quot;&quot;}&lt;/span&gt;${ro?&quot;&quot;:`&lt;span style=&quot;display:flex;gap:8px;flex-wrap:wrap;text-decoration:none&quot;&gt;&lt;button class=&quot;pil-mini&quot; data-pjadd&gt;+ Fichier ou photo&lt;/button&gt;${ph?`&lt;button class=&quot;pil-mini&quot; data-pjph&gt;+ Depuis la photothèque&lt;/button&gt;`:&quot;&quot;}&lt;/span&gt;`}&lt;/div&gt;
+  &lt;div class=&quot;pil-pj&quot; data-pjdrop&gt;${L.map(p=&gt;pjIsImg(p)?`&lt;span class=&quot;pj-th&quot;&gt;&lt;img src=&quot;${p.data}&quot; alt=&quot;${esc(p.name)}&quot; data-pjv=&quot;${p.id}&quot; title=&quot;${esc(p.name)}&quot;&gt;${ro?&quot;&quot;:`&lt;button data-pjx=&quot;${p.id}&quot; aria-label=&quot;Retirer ${esc(p.name)}&quot;&gt;×&lt;/button&gt;`}&lt;/span&gt;`
+    :`&lt;span class=&quot;pj-f&quot;&gt;&lt;button class=&quot;pil-lk&quot; data-pjo=&quot;${p.id}&quot; title=&quot;Enregistrer pour l&#x27;ouvrir&quot;&gt;${esc(p.name)}&lt;/button&gt;&lt;small&gt;${pjSize(p.size||0)}&lt;/small&gt;${ro?&quot;&quot;:`&lt;button class=&quot;pil-x&quot; data-pjx=&quot;${p.id}&quot; aria-label=&quot;Retirer ${esc(p.name)}&quot;&gt;✕&lt;/button&gt;`}&lt;/span&gt;`).join(&quot;&quot;)||`&lt;span class=&quot;pil-empty&quot;&gt;${ro?&quot;Aucune pièce jointe.&quot;:&quot;Aucune pièce jointe. Glissez ici des photos ou des fichiers (croquis, e-mail reçu, plan annoté).&quot;}&lt;/span&gt;`}&lt;/div&gt;
+  ${cr&amp;&amp;L.some(pjIsImg)?`&lt;label class=&quot;pil-sv&quot; style=&quot;margin:6px 0 0&quot;&gt;&lt;input type=&quot;checkbox&quot; data-pjpdf ${o.pjPdf?&quot;checked&quot;:&quot;&quot;}${ro?&quot; disabled&quot;:&quot;&quot;}&gt; Inclure les photos dans le PDF du compte rendu&lt;/label&gt;`:&quot;&quot;}`}
+/* photothèque du chantier (Pro) : photos des comptes rendus de chantier et du dossier de photos */
+async function pjFromPh(o){const C=[];try{crPhAll().forEach(([cr,ob,p])=&gt;{const s=crPhSrc(p);if(s)C.push({p,src:s,lb:crCode(cr)})})}catch(e){}
+  try{if(typeof crPhScan===&quot;function&quot;&amp;&amp;T&amp;&amp;CRD().phDir){const sc=await crPhScan();if(sc&amp;&amp;!sc.err)sc.list.filter(x=&gt;PH_OK.test(x.rel)).sort((a,b)=&gt;b.mt-a.mt).slice(0,300).forEach(x=&gt;{if(!C.some(z=&gt;z.p.f===x.rel))C.push({p:{name:pbase(x.rel),f:x.rel},src:T.core.convertFileSrc(absJoin(sc.dir,x.rel)),lb:x.rel})})}}catch(e){}
+  if(!C.length)return toast(&quot;La photothèque est vide.&quot;,3000);const sel=new Set();
+  openModal(&quot;Photos de la photothèque&quot;,`&lt;div class=&quot;php-g&quot; id=&quot;pjp-g&quot;&gt;${C.map((z,i)=&gt;`&lt;button class=&quot;php-i&quot; data-pjp=&quot;${i}&quot; title=&quot;${esc(z.lb)}&quot;&gt;&lt;img src=&quot;${z.src}&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;span&gt;${esc(z.p.name||pbase(z.p.f||&quot;&quot;))}&lt;/span&gt;&lt;small&gt;${esc(z.lb)}&lt;/small&gt;&lt;/button&gt;`).join(&quot;&quot;)}&lt;/div&gt;`,
+    `&lt;button class=&quot;btn&quot; data-m=&quot;cancel&quot;&gt;Annuler&lt;/button&gt;&lt;button class=&quot;btn primary&quot; id=&quot;pjp-go&quot; disabled&gt;Joindre&lt;/button&gt;`,{wide:true,help:&quot;&quot;});
+  $(&quot;#pjp-g&quot;).onclick=e=&gt;{const b=e.target.closest(&quot;[data-pjp]&quot;);if(!b)return;const i=+b.dataset.pjp;if(sel.has(i))sel.delete(i);else sel.add(i);b.classList.toggle(&quot;on&quot;,sel.has(i));$(&quot;#pjp-go&quot;).disabled=!sel.size};
+  $(&quot;#pjp-go&quot;).onclick=async()=&gt;{$(&quot;#pjp-go&quot;).disabled=true;let k=0;for(const i of sel){const z=C[i],d=await crPhPdfData(z.p);if(d){(o.pj=o.pj||[]).push({id:uid(),name:z.p.name||pbase(z.p.f||&quot;photo.jpg&quot;),mime:&quot;image/jpeg&quot;,size:Math.round(d.length*.75),data:d});k++}}
+    closeModal();save();renderOut();toast(k?`${k} photo${k&gt;1?&quot;s&quot;:&quot;&quot;} jointe${k&gt;1?&quot;s&quot;:&quot;&quot;}.`:&quot;Photos illisibles.&quot;,2500)}}
+/* photos jointes, à la fin du PDF du compte rendu */
+function pilPjPdf(c,sec){const L=c.pjPdf?(c.pj||[]).filter(pjIsImg):[];if(!L.length)return[];const rows=[];
+  for(let i=0;i&lt;L.length;i+=2)rows.push({columns:[0,1].map(k=&gt;L[i+k]?{stack:[{image:L[i+k].data,fit:[250,190]},{text:L[i+k].name||&quot;&quot;,fontSize:7,color:&quot;#5b6674&quot;,margin:[0,2,0,0]}]}:{text:&quot;&quot;}),columnGap:15,margin:[0,0,0,10],unbreakable:true});
+  return[sec(&quot;Photos&quot;),...rows]}
+/* glisser-déposer de fichiers sur la zone des pièces jointes */
+function pjBindDrop(o,obj){const z=o.querySelector(&quot;[data-pjdrop]&quot;);if(!z||!obj)return;
+  z.ondragover=e=&gt;{if(e.dataTransfer&amp;&amp;[...e.dataTransfer.types].includes(&quot;Files&quot;)){e.preventDefault();z.classList.add(&quot;on&quot;)}};z.ondragleave=()=&gt;z.classList.remove(&quot;on&quot;);
+  z.ondrop=e=&gt;{if(!e.dataTransfer||!e.dataTransfer.files.length)return;e.preventDefault();e.stopPropagation();z.classList.remove(&quot;on&quot;);pjAdd(obj,[...e.dataTransfer.files])}}
+
+/* ---------- #74 rappel avant échéance ---------- */
+const pilSoonJ=()=&gt;{const A=typeof getAg===&quot;function&quot;?getAg():{};return A.soonJ==null?2:+A.soonJ||0};
+function pilSoon(ech,ref){const j=pilSoonJ();if(!j)return false;const e=pilEchD(ech,ref);if(!e)return false;const t=new Date(),d0=new Date(t.getFullYear(),t.getMonth(),t.getDate());return e&gt;=d0&amp;&amp;(e-d0)/864e5&lt;=j}
+
+/* ---------- liaisons avec l&#x27;écran (appelées par bindPil) ---------- */
+function pilPlusInput(t,o){if(t.id===&quot;pil-dq&quot;){S.pilDq=t.value;persist();const r=o.querySelector(&quot;#pil-decl&quot;);if(r)r.innerHTML=pilDecList();return true}return false}
+function pilPlusChange(t,o,c,n){
+  if(t.id===&quot;pil-dl&quot;){S.pilDl=t.value||null;persist();const r=o.querySelector(&quot;#pil-decl&quot;);if(r)r.innerHTML=pilDecList();return true}
+  if(t.id===&quot;pil-rtf&quot;){S.pilRtF=t.value;persist();const l=o.querySelector(&quot;#pil-list&quot;);if(l)l.innerHTML=pilListHTML(S.pilTab===&quot;nt&quot;);return true}
+  if(t.dataset.dvs!==undefined&amp;&amp;c){const d=c.dev[+t.dataset.dvs];if(d){if(t.checked)d.s=true;else delete d.s;save()}return true}
+  if(t.dataset.pjpdf!==undefined&amp;&amp;c){if(t.checked)c.pjPdf=true;else delete c.pjPdf;save();return true}
+  return false}
+function pilPlusClick(b,o,c,c0,n){const obj=S.pilTab===&quot;nt&quot;?n:c,any=S.pilTab===&quot;nt&quot;?n:c0;
+  if(b.dataset.pnew!==undefined&amp;&amp;S.pilTab!==&quot;nt&quot;){pilNewMenu(b);return true}
+  if(b.dataset.pnewt!==undefined){const m=b.closest(&quot;.pil-tmenu&quot;);if(m)m.remove();pilNewCr(b.dataset.pnewt);return true}
+  if(b.dataset.reutypes!==undefined){const m=b.closest(&quot;.pil-tmenu&quot;);if(m)m.remove();openReuTypes();return true}
+  if(b.dataset.relall!==undefined){pilRelAll();return true}
+  if(b.dataset.dgo){S.pilTab=&quot;cr&quot;;S.pilSel=b.dataset.dgo;persist();renderOut();return true}
+  if(b.dataset.decpdf!==undefined){pilDecPdf().then(f=&gt;f&amp;&amp;saveMany([f])).catch(er=&gt;toast(&quot;PDF impossible : &quot;+(er&amp;&amp;er.message||er),5000));return true}
+  if(b.dataset.pjadd!==undefined&amp;&amp;obj){pjPick(obj);return true}
+  if(b.dataset.pjph!==undefined&amp;&amp;obj){pjFromPh(obj);return true}
+  if(b.dataset.pjx&amp;&amp;obj){obj.pj=(obj.pj||[]).filter(p=&gt;p.id!==b.dataset.pjx);if(!obj.pj.length)delete obj.pj;save();renderOut();return true}
+  if(b.dataset.pjo&amp;&amp;any){const p=(any.pj||[]).find(x=&gt;x.id===b.dataset.pjo);if(p)saveMany([{name:p.name,blob:pjBlob(p)}]);return true}
+  return false}
+function pilPlusImg(t,c0,n){const id=t.dataset&amp;&amp;t.dataset.pjv;if(!id)return false;const o=S.pilTab===&quot;nt&quot;?n:c0,p=o&amp;&amp;(o.pj||[]).find(x=&gt;x.id===id);if(p)pjView(p);return true}
+/* boutons de la barre d&#x27;outils : convocation, registre des décisions */
+function pilWsx(L,c){if(S.pilTab!==&quot;nt&quot;&amp;&amp;c&amp;&amp;!c.envoye)L.push({k:&quot;mail&quot;,lbl:&quot;Convoquer&quot;,t:&quot;Convoquer les participants : date, lieu, ordre du jour et invitation d&#x27;agenda (.ics)&quot;,fn:()=&gt;{pilConv(c)}});
+  if(S.pilTab!==&quot;nt&quot;&amp;&amp;S.pilSide===&quot;dec&quot;&amp;&amp;pilDecAll().length)L.push({k:&quot;pdf&quot;,lbl:&quot;Décisions&quot;,t:&quot;Registre des décisions (PDF)&quot;,fn:()=&gt;pilDecPdf()})}
+
 function bindPil(o){
   if(PILW.open&amp;&amp;!PIL_CHILD){o.oninput=o.onchange=o.onkeydown=o.onmousedown=null;pilFocusOn(o,null,null);o.onclick=e=&gt;{if(e.target.closest(&quot;[data-attach]&quot;))pilAttach()};return}
-  const c=pilCur(),n=pilNote();
+  const c=pilCur(),n=pilNote();setTimeout(()=&gt;pjBindDrop(o,S.pilTab===&quot;nt&quot;?n:c),0);
   /* la liste de gauche et le suivi des actions suivent la frappe, sans redessiner la feuille (le curseur reste en place) */
   let rT=null;const side=()=&gt;{clearTimeout(rT);rT=setTimeout(()=&gt;{const r=o.querySelector(&quot;.pil-r&quot;);if(r)r.outerHTML=pilRightHTML(S.pilTab===&quot;nt&quot;);const l=o.querySelector(&quot;#pil-list&quot;);if(l)l.innerHTML=pilListHTML(S.pilTab===&quot;nt&quot;)},250)};
-  o.oninput=e=&gt;{const t=e.target;if(t.id!==&quot;pil-q&quot;)side();
+  o.oninput=e=&gt;{const t=e.target;if(pilPlusInput(t,o))return;if(t.id!==&quot;pil-q&quot;)side();
     if(t.id===&quot;pil-q&quot;){S.pilQ=t.value;persist();o.querySelector(&quot;#pil-list&quot;).innerHTML=pilListHTML(S.pilTab===&quot;nt&quot;);return}
     const ce=t.closest&amp;&amp;t.closest(&quot;.ce&quot;);if(ce){if(ce.dataset.fmt&amp;&amp;fmtAuto(e))return;pilCe(ce,c,n);atPop(ce);pilOdjLive(ce);return}
     if(t.dataset.dv&amp;&amp;c){const[i,k]=t.dataset.dv.split(&quot;:&quot;);c.dev[+i][k]=t.value;save();return}
@@ -4400,7 +4625,7 @@ function bindPil(o){
     const a=t.dataset.a;if(a&amp;&amp;c&amp;&amp;a!==&quot;side&quot;&amp;&amp;a!==&quot;etat&quot;){const x=c.act[+t.closest(&quot;tr&quot;).dataset.ai];x[a]=t.value;if(a===&quot;resp&quot;)pilNdUi(t,pilNd(x,&quot;resp&quot;,&quot;rc&quot;));save();return}
     const s=t.dataset.s;if(s&amp;&amp;n&amp;&amp;s!==&quot;done&quot;){const x=n.suites[+t.closest(&quot;tr&quot;).dataset.si];x[s]=t.value;if(s===&quot;qui&quot;)pilNdUi(t,pilNd(x,&quot;qui&quot;,&quot;qc&quot;));save()}
   };
-  o.onchange=e=&gt;{const t=e.target;
+  o.onchange=e=&gt;{const t=e.target;if(pilPlusChange(t,o,c,n))return;
     if(t.dataset.f===&quot;phase&quot;&amp;&amp;c){c.phase=t.value;save();renderOut();return}
     if(t.dataset.f===&quot;n:phase&quot;&amp;&amp;n){n.phase=t.value;save();renderOut();return}
     if(t.dataset.n===&quot;nat&quot;&amp;&amp;n){n.nat=t.value;save();renderOut();return}
@@ -4434,7 +4659,7 @@ function bindPil(o){
     const i=dragI;dragI=null;if(j!==i&amp;&amp;c){pilOdjMove(c,i,j);save();renderOut();toast(&quot;Ordre du jour réorganisé : le développement suit le même ordre.&quot;,3000)}};
   o.ondragend=()=&gt;{dragI=null;clrDrop();o.querySelectorAll(&quot;.dragging&quot;).forEach(x=&gt;x.classList.remove(&quot;dragging&quot;))};
   o.onmousedown=e=&gt;{const a=e.target.closest(&quot;.pil-at&quot;);if(a){e.preventDefault();atClose();atGo(a.dataset.k,a.dataset.k===&quot;i&quot;?decodeURIComponent(a.dataset.id):a.dataset.id)}};
-  o.onclick=e=&gt;{const b=e.target.closest(&quot;button&quot;);if(!b)return;
+  o.onclick=e=&gt;{if(pilPlusImg(e.target,c,n))return;const b=e.target.closest(&quot;button&quot;);if(!b)return;if(pilPlusClick(b,o,c,c,n))return;
     if(b.dataset.ptab){S.pilTab=b.dataset.ptab;S.pilQ=&quot;&quot;;persist();renderOut();return}
     if(b.dataset.annu!==undefined){pilAnnu(b.dataset.annu||null);return}
     if(b.dataset.rla!==undefined&amp;&amp;c){const a=c.act[+b.dataset.rla];if(a)relancer(a,&quot;resp&quot;,&quot;rc&quot;,relCR(c,a),atPlain(a.x),()=&gt;{save();renderOut()});return}
@@ -4508,7 +4733,7 @@ async function pilPdf(c0){const c=pilPlain(c0);
   const content=[
     {columns:[{stack:[{text:A.nom||P.moe||&quot;&quot;,fontSize:10,bold:true},{text:&quot;Maîtrise d&#x27;œuvre&quot;,fontSize:7.5,color:MUT}]},
       {stack:[{text:P.nom||&quot;&quot;,fontSize:10,bold:true,alignment:&quot;right&quot;},{text:[P.moa,P.adresse].filter(Boolean).join(&quot; · &quot;),fontSize:7.5,color:MUT,alignment:&quot;right&quot;}]}]},
-    {text:&quot;COMPTE RENDU DE RÉUNION N° &quot;+no,fontSize:16,bold:true,color:INK,margin:[0,20,0,1]},
+    {text:(c.rt?reuT(c.rt).l.toUpperCase()+&quot; · COMPTE RENDU N° &quot;:&quot;COMPTE RENDU DE RÉUNION N° &quot;)+no,fontSize:16,bold:true,color:INK,margin:[0,20,0,1]},
     {text:[pilDate(c.date,true),horaires,c.lieu,c.phase?&quot;phase &quot;+c.phase:&quot;&quot;].filter(Boolean).join(&quot; · &quot;),fontSize:9,color:SOFT},
     {canvas:[{type:&quot;line&quot;,x1:0,y1:6,x2:515,y2:6,lineWidth:1.2,lineColor:INK}],margin:[0,0,0,8]},
     ...(c.objet?[{columns:[{...lbl(&quot;Objet&quot;),width:70},{text:c.objet,fontSize:10.5,bold:true}],columnGap:8,margin:[0,0,0,2]}]:[]),
@@ -4526,6 +4751,7 @@ async function pilPdf(c0){const c=pilPlain(c0);
       layout:{hLineWidth:()=&gt;0,vLineWidth:i=&gt;i===0?1.5:0,vLineColor:()=&gt;INK},margin:[0,5,0,0]}]:[]),
     ...(!c.clo.trim()&amp;&amp;!c.prox.trim()?[{text:&quot;—&quot;,color:MUT}]:[]),
     {text:&quot;Sans observation écrite dans un délai de 8 jours après sa diffusion, le présent compte rendu est réputé accepté par tous les intervenants.&quot;,italics:true,fontSize:7.5,color:MUT,margin:[0,14,0,0]}];
+  content.splice(content.length-1,0,...pilPjPdf(c0,sec));
   const dd={pageSize:&quot;A4&quot;,pageMargins:[40,38,40,44],content,defaultStyle:{fontSize:9.5,color:&quot;#1b2430&quot;,lineHeight:1.2},
     background:()=&gt;({canvas:[{type:&quot;rect&quot;,x:0,y:0,w:595.28,h:841.89,color:BG}]}),
     footer:(p,n)=&gt;({columns:[{text:`${P.nom||&quot;&quot;} · réunion n° ${no} · ${pilDate(c.date)}`,fontSize:7,color:MUT},{text:`${p} / ${n}`,fontSize:7,color:MUT,alignment:&quot;right&quot;}],margin:[40,14,40,0]})};
@@ -5076,7 +5302,13 @@ const HELP=[
   &lt;h4&gt;La fiche lot ou sous-lot&lt;/h4&gt;&lt;p&gt;Intitulé, &lt;b&gt;DTU et normes de référence&lt;/b&gt;, &lt;b&gt;clauses générales&lt;/b&gt; (imprimées une seule fois dans l&#x27;encadré de généralités) et variantes exigées. L&#x27;icône en haut à droite partage la rédaction du lot.&lt;/p&gt;`],
  [&quot;pilotage&quot;,&quot;Comptes rendus et notes&quot;,`&lt;p&gt;L&#x27;espace &lt;b&gt;Comptes rendus et notes&lt;/b&gt; (bouton des deux bulles dans la barre du haut) sert à toutes les phases du projet.&lt;/p&gt;
   &lt;p&gt;&lt;b&gt;Comptes rendus&lt;/b&gt; : « + Nouveau compte rendu » reprend les participants, le lieu et le rédacteur du précédent. Les participants et les contacts en diffusion se choisissent dans l&#x27;&lt;b&gt;annuaire de l&#x27;opération&lt;/b&gt;. Chaque point écrit à l&#x27;&lt;b&gt;ordre du jour&lt;/b&gt; crée le point du même titre dans le &lt;b&gt;développement&lt;/b&gt; ; le bouton ✕ supprime un point. Chaque point du développement a un titre, un texte et, au besoin, une décision. Les actions sont confiées au maître d&#x27;œuvre ou au maître d&#x27;ouvrage et suivies dans la colonne de droite. « PDF » exporte le compte rendu, « Envoyer » prépare un e-mail aux destinataires. Une action passée à « Faite » garde sa date ; le PDF imprime les e-mails et téléphones des intervenants.&lt;/p&gt;
-  &lt;p&gt;&lt;b&gt;Alertes&lt;/b&gt; : les actions et tâches encore ouvertes s&#x27;affichent dans la cloche (en rouge quand l&#x27;échéance est passée) et dans la carte &lt;b&gt;Tâches et actions&lt;/b&gt; du tableau de bord : une petite carte par tâche, de la plus ancienne à la plus récente, aux couleurs de l&#x27;outil d&#x27;origine (bleu pour les comptes rendus, jaune pour les notes) ; un clic ouvre le document concerné.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Relancer&lt;/b&gt; : sur une action ou une tâche en retard, le bouton « Relancer » ouvre un e-mail pré-rempli au responsable (la tâche, la réunion ou la note d&#x27;origine, l&#x27;échéance), et la relance est notée. Le responsable se choisit dans l&#x27;annuaire de l&#x27;opération : un nom souligné en pointillé n&#x27;y est pas, et Prescrire demande alors l&#x27;adresse à utiliser. Le message type se modifie dans la fenêtre Agence.&lt;/p&gt;
+  &lt;p&gt;&lt;b&gt;Types de réunion&lt;/b&gt; : « + Nouveau compte rendu » propose le type de réunion (réunion, conception, maître d&#x27;ouvrage, bureaux d&#x27;études, comité de pilotage). Chaque type a sa propre numérotation (CR-MOA-01, CR-MOA-02…) et peut avoir un &lt;b&gt;ordre du jour type&lt;/b&gt;, à régler dans « Types de réunion et ordres du jour types… » au bas du même menu. Le type se choisit une fois, à la création ; un menu au-dessus de la liste filtre les comptes rendus par type.&lt;/p&gt;
+  &lt;p&gt;&lt;b&gt;Points à suivre&lt;/b&gt; : cochez « À suivre » sous un point du développement. Il est repris à l&#x27;ordre du jour du compte rendu suivant du même type, avec la mention « suite du CR-04 », et reste à suivre tant que vous ne le décochez pas.&lt;/p&gt;
+  &lt;p&gt;&lt;b&gt;Convoquer&lt;/b&gt; : le bouton « Convoquer », en haut à droite, prépare un e-mail aux participants avec la date, l&#x27;heure, le lieu et l&#x27;ordre du jour, et une &lt;b&gt;invitation d&#x27;agenda (.ics)&lt;/b&gt; qui ajoute la réunion dans Outlook, Google Agenda ou Calendrier. L&#x27;invitation est d&#x27;abord enregistrée sur votre ordinateur, pour la joindre au message. La date de la convocation s&#x27;affiche sous le titre du compte rendu.&lt;/p&gt;
+  &lt;p&gt;&lt;b&gt;Relancer tout le monde&lt;/b&gt; : en haut du suivi des actions, ce bouton prépare &lt;b&gt;un seul e-mail par intervenant&lt;/b&gt; avec toutes ses actions et tâches en retard, comptes rendus et notes confondus. La date de relance est notée sur chaque point.&lt;/p&gt;
+  &lt;p&gt;&lt;b&gt;Registre des décisions&lt;/b&gt; : l&#x27;onglet « Décisions » de la colonne de droite liste toutes les décisions des comptes rendus, de la plus récente à la plus ancienne, avec leur date et leur compte rendu (un clic l&#x27;ouvre). Recherchez par mot ou filtrez par lot (le lot est reconnu à son nom ou à « lot 02 » dans le texte), puis « Exporter en PDF ».&lt;/p&gt;
+  &lt;p&gt;&lt;b&gt;Pièces jointes&lt;/b&gt; : un compte rendu ou une note peut garder des photos et des fichiers (croquis, e-mail reçu, plan annoté) : « + Fichier ou photo », ou glissez-les sur la zone. Les photos sont réduites pour ne pas alourdir le projet ; les autres fichiers sont limités à 8 Mo. Cochez « Inclure les photos dans le PDF » pour les imprimer à la fin du compte rendu.&lt;/p&gt;
+  &lt;p&gt;&lt;b&gt;Alertes&lt;/b&gt; : les actions et tâches encore ouvertes s&#x27;affichent dans la cloche (en orange à l&#x27;approche de l&#x27;échéance, deux jours avant par défaut, à régler dans Données › Agence ; en rouge quand elle est passée) et dans la carte &lt;b&gt;Tâches et actions&lt;/b&gt; du tableau de bord : une petite carte par tâche, de la plus ancienne à la plus récente, aux couleurs de l&#x27;outil d&#x27;origine (bleu pour les comptes rendus, jaune pour les notes) ; un clic ouvre le document concerné.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Relancer&lt;/b&gt; : sur une action ou une tâche en retard, le bouton « Relancer » ouvre un e-mail pré-rempli au responsable (la tâche, la réunion ou la note d&#x27;origine, l&#x27;échéance), et la relance est notée. Le responsable se choisit dans l&#x27;annuaire de l&#x27;opération : un nom souligné en pointillé n&#x27;y est pas, et Prescrire demande alors l&#x27;adresse à utiliser. Le message type se modifie dans la fenêtre Agence.&lt;/p&gt;
   &lt;p&gt;&lt;b&gt;Mentions&lt;/b&gt; : dans un texte, tapez &lt;b&gt;@&lt;/b&gt; et quelques lettres pour insérer un lien vers une personne, un lot, une prestation, un lieu, un compte rendu ou une note. Un clic sur le lien l&#x27;ouvre.&lt;/p&gt;
   &lt;p&gt;&lt;b&gt;Fenêtre séparée&lt;/b&gt; : le bouton « Fenêtre séparée », en haut à droite de l&#x27;espace, ouvre les comptes rendus et notes dans une fenêtre à part, à placer sur un autre écran. Les modifications s&#x27;enregistrent avec le projet de la fenêtre principale ; « Ramener ici » referme la fenêtre séparée.&lt;/p&gt;
   &lt;p&gt;&lt;b&gt;Notes&lt;/b&gt; : notes datées et signées (appel, visite, décision…), jamais diffusées. Chaque note a sa liste &lt;b&gt;À faire&lt;/b&gt; : des tâches à cocher, avec un responsable et une échéance. « → Action » transforme une tâche en action MOE du dernier compte rendu : elle se coche alors d&#x27;un côté comme de l&#x27;autre. Les tâches en attente de toutes les notes se retrouvent dans l&#x27;onglet &lt;b&gt;Notes&lt;/b&gt; du suivi des actions ; les tâches cochées passent dans &lt;b&gt;Tâches faites&lt;/b&gt;, avec leur date de validation, et peuvent y être rouvertes. « Donner suite » fait de la note entière une action ou un point de l&#x27;ordre du jour du dernier compte rendu.&lt;/p&gt;`],
@@ -6357,6 +6589,7 @@ function openAgence(){
     &lt;div class=&quot;f&quot;&gt;&lt;label for=&quot;ag-me&quot;&gt;Votre nom &lt;span class=&quot;hint&quot; style=&quot;text-transform:none;letter-spacing:0;font-weight:400&quot;&gt;· ${T?&quot;par défaut, celui de votre session&quot;:&quot;enregistré dans ce navigateur&quot;}, noté quand vous changez l&#x27;état d&#x27;une prestation&lt;/span&gt;&lt;/label&gt;&lt;input type=&quot;text&quot; id=&quot;ag-me&quot; value=&quot;${esc(myName())}&quot; placeholder=&quot;${T?esc(ME):&quot;Nom ou initiales&quot;}&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;f&quot;&gt;&lt;label for=&quot;ag-init&quot;&gt;Vos initiales &lt;span class=&quot;hint&quot; style=&quot;text-transform:none;letter-spacing:0;font-weight:400&quot;&gt;· notées devant chaque nouvelle ligne des notes internes&lt;/span&gt;&lt;/label&gt;&lt;input type=&quot;text&quot; id=&quot;ag-init&quot; value=&quot;${esc(A.init||&quot;&quot;)}&quot; placeholder=&quot;${esc(initOf(myName())||&quot;Ex. CC&quot;)}&quot; maxlength=&quot;5&quot; style=&quot;max-width:120px&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;f&quot;&gt;&lt;label for=&quot;ag-rel&quot;&gt;Message de relance &lt;span class=&quot;hint&quot; style=&quot;text-transform:none;letter-spacing:0;font-weight:400&quot;&gt;· bouton « Relancer » des tâches en retard. {destinataire}, {rappel} (la tâche, son origine et son échéance), {projet}, {signature}&lt;/span&gt;&lt;/label&gt;&lt;textarea id=&quot;ag-rel&quot; rows=&quot;8&quot;&gt;${esc(A.relTpl||REL_TPL)}&lt;/textarea&gt;&lt;/div&gt;
+    &lt;div class=&quot;f&quot;&gt;&lt;label for=&quot;ag-soon&quot;&gt;Rappel avant échéance &lt;span class=&quot;hint&quot; style=&quot;text-transform:none;letter-spacing:0;font-weight:400&quot;&gt;· actions et tâches signalées en orange dans la cloche avant de passer en retard&lt;/span&gt;&lt;/label&gt;&lt;select id=&quot;ag-soon&quot;&gt;${[0,1,2,3,5,7].map(j=&gt;`&lt;option value=&quot;${j}&quot; ${pilSoonJ()===j?&quot;selected&quot;:&quot;&quot;}&gt;${j?j+&quot; jour&quot;+(j&gt;1?&quot;s&quot;:&quot;&quot;)+&quot; avant&quot;:&quot;Pas de rappel&quot;}&lt;/option&gt;`).join(&quot;&quot;)}&lt;/select&gt;&lt;/div&gt;
     &lt;fieldset class=&quot;agchk&quot;&gt;&lt;legend&gt;Avant publication&lt;/legend&gt;
       &lt;label class=&quot;recap-opt&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;ag-chkon&quot; ${A.chkOff?&quot;&quot;:&quot;checked&quot;}&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;b&gt;Afficher la check-liste avant chaque publication&lt;/b&gt; &lt;small class=&quot;hint&quot;&gt;le bouton Publier ne s&#x27;active que lorsque tout est coché&lt;/small&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/label&gt;
       &lt;div class=&quot;f&quot; ${A.chkOff?&#x27;hidden&#x27;:&#x27;&#x27;} id=&quot;ag-chkf&quot;&gt;&lt;label for=&quot;ag-chk&quot;&gt;Points à vérifier &lt;span class=&quot;hint&quot; style=&quot;text-transform:none;letter-spacing:0;font-weight:400&quot;&gt;· un par ligne&lt;/span&gt;&lt;/label&gt;&lt;textarea id=&quot;ag-chk&quot; rows=&quot;9&quot;&gt;${esc(chkItems(A).join(&quot;\n&quot;))}&lt;/textarea&gt;
@@ -6369,6 +6602,7 @@ function openAgence(){
     $(&quot;#ag-me&quot;).onchange=e=&gt;setMyName(e.target.value);
     $(&quot;#ag-init&quot;).oninput=e=&gt;{A.init=e.target.value.trim().toUpperCase();if(!A.init)delete A.init;setAg(A);const b=$(&quot;#f-ninit&quot;);if(b)renderFiche()};
     $(&quot;#ag-rel&quot;).oninput=e=&gt;{const v=e.target.value;if(!v.trim()||v===REL_TPL)delete A.relTpl;else A.relTpl=v;setAg(A)};
+    $(&quot;#ag-soon&quot;).onchange=e=&gt;{A.soonJ=+e.target.value;setAg(A)};
     $(&quot;#ag-chkon&quot;).onchange=e=&gt;{if(e.target.checked)delete A.chkOff;else A.chkOff=true;setAg(A);$(&quot;#ag-chkf&quot;).hidden=!!A.chkOff};
     $(&quot;#ag-chk&quot;).oninput=e=&gt;{A.chk=e.target.value.split(&quot;\n&quot;).map(x=&gt;x.trim()).filter(Boolean);setAg(A)};
     $(&quot;#ag-chkdef&quot;).onclick=()=&gt;{delete A.chk;setAg(A);$(&quot;#ag-chk&quot;).value=CHK_DEF.join(&quot;\n&quot;)};
@@ -6398,6 +6632,7 @@ function aboutHTML(){
       &lt;button class=&quot;link&quot; id=&quot;ab-more&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;ab-clip&quot;&gt;Lire plus&lt;/button&gt;&lt;/section&gt;&lt;/div&gt;`;
 }
 const CHANGES=[
+ [&quot;0.19.9&quot;,&quot;14 décembre 2026&quot;,[&quot;Comptes rendus : types de réunion (conception, maître d&#x27;ouvrage, bureaux d&#x27;études, comité de pilotage…), choisis à la création, avec leur propre numérotation (CR-MOA-01…) et un ordre du jour type. Filtre par type dans la liste.&quot;,&quot;Comptes rendus : case « À suivre » sous chaque point du développement ; le point est repris à l&#x27;ordre du jour du compte rendu suivant, avec la mention « suite du CR-04 ».&quot;,&quot;Convoquer : e-mail aux participants avec la date, le lieu et l&#x27;ordre du jour, et une invitation d&#x27;agenda (.ics) pour Outlook, Google Agenda ou Calendrier.&quot;,&quot;Relancer tout le monde : un seul e-mail par intervenant, avec toutes ses actions et tâches en retard, comptes rendus et notes confondus.&quot;,&quot;Registre des décisions : onglet « Décisions » dans la colonne de droite, avec recherche, filtre par lot et export PDF.&quot;,&quot;Pièces jointes dans les comptes rendus et les notes : photos et fichiers, par bouton ou glisser-déposer ; photos à inclure dans le PDF du compte rendu.&quot;,&quot;Rappel avant échéance : les actions et tâches dont l&#x27;échéance approche (2 jours par défaut, réglable dans Données › Agence) s&#x27;affichent en orange dans la cloche et le tableau de bord.&quot;]],
  [&quot;0.19.8&quot;,&quot;13 décembre 2026&quot;,[&quot;Une nouvelle prestation n&#x27;entre plus seule dans la bibliothèque : on l&#x27;ajoute au cas par cas, depuis sa fiche ou depuis l&#x27;onglet « À ajouter » de la fenêtre Bibliothèque (prestations du projet absentes de la bibliothèque). Ouvrir un projet n&#x27;y verse plus ses articles.&quot;,&quot;Bibliothèque du projet : « Nouvelle bibliothèque vide… » crée un fichier relié au projet (vide ou avec les articles du projet), chargé à chaque ouverture du projet ; « Délier le projet » revient à la bibliothèque de l&#x27;agence. Fichier introuvable : alerte, recherche, rien n&#x27;est perdu.&quot;,&quot;Prescrire BIB : nouvelle bibliothèque vide, lots et sous-lots réordonnés par glisser-déposer, clic sur un lot pour ouvrir sa fiche lot, Maj+clic et Ctrl+clic pour cocher, export d&#x27;une fiche, de la sélection ou d&#x27;un lot avec ou sans les prix.&quot;]],
  [&quot;0.19.7&quot;,&quot;11 décembre 2026&quot;,[&quot;Rapport de projet : dans le tableau de bord, le bouton Rapport prépare un PDF de synthèse (opération et intervenants, phase et indices, estimation par lot, offres reçues, comptes rendus et notes, actions faites et à faire), avec les rubriques à cocher, une période et le logo de l&#x27;agence&quot;,&quot;Passage en chantier : au passage en EXE, DET ou AOR, ou au premier clic sur un outil du chantier, Prescrire propose une fois par projet de demander un essai gratuit de 30 jours de Prescrire Pro ; les outils du chantier restent verrouillés&quot;]],
  [&quot;0.19.6&quot;,&quot;11 décembre 2026&quot;,[&quot;Lieux du projet : le nom des niveaux s&#x27;affiche à nouveau en entier (la case était réduite à quelques lettres)&quot;]],
@@ -6478,7 +6713,7 @@ function openCoef(scope){
 }
 
 /* Annuler / rétablir : instantanés du projet (hors réglages d&#x27;affichage) */
-const UIK=[&quot;sel&quot;,&quot;tab&quot;,&quot;view&quot;,&quot;lot&quot;,&quot;clot&quot;,&quot;pilTab&quot;,&quot;pilSel&quot;,&quot;pilNt&quot;,&quot;pilSide&quot;,&quot;pilQ&quot;,&quot;lieu&quot;,&quot;olot&quot;,&quot;open&quot;,&quot;filtre&quot;,&quot;dirty&quot;,&quot;fichier&quot;,&quot;chemin&quot;,&quot;finOnly&quot;];
+const UIK=[&quot;sel&quot;,&quot;tab&quot;,&quot;view&quot;,&quot;lot&quot;,&quot;clot&quot;,&quot;pilTab&quot;,&quot;pilSel&quot;,&quot;pilNt&quot;,&quot;pilSide&quot;,&quot;pilQ&quot;,&quot;pilRtF&quot;,&quot;pilDq&quot;,&quot;pilDl&quot;,&quot;lieu&quot;,&quot;olot&quot;,&quot;open&quot;,&quot;filtre&quot;,&quot;dirty&quot;,&quot;fichier&quot;,&quot;chemin&quot;,&quot;finOnly&quot;];
 let HIST=[],HPOS=-1,hT=null;
 function snap(){const o=Object.assign({},S);UIK.forEach(k=&gt;delete o[k]);return JSON.stringify(o)}
 function hReset(){HIST=[snap()];HPOS=0;hBtns()}
@@ -6768,7 +7003,7 @@ if(T){initApp();if(window.PRESCRIRE_MODE!==&quot;bib&quot;){setTimeout(pingEnvoi
             </div>
             <div>
               <div class="livrables" id="mopLibre">
-                <span class="tag vert">Version libre 0.19.8</span>
+                <span class="tag vert">Version libre 0.19.9</span>
                 <ul id="mopLibreListe"></ul>
               </div>
               <div class="livrables avenir" id="mopAvenir">
@@ -7811,6 +8046,26 @@ table.lieux{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
 .pil-lk{border:0;background:transparent;padding:0;font:inherit;color:var(--rg-ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left}
 .pil-act .ah .pil-lk{border:0;padding:0;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .pil-tabs.x3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pil-tabs.x4{grid-template-columns:repeat(4,minmax(0,1fr))}.pil-tabs.x4 button{padding-left:2px;padding-right:2px}
+.pil-sv{display:inline-flex;align-items:center;gap:6px;margin:4px 8px 0 0;font:600 12px var(--f-label);color:var(--muted);cursor:pointer}.pil-sv input{margin:0}
+.pil-suite{display:inline-block;margin-top:4px;padding:1px 7px;border-radius:9px;background:#fff4e0;color:#8a5300;font:600 11.5px var(--f-label)}
+.pil-conv{margin:-4px 0 10px;font:600 12px var(--f-label);color:#2c6e3f}
+.pil-tmenu{display:flex;flex-direction:column;gap:2px;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--paper);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.pil-tmenu button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:6px 9px;border:0;border-radius:6px;background:none;color:var(--ink);font:13px var(--f-body);text-align:left;cursor:pointer}
+.pil-tmenu button:hover,.pil-tmenu button:focus-visible{background:var(--hover,#eef4fb)}.pil-tmenu small{color:var(--muted);font-size:11.5px}.pil-tmenu .pil-tm2{border-top:1px solid var(--line);border-radius:0 0 6px 6px;color:var(--muted);font-size:12.5px}
+.pil-rtf{width:100%;font-size:13px}
+.reu-l{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}.reu-r{display:flex;flex-direction:column;gap:5px;padding:8px;border:1px solid var(--line);border-radius:8px}
+.reu-h{display:flex;gap:6px;align-items:center}.reu-h input[data-rk=&quot;l&quot;]{flex:1}.reu-c{width:90px;flex:none}.reu-r textarea{width:100%;font-size:13px}
+.pil-relall{display:flex;align-items:center;justify-content:center;gap:6px;width:calc(100% - 20px);margin:0 10px 8px;min-height:30px;border-radius:6px;border:1px solid #b42318;background:var(--paper);color:#b42318;font:600 12.5px var(--f-body);cursor:pointer}.pil-relall:hover{background:#fdf1ef}
+.rla-l{display:flex;flex-direction:column;gap:8px}.rla-r{padding:8px 10px;border:1px solid var(--line);border-radius:8px}.rla-r.ok{background:#f1f8f3;border-color:#b9d9c2}
+.rla-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rla-r ul{margin:6px 0 0;padding-left:20px;font-size:13px}.rla-ok{color:#2c6e3f;font-weight:600;font-size:13px}
+.pil-decf{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}.pil-decf .f{width:100%;font-size:13px}.pil-dec .ab b{font-weight:600}
+.pil-pj{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;padding:8px;border:1px dashed var(--line);border-radius:8px}.pil-pj.on{border-color:var(--rg-ink,#0050c8);background:#eef4fb}
+.pj-th{position:relative;display:inline-block}.pj-th img{display:block;height:84px;max-width:150px;object-fit:cover;border-radius:5px;cursor:zoom-in}
+.pj-th button{position:absolute;top:3px;right:3px;width:22px;height:22px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;line-height:1}
+.pj-f{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 9px;border:1px solid var(--line);border-radius:6px;font-size:13px}.pj-f small{color:var(--muted)}
+.pil-soon{color:#b45309;font-weight:600}.pil-late{color:#b42318;font-weight:600}.tk-soon{margin-left:auto;padding:0 6px;border-radius:8px;background:#fff1dc;color:#a15c00;font:600 11px var(--f-label)}
+
 .pil-act .ah{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid var(--rg-frame);font-family:var(--f-label);font-size:11.5px}
 .pil-act .ah span{padding:3px 8px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--rg-ink)}
 .pil-act .ah button{border:0;border-left:1px solid var(--rg-frame);background:transparent;font:inherit;font-weight:700;padding:3px 8px;cursor:pointer}
@@ -8263,7 +8518,7 @@ const ordIdx=k=&gt;{const i=ORD.indexOf(k);return i&lt;0?1e9:i};
 const slKey=(lot,sl)=&gt;norm(lot||&quot;&quot;)+&quot;\u203a&quot;+norm(sl||&quot;&quot;);
 function saveOrd(){ORD_MAJ=Date.now();saveBase()}
 const phrList=()=&gt;Array.isArray(PHR)?PHR:PHRASES_DEF;
-const APP_VERSION=&quot;0.19.8&quot;,GITHUB_REPO=&quot;caschauvin-star/prescrire&quot;;
+const APP_VERSION=&quot;0.19.9&quot;,GITHUB_REPO=&quot;caschauvin-star/prescrire&quot;;
 /* Copie gratuite et signal d&#x27;utilisation.
    - Clé gratuite : obtenue par une commande Creem à 0 € (site ou bouton ci-dessous), saisie une fois.
      Elle n&#x27;ouvre ni ne ferme rien : Prescrire libre fonctionne entièrement sans elle.
@@ -10278,16 +10533,16 @@ function dashChart(d){
    actions des comptes rendus (bleu), tâches des notes (jaune) */
 function dashTasks(){pilLinkAll();const out=[],t0=rcToday();
   (S.crs||[]).forEach(c=&gt;(c.act||[]).forEach((a,i)=&gt;{if(a.etat===&quot;ok&quot;||!atPlain(a.x).trim())return;
-    out.push({t:&quot;cr&quot;,d:c.date||&quot;&quot;,o:i,src:`${crCode(c)} · Action ${(a.side||&quot;moe&quot;).toUpperCase()}`,x:atPlain(a.x),who:a.resp,ech:a.ech,late:pilLate(a.ech,c.date),rel:a.rel,go:()=&gt;pilOpenGo({cr:c.id,side:a.side||&quot;moe&quot;})})}));
+    out.push({t:&quot;cr&quot;,d:c.date||&quot;&quot;,o:i,src:`${crCode(c)} · Action ${(a.side||&quot;moe&quot;).toUpperCase()}`,x:atPlain(a.x),who:a.resp,ech:a.ech,late:pilLate(a.ech,c.date),soon:pilSoon(a.ech,c.date),rel:a.rel,go:()=&gt;pilOpenGo({cr:c.id,side:a.side||&quot;moe&quot;})})}));
   (S.pnotes||[]).forEach(n=&gt;(n.suites||[]).forEach((t,i)=&gt;{if(!(t.x||&quot;&quot;).trim()||pilSAct(t)||t.done)return;
-    out.push({t:&quot;nt&quot;,d:n.date||&quot;&quot;,o:i,src:`Note n° ${n.num} · Tâche`,x:t.x,who:t.qui,ech:t.ech,late:pilLate(t.ech,n.date),rel:t.rel,go:()=&gt;pilOpenGo({note:n.id})})}));
+    out.push({t:&quot;nt&quot;,d:n.date||&quot;&quot;,o:i,src:`Note n° ${n.num} · Tâche`,x:t.x,who:t.qui,ech:t.ech,late:pilLate(t.ech,n.date),soon:pilSoon(t.ech,n.date),rel:t.rel,go:()=&gt;pilOpenGo({note:n.id})})}));
   return out.map((x,i)=&gt;({x,i})).sort((p,q)=&gt;(p.x.d&lt;q.x.d?-1:p.x.d&gt;q.x.d?1:0)||p.x.o-q.x.o||p.i-q.i).map(z=&gt;z.x)}
 let DBPIL=[];
 function pilCardHTML(){const L=dashTasks();DBPIL=L;if(!L.length&amp;&amp;!(S.crs||[]).length&amp;&amp;!(S.pnotes||[]).length)return&quot;&quot;;
   const n=k=&gt;L.filter(x=&gt;x.t===k).length,late=L.filter(x=&gt;x.late).length;
   return`&lt;section class=&quot;db-c&quot; data-card=&quot;pil&quot;&gt;&lt;h4&gt;Tâches et actions${L.length?&quot; · &quot;+L.length:&quot;&quot;}&lt;button class=&quot;btn ib db-hb&quot; data-pgo=&quot;-1&quot; title=&quot;Ouvrir les comptes rendus et notes&quot; aria-label=&quot;Ouvrir les comptes rendus et notes&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M7 17L17 7M9 7h8v8&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/h4&gt;
     &lt;div class=&quot;tk-leg&quot;&gt;&lt;span&gt;&lt;i class=&quot;tk-dot cr&quot;&gt;&lt;/i&gt;CR · ${n(&quot;cr&quot;)}&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;tk-dot nt&quot;&gt;&lt;/i&gt;Notes · ${n(&quot;nt&quot;)}&lt;/span&gt;${late?`&lt;b&gt;${late} en retard&lt;/b&gt;`:&quot;&quot;}&lt;/div&gt;
-    &lt;div class=&quot;tk-l&quot;&gt;${L.map((x,i)=&gt;`&lt;button type=&quot;button&quot; class=&quot;tk tk-${x.t}&quot; data-pgo=&quot;${i}&quot; title=&quot;Ouvrir&quot;&gt;&lt;span class=&quot;tk-h&quot;&gt;&lt;span class=&quot;tk-tag&quot;&gt;${esc(x.src)}&lt;/span&gt;${x.late?`&lt;span class=&quot;tk-late&quot;&gt;En retard&lt;/span&gt;`:&quot;&quot;}&lt;/span&gt;&lt;span class=&quot;tk-x&quot;&gt;${esc(x.x)}&lt;/span&gt;&lt;span class=&quot;tk-m&quot;&gt;&lt;span&gt;${esc(x.who||&quot;&quot;)}&lt;/span&gt;&lt;span&gt;${x.ech?esc(x.ech):&quot;—&quot;}&lt;/span&gt;&lt;/span&gt;${(x.rel||[]).length?`&lt;span class=&quot;tk-m&quot;&gt;${relTxt(x.rel)}&lt;/span&gt;`:&quot;&quot;}&lt;/button&gt;`).join(&quot;&quot;)||`&lt;p class=&quot;hint&quot; style=&quot;margin:0&quot;&gt;Rien en attente.&lt;/p&gt;`}&lt;/div&gt;&lt;/section&gt;`}
+    &lt;div class=&quot;tk-l&quot;&gt;${L.map((x,i)=&gt;`&lt;button type=&quot;button&quot; class=&quot;tk tk-${x.t}&quot; data-pgo=&quot;${i}&quot; title=&quot;Ouvrir&quot;&gt;&lt;span class=&quot;tk-h&quot;&gt;&lt;span class=&quot;tk-tag&quot;&gt;${esc(x.src)}&lt;/span&gt;${x.late?`&lt;span class=&quot;tk-late&quot;&gt;En retard&lt;/span&gt;`:x.soon?`&lt;span class=&quot;tk-soon&quot;&gt;Bientôt&lt;/span&gt;`:&quot;&quot;}&lt;/span&gt;&lt;span class=&quot;tk-x&quot;&gt;${esc(x.x)}&lt;/span&gt;&lt;span class=&quot;tk-m&quot;&gt;&lt;span&gt;${esc(x.who||&quot;&quot;)}&lt;/span&gt;&lt;span&gt;${x.ech?esc(x.ech):&quot;—&quot;}&lt;/span&gt;&lt;/span&gt;${(x.rel||[]).length?`&lt;span class=&quot;tk-m&quot;&gt;${relTxt(x.rel)}&lt;/span&gt;`:&quot;&quot;}&lt;/button&gt;`).join(&quot;&quot;)||`&lt;p class=&quot;hint&quot; style=&quot;margin:0&quot;&gt;Rien en attente.&lt;/p&gt;`}&lt;/div&gt;&lt;/section&gt;`}
 function dashHTML(){
   const d=dashData(),P=d.P,EC={redaction:&quot;var(--s-grey)&quot;,relecture:&quot;var(--warn)&quot;,validee:&quot;var(--ok)&quot;,reviser:&quot;var(--danger)&quot;};
   const nP=d.all.length,pv=nP?d.et.validee/nP*100:0;
@@ -10388,7 +10643,7 @@ function wsExp(list){WSX=list||[];const b=$(&quot;#ws-exp&quot;);if(!b)return;co
 document.addEventListener(&quot;click&quot;,e=&gt;{const b=e.target.closest(&quot;[data-wsx]&quot;);if(!b)return;const x=WSX[+b.dataset.wsx];if(!x)return;
   Promise.resolve().then(()=&gt;x.fn()).then(f=&gt;f&amp;&amp;f.blob&amp;&amp;saveMany([f])).catch(er=&gt;toast(&quot;Export impossible : &quot;+(er&amp;&amp;er.message||er),5000))});
 function wsExpFor(){if(S.tab===&quot;pil&quot;){if(PILW.open&amp;&amp;!PIL_CHILD)return[{k:&quot;win&quot;,lbl:&quot;Ramener ici&quot;,t:&quot;Fermer la fenêtre séparée&quot;,fn:pilAttach}];
-    const L=[],c=pilCur();if(S.pilTab!==&quot;nt&quot;&amp;&amp;c)L.push({k:&quot;mail&quot;,lbl:&quot;Envoyer&quot;,t:&quot;Préparer un e-mail aux destinataires du compte rendu&quot;,fn:()=&gt;{pilMail(c)}},{k:&quot;pdf&quot;,lbl:&quot;PDF&quot;,t:&quot;Exporter le compte rendu en PDF&quot;,fn:()=&gt;pilPdf(c)});
+    const L=[],c=pilCur();pilWsx(L,c);if(S.pilTab!==&quot;nt&quot;&amp;&amp;c)L.push({k:&quot;mail&quot;,lbl:&quot;Envoyer&quot;,t:&quot;Préparer un e-mail aux destinataires du compte rendu&quot;,fn:()=&gt;{pilMail(c)}},{k:&quot;pdf&quot;,lbl:&quot;PDF&quot;,t:&quot;Exporter le compte rendu en PDF&quot;,fn:()=&gt;pilPdf(c)});
     L.push(PIL_CHILD?{k:&quot;win&quot;,lbl:&quot;Ramener dans la fenêtre principale&quot;,t:&quot;Fermer cette fenêtre&quot;,fn:pilDetach}:{k:&quot;win&quot;,lbl:&quot;Fenêtre séparée&quot;,t:&quot;Ouvrir les comptes rendus et notes dans une fenêtre à part, sur un autre écran par exemple&quot;,fn:pilDetach});return L}
   if(S.tab===&quot;dash&quot;)return[{k:&quot;pdf&quot;,lbl:&quot;Rapport&quot;,t:&quot;Rapport de projet (PDF), à remettre au maître d&#x27;ouvrage&quot;,fn:()=&gt;{openRapport()}}];
   if(S.tab===&quot;off&quot;)return S.offres&amp;&amp;S.offres.length?[{k:&quot;xlsx&quot;,lbl:&quot;Excel&quot;,t:&quot;Exporter l&#x27;analyse des offres (Excel)&quot;,fn:()=&gt;exportAnalyse()}]:[];return[]}
@@ -10551,7 +10806,7 @@ const PIL_PRES=[[&quot;present&quot;,&quot;Présent&quot;],[&quot;excuse&quot;,&
 const isoToday=()=&gt;{const d=new Date();return d.getFullYear()+&quot;-&quot;+String(d.getMonth()+1).padStart(2,&quot;0&quot;)+&quot;-&quot;+String(d.getDate()).padStart(2,&quot;0&quot;)};
 const nowHM=()=&gt;{const d=new Date();return d.getHours()+&quot; h &quot;+String(d.getMinutes()).padStart(2,&quot;0&quot;)};
 const pilDate=(iso,long)=&gt;{if(!iso)return&quot;&quot;;const d=new Date(iso+&quot;T12:00:00&quot;);if(isNaN(d))return iso;return d.toLocaleDateString(&quot;fr-FR&quot;,long?{weekday:&quot;long&quot;,day:&quot;numeric&quot;,month:&quot;long&quot;,year:&quot;numeric&quot;}:{day:&quot;2-digit&quot;,month:&quot;2-digit&quot;,year:&quot;numeric&quot;})};
-const crCode=c=&gt;&quot;CR-&quot;+String(c.num).padStart(2,&quot;0&quot;);
+const crCode=c=&gt;&quot;CR-&quot;+reuCode(c)+String(c.num).padStart(2,&quot;0&quot;);
 const ctOf=id=&gt;(S.contacts||[]).find(c=&gt;c.id===id);
 const ctName=k=&gt;k?(k.nom||k.org||&quot;&quot;):&quot;&quot;;
 /* ---------- mentions @ ---------- */
@@ -10668,18 +10923,21 @@ const pilNdA=nd=&gt;nd?` nd&quot; title=&quot;Pas dans l&#x27;annuaire de l&#x27
 /* actions des comptes rendus et tâches des notes encore ouvertes (cloche, tableau de bord) */
 function pilOpenItems(){const out=[],now=new Date(),d0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   (S.crs||[]).forEach(c=&gt;c.act.forEach((a,i)=&gt;{if(a.etat===&quot;ok&quot;||!(a.x||&quot;&quot;).trim())return;const e=pilEchD(a.ech,c.date);
-    out.push({k:&quot;Action &quot;+(a.side||&quot;moe&quot;).toUpperCase()+&quot; · &quot;+crCode(c),x:a.x,who:a.resp,ech:a.ech,late:!!(e&amp;&amp;e&lt;d0),side:a.side||&quot;moe&quot;,cr:c.id})}));
+    out.push({k:&quot;Action &quot;+(a.side||&quot;moe&quot;).toUpperCase()+&quot; · &quot;+crCode(c),x:a.x,who:a.resp,ech:a.ech,late:!!(e&amp;&amp;e&lt;d0),soon:!(e&amp;&amp;e&lt;d0)&amp;&amp;pilSoon(a.ech,c.date),side:a.side||&quot;moe&quot;,cr:c.id})}));
   (S.pnotes||[]).forEach(n=&gt;n.suites.forEach(t=&gt;{if(!(t.x||&quot;&quot;).trim()||pilSAct(t)||t.done)return;const e=pilEchD(t.ech,n.date);
-    out.push({k:&quot;Tâche · note n° &quot;+n.num,x:t.x,who:t.qui,ech:t.ech,late:!!(e&amp;&amp;e&lt;d0),note:n.id})}));
+    out.push({k:&quot;Tâche · note n° &quot;+n.num,x:t.x,who:t.qui,ech:t.ech,late:!!(e&amp;&amp;e&lt;d0),soon:!(e&amp;&amp;e&lt;d0)&amp;&amp;pilSoon(t.ech,n.date),note:n.id})}));
   return out.sort((a,b)=&gt;b.late-a.late)}
 function pilOpenGo(x){if(!x){setTab(&quot;pil&quot;);return}if(x.note){S.pilTab=&quot;nt&quot;;S.pilNt=x.note;S.pilSide=&quot;nt&quot;}else{S.pilTab=&quot;cr&quot;;S.pilSel=x.cr;S.pilSide=x.side}persist();if(S.tab===&quot;pil&quot;)renderOut();else setTab(&quot;pil&quot;)}
 function pilTodo(add){const L=pilOpenItems();if(!L.length)return;
   const A=L.filter(x=&gt;!x.note),N=L.filter(x=&gt;x.note),pl=(n,w)=&gt;n+&quot; &quot;+w+(n&gt;1?&quot;s&quot;:&quot;&quot;);
   const lateA=A.filter(x=&gt;x.late),lateN=N.filter(x=&gt;x.late),sub=a=&gt;a.slice(0,2).map(x=&gt;x.x+(x.who?&quot; (&quot;+x.who+&quot;)&quot;:&quot;&quot;)).join(&quot; · &quot;);
   if(lateA.length)add(&quot;ko&quot;,&quot;Comptes rendus&quot;,pl(lateA.length,&quot;action&quot;)+&quot; en retard&quot;,sub(lateA),()=&gt;pilOpenGo(lateA[0]));
-  if(A.length&gt;lateA.length){const r=A.filter(x=&gt;!x.late);add(&quot;info&quot;,&quot;Comptes rendus&quot;,pl(r.length,&quot;action&quot;)+&quot; à mener&quot;,sub(r),()=&gt;pilOpenGo(r[0]))}
+  const soonA=A.filter(x=&gt;x.soon),soonN=N.filter(x=&gt;x.soon);
+  if(soonA.length)add(&quot;warn&quot;,&quot;Comptes rendus&quot;,pl(soonA.length,&quot;action&quot;)+&quot; à échéance proche&quot;,sub(soonA),()=&gt;pilOpenGo(soonA[0]));
+  if(A.length&gt;lateA.length+soonA.length){const r=A.filter(x=&gt;!x.late&amp;&amp;!x.soon);add(&quot;info&quot;,&quot;Comptes rendus&quot;,pl(r.length,&quot;action&quot;)+&quot; à mener&quot;,sub(r),()=&gt;pilOpenGo(r[0]))}
   if(lateN.length)add(&quot;ko&quot;,&quot;Notes&quot;,pl(lateN.length,&quot;tâche&quot;)+&quot; en retard&quot;,sub(lateN),()=&gt;pilOpenGo(lateN[0]));
-  if(N.length&gt;lateN.length){const r=N.filter(x=&gt;!x.late);add(&quot;info&quot;,&quot;Notes&quot;,pl(r.length,&quot;tâche&quot;)+&quot; à faire&quot;,sub(r),()=&gt;pilOpenGo(r[0]))}}
+  if(soonN.length)add(&quot;warn&quot;,&quot;Notes&quot;,pl(soonN.length,&quot;tâche&quot;)+&quot; à échéance proche&quot;,sub(soonN),()=&gt;pilOpenGo(soonN[0]));
+  if(N.length&gt;lateN.length+soonN.length){const r=N.filter(x=&gt;!x.late&amp;&amp;!x.soon);add(&quot;info&quot;,&quot;Notes&quot;,pl(r.length,&quot;tâche&quot;)+&quot; à faire&quot;,sub(r),()=&gt;pilOpenGo(r[0]))}}
 /* tâches faites des notes, avec leur date de validation */
 function pilDoneHTML(){const L=[];(S.pnotes||[]).forEach(n=&gt;n.suites.forEach(t=&gt;{if((t.x||&quot;&quot;).trim()&amp;&amp;pilSDone(t))L.push({n,t,d:pilSDate(t)||&quot;&quot;})}));
   if(!L.length)return&quot;&quot;;L.sort((a,b)=&gt;(b.d||&quot;&quot;).localeCompare(a.d||&quot;&quot;)||(b.n.num||0)-(a.n.num||0));
@@ -10722,11 +10980,6 @@ function pilTodoHTML(){const L=[];(S.pnotes||[]).forEach(n=&gt;n.suites.forEach(
   return L.map(({n,t})=&gt;`&lt;article class=&quot;pil-act&quot;&gt;&lt;div class=&quot;ah&quot;&gt;&lt;span&gt;&lt;button class=&quot;pil-lk&quot; data-opn=&quot;${n.id}&quot; title=&quot;Ouvrir la note&quot;&gt;Note n° ${n.num}&lt;/button&gt;&lt;/span&gt;&lt;button data-tck=&quot;${n.id}:${t.id}&quot; title=&quot;Marquer comme fait&quot;&gt;☐ Fait&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;ab&quot;&gt;&lt;b&gt;${esc(t.x)}&lt;/b&gt;&lt;span&gt;${esc([t.qui,n.titre].filter(Boolean).join(&quot; · &quot;)||&quot;—&quot;)}&lt;/span&gt;&lt;span&gt;${t.ech?&quot;Échéance &quot;+esc(t.ech):&quot;Sans échéance&quot;}&lt;/span&gt;&lt;/div&gt;&lt;/article&gt;`).join(&quot;&quot;)}
 function pilCur(){const L=S.crs||[];return L.find(c=&gt;c.id===S.pilSel)||L[L.length-1]||null}
 function pilNote(){const L=S.pnotes||[];return L.find(n=&gt;n.id===S.pilNt)||L[L.length-1]||null}
-function pilNewCr(){
-  const L=S.crs,prev=L[L.length-1],num=L.reduce((m,c)=&gt;Math.max(m,c.num||0),0)+1;
-  const c={id:uid(),num,phase:S.projet.phase||&quot;&quot;,date:isoToday(),h1:&quot;&quot;,h2:&quot;&quot;,lieu:prev?prev.lieu:&quot;&quot;,redac:prev?prev.redac:(ME||&quot;&quot;),objet:&quot;&quot;,
-    part:prev?prev.part.map(p=&gt;({c:p.c,p:&quot;present&quot;})):[],diff:prev?[...prev.diff]:[],odj:[&quot;&quot;],dev:[{t:&quot;&quot;,x:&quot;&quot;,d:&quot;&quot;}],act:[],prox:&quot;&quot;,clo:&quot;&quot;};
-  L.push(c);S.pilSel=c.id;save();renderOut()}
 function pilNewNote(){
   const L=S.pnotes,num=L.reduce((m,n)=&gt;Math.max(m,n.num||0),0)+1;
   const n={id:uid(),num,phase:S.projet.phase||&quot;&quot;,date:isoToday(),h:nowHM(),nat:&quot;Appel&quot;,titre:&quot;&quot;,avec:&quot;&quot;,auteur:ME||&quot;&quot;,x:&quot;&quot;,suites:[]};
@@ -10738,7 +10991,7 @@ function pilListHTML(nt){
   const cur=nt?pilNote():pilCur();
   const ph=[...PHASES].reverse().concat([&quot;&quot;]).filter((p,i,a)=&gt;a.indexOf(p)===i);
   let h=&quot;&quot;;
-  ph.forEach(p=&gt;{const L=items.filter(x=&gt;(x.phase||&quot;&quot;)===p&amp;&amp;hit(x)).sort((a,b)=&gt;(b.num||0)-(a.num||0));if(!L.length)return;
+  ph.forEach(p=&gt;{const L=items.filter(x=&gt;(x.phase||&quot;&quot;)===p&amp;&amp;hit(x)&amp;&amp;(nt||pilRtOk(x))).sort((a,b)=&gt;(b.num||0)-(a.num||0));if(!L.length)return;
     h+=`&lt;div class=&quot;pil-gh&quot;&gt;&lt;span&gt;${p?&quot;Phase &quot;+esc(p):&quot;Sans phase&quot;}&lt;/span&gt;&lt;span&gt;${L.length}&lt;/span&gt;&lt;/div&gt;`;
     h+=L.map(x=&gt;nt
       ?`&lt;button class=&quot;pil-card&quot; data-pick=&quot;${x.id}&quot; aria-current=&quot;${cur&amp;&amp;cur.id===x.id}&quot;&gt;&lt;span class=&quot;pil-ch&quot;&gt;&lt;span&gt;N° ${x.num}&lt;/span&gt;&lt;span&gt;${esc(pilDate(x.date))}&lt;/span&gt;&lt;span style=&quot;font-weight:700;letter-spacing:.06em;text-transform:uppercase&quot;&gt;${esc(x.nat)}&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;pil-cb&quot;&gt;&lt;b&gt;${esc(x.titre||&quot;Note sans titre&quot;)}&lt;/b&gt;&lt;span&gt;${esc(atPlain(x.x||&quot;&quot;).split(&quot;\n&quot;)[0]||&quot;—&quot;)}&lt;/span&gt;&lt;span&gt;${esc(x.auteur||&quot;&quot;)}${pilTodoOpen(x)?` · ☐ ${pilTodoOpen(x)} à faire`:&quot;&quot;}&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;`
@@ -10747,7 +11000,7 @@ function pilListHTML(nt){
 }
 const pilTa=(f,v,ph,extra)=&gt;`&lt;div class=&quot;f lined ce&quot; contenteditable=&quot;true&quot; role=&quot;textbox&quot; aria-multiline=&quot;true&quot; data-f=&quot;${f}&quot; data-ph=&quot;${esc(ph||&quot;&quot;)}&quot; ${extra||&quot;&quot;}&gt;${atRender(v,/data-fmt/.test(extra||&quot;&quot;))}&lt;/div&gt;`;
 const pilPhaseSel=(f,v)=&gt;`&lt;select class=&quot;f&quot; data-f=&quot;${f}&quot;&gt;${[&quot;&quot;,...PHASES].map(p=&gt;`&lt;option value=&quot;${p}&quot; ${p===(v||&quot;&quot;)?&quot;selected&quot;:&quot;&quot;}&gt;${p||&quot;—&quot;}&lt;/option&gt;`).join(&quot;&quot;)}&lt;/select&gt;`;
-const pilDevHTML=c=&gt;c.dev.map((d,i)=&gt;`&lt;div class=&quot;pil-li&quot;&gt;&lt;div class=&quot;num&quot;&gt;${i+1}&lt;/div&gt;&lt;div class=&quot;txt&quot;&gt;&lt;input class=&quot;f lined pil-dt&quot; data-dv=&quot;${i}:t&quot; value=&quot;${esc(d.t)}&quot; placeholder=&quot;Titre du point&quot; aria-label=&quot;Titre du point ${i+1}&quot;&gt;${pilTa(&quot;dev.&quot;+i,d.x,&quot;Compte rendu du point… (tapez @ pour un lien, « - » pour une liste)&quot;,&#x27;data-fmt=&quot;1&quot;&#x27;)}&lt;label class=&quot;pil-dd&quot;&gt;&lt;span&gt;→ Décision&lt;/span&gt;&lt;input class=&quot;f&quot; data-dv=&quot;${i}:d&quot; value=&quot;${esc(d.d)}&quot; placeholder=&quot;facultatif&quot;&gt;&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;rm&quot;&gt;&lt;button class=&quot;pil-x&quot; data-rmd=&quot;${i}&quot; title=&quot;Supprimer ce point&quot; aria-label=&quot;Supprimer le point ${i+1}&quot;&gt;✕&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`).join(&quot;&quot;);
+const pilDevHTML=c=&gt;c.dev.map((d,i)=&gt;`&lt;div class=&quot;pil-li&quot;&gt;&lt;div class=&quot;num&quot;&gt;${i+1}&lt;/div&gt;&lt;div class=&quot;txt&quot;&gt;&lt;input class=&quot;f lined pil-dt&quot; data-dv=&quot;${i}:t&quot; value=&quot;${esc(d.t)}&quot; placeholder=&quot;Titre du point&quot; aria-label=&quot;Titre du point ${i+1}&quot;&gt;${pilTa(&quot;dev.&quot;+i,d.x,&quot;Compte rendu du point… (tapez @ pour un lien, « - » pour une liste)&quot;,&#x27;data-fmt=&quot;1&quot;&#x27;)}&lt;label class=&quot;pil-dd&quot;&gt;&lt;span&gt;→ Décision&lt;/span&gt;&lt;input class=&quot;f&quot; data-dv=&quot;${i}:d&quot; value=&quot;${esc(d.d)}&quot; placeholder=&quot;facultatif&quot;&gt;&lt;/label&gt;${pilSvHTML(d,i)}&lt;/div&gt;&lt;div class=&quot;rm&quot;&gt;&lt;button class=&quot;pil-x&quot; data-rmd=&quot;${i}&quot; title=&quot;Supprimer ce point&quot; aria-label=&quot;Supprimer le point ${i+1}&quot;&gt;✕&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`).join(&quot;&quot;);
 function pilCrHTML(c){
   if(!c)return`&lt;div class=&quot;pil-c&quot;&gt;&lt;p class=&quot;pil-empty&quot;&gt;Créez un premier compte rendu avec « + Nouveau compte rendu ».&lt;/p&gt;&lt;/div&gt;`;
   const addSel=(kind,lab)=&gt;`&lt;button class=&quot;pil-mini&quot; data-annu=&quot;${kind}&quot;&gt;${lab}&lt;/button&gt;`;
@@ -10757,7 +11010,7 @@ function pilCrHTML(c){
   const parts=c.part.map((p,i)=&gt;{const k=ctOf(p.c);return k?row(k,i,&quot;part&quot;,p):&quot;&quot;}).join(&quot;&quot;),diffs=c.diff.map((id,i)=&gt;{const k=ctOf(id);return k?row(k,i,&quot;diff&quot;):&quot;&quot;}).join(&quot;&quot;);
   const li=(arr,key,ph)=&gt;arr.map((t,i)=&gt;`&lt;div class=&quot;pil-li&quot;&gt;&lt;div class=&quot;num&quot; draggable=&quot;true&quot; data-odrag=&quot;${i}&quot; title=&quot;Glisser pour déplacer ce point (ou Alt + ↑ / ↓ dans le texte)&quot;&gt;${i+1}&lt;/div&gt;&lt;div class=&quot;txt&quot;&gt;${pilTa(key+&quot;.&quot;+i,t,ph)}&lt;/div&gt;&lt;div class=&quot;rm&quot;&gt;&lt;button class=&quot;pil-x&quot; data-rmo=&quot;${i}&quot; title=&quot;Supprimer ce point&quot; aria-label=&quot;Supprimer le point ${i+1} de l&#x27;ordre du jour&quot;&gt;✕&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`).join(&quot;&quot;);
   return`&lt;div class=&quot;pil-c&quot;&gt;
-  &lt;div class=&quot;pil-top&quot;&gt;&lt;span class=&quot;ph&quot;&gt;${esc(c.phase?&quot;Phase &quot;+c.phase:&quot;&quot;)}&lt;/span&gt;&lt;h2&gt;Compte rendu de réunion&lt;/h2&gt;&lt;span class=&quot;no&quot;&gt;N° ${String(c.num).padStart(2,&quot;0&quot;)}&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;pil-top&quot;&gt;&lt;span class=&quot;ph&quot;&gt;${esc(c.phase?&quot;Phase &quot;+c.phase:&quot;&quot;)}&lt;/span&gt;&lt;h2&gt;${esc(pilTitre(c))}&lt;/h2&gt;&lt;span class=&quot;no&quot;&gt;N° ${reuCode(c)}${String(c.num).padStart(2,&quot;0&quot;)}&lt;/span&gt;&lt;/div&gt;${pilConvInfo(c)}
   &lt;div class=&quot;pil-box&quot;&gt;
     &lt;div class=&quot;pil-cells&quot;&gt;
       &lt;label&gt;&lt;span class=&quot;pil-k&quot;&gt;Date&lt;/span&gt;&lt;input class=&quot;f&quot; type=&quot;date&quot; data-f=&quot;date&quot; value=&quot;${esc(c.date)}&quot;&gt;&lt;/label&gt;
@@ -10784,6 +11037,7 @@ function pilCrHTML(c){
     ${c.act.map((a,i)=&gt;`&lt;tr data-ai=&quot;${i}&quot;&gt;&lt;td class=&quot;n&quot;&gt;${i+1}&lt;/td&gt;&lt;td&gt;&lt;input class=&quot;f&quot; data-a=&quot;x&quot; value=&quot;${esc(a.x)}&quot; placeholder=&quot;Action à mener&quot;&gt;&lt;/td&gt;&lt;td&gt;&lt;select class=&quot;f&quot; data-a=&quot;side&quot;&gt;&lt;option value=&quot;moe&quot; ${a.side===&quot;moe&quot;?&quot;selected&quot;:&quot;&quot;}&gt;MOE&lt;/option&gt;&lt;option value=&quot;moa&quot; ${a.side===&quot;moa&quot;?&quot;selected&quot;:&quot;&quot;}&gt;MOA&lt;/option&gt;&lt;/select&gt;&lt;/td&gt;&lt;td&gt;&lt;input class=&quot;f${pilNdA(pilNd(a,&quot;resp&quot;,&quot;rc&quot;))}&quot; data-a=&quot;resp&quot; value=&quot;${esc(a.resp)}&quot; placeholder=&quot;Nom&quot; list=&quot;pil-ct&quot;&gt;&lt;/td&gt;&lt;td&gt;&lt;input class=&quot;f&quot; data-a=&quot;ech&quot; value=&quot;${esc(a.ech)}&quot; placeholder=&quot;jj/mm&quot;&gt;${a.etat!==&quot;ok&quot;&amp;&amp;(pilLate(a.ech,c.date)||(a.rel||[]).length)?`&lt;div class=&quot;pil-relc&quot;&gt;${relCell(a,a.etat!==&quot;ok&quot;&amp;&amp;pilLate(a.ech,c.date),`data-rla=&quot;${i}&quot;`)}&lt;/div&gt;`:&quot;&quot;}&lt;/td&gt;&lt;td&gt;&lt;select class=&quot;f&quot; data-a=&quot;etat&quot;&gt;${PIL_ET.map(([v,l])=&gt;`&lt;option value=&quot;${v}&quot; ${a.etat===v?&quot;selected&quot;:&quot;&quot;}&gt;${l}&lt;/option&gt;`).join(&quot;&quot;)}&lt;/select&gt;&lt;/td&gt;&lt;td&gt;&lt;button class=&quot;pil-x&quot; data-rma=&quot;${i}&quot; aria-label=&quot;Supprimer l&#x27;action&quot;&gt;✕&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;`).join(&quot;&quot;)||`&lt;tr&gt;&lt;td colspan=&quot;7&quot; class=&quot;pil-empty&quot; style=&quot;padding:6px 8px&quot;&gt;Aucune action.&lt;/td&gt;&lt;/tr&gt;`}
   &lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
   &lt;datalist id=&quot;pil-ct&quot;&gt;${(S.contacts||[]).map(k=&gt;`&lt;option value=&quot;${esc(ctName(k))}&quot;&gt;`).join(&quot;&quot;)}&lt;/datalist&gt;
+  ${pjHTML(c,true,!!c.envoye)}
   &lt;div class=&quot;pil-lab&quot;&gt;&lt;span&gt;Clôture&lt;/span&gt;&lt;/div&gt;
   &lt;div class=&quot;pil-box&quot;&gt;&lt;div class=&quot;pil-row2&quot;&gt;&lt;span class=&quot;pil-k&quot;&gt;Prochaine réunion&lt;/span&gt;&lt;input class=&quot;f&quot; data-f=&quot;prox&quot; value=&quot;${esc(c.prox)}&quot; placeholder=&quot;Jeudi 18 décembre 2026 à 10 h 00, à l&#x27;agence&quot; style=&quot;font-size:14px&quot;&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;div class=&quot;pil-ruled pil-lines&quot;&gt;${pilTa(&quot;clo&quot;,c.clo,&quot;Heure de fin de séance, observations…&quot;)}&lt;/div&gt;
@@ -10807,6 +11061,7 @@ function pilNoteHTML(n){
   &lt;datalist id=&quot;pil-ct&quot;&gt;${(S.contacts||[]).map(k=&gt;`&lt;option value=&quot;${esc(ctName(k))}&quot;&gt;`).join(&quot;&quot;)}&lt;/datalist&gt;
   &lt;div class=&quot;pil-lab&quot;&gt;&lt;span&gt;Contenu de la note&lt;/span&gt;&lt;/div&gt;
   &lt;div class=&quot;pil-ruled pil-lines&quot; style=&quot;min-height:256px&quot;&gt;${pilTa(&quot;n:x&quot;,n.x,&quot;Ce qui a été dit, vu ou décidé…&quot;,&#x27;style=&quot;min-height:256px&quot; data-fmt=&quot;1&quot;&#x27;)}&lt;/div&gt;
+  ${pjHTML(n,false,false)}
   &lt;div class=&quot;pil-lab&quot;&gt;&lt;span&gt;À faire&lt;/span&gt;&lt;button class=&quot;pil-mini&quot; data-adds&gt;+ Tâche&lt;/button&gt;&lt;/div&gt;
   &lt;div class=&quot;pil-tw&quot;&gt;&lt;table class=&quot;pil-t pil-todo&quot; style=&quot;min-width:620px&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;width:44px&quot;&gt;Fait&lt;/th&gt;&lt;th&gt;Tâche&lt;/th&gt;&lt;th style=&quot;width:140px&quot;&gt;Qui&lt;/th&gt;&lt;th style=&quot;width:88px&quot;&gt;Échéance&lt;/th&gt;&lt;th style=&quot;width:150px&quot;&gt;Suivi&lt;/th&gt;&lt;th style=&quot;width:30px&quot;&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
     ${n.suites.map((t,i)=&gt;{const r=pilSAct(t),dn=pilSDone(t);return`&lt;tr data-si=&quot;${i}&quot; class=&quot;${dn?&quot;done&quot;:&quot;&quot;}&quot;&gt;&lt;td style=&quot;text-align:center&quot;&gt;&lt;input type=&quot;checkbox&quot; data-s=&quot;done&quot; ${dn?&quot;checked&quot;:&quot;&quot;} aria-label=&quot;Fait&quot;&gt;&lt;/td&gt;&lt;td&gt;&lt;input class=&quot;f&quot; data-s=&quot;x&quot; value=&quot;${esc(t.x)}&quot; placeholder=&quot;Tâche à faire&quot;&gt;&lt;/td&gt;&lt;td&gt;&lt;input class=&quot;f${pilNdA(pilNd(t,&quot;qui&quot;,&quot;qc&quot;))}&quot; data-s=&quot;qui&quot; value=&quot;${esc(t.qui)}&quot; placeholder=&quot;—&quot; list=&quot;pil-ct&quot;&gt;&lt;/td&gt;&lt;td&gt;&lt;input class=&quot;f&quot; data-s=&quot;ech&quot; value=&quot;${esc(t.ech)}&quot; placeholder=&quot;jj/mm&quot;&gt;&lt;/td&gt;&lt;td&gt;${r?`&lt;button class=&quot;pil-lk&quot; data-sgo=&quot;${i}&quot; title=&quot;Ouvrir le compte rendu&quot;&gt;Action ${(r.a.side||&quot;moe&quot;).toUpperCase()} · ${crCode(r.c)}&lt;/button&gt;`:t.w?`&lt;span style=&quot;font-size:12.5px&quot;&gt;${esc(t.w)}&lt;/span&gt;`:dn?`&lt;span style=&quot;font-size:12.5px&quot;&gt;${esc(pilFait(t.fait))}&lt;/span&gt;`:`&lt;button class=&quot;pil-mini&quot; data-s2a=&quot;${i}&quot; title=&quot;En faire une action MOE du dernier compte rendu, suivie avec les autres actions&quot;&gt;→ Action&lt;/button&gt;`}${!r&amp;&amp;!dn&amp;&amp;(pilLate(t.ech,n.date)||(t.rel||[]).length)?`&lt;div class=&quot;pil-relc&quot;&gt;${relCell(t,pilLate(t.ech,n.date),`data-rls=&quot;${i}&quot;`)}&lt;/div&gt;`:&quot;&quot;}&lt;/td&gt;&lt;td&gt;&lt;button class=&quot;pil-x&quot; data-rms=&quot;${i}&quot; aria-label=&quot;Supprimer la tâche&quot;&gt;✕&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;`}).join(&quot;&quot;)||`&lt;tr&gt;&lt;td colspan=&quot;6&quot; class=&quot;pil-empty&quot; style=&quot;padding:6px 8px&quot;&gt;Aucune tâche. « + Tâche » pour commencer la liste.&lt;/td&gt;&lt;/tr&gt;`}
@@ -10817,7 +11072,7 @@ const PIL_I={act:&#x27;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBo
   odj:&#x27;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01&quot;/&gt;&lt;/svg&gt;&#x27;,
   mail:&#x27;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect x=&quot;3&quot; y=&quot;5&quot; width=&quot;18&quot; height=&quot;14&quot; rx=&quot;2&quot;/&gt;&lt;path d=&quot;M3.5 6.5l8.5 6.5 8.5-6.5&quot;/&gt;&lt;/svg&gt;&#x27;,
   pdf:&#x27;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 3v12M7 10l5 5 5-5M5 21h14&quot;/&gt;&lt;/svg&gt;&#x27;};
-function pilRightHTML(nt){
+function pilRightHTML(nt){if(!nt&amp;&amp;S.pilSide===&quot;dec&quot;)return pilDecHTML();
   if(nt){const n=pilNote(),last=(S.crs||[])[S.crs.length-1];
     return`&lt;aside class=&quot;pil-r&quot; style=&quot;display:flex;flex-direction:column;gap:14px&quot;&gt;&lt;section class=&quot;pil-sec&quot;&gt;&lt;h3&gt;Donner suite&lt;/h3&gt;&lt;div class=&quot;pil-in&quot;&gt;
       &lt;button class=&quot;pil-btn&quot; data-nact=&quot;moe&quot; ${n?&quot;&quot;:&quot;disabled&quot;}&gt;${PIL_I.act}Créer une action MOE${last?&quot; dans le &quot;+crCode(last):&quot;&quot;}&lt;/button&gt;
@@ -10827,15 +11082,15 @@ function pilRightHTML(nt){
     &lt;section class=&quot;pil-sec&quot;&gt;&lt;h3&gt;À faire · ${(()=&gt;{let k=0;S.pnotes.forEach(n=&gt;n.suites.forEach(t=&gt;{if((t.x||&quot;&quot;).trim()&amp;&amp;!pilSAct(t)&amp;&amp;!t.done)k++}));return k})()}&lt;/h3&gt;&lt;div class=&quot;pil-in&quot; style=&quot;display:flex;flex-direction:column;gap:8px&quot;&gt;${pilTodoHTML()||`&lt;p class=&quot;pil-empty&quot; style=&quot;margin:0&quot;&gt;Aucune tâche en attente dans les notes.&lt;/p&gt;`}${pilDoneHTML()}&lt;/div&gt;&lt;/section&gt;
     &lt;section class=&quot;pil-sec&quot;&gt;&lt;h3&gt;Registre&lt;/h3&gt;&lt;div class=&quot;pil-in&quot; style=&quot;font-size:13px;color:var(--muted)&quot;&gt;${S.pnotes.length} note${S.pnotes.length&gt;1?&quot;s&quot;:&quot;&quot;} dans le projet. Les notes ne sont jamais diffusées ni imprimées avec les comptes rendus.&lt;/div&gt;&lt;/section&gt;&lt;/aside&gt;`}
   if(S.pilSide===&quot;nt&quot;){const h=pilTodoHTML(),k=(h.match(/&lt;article/g)||[]).length;
-    return`&lt;aside class=&quot;pil-r pil-col&quot;&gt;&lt;h3 class=&quot;pil-hd&quot;&gt;Suivi des actions · ${k} à faire&lt;/h3&gt;
-    &lt;div class=&quot;pil-tabs x3&quot; role=&quot;tablist&quot;&gt;&lt;button role=&quot;tab&quot; data-side=&quot;moe&quot; aria-selected=&quot;false&quot;&gt;MOE&lt;/button&gt;&lt;button role=&quot;tab&quot; data-side=&quot;moa&quot; aria-selected=&quot;false&quot;&gt;MOA&lt;/button&gt;&lt;button role=&quot;tab&quot; data-side=&quot;nt&quot; aria-selected=&quot;true&quot; title=&quot;Tâches des notes&quot;&gt;Notes&lt;/button&gt;&lt;/div&gt;
+    return`&lt;aside class=&quot;pil-r pil-col&quot;&gt;&lt;h3 class=&quot;pil-hd&quot;&gt;Suivi des actions · ${k} à faire&lt;/h3&gt;${pilRelAllBtn()}
+    ${pilSideTabs(&quot;nt&quot;)}
     &lt;div class=&quot;pil-in&quot;&gt;${h||`&lt;p class=&quot;pil-empty&quot;&gt;Aucune tâche en attente dans les notes.&lt;/p&gt;`}${pilDoneHTML()}&lt;/div&gt;&lt;/aside&gt;`}
   const side=S.pilSide===&quot;moa&quot;?&quot;moa&quot;:&quot;moe&quot;,all=[];(S.crs||[]).forEach(c=&gt;c.act.forEach((a,i)=&gt;{if((a.side||&quot;moe&quot;)===side)all.push({c,a,i})}));
   all.sort((x,y)=&gt;(x.a.etat===&quot;ok&quot;)-(y.a.etat===&quot;ok&quot;)||(y.c.num-x.c.num));
   const open=all.filter(x=&gt;x.a.etat!==&quot;ok&quot;).length;
-  return`&lt;aside class=&quot;pil-r pil-col&quot;&gt;&lt;h3 class=&quot;pil-hd&quot;&gt;Suivi des actions · ${open} en cours&lt;/h3&gt;
-    &lt;div class=&quot;pil-tabs x3&quot; role=&quot;tablist&quot;&gt;&lt;button role=&quot;tab&quot; data-side=&quot;moe&quot; aria-selected=&quot;${side===&quot;moe&quot;}&quot;&gt;MOE&lt;/button&gt;&lt;button role=&quot;tab&quot; data-side=&quot;moa&quot; aria-selected=&quot;${side===&quot;moa&quot;}&quot;&gt;MOA&lt;/button&gt;&lt;button role=&quot;tab&quot; data-side=&quot;nt&quot; aria-selected=&quot;false&quot; title=&quot;Tâches des notes&quot;&gt;Notes&lt;/button&gt;&lt;/div&gt;
-    &lt;div class=&quot;pil-in&quot;&gt;${all.map(({c,a,i})=&gt;{const et=PIL_ET.find(e=&gt;e[0]===a.etat)||PIL_ET[0];return`&lt;article class=&quot;pil-act&quot;&gt;&lt;div class=&quot;ah&quot;&gt;&lt;span&gt;Action ${i+1} · ${crCode(c)}&lt;/span&gt;&lt;button class=&quot;st-${et[0]}&quot; data-cyc=&quot;${c.id}:${i}&quot; title=&quot;Changer l&#x27;état&quot;&gt;${et[1]}&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;ab&quot;&gt;&lt;b&gt;${esc(a.x||&quot;Action sans intitulé&quot;)}&lt;/b&gt;&lt;span&gt;${esc([side.toUpperCase(),a.resp].filter(Boolean).join(&quot; · &quot;))}&lt;/span&gt;&lt;span&gt;${a.etat===&quot;ok&quot;?esc(pilFait(a.fait)):a.ech?&quot;Échéance &quot;+esc(a.ech):&quot;Sans échéance&quot;}&lt;/span&gt;${a.etat!==&quot;ok&quot;&amp;&amp;(a.rel||[]).length?`&lt;span&gt;${relTxt(a.rel)}&lt;/span&gt;`:&quot;&quot;}&lt;/div&gt;&lt;/article&gt;`}).join(&quot;&quot;)||`&lt;p class=&quot;pil-empty&quot;&gt;Aucune action ${side===&quot;moe&quot;?&quot;du maître d&#x27;œuvre&quot;:&quot;du maître d&#x27;ouvrage&quot;}.&lt;/p&gt;`}&lt;/div&gt;&lt;/aside&gt;`}
+  return`&lt;aside class=&quot;pil-r pil-col&quot;&gt;&lt;h3 class=&quot;pil-hd&quot;&gt;Suivi des actions · ${open} en cours&lt;/h3&gt;${pilRelAllBtn()}
+    ${pilSideTabs(side)}
+    &lt;div class=&quot;pil-in&quot;&gt;${all.map(({c,a,i})=&gt;{const et=PIL_ET.find(e=&gt;e[0]===a.etat)||PIL_ET[0];return`&lt;article class=&quot;pil-act&quot;&gt;&lt;div class=&quot;ah&quot;&gt;&lt;span&gt;Action ${i+1} · ${crCode(c)}&lt;/span&gt;&lt;button class=&quot;st-${et[0]}&quot; data-cyc=&quot;${c.id}:${i}&quot; title=&quot;Changer l&#x27;état&quot;&gt;${et[1]}&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;ab&quot;&gt;&lt;b&gt;${esc(a.x||&quot;Action sans intitulé&quot;)}&lt;/b&gt;&lt;span&gt;${esc([side.toUpperCase(),a.resp].filter(Boolean).join(&quot; · &quot;))}&lt;/span&gt;&lt;span&gt;${a.etat===&quot;ok&quot;?esc(pilFait(a.fait)):a.ech?`&lt;span class=&quot;${pilLate(a.ech,c.date)?&quot;pil-late&quot;:pilSoon(a.ech,c.date)?&quot;pil-soon&quot;:&quot;&quot;}&quot;&gt;Échéance ${esc(a.ech)}&lt;/span&gt;`:&quot;Sans échéance&quot;}&lt;/span&gt;${a.etat!==&quot;ok&quot;&amp;&amp;(a.rel||[]).length?`&lt;span&gt;${relTxt(a.rel)}&lt;/span&gt;`:&quot;&quot;}&lt;/div&gt;&lt;/article&gt;`}).join(&quot;&quot;)||`&lt;p class=&quot;pil-empty&quot;&gt;Aucune action ${side===&quot;moe&quot;?&quot;du maître d&#x27;œuvre&quot;:&quot;du maître d&#x27;ouvrage&quot;}.&lt;/p&gt;`}&lt;/div&gt;&lt;/aside&gt;`}
 function pilHTML(){
   if(PILW.open&amp;&amp;!PIL_CHILD)return`&lt;div class=&quot;pil-away&quot;&gt;&lt;b&gt;Les comptes rendus et notes sont ouverts dans une fenêtre séparée.&lt;/b&gt;&lt;span&gt;Vous pouvez la placer sur un autre écran. Les modifications s&#x27;enregistrent avec le projet de cette fenêtre-ci.&lt;/span&gt;&lt;button class=&quot;btn primary&quot; data-attach&gt;Ramener ici&lt;/button&gt;&lt;/div&gt;`;
   if(!Array.isArray(S.crs)||!Array.isArray(S.pnotes)||!Array.isArray(S.contacts))pilMig(S);
@@ -10847,7 +11102,7 @@ function pilHTML(){
       &lt;button class=&quot;pil-new&quot; data-pnew&gt;${nt?&quot;+ Nouvelle note&quot;:&quot;+ Nouveau compte rendu&quot;}&lt;/button&gt;
       &lt;button class=&quot;pil-new&quot; data-annu=&quot;&quot; style=&quot;border-style:solid&quot;&gt;Annuaire de l&#x27;opération · ${(S.contacts||[]).length} contact${(S.contacts||[]).length&gt;1?&quot;s&quot;:&quot;&quot;}&lt;/button&gt;
       &lt;label class=&quot;pil-srch&quot;&gt;&lt;svg width=&quot;15&quot; height=&quot;15&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot; style=&quot;color:var(--rg-ink)&quot;&gt;&lt;circle cx=&quot;11&quot; cy=&quot;11&quot; r=&quot;7&quot;/&gt;&lt;path d=&quot;M20 20l-3.5-3.5&quot;/&gt;&lt;/svg&gt;&lt;input id=&quot;pil-q&quot; value=&quot;${esc(S.pilQ||&quot;&quot;)}&quot; placeholder=&quot;${nt?&quot;Rechercher dans les notes…&quot;:&quot;Rechercher un compte rendu…&quot;}&quot; aria-label=&quot;Rechercher&quot;&gt;&lt;/label&gt;
-      &lt;div id=&quot;pil-list&quot; style=&quot;display:flex;flex-direction:column;gap:8px&quot;&gt;${pilListHTML(nt)}&lt;/div&gt;
+      ${nt?&quot;&quot;:pilRtSel()}&lt;div id=&quot;pil-list&quot; style=&quot;display:flex;flex-direction:column;gap:8px&quot;&gt;${pilListHTML(nt)}&lt;/div&gt;
     &lt;/div&gt;
   &lt;/aside&gt;
   ${nt?pilNoteHTML(pilNote()):pilCrHTML(pilCur())}
@@ -10863,12 +11118,217 @@ function pilRefocus(el){const at=[&quot;data-f&quot;,&quot;data-dv&quot;,&quot;d
   if(n.isContentEditable){const r=document.createRange();r.selectNodeContents(n);r.collapse(false);const g=getSelection();g.removeAllRanges();g.addRange(r)}}
 function pilFit(t){t.style.height=&quot;auto&quot;;t.style.height=Math.max(32,Math.ceil(t.scrollHeight/32)*32)+&quot;px&quot;}
 function pilNdUi(t,nd){t.classList.toggle(&quot;nd&quot;,nd);if(nd)t.title=&quot;Pas dans l&#x27;annuaire de l&#x27;opération : choisissez un contact pour pouvoir le relancer par e-mail&quot;;else t.removeAttribute(&quot;title&quot;)}
+/* ======================================================================
+   Pilotage transversal : points à suivre, convocation, relance groupée,
+   registre des décisions, types de réunion, pièces jointes, rappel avant échéance.
+   Données : c.rt (type de réunion), d.s / d.suite (point à suivre), c.conv (convocations),
+   c.pj / n.pj (pièces jointes), c.pjPdf (photos dans le PDF), S.reuTypes (types du projet),
+   getAg().soonJ (rappel avant échéance, en jours).
+   ====================================================================== */
+const REU_T0=[{k:&quot;&quot;,l:&quot;Réunion&quot;,c:&quot;&quot;,odj:[]},{k:&quot;conc&quot;,l:&quot;Réunion de conception&quot;,c:&quot;CONC&quot;,odj:[]},{k:&quot;moa&quot;,l:&quot;Réunion avec le maître d&#x27;ouvrage&quot;,c:&quot;MOA&quot;,odj:[]},
+  {k:&quot;bet&quot;,l:&quot;Réunion avec les bureaux d&#x27;études&quot;,c:&quot;BET&quot;,odj:[]},{k:&quot;copil&quot;,l:&quot;Comité de pilotage&quot;,c:&quot;COPIL&quot;,odj:[]}];
+function reuTypes(){const L=Array.isArray(S.reuTypes)&amp;&amp;S.reuTypes.length?S.reuTypes:REU_T0;return L.some(t=&gt;!t.k)?L:[REU_T0[0],...L]}
+const reuT=k=&gt;reuTypes().find(t=&gt;t.k===(k||&quot;&quot;))||(k?{k,l:&quot;Réunion &quot;+k,c:String(k).toUpperCase(),odj:[]}:REU_T0[0]);
+const reuCode=c=&gt;{const t=c&amp;&amp;c.rt?reuT(c.rt):null;return t&amp;&amp;t.c?t.c+&quot;-&quot;:&quot;&quot;};
+const pilTitre=c=&gt;c&amp;&amp;c.rt?&quot;Compte rendu · &quot;+reuT(c.rt).l:&quot;Compte rendu de réunion&quot;;
+
+/* ---------- #68 points à suivre ---------- */
+const PIL_SUITE_RE=/\s*\(suite du [^()]*\)\s*$/;
+const pilPtTitre=(d,i)=&gt;{const t=atPlain(d.t||&quot;&quot;).replace(PIL_SUITE_RE,&quot;&quot;).trim();if(t)return t;const x=atPlain(d.x||&quot;&quot;).split(&quot;\n&quot;).map(s=&gt;s.trim()).find(Boolean)||&quot;&quot;;return x?(x.length&gt;80?x.slice(0,77)+&quot;…&quot;:x):&quot;Point &quot;+(i+1)};
+/* points marqués « à suivre » d&#x27;un compte rendu, à reprendre dans le suivant */
+const pilSuivre=c=&gt;(c&amp;&amp;c.dev||[]).map((d,i)=&gt;d.s?{t:`${pilPtTitre(d,i)} (suite du ${crCode(c)})`,from:crCode(c)}:null).filter(Boolean);
+const pilSvHTML=(d,i)=&gt;`&lt;label class=&quot;pil-sv&quot; title=&quot;Le point sera repris à l&#x27;ordre du jour du compte rendu suivant&quot;&gt;&lt;input type=&quot;checkbox&quot; data-dvs=&quot;${i}&quot; ${d.s?&quot;checked&quot;:&quot;&quot;}&gt; À suivre&lt;/label&gt;${d.suite?`&lt;span class=&quot;pil-suite&quot;&gt;Suite du ${esc(d.suite)}&lt;/span&gt;`:&quot;&quot;}`;
+function pilNewCr(rt){rt=rt==null?&quot;&quot;:String(rt);
+  const L=S.crs,same=L.filter(c=&gt;(c.rt||&quot;&quot;)===rt),prev=same[same.length-1]||null,prev0=prev||L[L.length-1],num=same.reduce((m,c)=&gt;Math.max(m,c.num||0),0)+1;
+  const T0=reuT(rt),tpl=(T0.odj||[]).map(s=&gt;String(s).trim()).filter(Boolean),car=prev?pilSuivre(prev):[];
+  const odj=[...tpl,...car.map(x=&gt;x.t)],dev=[...tpl.map(t=&gt;({t,x:&quot;&quot;,d:&quot;&quot;})),...car.map(x=&gt;({t:x.t,x:&quot;&quot;,d:&quot;&quot;,s:true,suite:x.from}))];
+  const c={id:uid(),num,phase:S.projet.phase||&quot;&quot;,date:isoToday(),h1:&quot;&quot;,h2:&quot;&quot;,lieu:prev0?prev0.lieu:&quot;&quot;,redac:prev0?prev0.redac:(ME||&quot;&quot;),objet:&quot;&quot;,
+    part:prev0?prev0.part.map(p=&gt;({c:p.c,p:&quot;present&quot;})):[],diff:prev0?[...prev0.diff]:[],odj:odj.length?odj:[&quot;&quot;],dev:dev.length?dev:[{t:&quot;&quot;,x:&quot;&quot;,d:&quot;&quot;}],act:[],prox:&quot;&quot;,clo:&quot;&quot;};
+  if(rt)c.rt=rt;L.push(c);S.pilSel=c.id;save();renderOut();
+  if(car.length)toast(`${car.length} point${car.length&gt;1?&quot;s&quot;:&quot;&quot;} « à suivre » du ${crCode(prev)} repris à l&#x27;ordre du jour.`,4500)}
+/* menu « + Nouveau compte rendu » : type de réunion */
+function pilNewMenu(b){const old=document.querySelector(&quot;.pil-tmenu&quot;);if(old){old.remove();return}
+  const m=document.createElement(&quot;div&quot;);m.className=&quot;pil-tmenu&quot;;m.setAttribute(&quot;role&quot;,&quot;menu&quot;);
+  m.innerHTML=reuTypes().map(t=&gt;{const same=(S.crs||[]).filter(c=&gt;(c.rt||&quot;&quot;)===t.k),num=same.reduce((x,c)=&gt;Math.max(x,c.num||0),0)+1;
+    return`&lt;button role=&quot;menuitem&quot; data-pnewt=&quot;${esc(t.k)}&quot;&gt;&lt;b&gt;${esc(t.l)}&lt;/b&gt;&lt;small&gt;CR-${t.c?esc(t.c)+&quot;-&quot;:&quot;&quot;}${String(num).padStart(2,&quot;0&quot;)}${(t.odj||[]).filter(Boolean).length?&quot; · ordre du jour type&quot;:&quot;&quot;}&lt;/small&gt;&lt;/button&gt;`}).join(&quot;&quot;)+
+    `&lt;button role=&quot;menuitem&quot; data-reutypes class=&quot;pil-tm2&quot;&gt;Types de réunion et ordres du jour types…&lt;/button&gt;`;
+  b.after(m);const close=e=&gt;{if(!m.contains(e.target)&amp;&amp;e.target!==b){m.remove();document.removeEventListener(&quot;mousedown&quot;,close,true)}};setTimeout(()=&gt;document.addEventListener(&quot;mousedown&quot;,close,true),0)}
+/* types de réunion du projet : libellé, code de numérotation, ordre du jour type */
+function openReuTypes(){let L=JSON.parse(JSON.stringify(reuTypes()));
+  const draw=()=&gt;`&lt;p class=&quot;hint&quot; style=&quot;margin:0 0 10px&quot;&gt;Chaque type a sa propre numérotation (CR-MOA-01, CR-MOA-02…). L&#x27;ordre du jour type, un point par ligne, remplit chaque nouveau compte rendu de ce type. Les comptes rendus existants ne changent pas.&lt;/p&gt;
+    &lt;div class=&quot;reu-l&quot;&gt;${L.map((t,i)=&gt;`&lt;div class=&quot;reu-r&quot; data-ri=&quot;${i}&quot;&gt;&lt;div class=&quot;reu-h&quot;&gt;&lt;input class=&quot;f&quot; data-rk=&quot;l&quot; value=&quot;${esc(t.l)}&quot; aria-label=&quot;Libellé du type&quot; placeholder=&quot;Libellé&quot;&gt;${t.k?`&lt;input class=&quot;f reu-c&quot; data-rk=&quot;c&quot; value=&quot;${esc(t.c)}&quot; aria-label=&quot;Code dans la numérotation&quot; placeholder=&quot;Code&quot; maxlength=&quot;8&quot;&gt;&lt;button class=&quot;pil-x&quot; data-rdel=&quot;${i}&quot; title=&quot;Supprimer ce type&quot; aria-label=&quot;Supprimer ce type&quot;&gt;✕&lt;/button&gt;`:`&lt;span class=&quot;hint reu-c&quot;&gt;sans code&lt;/span&gt;&lt;span style=&quot;width:26px&quot;&gt;&lt;/span&gt;`}&lt;/div&gt;
+      &lt;textarea class=&quot;f&quot; data-rk=&quot;odj&quot; rows=&quot;2&quot; placeholder=&quot;Ordre du jour type (facultatif), un point par ligne&quot;&gt;${esc((t.odj||[]).join(&quot;\n&quot;))}&lt;/textarea&gt;&lt;/div&gt;`).join(&quot;&quot;)}&lt;/div&gt;
+    &lt;button class=&quot;pil-mini&quot; data-radd&gt;+ Type de réunion&lt;/button&gt;`;
+  openModal(&quot;Types de réunion&quot;,draw(),`&lt;button class=&quot;btn&quot; data-m=&quot;cancel&quot;&gt;Annuler&lt;/button&gt;&lt;button class=&quot;btn primary&quot; id=&quot;reu-ok&quot;&gt;Enregistrer&lt;/button&gt;`,{focus:false,help:&quot;&quot;});
+  const body=$(&quot;#m-body&quot;);
+  body.oninput=e=&gt;{const t=e.target,r=t.closest(&quot;[data-ri]&quot;);if(!r||!t.dataset.rk)return;const x=L[+r.dataset.ri];if(t.dataset.rk===&quot;odj&quot;)x.odj=t.value.split(&quot;\n&quot;);else x[t.dataset.rk]=t.value};
+  body.onclick=e=&gt;{const b=e.target.closest(&quot;button&quot;);if(!b)return;
+    if(b.dataset.radd!==undefined){L.push({k:&quot;t&quot;+uid().slice(0,6),l:&quot;&quot;,c:&quot;&quot;,odj:[]});body.innerHTML=draw();const i=body.querySelectorAll(&#x27;[data-rk=&quot;l&quot;]&#x27;);i[i.length-1].focus();return}
+    if(b.dataset.rdel){const t=L[+b.dataset.rdel];if((S.crs||[]).some(c=&gt;c.rt===t.k))return toast(`Des comptes rendus sont de ce type : il est gardé.`,3500);L.splice(+b.dataset.rdel,1);body.innerHTML=draw()}};
+  $(&quot;#reu-ok&quot;).onclick=()=&gt;{L=L.filter(t=&gt;!t.k||(t.l||&quot;&quot;).trim());L.forEach(t=&gt;{t.l=(t.l||&quot;&quot;).trim()||&quot;Réunion&quot;;t.c=String(t.c||&quot;&quot;).trim().toUpperCase().replace(/[^A-Z0-9]/g,&quot;&quot;);t.odj=(t.odj||[]).map(s=&gt;s.trim()).filter(Boolean)});
+    const codes=L.filter(t=&gt;t.k).map(t=&gt;t.c);if(codes.some(c=&gt;!c))return toast(&quot;Chaque type a besoin d&#x27;un code (MOA, BET…).&quot;,3500);if(new Set(codes).size&lt;codes.length)return toast(&quot;Deux types ont le même code.&quot;,3500);
+    S.reuTypes=L;closeModal();save();renderOut();toast(&quot;Types de réunion enregistrés.&quot;,2500)}}
+const pilRtOk=x=&gt;S.pilRtF==null||S.pilRtF===&quot;*&quot;||(x.rt||&quot;&quot;)===S.pilRtF;
+function pilRtSel(){const used=[...new Set((S.crs||[]).map(c=&gt;c.rt||&quot;&quot;))];if(used.length&lt;2&amp;&amp;!used.some(Boolean))return&quot;&quot;;
+  return`&lt;select class=&quot;f pil-rtf&quot; id=&quot;pil-rtf&quot; aria-label=&quot;Type de réunion&quot;&gt;&lt;option value=&quot;*&quot;&gt;Tous les types de réunion&lt;/option&gt;${reuTypes().filter(t=&gt;used.includes(t.k)).map(t=&gt;`&lt;option value=&quot;${esc(t.k)}&quot; ${S.pilRtF===t.k?&quot;selected&quot;:&quot;&quot;}&gt;${esc(t.l)}&lt;/option&gt;`).join(&quot;&quot;)}&lt;/select&gt;`}
+
+/* ---------- #69 convocation ---------- */
+const pilHM=s=&gt;{const m=String(s||&quot;&quot;).match(/(\d{1,2})\s*(?:h|:|H)\s*(\d{2})?/);if(!m)return null;const h=+m[1],mi=+(m[2]||0);return h&lt;24&amp;&amp;mi&lt;60?[h,mi]:null};
+const icsEsc=s=&gt;String(s||&quot;&quot;).replace(/\\/g,&quot;\\\\&quot;).replace(/;/g,&quot;\\;&quot;).replace(/,/g,&quot;\\,&quot;).replace(/\r?\n/g,&quot;\\n&quot;);
+const icsFold=l=&gt;{const o=[];let s=l;while(s.length&gt;73){o.push(s.slice(0,73));s=&quot; &quot;+s.slice(73)}o.push(s);return o.join(&quot;\r\n&quot;)};
+function pilIcs(c){const P=S.projet,d=String(c.date||isoToday()).replace(/-/g,&quot;&quot;),p2=n=&gt;String(n).padStart(2,&quot;0&quot;),a=pilHM(c.h1);
+  let st,en;if(a){const b=pilHM(c.h2)||(()=&gt;{const m=a[0]*60+a[1]+90;return[Math.min(23,Math.floor(m/60)),m&gt;=1440?59:m%60]})();st=`DTSTART:${d}T${p2(a[0])}${p2(a[1])}00`;en=`DTEND:${d}T${p2(b[0])}${p2(b[1])}00`}
+  else{const x=new Date((c.date||isoToday())+&quot;T12:00:00&quot;);x.setDate(x.getDate()+1);st=`DTSTART;VALUE=DATE:${d}`;en=`DTEND;VALUE=DATE:${x.getFullYear()}${p2(x.getMonth()+1)}${p2(x.getDate())}`}
+  const now=new Date(),stamp=`${now.getUTCFullYear()}${p2(now.getUTCMonth()+1)}${p2(now.getUTCDate())}T${p2(now.getUTCHours())}${p2(now.getUTCMinutes())}00Z`;
+  const odj=c.odj.map(t=&gt;atPlain(t).trim()).filter(Boolean);
+  const L=[&quot;BEGIN:VCALENDAR&quot;,&quot;VERSION:2.0&quot;,&quot;PRODID:-//Prescrire//Comptes rendus//FR&quot;,&quot;CALSCALE:GREGORIAN&quot;,&quot;METHOD:PUBLISH&quot;,&quot;BEGIN:VEVENT&quot;,`UID:${c.id}@prescrire`,`DTSTAMP:${stamp}`,st,en,
+    `SUMMARY:${icsEsc([P.nom,reuT(c.rt).l+&quot; n° &quot;+c.num].filter(Boolean).join(&quot; – &quot;))}`,...(c.lieu?[`LOCATION:${icsEsc(c.lieu)}`]:[]),
+    `DESCRIPTION:${icsEsc([c.objet,odj.length?&quot;Ordre du jour :\n&quot;+odj.map((t,i)=&gt;`${i+1}. ${t}`).join(&quot;\n&quot;):&quot;&quot;].filter(Boolean).join(&quot;\n\n&quot;))}`,&quot;END:VEVENT&quot;,&quot;END:VCALENDAR&quot;];
+  return L.map(icsFold).join(&quot;\r\n&quot;)+&quot;\r\n&quot;}
+const pilIcsName=c=&gt;`${S.projet.nom?S.projet.nom.replace(/[\\/:*?&quot;&lt;&gt;|]/g,&quot;&quot;)+&quot; - &quot;:&quot;&quot;}${reuT(c.rt).l.toLowerCase()} n° ${c.num} du ${pilDate(c.date).replace(/\//g,&quot;-&quot;)}.ics`;
+function pilConvBody(c){const odj=c.odj.map(t=&gt;atPlain(t).trim()).filter(Boolean),A=typeof getAg===&quot;function&quot;?getAg():{},sig=[c.redac||(typeof myName===&quot;function&quot;?myName():&quot;&quot;),A.nom,A.tel].filter(Boolean).join(&quot;\n&quot;);
+  return`Madame, Monsieur,\n\nVous êtes convié(e) à la ${reuT(c.rt).l.toLowerCase()} n° ${c.num}${S.projet.nom?&quot; de l&#x27;opération &quot;+S.projet.nom:&quot;&quot;}, qui se tiendra le ${pilDate(c.date,true)}${c.h1?&quot; à &quot;+c.h1:&quot;&quot;}${c.lieu?&quot; (&quot;+c.lieu+&quot;)&quot;:&quot;&quot;}.${c.objet?&quot;\n\nObjet : &quot;+c.objet:&quot;&quot;}\n\n${odj.length?&quot;Ordre du jour :\n&quot;+odj.map((t,i)=&gt;`${i+1}. ${t}`).join(&quot;\n&quot;)+&quot;\n\n&quot;:&quot;&quot;}L&#x27;invitation jointe (.ics) ajoute la réunion à votre agenda.\n\nBien cordialement,\n${sig}`}
+function pilConv(c){if(!c)return;const R=c.part.map(p=&gt;ctOf(p.c)).filter(Boolean),subj=`${S.projet.nom||&quot;Projet&quot;} – Convocation : ${reuT(c.rt).l.toLowerCase()} n° ${c.num} du ${pilDate(c.date,true)}${c.h1?&quot; à &quot;+c.h1:&quot;&quot;}`;
+  const ics=()=&gt;({name:pilIcsName(c),blob:new Blob([pilIcs(c)],{type:&quot;text/calendar&quot;})}),done=d=&gt;{(c.conv=c.conv||[]).push(d||isoToday());save();renderOut()};
+  if(!R.length)return toast(&quot;Ajoutez d&#x27;abord les participants à convoquer.&quot;,3500);
+  if(typeof sendDlg===&quot;function&quot;)return sendDlg({titre:&quot;Convoquer à la réunion &quot;+crCode(c),to:R.map(k=&gt;k.email).filter(Boolean),sans:R.filter(k=&gt;!k.email).map(ctName),jk:&quot;nt&quot;,jx:`Convocation ${crCode(c)}`,
+    subj:typeof affSubj===&quot;function&quot;?affSubj(subj):subj,body:pilConvBody(c),files:[{lbl:&quot;Invitation d&#x27;agenda (.ics)&quot;,fn:ics}],onSent:i=&gt;done(i&amp;&amp;i.d)});
+  /* version sans fenêtre d&#x27;envoi : l&#x27;invitation est enregistrée, le message s&#x27;ouvre dans la messagerie */
+  const to=R.map(k=&gt;k.email).filter(Boolean).join(&quot;,&quot;);
+  openModal(&quot;Convoquer à la réunion &quot;+crCode(c),`&lt;p style=&quot;margin:0 0 8px&quot;&gt;Destinataires : ${R.map(k=&gt;`&lt;b&gt;${esc(ctName(k))}&lt;/b&gt;${k.email?&quot;&quot;:` &lt;i class=&quot;hint&quot;&gt;(pas d&#x27;e-mail)&lt;/i&gt;`}`).join(&quot;, &quot;)}&lt;/p&gt;&lt;p class=&quot;hint&quot; style=&quot;margin:0&quot;&gt;L&#x27;invitation d&#x27;agenda (.ics) est d&#x27;abord enregistrée sur votre ordinateur : joignez-la au message qui s&#x27;ouvre.&lt;/p&gt;`,
+    `&lt;button class=&quot;btn&quot; data-m=&quot;cancel&quot;&gt;Annuler&lt;/button&gt;&lt;button class=&quot;btn primary&quot; id=&quot;cv-go&quot;&gt;Préparer la convocation&lt;/button&gt;`,{focus:false,help:&quot;&quot;});
+  $(&quot;#cv-go&quot;).onclick=async()=&gt;{const ok=await saveMany([ics()]);if(ok===false)return;closeModal();
+    openUrlExt(`mailto:${encodeURIComponent(to).replace(/%2C/g,&quot;,&quot;).replace(/%40/g,&quot;@&quot;)}?subject=${encodeURIComponent(subj)}&amp;body=${encodeURIComponent(pilConvBody(c))}`);done()}}
+const pilConvInfo=c=&gt;(c.conv||[]).length?`&lt;div class=&quot;pil-conv&quot;&gt;Convocation envoyée le ${esc(pilDate(c.conv[c.conv.length-1],true))}${c.conv.length&gt;1?` (${c.conv.length} envois)`:&quot;&quot;}&lt;/div&gt;`:&quot;&quot;;
+
+/* ---------- #70 relance groupée ---------- */
+function pilLateAll(){const out=[];
+  (S.crs||[]).forEach(c=&gt;c.act.forEach(a=&gt;{if(a.etat===&quot;ok&quot;||!atPlain(a.x||&quot;&quot;).trim()||!pilLate(a.ech,c.date))return;
+    out.push({o:a,nk:&quot;resp&quot;,ik:&quot;rc&quot;,who:a.resp||&quot;&quot;,x:atPlain(a.x).trim(),src:`${crCode(c)} du ${pilDate(c.date)}`,ech:a.ech})}));
+  (S.pnotes||[]).forEach(n=&gt;n.suites.forEach(t=&gt;{if(!(t.x||&quot;&quot;).trim()||pilSAct(t)||t.done||!pilLate(t.ech,n.date))return;
+    out.push({o:t,nk:&quot;qui&quot;,ik:&quot;qc&quot;,who:t.qui||&quot;&quot;,x:String(t.x).trim(),src:`note n° ${n.num} du ${pilDate(n.date)}`,ech:t.ech})}));
+  const G=new Map();out.forEach(it=&gt;{const k=pilLink(it.o,it.nk,it.ik),key=k?&quot;k:&quot;+k.id:&quot;n:&quot;+norm(it.who);if(key===&quot;n:&quot;)return;
+    if(!G.has(key))G.set(key,{k,nom:k?ctName(k):it.who,mail:k&amp;&amp;k.email||&quot;&quot;,items:[]});G.get(key).items.push(it)});
+  return[...G.values()].sort((a,b)=&gt;b.items.length-a.items.length||String(a.nom).localeCompare(String(b.nom)))}
+const pilRelAllBtn=()=&gt;{const G=pilLateAll();return G.length?`&lt;button class=&quot;pil-relall&quot; data-relall title=&quot;Un seul e-mail par intervenant, avec toutes ses actions et tâches en retard&quot;&gt;${typeof MAILI!==&quot;undefined&quot;?MAILI:&quot;&quot;}Relancer tout le monde · ${G.length}&lt;/button&gt;`:&quot;&quot;};
+function pilRelBody(g){const A=getAg(),sig=[myName(),A.nom,A.tel].filter(Boolean).join(&quot;\n&quot;);
+  return`Bonjour ${g.nom||&quot;Madame, Monsieur&quot;},\n\nSauf erreur de notre part, les points suivants, qui vous concernent${S.projet.nom?&quot; dans l&#x27;opération &quot;+S.projet.nom:&quot;&quot;}, sont toujours en attente :\n\n${g.items.map(it=&gt;`- ${it.x} (${it.src}${it.ech?&quot;, échéance &quot;+it.ech:&quot;&quot;})`).join(&quot;\n&quot;)}\n\nPourriez-vous nous indiquer où ils en sont, ou nous transmettre les éléments au plus vite ?\n\nCordialement,\n\n${sig}`}
+function pilRelAll(){const G=pilLateAll();if(!G.length)return toast(&quot;Aucune action ni tâche en retard.&quot;,2500);const sent=new Set();
+  const subj=g=&gt;{const s=`${S.projet.nom?S.projet.nom+&quot; — &quot;:&quot;&quot;}relance : ${g.items.length} point${g.items.length&gt;1?&quot;s&quot;:&quot;&quot;} en attente`;return typeof affSubj===&quot;function&quot;?affSubj(s):s};
+  const mark=(g,i)=&gt;{const d=isoD(rcToday());g.items.forEach(it=&gt;(it.o.rel=it.o.rel||[]).push(d));sent.add(i);save()};
+  const one=async(g,i)=&gt;{if(!g.mail)return;if(typeof mailDraft===&quot;function&quot;){const v=await mailDraft({to:[g.mail],subj:subj(g),body:pilRelBody(g)});if(!v)return}
+    else openUrlExt(`mailto:${encodeURIComponent(g.mail).replace(/%40/g,&quot;@&quot;)}?subject=${encodeURIComponent(subj(g))}&amp;body=${encodeURIComponent(pilRelBody(g))}`);mark(g,i)};
+  const draw=()=&gt;`&lt;p class=&quot;hint&quot; style=&quot;margin:0 0 10px&quot;&gt;Un e-mail par intervenant, avec toutes ses actions et tâches en retard, comptes rendus et notes confondus. La date de relance est notée sur chaque point.&lt;/p&gt;
+    &lt;div class=&quot;rla-l&quot;&gt;${G.map((g,i)=&gt;`&lt;div class=&quot;rla-r${sent.has(i)?&quot; ok&quot;:&quot;&quot;}&quot;&gt;&lt;div class=&quot;rla-h&quot;&gt;&lt;b&gt;${esc(g.nom)}&lt;/b&gt;&lt;span class=&quot;hint&quot;&gt;${g.mail?esc(g.mail):&quot;pas d&#x27;e-mail dans l&#x27;annuaire&quot;}&lt;/span&gt;&lt;span style=&quot;flex:1&quot;&gt;&lt;/span&gt;${sent.has(i)?`&lt;span class=&quot;rla-ok&quot;&gt;✓ Préparé&lt;/span&gt;`:g.mail?`&lt;button class=&quot;btn&quot; data-rlg=&quot;${i}&quot;&gt;${typeof MAILI!==&quot;undefined&quot;?MAILI:&quot;&quot;} Préparer&lt;/button&gt;`:&quot;&quot;}&lt;/div&gt;
+      &lt;ul&gt;${g.items.map(it=&gt;`&lt;li&gt;${esc(it.x)} &lt;small class=&quot;hint&quot;&gt;${esc(it.src)}${it.ech?&quot; · échéance &quot;+esc(it.ech):&quot;&quot;}&lt;/small&gt;&lt;/li&gt;`).join(&quot;&quot;)}&lt;/ul&gt;&lt;/div&gt;`).join(&quot;&quot;)}&lt;/div&gt;`;
+  const all=typeof mailDraft===&quot;function&quot;&amp;&amp;G.filter(g=&gt;g.mail).length&gt;1;
+  openModal(&quot;Relancer tout le monde&quot;,draw(),`&lt;button class=&quot;btn&quot; data-m=&quot;close&quot;&gt;Fermer&lt;/button&gt;${all?`&lt;button class=&quot;btn primary&quot; id=&quot;rla-all&quot;&gt;Tout préparer&lt;/button&gt;`:&quot;&quot;}`,{wide:true,focus:false,help:&quot;&quot;});
+  const body=$(&quot;#m-body&quot;),fin=()=&gt;{renderOut()};
+  body.onclick=async e=&gt;{const b=e.target.closest(&quot;[data-rlg]&quot;);if(!b)return;const i=+b.dataset.rlg;b.disabled=true;await one(G[i],i);body.innerHTML=draw();fin()};
+  if(all)$(&quot;#rla-all&quot;).onclick=async e=&gt;{e.target.disabled=true;for(let i=0;i&lt;G.length;i++)if(G[i].mail&amp;&amp;!sent.has(i))await one(G[i],i);body.innerHTML=draw();fin()}}
+
+/* ---------- #71 registre des décisions ---------- */
+const pilDecOf=d=&gt;String(d.d||&quot;&quot;).split(&quot;\n&quot;).map(x=&gt;x.trim()).filter(Boolean);
+function pilDecAll(){const out=[];(S.crs||[]).forEach(c=&gt;c.dev.forEach((d,i)=&gt;pilDecOf(d).forEach(x=&gt;out.push({c,i,pt:pilPtTitre(d,i),x}))));
+  return out.sort((a,b)=&gt;String(b.c.date||&quot;&quot;).localeCompare(String(a.c.date||&quot;&quot;))||(b.c.num||0)-(a.c.num||0)||a.i-b.i)}
+function pilDecLots(){return(S.lots||[]).map(l=&gt;({id:l.id,nr:typeof IDX!==&quot;undefined&quot;&amp;&amp;IDX[l.id]?IDX[l.id].nr:&quot;&quot;,nom:l.nom||&quot;&quot;}))}
+function pilDecHit(z){const q=norm(S.pilDq||&quot;&quot;);if(q&amp;&amp;!norm(atPlain(z.x+&quot; &quot;+z.pt+&quot; &quot;+crCode(z.c))).includes(q))return false;
+  if(S.pilDl){const l=pilDecLots().find(x=&gt;x.id===S.pilDl);if(l){const t=norm(atPlain(z.x+&quot; &quot;+z.pt+&quot; &quot;+(z.c.dev[z.i]&amp;&amp;z.c.dev[z.i].x||&quot;&quot;)));
+    if(!((l.nom&amp;&amp;t.includes(norm(l.nom)))||(l.nr&amp;&amp;new RegExp(&quot;\\blot\\s*(n°\\s*)?0*&quot;+String(l.nr).replace(/^0+/,&quot;&quot;)+&quot;\\b&quot;).test(t))))return false}}
+  return true}
+const pilDecList=()=&gt;{const L=pilDecAll().filter(pilDecHit);return L.map(z=&gt;`&lt;article class=&quot;pil-act pil-dec&quot;&gt;&lt;div class=&quot;ah&quot;&gt;&lt;span&gt;&lt;button class=&quot;pil-lk&quot; data-dgo=&quot;${z.c.id}&quot; title=&quot;Ouvrir le compte rendu&quot;&gt;${crCode(z.c)}&lt;/button&gt; · ${esc(pilDate(z.c.date))}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ab&quot;&gt;&lt;b&gt;${esc(z.x)}&lt;/b&gt;&lt;span&gt;${esc(z.pt)}&lt;/span&gt;&lt;/div&gt;&lt;/article&gt;`).join(&quot;&quot;)||`&lt;p class=&quot;pil-empty&quot;&gt;${pilDecAll().length?&quot;Aucune décision ne correspond.&quot;:&quot;Aucune décision pour l&#x27;instant. Elles se notent sous chaque point du développement (→ Décision).&quot;}&lt;/p&gt;`};
+function pilDecHTML(){const n=pilDecAll().length,lots=pilDecLots();
+  return`&lt;aside class=&quot;pil-r pil-col&quot;&gt;&lt;h3 class=&quot;pil-hd&quot;&gt;Registre des décisions · ${n}&lt;/h3&gt;${pilSideTabs(&quot;dec&quot;)}
+    &lt;div class=&quot;pil-in&quot;&gt;&lt;div class=&quot;pil-decf&quot;&gt;&lt;input class=&quot;f&quot; id=&quot;pil-dq&quot; value=&quot;${esc(S.pilDq||&quot;&quot;)}&quot; placeholder=&quot;Rechercher une décision…&quot; aria-label=&quot;Rechercher une décision&quot;&gt;${lots.length?`&lt;select class=&quot;f&quot; id=&quot;pil-dl&quot; aria-label=&quot;Lot&quot;&gt;&lt;option value=&quot;&quot;&gt;Tous les lots&lt;/option&gt;${lots.map(l=&gt;`&lt;option value=&quot;${esc(l.id)}&quot; ${S.pilDl===l.id?&quot;selected&quot;:&quot;&quot;}&gt;${esc((l.nr?&quot;Lot &quot;+l.nr+&quot; &quot;:&quot;&quot;)+l.nom)}&lt;/option&gt;`).join(&quot;&quot;)}&lt;/select&gt;`:&quot;&quot;}
+    ${n?`&lt;button class=&quot;pil-mini&quot; data-decpdf&gt;Exporter en PDF&lt;/button&gt;`:&quot;&quot;}&lt;/div&gt;&lt;div id=&quot;pil-decl&quot; style=&quot;display:flex;flex-direction:column;gap:8px&quot;&gt;${pilDecList()}&lt;/div&gt;&lt;/div&gt;&lt;/aside&gt;`}
+const pilSideTabs=sel=&gt;`&lt;div class=&quot;pil-tabs x4&quot; role=&quot;tablist&quot;&gt;${[[&quot;moe&quot;,&quot;MOE&quot;,&quot;&quot;],[&quot;moa&quot;,&quot;MOA&quot;,&quot;&quot;],[&quot;nt&quot;,&quot;Notes&quot;,&quot;Tâches des notes&quot;],[&quot;dec&quot;,&quot;Décisions&quot;,&quot;Registre des décisions&quot;]].map(([k,l,t])=&gt;`&lt;button role=&quot;tab&quot; data-side=&quot;${k}&quot; aria-selected=&quot;${sel===k}&quot;${t?` title=&quot;${t}&quot;`:&quot;&quot;}&gt;${l}&lt;/button&gt;`).join(&quot;&quot;)}&lt;/div&gt;`;
+async function pilDecPdf(){if(!needLib(&quot;pdfMake&quot;))return null;const P=S.projet,L=pilDecAll().filter(pilDecHit),INK=&quot;#0050c8&quot;,MUT=&quot;#5b6674&quot;,HEAD=&quot;#e2edfa&quot;,RULE=&quot;#c9dcf0&quot;,LINE=&quot;#d6e4f3&quot;;
+  const l=S.pilDl&amp;&amp;pilDecLots().find(x=&gt;x.id===S.pilDl),filt=[S.pilDq?`recherche « ${S.pilDq} »`:&quot;&quot;,l?&quot;lot &quot;+(l.nr?l.nr+&quot; &quot;:&quot;&quot;)+l.nom:&quot;&quot;].filter(Boolean).join(&quot; · &quot;);
+  const th=t=&gt;({text:t,fontSize:8,color:&quot;#3d4754&quot;,fillColor:HEAD});
+  const body=[[th(&quot;Date&quot;),th(&quot;Compte rendu&quot;),th(&quot;Point&quot;),th(&quot;Décision&quot;)],...L.map(z=&gt;[{text:pilDate(z.c.date),noWrap:true},{text:crCode(z.c),color:INK,bold:true,noWrap:true},{text:z.pt,color:MUT},{text:z.x,bold:true}])];
+  const dd={pageSize:&quot;A4&quot;,pageMargins:[40,38,40,44],defaultStyle:{fontSize:9,color:&quot;#1b2430&quot;,lineHeight:1.2},content:[
+    {text:P.nom||&quot;&quot;,fontSize:10,bold:true},{text:&quot;REGISTRE DES DÉCISIONS&quot;,fontSize:16,bold:true,color:INK,margin:[0,14,0,1]},
+    {text:[`${L.length} décision${L.length&gt;1?&quot;s&quot;:&quot;&quot;}`,filt,&quot;au &quot;+pilDate(isoToday(),true)].filter(Boolean).join(&quot; · &quot;),fontSize:9,color:MUT},
+    {canvas:[{type:&quot;line&quot;,x1:0,y1:6,x2:515,y2:6,lineWidth:1.2,lineColor:INK}],margin:[0,0,0,10]},
+    L.length?{table:{headerRows:1,widths:[52,62,120,&quot;*&quot;],body},layout:{hLineColor:i=&gt;i&lt;=1?RULE:LINE,vLineWidth:()=&gt;0,hLineWidth:()=&gt;.6,paddingLeft:()=&gt;5,paddingRight:()=&gt;5,paddingTop:()=&gt;3,paddingBottom:()=&gt;3}}:{text:&quot;Aucune décision.&quot;,color:MUT}],
+    footer:(p,n)=&gt;({columns:[{text:`${P.nom||&quot;&quot;} · registre des décisions`,fontSize:7,color:MUT},{text:`${p} / ${n}`,fontSize:7,color:MUT,alignment:&quot;right&quot;}],margin:[40,14,40,0]})};
+  const blob=await new Promise((ok,ko)=&gt;{try{pdfMake.createPdf(dd).getBlob(ok)}catch(e){ko(e)}});
+  return{name:`${P.nom?P.nom.replace(/[\\/:*?&quot;&lt;&gt;|]/g,&quot;&quot;)+&quot; - &quot;:&quot;&quot;}registre des décisions.pdf`,blob}}
+
+/* ---------- #73 pièces jointes ---------- */
+const PJ_MAX=8e6,pjIsImg=p=&gt;/^image\/(jpeg|png)/.test(p.mime||&quot;&quot;)||/^data:image\/(jpeg|png)/.test(p.data||&quot;&quot;);
+const pjSize=n=&gt;n&gt;=1e6?(n/1e6).toFixed(1).replace(&quot;.&quot;,&quot;,&quot;)+&quot; Mo&quot;:Math.max(1,Math.round(n/1e3))+&quot; ko&quot;;
+function pjRead(file){return new Promise((ok,ko)=&gt;{const r=new FileReader();r.onerror=ko;r.onload=()=&gt;ok(r.result);r.readAsDataURL(file)})}
+/* image : réduite à 1600 px en JPEG, pour ne pas alourdir le projet */
+function pjShrink(src){return new Promise(ok=&gt;{const im=new Image();im.onload=()=&gt;{const k=Math.min(1,1600/Math.max(im.width,im.height)),cv=document.createElement(&quot;canvas&quot;);cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);
+  const g=cv.getContext(&quot;2d&quot;);g.fillStyle=&quot;#fff&quot;;g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);ok(cv.toDataURL(&quot;image/jpeg&quot;,.82))};im.onerror=()=&gt;ok(null);im.src=src})}
+async function pjAdd(o,files){let k=0;for(const f of files){try{
+    if(/^image\//.test(f.type)&amp;&amp;!/svg/.test(f.type)){const d=await pjShrink(await pjRead(f));if(d){(o.pj=o.pj||[]).push({id:uid(),name:f.name,mime:&quot;image/jpeg&quot;,size:Math.round(d.length*.75),data:d});k++;continue}}
+    if(f.size&gt;PJ_MAX){toast(`${f.name} : trop lourd (${pjSize(f.size)}, ${pjSize(PJ_MAX)} au plus). Gardez-le dans le dossier du projet.`,5000);continue}
+    (o.pj=o.pj||[]).push({id:uid(),name:f.name,mime:f.type||&quot;application/octet-stream&quot;,size:f.size,data:await pjRead(f)});k++}catch(e){toast(&quot;Fichier illisible : &quot;+f.name,4000)}}
+  if(k){save();renderOut();toast(`${k} pièce${k&gt;1?&quot;s&quot;:&quot;&quot;} jointe${k&gt;1?&quot;s&quot;:&quot;&quot;}.`,2500)}}
+function pjPick(o){const i=document.createElement(&quot;input&quot;);i.type=&quot;file&quot;;i.multiple=true;i.onchange=()=&gt;{if(i.files&amp;&amp;i.files.length)pjAdd(o,[...i.files])};i.click()}
+const pjBlob=p=&gt;{const s=String(p.data||&quot;&quot;),b=atob(s.slice(s.indexOf(&quot;,&quot;)+1)),u=new Uint8Array(b.length);for(let i=0;i&lt;b.length;i++)u[i]=b.charCodeAt(i);return new Blob([u],{type:p.mime||&quot;application/octet-stream&quot;})};
+function pjView(p){if(typeof crView===&quot;function&quot;)return crView(p.data,p.name);
+  openModal(p.name||&quot;Photo&quot;,`&lt;img src=&quot;${p.data}&quot; alt=&quot;&quot; style=&quot;max-width:100%;max-height:70vh;display:block;margin:auto&quot;&gt;`,`&lt;button class=&quot;btn&quot; id=&quot;pj-sv&quot;&gt;Enregistrer…&lt;/button&gt;&lt;button class=&quot;btn primary&quot; data-m=&quot;close&quot;&gt;Fermer&lt;/button&gt;`,{wide:true,help:&quot;&quot;});$(&quot;#pj-sv&quot;).onclick=()=&gt;saveMany([{name:p.name,blob:pjBlob(p)}])}
+function pjHTML(o,cr,ro){const L=o.pj||[],ph=typeof crPhAll===&quot;function&quot;;
+  return`&lt;div class=&quot;pil-lab&quot;&gt;&lt;span&gt;Pièces jointes${L.length?&quot; · &quot;+L.length:&quot;&quot;}&lt;/span&gt;${ro?&quot;&quot;:`&lt;span style=&quot;display:flex;gap:8px;flex-wrap:wrap;text-decoration:none&quot;&gt;&lt;button class=&quot;pil-mini&quot; data-pjadd&gt;+ Fichier ou photo&lt;/button&gt;${ph?`&lt;button class=&quot;pil-mini&quot; data-pjph&gt;+ Depuis la photothèque&lt;/button&gt;`:&quot;&quot;}&lt;/span&gt;`}&lt;/div&gt;
+  &lt;div class=&quot;pil-pj&quot; data-pjdrop&gt;${L.map(p=&gt;pjIsImg(p)?`&lt;span class=&quot;pj-th&quot;&gt;&lt;img src=&quot;${p.data}&quot; alt=&quot;${esc(p.name)}&quot; data-pjv=&quot;${p.id}&quot; title=&quot;${esc(p.name)}&quot;&gt;${ro?&quot;&quot;:`&lt;button data-pjx=&quot;${p.id}&quot; aria-label=&quot;Retirer ${esc(p.name)}&quot;&gt;×&lt;/button&gt;`}&lt;/span&gt;`
+    :`&lt;span class=&quot;pj-f&quot;&gt;&lt;button class=&quot;pil-lk&quot; data-pjo=&quot;${p.id}&quot; title=&quot;Enregistrer pour l&#x27;ouvrir&quot;&gt;${esc(p.name)}&lt;/button&gt;&lt;small&gt;${pjSize(p.size||0)}&lt;/small&gt;${ro?&quot;&quot;:`&lt;button class=&quot;pil-x&quot; data-pjx=&quot;${p.id}&quot; aria-label=&quot;Retirer ${esc(p.name)}&quot;&gt;✕&lt;/button&gt;`}&lt;/span&gt;`).join(&quot;&quot;)||`&lt;span class=&quot;pil-empty&quot;&gt;${ro?&quot;Aucune pièce jointe.&quot;:&quot;Aucune pièce jointe. Glissez ici des photos ou des fichiers (croquis, e-mail reçu, plan annoté).&quot;}&lt;/span&gt;`}&lt;/div&gt;
+  ${cr&amp;&amp;L.some(pjIsImg)?`&lt;label class=&quot;pil-sv&quot; style=&quot;margin:6px 0 0&quot;&gt;&lt;input type=&quot;checkbox&quot; data-pjpdf ${o.pjPdf?&quot;checked&quot;:&quot;&quot;}${ro?&quot; disabled&quot;:&quot;&quot;}&gt; Inclure les photos dans le PDF du compte rendu&lt;/label&gt;`:&quot;&quot;}`}
+/* photothèque du chantier (Pro) : photos des comptes rendus de chantier et du dossier de photos */
+async function pjFromPh(o){const C=[];try{crPhAll().forEach(([cr,ob,p])=&gt;{const s=crPhSrc(p);if(s)C.push({p,src:s,lb:crCode(cr)})})}catch(e){}
+  try{if(typeof crPhScan===&quot;function&quot;&amp;&amp;T&amp;&amp;CRD().phDir){const sc=await crPhScan();if(sc&amp;&amp;!sc.err)sc.list.filter(x=&gt;PH_OK.test(x.rel)).sort((a,b)=&gt;b.mt-a.mt).slice(0,300).forEach(x=&gt;{if(!C.some(z=&gt;z.p.f===x.rel))C.push({p:{name:pbase(x.rel),f:x.rel},src:T.core.convertFileSrc(absJoin(sc.dir,x.rel)),lb:x.rel})})}}catch(e){}
+  if(!C.length)return toast(&quot;La photothèque est vide.&quot;,3000);const sel=new Set();
+  openModal(&quot;Photos de la photothèque&quot;,`&lt;div class=&quot;php-g&quot; id=&quot;pjp-g&quot;&gt;${C.map((z,i)=&gt;`&lt;button class=&quot;php-i&quot; data-pjp=&quot;${i}&quot; title=&quot;${esc(z.lb)}&quot;&gt;&lt;img src=&quot;${z.src}&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;&gt;&lt;span&gt;${esc(z.p.name||pbase(z.p.f||&quot;&quot;))}&lt;/span&gt;&lt;small&gt;${esc(z.lb)}&lt;/small&gt;&lt;/button&gt;`).join(&quot;&quot;)}&lt;/div&gt;`,
+    `&lt;button class=&quot;btn&quot; data-m=&quot;cancel&quot;&gt;Annuler&lt;/button&gt;&lt;button class=&quot;btn primary&quot; id=&quot;pjp-go&quot; disabled&gt;Joindre&lt;/button&gt;`,{wide:true,help:&quot;&quot;});
+  $(&quot;#pjp-g&quot;).onclick=e=&gt;{const b=e.target.closest(&quot;[data-pjp]&quot;);if(!b)return;const i=+b.dataset.pjp;if(sel.has(i))sel.delete(i);else sel.add(i);b.classList.toggle(&quot;on&quot;,sel.has(i));$(&quot;#pjp-go&quot;).disabled=!sel.size};
+  $(&quot;#pjp-go&quot;).onclick=async()=&gt;{$(&quot;#pjp-go&quot;).disabled=true;let k=0;for(const i of sel){const z=C[i],d=await crPhPdfData(z.p);if(d){(o.pj=o.pj||[]).push({id:uid(),name:z.p.name||pbase(z.p.f||&quot;photo.jpg&quot;),mime:&quot;image/jpeg&quot;,size:Math.round(d.length*.75),data:d});k++}}
+    closeModal();save();renderOut();toast(k?`${k} photo${k&gt;1?&quot;s&quot;:&quot;&quot;} jointe${k&gt;1?&quot;s&quot;:&quot;&quot;}.`:&quot;Photos illisibles.&quot;,2500)}}
+/* photos jointes, à la fin du PDF du compte rendu */
+function pilPjPdf(c,sec){const L=c.pjPdf?(c.pj||[]).filter(pjIsImg):[];if(!L.length)return[];const rows=[];
+  for(let i=0;i&lt;L.length;i+=2)rows.push({columns:[0,1].map(k=&gt;L[i+k]?{stack:[{image:L[i+k].data,fit:[250,190]},{text:L[i+k].name||&quot;&quot;,fontSize:7,color:&quot;#5b6674&quot;,margin:[0,2,0,0]}]}:{text:&quot;&quot;}),columnGap:15,margin:[0,0,0,10],unbreakable:true});
+  return[sec(&quot;Photos&quot;),...rows]}
+/* glisser-déposer de fichiers sur la zone des pièces jointes */
+function pjBindDrop(o,obj){const z=o.querySelector(&quot;[data-pjdrop]&quot;);if(!z||!obj)return;
+  z.ondragover=e=&gt;{if(e.dataTransfer&amp;&amp;[...e.dataTransfer.types].includes(&quot;Files&quot;)){e.preventDefault();z.classList.add(&quot;on&quot;)}};z.ondragleave=()=&gt;z.classList.remove(&quot;on&quot;);
+  z.ondrop=e=&gt;{if(!e.dataTransfer||!e.dataTransfer.files.length)return;e.preventDefault();e.stopPropagation();z.classList.remove(&quot;on&quot;);pjAdd(obj,[...e.dataTransfer.files])}}
+
+/* ---------- #74 rappel avant échéance ---------- */
+const pilSoonJ=()=&gt;{const A=typeof getAg===&quot;function&quot;?getAg():{};return A.soonJ==null?2:+A.soonJ||0};
+function pilSoon(ech,ref){const j=pilSoonJ();if(!j)return false;const e=pilEchD(ech,ref);if(!e)return false;const t=new Date(),d0=new Date(t.getFullYear(),t.getMonth(),t.getDate());return e&gt;=d0&amp;&amp;(e-d0)/864e5&lt;=j}
+
+/* ---------- liaisons avec l&#x27;écran (appelées par bindPil) ---------- */
+function pilPlusInput(t,o){if(t.id===&quot;pil-dq&quot;){S.pilDq=t.value;persist();const r=o.querySelector(&quot;#pil-decl&quot;);if(r)r.innerHTML=pilDecList();return true}return false}
+function pilPlusChange(t,o,c,n){
+  if(t.id===&quot;pil-dl&quot;){S.pilDl=t.value||null;persist();const r=o.querySelector(&quot;#pil-decl&quot;);if(r)r.innerHTML=pilDecList();return true}
+  if(t.id===&quot;pil-rtf&quot;){S.pilRtF=t.value;persist();const l=o.querySelector(&quot;#pil-list&quot;);if(l)l.innerHTML=pilListHTML(S.pilTab===&quot;nt&quot;);return true}
+  if(t.dataset.dvs!==undefined&amp;&amp;c){const d=c.dev[+t.dataset.dvs];if(d){if(t.checked)d.s=true;else delete d.s;save()}return true}
+  if(t.dataset.pjpdf!==undefined&amp;&amp;c){if(t.checked)c.pjPdf=true;else delete c.pjPdf;save();return true}
+  return false}
+function pilPlusClick(b,o,c,c0,n){const obj=S.pilTab===&quot;nt&quot;?n:c,any=S.pilTab===&quot;nt&quot;?n:c0;
+  if(b.dataset.pnew!==undefined&amp;&amp;S.pilTab!==&quot;nt&quot;){pilNewMenu(b);return true}
+  if(b.dataset.pnewt!==undefined){const m=b.closest(&quot;.pil-tmenu&quot;);if(m)m.remove();pilNewCr(b.dataset.pnewt);return true}
+  if(b.dataset.reutypes!==undefined){const m=b.closest(&quot;.pil-tmenu&quot;);if(m)m.remove();openReuTypes();return true}
+  if(b.dataset.relall!==undefined){pilRelAll();return true}
+  if(b.dataset.dgo){S.pilTab=&quot;cr&quot;;S.pilSel=b.dataset.dgo;persist();renderOut();return true}
+  if(b.dataset.decpdf!==undefined){pilDecPdf().then(f=&gt;f&amp;&amp;saveMany([f])).catch(er=&gt;toast(&quot;PDF impossible : &quot;+(er&amp;&amp;er.message||er),5000));return true}
+  if(b.dataset.pjadd!==undefined&amp;&amp;obj){pjPick(obj);return true}
+  if(b.dataset.pjph!==undefined&amp;&amp;obj){pjFromPh(obj);return true}
+  if(b.dataset.pjx&amp;&amp;obj){obj.pj=(obj.pj||[]).filter(p=&gt;p.id!==b.dataset.pjx);if(!obj.pj.length)delete obj.pj;save();renderOut();return true}
+  if(b.dataset.pjo&amp;&amp;any){const p=(any.pj||[]).find(x=&gt;x.id===b.dataset.pjo);if(p)saveMany([{name:p.name,blob:pjBlob(p)}]);return true}
+  return false}
+function pilPlusImg(t,c0,n){const id=t.dataset&amp;&amp;t.dataset.pjv;if(!id)return false;const o=S.pilTab===&quot;nt&quot;?n:c0,p=o&amp;&amp;(o.pj||[]).find(x=&gt;x.id===id);if(p)pjView(p);return true}
+/* boutons de la barre d&#x27;outils : convocation, registre des décisions */
+function pilWsx(L,c){if(S.pilTab!==&quot;nt&quot;&amp;&amp;c&amp;&amp;!c.envoye)L.push({k:&quot;mail&quot;,lbl:&quot;Convoquer&quot;,t:&quot;Convoquer les participants : date, lieu, ordre du jour et invitation d&#x27;agenda (.ics)&quot;,fn:()=&gt;{pilConv(c)}});
+  if(S.pilTab!==&quot;nt&quot;&amp;&amp;S.pilSide===&quot;dec&quot;&amp;&amp;pilDecAll().length)L.push({k:&quot;pdf&quot;,lbl:&quot;Décisions&quot;,t:&quot;Registre des décisions (PDF)&quot;,fn:()=&gt;pilDecPdf()})}
+
 function bindPil(o){
   if(PILW.open&amp;&amp;!PIL_CHILD){o.oninput=o.onchange=o.onkeydown=o.onmousedown=null;pilFocusOn(o,null,null);o.onclick=e=&gt;{if(e.target.closest(&quot;[data-attach]&quot;))pilAttach()};return}
-  const c=pilCur(),n=pilNote();
+  const c=pilCur(),n=pilNote();setTimeout(()=&gt;pjBindDrop(o,S.pilTab===&quot;nt&quot;?n:c),0);
   /* la liste de gauche et le suivi des actions suivent la frappe, sans redessiner la feuille (le curseur reste en place) */
   let rT=null;const side=()=&gt;{clearTimeout(rT);rT=setTimeout(()=&gt;{const r=o.querySelector(&quot;.pil-r&quot;);if(r)r.outerHTML=pilRightHTML(S.pilTab===&quot;nt&quot;);const l=o.querySelector(&quot;#pil-list&quot;);if(l)l.innerHTML=pilListHTML(S.pilTab===&quot;nt&quot;)},250)};
-  o.oninput=e=&gt;{const t=e.target;if(t.id!==&quot;pil-q&quot;)side();
+  o.oninput=e=&gt;{const t=e.target;if(pilPlusInput(t,o))return;if(t.id!==&quot;pil-q&quot;)side();
     if(t.id===&quot;pil-q&quot;){S.pilQ=t.value;persist();o.querySelector(&quot;#pil-list&quot;).innerHTML=pilListHTML(S.pilTab===&quot;nt&quot;);return}
     const ce=t.closest&amp;&amp;t.closest(&quot;.ce&quot;);if(ce){if(ce.dataset.fmt&amp;&amp;fmtAuto(e))return;pilCe(ce,c,n);atPop(ce);pilOdjLive(ce);return}
     if(t.dataset.dv&amp;&amp;c){const[i,k]=t.dataset.dv.split(&quot;:&quot;);c.dev[+i][k]=t.value;save();return}
@@ -10880,7 +11340,7 @@ function bindPil(o){
     const a=t.dataset.a;if(a&amp;&amp;c&amp;&amp;a!==&quot;side&quot;&amp;&amp;a!==&quot;etat&quot;){const x=c.act[+t.closest(&quot;tr&quot;).dataset.ai];x[a]=t.value;if(a===&quot;resp&quot;)pilNdUi(t,pilNd(x,&quot;resp&quot;,&quot;rc&quot;));save();return}
     const s=t.dataset.s;if(s&amp;&amp;n&amp;&amp;s!==&quot;done&quot;){const x=n.suites[+t.closest(&quot;tr&quot;).dataset.si];x[s]=t.value;if(s===&quot;qui&quot;)pilNdUi(t,pilNd(x,&quot;qui&quot;,&quot;qc&quot;));save()}
   };
-  o.onchange=e=&gt;{const t=e.target;
+  o.onchange=e=&gt;{const t=e.target;if(pilPlusChange(t,o,c,n))return;
     if(t.dataset.f===&quot;phase&quot;&amp;&amp;c){c.phase=t.value;save();renderOut();return}
     if(t.dataset.f===&quot;n:phase&quot;&amp;&amp;n){n.phase=t.value;save();renderOut();return}
     if(t.dataset.n===&quot;nat&quot;&amp;&amp;n){n.nat=t.value;save();renderOut();return}
@@ -10914,7 +11374,7 @@ function bindPil(o){
     const i=dragI;dragI=null;if(j!==i&amp;&amp;c){pilOdjMove(c,i,j);save();renderOut();toast(&quot;Ordre du jour réorganisé : le développement suit le même ordre.&quot;,3000)}};
   o.ondragend=()=&gt;{dragI=null;clrDrop();o.querySelectorAll(&quot;.dragging&quot;).forEach(x=&gt;x.classList.remove(&quot;dragging&quot;))};
   o.onmousedown=e=&gt;{const a=e.target.closest(&quot;.pil-at&quot;);if(a){e.preventDefault();atClose();atGo(a.dataset.k,a.dataset.k===&quot;i&quot;?decodeURIComponent(a.dataset.id):a.dataset.id)}};
-  o.onclick=e=&gt;{const b=e.target.closest(&quot;button&quot;);if(!b)return;
+  o.onclick=e=&gt;{if(pilPlusImg(e.target,c,n))return;const b=e.target.closest(&quot;button&quot;);if(!b)return;if(pilPlusClick(b,o,c,c,n))return;
     if(b.dataset.ptab){S.pilTab=b.dataset.ptab;S.pilQ=&quot;&quot;;persist();renderOut();return}
     if(b.dataset.annu!==undefined){pilAnnu(b.dataset.annu||null);return}
     if(b.dataset.rla!==undefined&amp;&amp;c){const a=c.act[+b.dataset.rla];if(a)relancer(a,&quot;resp&quot;,&quot;rc&quot;,relCR(c,a),atPlain(a.x),()=&gt;{save();renderOut()});return}
@@ -10988,7 +11448,7 @@ async function pilPdf(c0){const c=pilPlain(c0);
   const content=[
     {columns:[{stack:[{text:A.nom||P.moe||&quot;&quot;,fontSize:10,bold:true},{text:&quot;Maîtrise d&#x27;œuvre&quot;,fontSize:7.5,color:MUT}]},
       {stack:[{text:P.nom||&quot;&quot;,fontSize:10,bold:true,alignment:&quot;right&quot;},{text:[P.moa,P.adresse].filter(Boolean).join(&quot; · &quot;),fontSize:7.5,color:MUT,alignment:&quot;right&quot;}]}]},
-    {text:&quot;COMPTE RENDU DE RÉUNION N° &quot;+no,fontSize:16,bold:true,color:INK,margin:[0,20,0,1]},
+    {text:(c.rt?reuT(c.rt).l.toUpperCase()+&quot; · COMPTE RENDU N° &quot;:&quot;COMPTE RENDU DE RÉUNION N° &quot;)+no,fontSize:16,bold:true,color:INK,margin:[0,20,0,1]},
     {text:[pilDate(c.date,true),horaires,c.lieu,c.phase?&quot;phase &quot;+c.phase:&quot;&quot;].filter(Boolean).join(&quot; · &quot;),fontSize:9,color:SOFT},
     {canvas:[{type:&quot;line&quot;,x1:0,y1:6,x2:515,y2:6,lineWidth:1.2,lineColor:INK}],margin:[0,0,0,8]},
     ...(c.objet?[{columns:[{...lbl(&quot;Objet&quot;),width:70},{text:c.objet,fontSize:10.5,bold:true}],columnGap:8,margin:[0,0,0,2]}]:[]),
@@ -11006,6 +11466,7 @@ async function pilPdf(c0){const c=pilPlain(c0);
       layout:{hLineWidth:()=&gt;0,vLineWidth:i=&gt;i===0?1.5:0,vLineColor:()=&gt;INK},margin:[0,5,0,0]}]:[]),
     ...(!c.clo.trim()&amp;&amp;!c.prox.trim()?[{text:&quot;—&quot;,color:MUT}]:[]),
     {text:&quot;Sans observation écrite dans un délai de 8 jours après sa diffusion, le présent compte rendu est réputé accepté par tous les intervenants.&quot;,italics:true,fontSize:7.5,color:MUT,margin:[0,14,0,0]}];
+  content.splice(content.length-1,0,...pilPjPdf(c0,sec));
   const dd={pageSize:&quot;A4&quot;,pageMargins:[40,38,40,44],content,defaultStyle:{fontSize:9.5,color:&quot;#1b2430&quot;,lineHeight:1.2},
     background:()=&gt;({canvas:[{type:&quot;rect&quot;,x:0,y:0,w:595.28,h:841.89,color:BG}]}),
     footer:(p,n)=&gt;({columns:[{text:`${P.nom||&quot;&quot;} · réunion n° ${no} · ${pilDate(c.date)}`,fontSize:7,color:MUT},{text:`${p} / ${n}`,fontSize:7,color:MUT,alignment:&quot;right&quot;}],margin:[40,14,40,0]})};
@@ -11556,7 +12017,13 @@ const HELP=[
   &lt;h4&gt;La fiche lot ou sous-lot&lt;/h4&gt;&lt;p&gt;Intitulé, &lt;b&gt;DTU et normes de référence&lt;/b&gt;, &lt;b&gt;clauses générales&lt;/b&gt; (imprimées une seule fois dans l&#x27;encadré de généralités) et variantes exigées. L&#x27;icône en haut à droite partage la rédaction du lot.&lt;/p&gt;`],
  [&quot;pilotage&quot;,&quot;Comptes rendus et notes&quot;,`&lt;p&gt;L&#x27;espace &lt;b&gt;Comptes rendus et notes&lt;/b&gt; (bouton des deux bulles dans la barre du haut) sert à toutes les phases du projet.&lt;/p&gt;
   &lt;p&gt;&lt;b&gt;Comptes rendus&lt;/b&gt; : « + Nouveau compte rendu » reprend les participants, le lieu et le rédacteur du précédent. Les participants et les contacts en diffusion se choisissent dans l&#x27;&lt;b&gt;annuaire de l&#x27;opération&lt;/b&gt;. Chaque point écrit à l&#x27;&lt;b&gt;ordre du jour&lt;/b&gt; crée le point du même titre dans le &lt;b&gt;développement&lt;/b&gt; ; le bouton ✕ supprime un point. Chaque point du développement a un titre, un texte et, au besoin, une décision. Les actions sont confiées au maître d&#x27;œuvre ou au maître d&#x27;ouvrage et suivies dans la colonne de droite. « PDF » exporte le compte rendu, « Envoyer » prépare un e-mail aux destinataires. Une action passée à « Faite » garde sa date ; le PDF imprime les e-mails et téléphones des intervenants.&lt;/p&gt;
-  &lt;p&gt;&lt;b&gt;Alertes&lt;/b&gt; : les actions et tâches encore ouvertes s&#x27;affichent dans la cloche (en rouge quand l&#x27;échéance est passée) et dans la carte &lt;b&gt;Tâches et actions&lt;/b&gt; du tableau de bord : une petite carte par tâche, de la plus ancienne à la plus récente, aux couleurs de l&#x27;outil d&#x27;origine (bleu pour les comptes rendus, jaune pour les notes) ; un clic ouvre le document concerné.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Relancer&lt;/b&gt; : sur une action ou une tâche en retard, le bouton « Relancer » ouvre un e-mail pré-rempli au responsable (la tâche, la réunion ou la note d&#x27;origine, l&#x27;échéance), et la relance est notée. Le responsable se choisit dans l&#x27;annuaire de l&#x27;opération : un nom souligné en pointillé n&#x27;y est pas, et Prescrire demande alors l&#x27;adresse à utiliser. Le message type se modifie dans la fenêtre Agence.&lt;/p&gt;
+  &lt;p&gt;&lt;b&gt;Types de réunion&lt;/b&gt; : « + Nouveau compte rendu » propose le type de réunion (réunion, conception, maître d&#x27;ouvrage, bureaux d&#x27;études, comité de pilotage). Chaque type a sa propre numérotation (CR-MOA-01, CR-MOA-02…) et peut avoir un &lt;b&gt;ordre du jour type&lt;/b&gt;, à régler dans « Types de réunion et ordres du jour types… » au bas du même menu. Le type se choisit une fois, à la création ; un menu au-dessus de la liste filtre les comptes rendus par type.&lt;/p&gt;
+  &lt;p&gt;&lt;b&gt;Points à suivre&lt;/b&gt; : cochez « À suivre » sous un point du développement. Il est repris à l&#x27;ordre du jour du compte rendu suivant du même type, avec la mention « suite du CR-04 », et reste à suivre tant que vous ne le décochez pas.&lt;/p&gt;
+  &lt;p&gt;&lt;b&gt;Convoquer&lt;/b&gt; : le bouton « Convoquer », en haut à droite, prépare un e-mail aux participants avec la date, l&#x27;heure, le lieu et l&#x27;ordre du jour, et une &lt;b&gt;invitation d&#x27;agenda (.ics)&lt;/b&gt; qui ajoute la réunion dans Outlook, Google Agenda ou Calendrier. L&#x27;invitation est d&#x27;abord enregistrée sur votre ordinateur, pour la joindre au message. La date de la convocation s&#x27;affiche sous le titre du compte rendu.&lt;/p&gt;
+  &lt;p&gt;&lt;b&gt;Relancer tout le monde&lt;/b&gt; : en haut du suivi des actions, ce bouton prépare &lt;b&gt;un seul e-mail par intervenant&lt;/b&gt; avec toutes ses actions et tâches en retard, comptes rendus et notes confondus. La date de relance est notée sur chaque point.&lt;/p&gt;
+  &lt;p&gt;&lt;b&gt;Registre des décisions&lt;/b&gt; : l&#x27;onglet « Décisions » de la colonne de droite liste toutes les décisions des comptes rendus, de la plus récente à la plus ancienne, avec leur date et leur compte rendu (un clic l&#x27;ouvre). Recherchez par mot ou filtrez par lot (le lot est reconnu à son nom ou à « lot 02 » dans le texte), puis « Exporter en PDF ».&lt;/p&gt;
+  &lt;p&gt;&lt;b&gt;Pièces jointes&lt;/b&gt; : un compte rendu ou une note peut garder des photos et des fichiers (croquis, e-mail reçu, plan annoté) : « + Fichier ou photo », ou glissez-les sur la zone. Les photos sont réduites pour ne pas alourdir le projet ; les autres fichiers sont limités à 8 Mo. Cochez « Inclure les photos dans le PDF » pour les imprimer à la fin du compte rendu.&lt;/p&gt;
+  &lt;p&gt;&lt;b&gt;Alertes&lt;/b&gt; : les actions et tâches encore ouvertes s&#x27;affichent dans la cloche (en orange à l&#x27;approche de l&#x27;échéance, deux jours avant par défaut, à régler dans Données › Agence ; en rouge quand elle est passée) et dans la carte &lt;b&gt;Tâches et actions&lt;/b&gt; du tableau de bord : une petite carte par tâche, de la plus ancienne à la plus récente, aux couleurs de l&#x27;outil d&#x27;origine (bleu pour les comptes rendus, jaune pour les notes) ; un clic ouvre le document concerné.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Relancer&lt;/b&gt; : sur une action ou une tâche en retard, le bouton « Relancer » ouvre un e-mail pré-rempli au responsable (la tâche, la réunion ou la note d&#x27;origine, l&#x27;échéance), et la relance est notée. Le responsable se choisit dans l&#x27;annuaire de l&#x27;opération : un nom souligné en pointillé n&#x27;y est pas, et Prescrire demande alors l&#x27;adresse à utiliser. Le message type se modifie dans la fenêtre Agence.&lt;/p&gt;
   &lt;p&gt;&lt;b&gt;Mentions&lt;/b&gt; : dans un texte, tapez &lt;b&gt;@&lt;/b&gt; et quelques lettres pour insérer un lien vers une personne, un lot, une prestation, un lieu, un compte rendu ou une note. Un clic sur le lien l&#x27;ouvre.&lt;/p&gt;
   &lt;p&gt;&lt;b&gt;Fenêtre séparée&lt;/b&gt; : le bouton « Fenêtre séparée », en haut à droite de l&#x27;espace, ouvre les comptes rendus et notes dans une fenêtre à part, à placer sur un autre écran. Les modifications s&#x27;enregistrent avec le projet de la fenêtre principale ; « Ramener ici » referme la fenêtre séparée.&lt;/p&gt;
   &lt;p&gt;&lt;b&gt;Notes&lt;/b&gt; : notes datées et signées (appel, visite, décision…), jamais diffusées. Chaque note a sa liste &lt;b&gt;À faire&lt;/b&gt; : des tâches à cocher, avec un responsable et une échéance. « → Action » transforme une tâche en action MOE du dernier compte rendu : elle se coche alors d&#x27;un côté comme de l&#x27;autre. Les tâches en attente de toutes les notes se retrouvent dans l&#x27;onglet &lt;b&gt;Notes&lt;/b&gt; du suivi des actions ; les tâches cochées passent dans &lt;b&gt;Tâches faites&lt;/b&gt;, avec leur date de validation, et peuvent y être rouvertes. « Donner suite » fait de la note entière une action ou un point de l&#x27;ordre du jour du dernier compte rendu.&lt;/p&gt;`],
@@ -12837,6 +13304,7 @@ function openAgence(){
     &lt;div class=&quot;f&quot;&gt;&lt;label for=&quot;ag-me&quot;&gt;Votre nom &lt;span class=&quot;hint&quot; style=&quot;text-transform:none;letter-spacing:0;font-weight:400&quot;&gt;· ${T?&quot;par défaut, celui de votre session&quot;:&quot;enregistré dans ce navigateur&quot;}, noté quand vous changez l&#x27;état d&#x27;une prestation&lt;/span&gt;&lt;/label&gt;&lt;input type=&quot;text&quot; id=&quot;ag-me&quot; value=&quot;${esc(myName())}&quot; placeholder=&quot;${T?esc(ME):&quot;Nom ou initiales&quot;}&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;f&quot;&gt;&lt;label for=&quot;ag-init&quot;&gt;Vos initiales &lt;span class=&quot;hint&quot; style=&quot;text-transform:none;letter-spacing:0;font-weight:400&quot;&gt;· notées devant chaque nouvelle ligne des notes internes&lt;/span&gt;&lt;/label&gt;&lt;input type=&quot;text&quot; id=&quot;ag-init&quot; value=&quot;${esc(A.init||&quot;&quot;)}&quot; placeholder=&quot;${esc(initOf(myName())||&quot;Ex. CC&quot;)}&quot; maxlength=&quot;5&quot; style=&quot;max-width:120px&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;f&quot;&gt;&lt;label for=&quot;ag-rel&quot;&gt;Message de relance &lt;span class=&quot;hint&quot; style=&quot;text-transform:none;letter-spacing:0;font-weight:400&quot;&gt;· bouton « Relancer » des tâches en retard. {destinataire}, {rappel} (la tâche, son origine et son échéance), {projet}, {signature}&lt;/span&gt;&lt;/label&gt;&lt;textarea id=&quot;ag-rel&quot; rows=&quot;8&quot;&gt;${esc(A.relTpl||REL_TPL)}&lt;/textarea&gt;&lt;/div&gt;
+    &lt;div class=&quot;f&quot;&gt;&lt;label for=&quot;ag-soon&quot;&gt;Rappel avant échéance &lt;span class=&quot;hint&quot; style=&quot;text-transform:none;letter-spacing:0;font-weight:400&quot;&gt;· actions et tâches signalées en orange dans la cloche avant de passer en retard&lt;/span&gt;&lt;/label&gt;&lt;select id=&quot;ag-soon&quot;&gt;${[0,1,2,3,5,7].map(j=&gt;`&lt;option value=&quot;${j}&quot; ${pilSoonJ()===j?&quot;selected&quot;:&quot;&quot;}&gt;${j?j+&quot; jour&quot;+(j&gt;1?&quot;s&quot;:&quot;&quot;)+&quot; avant&quot;:&quot;Pas de rappel&quot;}&lt;/option&gt;`).join(&quot;&quot;)}&lt;/select&gt;&lt;/div&gt;
     &lt;fieldset class=&quot;agchk&quot;&gt;&lt;legend&gt;Avant publication&lt;/legend&gt;
       &lt;label class=&quot;recap-opt&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;ag-chkon&quot; ${A.chkOff?&quot;&quot;:&quot;checked&quot;}&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;b&gt;Afficher la check-liste avant chaque publication&lt;/b&gt; &lt;small class=&quot;hint&quot;&gt;le bouton Publier ne s&#x27;active que lorsque tout est coché&lt;/small&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/label&gt;
       &lt;div class=&quot;f&quot; ${A.chkOff?&#x27;hidden&#x27;:&#x27;&#x27;} id=&quot;ag-chkf&quot;&gt;&lt;label for=&quot;ag-chk&quot;&gt;Points à vérifier &lt;span class=&quot;hint&quot; style=&quot;text-transform:none;letter-spacing:0;font-weight:400&quot;&gt;· un par ligne&lt;/span&gt;&lt;/label&gt;&lt;textarea id=&quot;ag-chk&quot; rows=&quot;9&quot;&gt;${esc(chkItems(A).join(&quot;\n&quot;))}&lt;/textarea&gt;
@@ -12849,6 +13317,7 @@ function openAgence(){
     $(&quot;#ag-me&quot;).onchange=e=&gt;setMyName(e.target.value);
     $(&quot;#ag-init&quot;).oninput=e=&gt;{A.init=e.target.value.trim().toUpperCase();if(!A.init)delete A.init;setAg(A);const b=$(&quot;#f-ninit&quot;);if(b)renderFiche()};
     $(&quot;#ag-rel&quot;).oninput=e=&gt;{const v=e.target.value;if(!v.trim()||v===REL_TPL)delete A.relTpl;else A.relTpl=v;setAg(A)};
+    $(&quot;#ag-soon&quot;).onchange=e=&gt;{A.soonJ=+e.target.value;setAg(A)};
     $(&quot;#ag-chkon&quot;).onchange=e=&gt;{if(e.target.checked)delete A.chkOff;else A.chkOff=true;setAg(A);$(&quot;#ag-chkf&quot;).hidden=!!A.chkOff};
     $(&quot;#ag-chk&quot;).oninput=e=&gt;{A.chk=e.target.value.split(&quot;\n&quot;).map(x=&gt;x.trim()).filter(Boolean);setAg(A)};
     $(&quot;#ag-chkdef&quot;).onclick=()=&gt;{delete A.chk;setAg(A);$(&quot;#ag-chk&quot;).value=CHK_DEF.join(&quot;\n&quot;)};
@@ -12878,6 +13347,7 @@ function aboutHTML(){
       &lt;button class=&quot;link&quot; id=&quot;ab-more&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;ab-clip&quot;&gt;Lire plus&lt;/button&gt;&lt;/section&gt;&lt;/div&gt;`;
 }
 const CHANGES=[
+ [&quot;0.19.9&quot;,&quot;14 décembre 2026&quot;,[&quot;Comptes rendus : types de réunion (conception, maître d&#x27;ouvrage, bureaux d&#x27;études, comité de pilotage…), choisis à la création, avec leur propre numérotation (CR-MOA-01…) et un ordre du jour type. Filtre par type dans la liste.&quot;,&quot;Comptes rendus : case « À suivre » sous chaque point du développement ; le point est repris à l&#x27;ordre du jour du compte rendu suivant, avec la mention « suite du CR-04 ».&quot;,&quot;Convoquer : e-mail aux participants avec la date, le lieu et l&#x27;ordre du jour, et une invitation d&#x27;agenda (.ics) pour Outlook, Google Agenda ou Calendrier.&quot;,&quot;Relancer tout le monde : un seul e-mail par intervenant, avec toutes ses actions et tâches en retard, comptes rendus et notes confondus.&quot;,&quot;Registre des décisions : onglet « Décisions » dans la colonne de droite, avec recherche, filtre par lot et export PDF.&quot;,&quot;Pièces jointes dans les comptes rendus et les notes : photos et fichiers, par bouton ou glisser-déposer ; photos à inclure dans le PDF du compte rendu.&quot;,&quot;Rappel avant échéance : les actions et tâches dont l&#x27;échéance approche (2 jours par défaut, réglable dans Données › Agence) s&#x27;affichent en orange dans la cloche et le tableau de bord.&quot;]],
  [&quot;0.19.8&quot;,&quot;13 décembre 2026&quot;,[&quot;Une nouvelle prestation n&#x27;entre plus seule dans la bibliothèque : on l&#x27;ajoute au cas par cas, depuis sa fiche ou depuis l&#x27;onglet « À ajouter » de la fenêtre Bibliothèque (prestations du projet absentes de la bibliothèque). Ouvrir un projet n&#x27;y verse plus ses articles.&quot;,&quot;Bibliothèque du projet : « Nouvelle bibliothèque vide… » crée un fichier relié au projet (vide ou avec les articles du projet), chargé à chaque ouverture du projet ; « Délier le projet » revient à la bibliothèque de l&#x27;agence. Fichier introuvable : alerte, recherche, rien n&#x27;est perdu.&quot;,&quot;Prescrire BIB : nouvelle bibliothèque vide, lots et sous-lots réordonnés par glisser-déposer, clic sur un lot pour ouvrir sa fiche lot, Maj+clic et Ctrl+clic pour cocher, export d&#x27;une fiche, de la sélection ou d&#x27;un lot avec ou sans les prix.&quot;]],
  [&quot;0.19.7&quot;,&quot;11 décembre 2026&quot;,[&quot;Rapport de projet : dans le tableau de bord, le bouton Rapport prépare un PDF de synthèse (opération et intervenants, phase et indices, estimation par lot, offres reçues, comptes rendus et notes, actions faites et à faire), avec les rubriques à cocher, une période et le logo de l&#x27;agence&quot;,&quot;Passage en chantier : au passage en EXE, DET ou AOR, ou au premier clic sur un outil du chantier, Prescrire propose une fois par projet de demander un essai gratuit de 30 jours de Prescrire Pro ; les outils du chantier restent verrouillés&quot;]],
  [&quot;0.19.6&quot;,&quot;11 décembre 2026&quot;,[&quot;Lieux du projet : le nom des niveaux s&#x27;affiche à nouveau en entier (la case était réduite à quelques lettres)&quot;]],
@@ -12958,7 +13428,7 @@ function openCoef(scope){
 }
 
 /* Annuler / rétablir : instantanés du projet (hors réglages d&#x27;affichage) */
-const UIK=[&quot;sel&quot;,&quot;tab&quot;,&quot;view&quot;,&quot;lot&quot;,&quot;clot&quot;,&quot;pilTab&quot;,&quot;pilSel&quot;,&quot;pilNt&quot;,&quot;pilSide&quot;,&quot;pilQ&quot;,&quot;lieu&quot;,&quot;olot&quot;,&quot;open&quot;,&quot;filtre&quot;,&quot;dirty&quot;,&quot;fichier&quot;,&quot;chemin&quot;,&quot;finOnly&quot;];
+const UIK=[&quot;sel&quot;,&quot;tab&quot;,&quot;view&quot;,&quot;lot&quot;,&quot;clot&quot;,&quot;pilTab&quot;,&quot;pilSel&quot;,&quot;pilNt&quot;,&quot;pilSide&quot;,&quot;pilQ&quot;,&quot;pilRtF&quot;,&quot;pilDq&quot;,&quot;pilDl&quot;,&quot;lieu&quot;,&quot;olot&quot;,&quot;open&quot;,&quot;filtre&quot;,&quot;dirty&quot;,&quot;fichier&quot;,&quot;chemin&quot;,&quot;finOnly&quot;];
 let HIST=[],HPOS=-1,hT=null;
 function snap(){const o=Object.assign({},S);UIK.forEach(k=&gt;delete o[k]);return JSON.stringify(o)}
 function hReset(){HIST=[snap()];HPOS=0;hBtns()}
@@ -13363,7 +13833,7 @@ if(T){initApp();if(window.PRESCRIRE_MODE!==&quot;bib&quot;){setTimeout(pingEnvoi
         <div class="entete centre">
           <span class="etiquette">Téléchargement</span>
           <h2>Installez Prescrire en quelques minutes</h2>
-          <p class="lead">Version 0.19.8. Aucune connaissance en programmation n'est nécessaire.</p>
+          <p class="lead">Version 0.19.9. Aucune connaissance en programmation n'est nécessaire.</p>
         </div>
         <div class="grille3">
           <article class="carte">
