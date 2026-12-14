@@ -218,7 +218,12 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 /* Comme Prescrire : 2 décimales, espace des milliers dès 1 000 */
 const eurF = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: "always" });
-const eur = v => eurF.format(v || 0) + "\u00a0€";
+/* Pays du dossier (Prescrire Pro) : monnaie et numéro d'entreprise ; France par défaut */
+const PAYS = (AO.projet && AO.projet.pays) || "FR", DEVISE = (AO.projet && AO.projet.devise) || "€";
+const IDENTS = { FR: { lab: "SIRET", ph: "14 chiffres", aide: "Figure sur votre extrait Kbis.", ok: v => /^\d{14}$/.test(v.replace(/\s/g, "")) },
+  CH: { lab: "Numéro IDE", ph: "CHE-123.456.789", aide: "Figure au registre du commerce (UID).", ok: v => /^CHE-?\d{3}\.?\d{3}\.?\d{3}( ?(TVA|MWST|IVA))?$/i.test(v.trim()) },
+  BE: { lab: "Numéro d'entreprise (BCE)", ph: "0123.456.789", aide: "Figure à la Banque-Carrefour des Entreprises.", ok: v => /^(BE)?[01]\d{9}$/i.test(v.replace(/[\s.]/g, "")) } }, IDENT = IDENTS[PAYS] || IDENTS.FR;
+const eur = v => eurF.format(v || 0) + "\u00a0" + DEVISE;
 const qteF = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 });
 const num = s => { if (s == null || s === "") return null; const v = parseFloat(String(s).replace(/[\s  €]/g, "").replace(",", ".")); return isFinite(v) ? v : NaN; };
 const fmtIn = v => v == null ? "" : String(v).replace(".", ",");
@@ -288,7 +293,7 @@ function reprendreFichier() {
     catch (e) { toast("Lecture impossible : " + (e && e.message || e)); } };
   i.click();
 }
-function siretOk(s) { return /^\d{14}$/.test((s || "").replace(/\s/g, "")); }
+function siretOk(s) { return IDENT.ok(s || ""); }
 function identOk() { const e = O.entreprise; return !!(e.rs && e.rs.trim() && siretOk(e.siret) && e.contact && e.contact.trim() && /.+@.+\..+/.test(e.email || "") && e.tel && e.tel.trim() && O.lots.length); }
 
 /* ---------- calculs ---------- */
@@ -367,7 +372,7 @@ function identHTML() {
       <div><h1>Identifiez votre entreprise</h1><p class="hint" style="margin:0">Obligatoire : ces informations figurent sur votre offre et permettent à l'architecte de la reconnaître. Elles sont gardées dans ce navigateur pour vos prochaines consultations.</p></div>
       <div class="g2">
         <div class="field span"><label for="i-rs">Raison sociale <span class="req">*</span></label><input class="in" id="i-rs" data-k="rs" value="${esc(e.rs)}" autocomplete="organization"></div>
-        <div class="field"><label for="i-siret">SIRET <span class="req">*</span></label><input class="in" id="i-siret" data-k="siret" inputmode="numeric" value="${esc(e.siret)}" placeholder="14 chiffres"><span class="hint" id="i-siret-m" style="font-size:11.5px">Figure sur votre extrait Kbis.</span></div>
+        <div class="field"><label for="i-siret">${esc(IDENT.lab)} <span class="req">*</span></label><input class="in" id="i-siret" data-k="siret" ${PAYS === "FR" ? 'inputmode="numeric"' : ""} value="${esc(e.siret)}" placeholder="${esc(IDENT.ph)}"><span class="hint" id="i-siret-m" style="font-size:11.5px">${esc(IDENT.aide)}</span></div>
         <div class="field"><label for="i-contact">Nom du contact <span class="req">*</span></label><input class="in" id="i-contact" data-k="contact" value="${esc(e.contact)}" autocomplete="name"></div>
         <div class="field"><label for="i-email">E-mail <span class="req">*</span></label><input class="in" id="i-email" data-k="email" type="email" value="${esc(e.email)}" autocomplete="email"></div>
         <div class="field"><label for="i-tel">Téléphone <span class="req">*</span></label><input class="in" id="i-tel" data-k="tel" type="tel" value="${esc(e.tel)}" autocomplete="tel"></div>
@@ -383,10 +388,10 @@ function bindIdent() {
   const f = $("#f-ident");
   const check = () => {
     const e = O.entreprise, d = (e.siret || "").replace(/\s/g, ""), m = $("#i-siret-m");
-    m.textContent = !d ? "Figure sur votre extrait Kbis." : siretOk(d) ? "SIRET complet." : d.length + " chiffres sur 14";
-    m.style.color = d && !siretOk(d) ? "var(--danger)" : ""; $("#i-siret").classList.toggle("bad", !!d && !siretOk(d));
+    m.textContent = !d ? IDENT.aide : siretOk(e.siret || "") ? IDENT.lab + " complet." : PAYS === "FR" ? d.length + " chiffres sur 14" : "Format attendu : " + IDENT.ph;
+    m.style.color = d && !siretOk(d) ? "var(--danger)" : ""; $("#i-siret").classList.toggle("bad", !!d && !siretOk(e.siret || ""));
     const manque = [];
-    if (!(e.rs || "").trim()) manque.push("raison sociale"); if (!siretOk(d)) manque.push("SIRET");
+    if (!(e.rs || "").trim()) manque.push("raison sociale"); if (!siretOk(e.siret || "")) manque.push(IDENT.lab);
     if (!(e.contact || "").trim()) manque.push("contact"); if (!/.+@.+\..+/.test(e.email || "")) manque.push("e-mail");
     if (!(e.tel || "").trim()) manque.push("téléphone"); if (!O.lots.length) manque.push("au moins un lot");
     $("#i-go").disabled = manque.length > 0;
@@ -653,7 +658,7 @@ async function enregistrer() {
 function verifier() {
   const t = totalOffre(), ck = [];
   const e = O.entreprise;
-  ck.push(["ok", "Entreprise identifiée", `${esc(e.rs)} · SIRET ${esc(e.siret)}`, '<a href="#" data-act="ident" data-close>Modifier</a>']);
+  ck.push(["ok", "Entreprise identifiée", `${esc(e.rs)} · ${esc(IDENT.lab)} ${esc(e.siret)}`, '<a href="#" data-act="ident" data-close>Modifier</a>']);
   AO.lots.filter(answered).forEach(l => { const s = lotStat(l);
     if (s.n === s.nb) ck.push(["ok", `Lot ${esc(l.nr)} entièrement chiffré`, `${s.n} prix sur ${s.nb} · ${eur(s.base)} HT`]);
     else ck.push(["warn", `Lot ${esc(l.nr)} : ${s.nb - s.n} prix manquant${s.nb - s.n > 1 ? "s" : ""}`, "Une ligne sans prix est comptée comme non chiffrée par l'architecte.", `<a href="#" data-goto="${esc(l.id)}">Compléter</a>`]);
@@ -708,7 +713,7 @@ function imprimer() {
   const p = AO.projet, e = O.entreprise, t = totalOffre();
   let h = `<h1>Offre — ${esc(p.nom)}</h1>
     <p>${esc(p.adresse)}<br>Maître d'ouvrage : ${esc(p.moa)} · Maître d'œuvre : ${esc(p.moe)}<br>${esc(p.phase)} · indice ${esc(p.indice)}${ADD ? ` · offre établie en tenant compte de l'${esc(addTxt())}` : ""}</p>
-    <p><b>${esc(e.rs)}</b> · SIRET ${esc(e.siret)}<br>${esc(e.adresse || "")}<br>${esc(e.contact)} · ${esc(e.tel)} · ${esc(e.email)}</p>`;
+    <p><b>${esc(e.rs)}</b> · ${esc(IDENT.lab)} ${esc(e.siret)}<br>${esc(e.adresse || "")}<br>${esc(e.contact)} · ${esc(e.tel)} · ${esc(e.email)}</p>`;
   AO.lots.filter(answered).forEach(l => { const s = lotStat(l);
     const ent = metre(l) === "ent";
     h += `<h2>Lot ${esc(l.nr)} — ${esc(l.nom)}</h2><p>${ent ? "L'entreprise chiffre ses propres quantités (quantités du maître d'œuvre rappelées)." : "L'entreprise reprend à son compte le métré du maître d'œuvre."}</p><table><thead><tr><th>N°</th><th>Désignation</th><th>U</th>${ent ? '<th class="r">Qté MOE</th>' : ""}<th class="r">Qté</th><th class="r">PU HT</th><th class="r">Total HT</th></tr></thead><tbody>`;
