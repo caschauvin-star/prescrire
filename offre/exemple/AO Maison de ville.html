@@ -433,7 +433,7 @@ document.addEventListener("click", ev => {
   if (!t) return;
   const d = t.dataset;
   if (d.act === "ident") { ev.preventDefault(); S.ecran = "ident"; render(); }
-  else if (d.act === "save") enregistrer();
+  else if (d.act === "save") enregistrerRapide();
   else if (d.act === "verif") verifier();
   else if (d.tab) { S.tab = d.tab; render(); }
   else if (d.lotpick) { S.lot = d.lotpick; S.sel = null; S.tab = "dpgf"; render(); }
@@ -471,7 +471,7 @@ document.addEventListener("input", ev => {
 });
 /* Entrée ou flèches : passer au prix suivant ; prix enregistré au format numérique en quittant la case */
 document.addEventListener("keydown", ev => {
-  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "s") { ev.preventDefault(); if (S.ecran === "main") enregistrer(); return; }
+  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "s") { ev.preventDefault(); if (S.ecran === "main" && !$("#dlg").open) enregistrerRapide(); return; }
   const t = ev.target; if (!t.dataset || !(t.dataset.pu || t.dataset.qte)) return;
   if (ev.key === "Enter" || ev.key === "ArrowDown" || ev.key === "ArrowUp") {
     const all = [...document.querySelectorAll(t.dataset.pu ? "input.pu" : "input.qt")], i = all.indexOf(t), n = all[i + (ev.key === "ArrowUp" ? -1 : 1)];
@@ -496,7 +496,36 @@ function ouvrirPiece(i, dl) {
 }
 
 /* ---------- enregistrement ---------- */
-function nomFichier() { return (AO.fichier || "AO") + " - " + (O.entreprise.rs || "offre").replace(/[\\/:*?"<>|]/g, " ").trim() + ".html"; }
+/* Nom du fichier de l'offre : proposé (« AO … - Entreprise.html »), modifiable par l'entreprise */
+const nomDefaut = () => (AO.fichier || "AO") + " - " + (O.entreprise.rs || "offre");
+function nomPropre(v) {
+  const n = String(v || "").replace(/[\\/:*?"<>|\u0000-\u001f]/g, " ").replace(/\.html?$/i, "").replace(/\s+/g, " ").replace(/^[\s.]+|[\s.]+$/g, "");
+  return (n || nomDefaut()).slice(0, 150) + ".html";
+}
+function nomFichier() { return nomPropre(O.nom || nomDefaut()); }
+/* Champ du nom : la partie modifiable, sans l'extension, qui reste .html */
+const nomChamp = (id, autre) => `<div class="field"><label for="${id}">Nom du fichier de votre offre</label>
+  <div style="display:flex;align-items:center;gap:6px"><input class="in" id="${id}" value="${esc(nomFichier().replace(/\.html$/, ""))}" spellcheck="false"><span class="hint">.html</span></div>
+  <span class="hint" style="font-size:11.5px">${autre}</span></div>`;
+function choisirNom(v) {
+  const n = nomPropre(v);
+  if (n !== nomFichier()) { O.nom = n.replace(/\.html$/, ""); if (S.handle && S.handle.name !== n) S.handle = null; persist(); }
+  S.nomVu = true; return n;
+}
+/* Enregistrer depuis la barre ou Ctrl+S : Chrome et Edge ouvrent leur propre fenêtre (nom modifiable) ;
+   ailleurs, le nom est demandé au premier enregistrement, puis réutilisé. */
+function enregistrerRapide() {
+  if (window.showSaveFilePicker || S.nomVu) return enregistrer();
+  const d = $("#dlg");
+  d.innerHTML = `<form class="dlg" id="n-form" method="dialog" style="flex-direction:column;padding:28px;gap:16px">
+    <div><h1>Enregistrer votre offre</h1><p class="hint" style="margin:0">Une copie de ce fichier est créée avec vos prix ; le fichier reçu n'est pas modifié.</p></div>
+    ${nomChamp("n-nom", "Le fichier sera déposé dans votre dossier Téléchargements.")}
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" type="button" id="n-annuler">Annuler</button><button class="btn primary" type="submit">${ICON.save}Enregistrer</button></div></form>`;
+  d.style.maxWidth = "560px";
+  $("#n-annuler").onclick = () => d.close();
+  $("#n-form").onsubmit = ev => { ev.preventDefault(); choisirNom($("#n-nom").value); d.close(); enregistrer(); };
+  d.showModal(); const i = $("#n-nom"); i.focus(); i.select();
+}
 function fichierHTML() {
   const json = JSON.stringify(O).replace(/</g, "\\u003c");
   return SRC.replace(/(<script type="application\/json" id="offre">)[\s\S]*?(<\/script>)/, (m, a, b) => a + json + b);
@@ -508,6 +537,8 @@ async function enregistrer() {
     if (window.showSaveFilePicker) {
       if (!S.handle) S.handle = await window.showSaveFilePicker({ suggestedName: nomFichier(), types: [{ description: "Offre Prescrire", accept: { "text/html": [".html"] } }] });
       const w = await S.handle.createWritable(); await w.write(blob); await w.close();
+      if (S.handle.name !== nomFichier()) O.nom = S.handle.name.replace(/\.html?$/i, ""); /* nom changé dans la fenêtre du système */
+      S.nomVu = true;
       toast("Offre enregistrée dans « " + S.handle.name + " ».");
     } else {
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nomFichier(); document.body.appendChild(a); a.click(); a.remove();
@@ -542,12 +573,13 @@ function verifier() {
   if (bad.length) ck.push(["warn", `${bad.length} prix illisible${bad.length > 1 ? "s" : ""}`, "Saisissez des nombres, par exemple 1 250,50."]);
   const nq = O.questions.length, nr = Object.keys(O.rem).length;
   ck.push(["ok", nq || nr ? `${nq} question${nq > 1 ? "s" : ""} et ${nr} remarque${nr > 1 ? "s" : ""} jointes` : "Aucune question ni remarque", "Elles sont enregistrées avec vos prix, dans le même fichier."]);
-  const d = $("#dlg");
+  const d = $("#dlg"); d.style.maxWidth = "";
   d.innerHTML = `<div class="dlg"><div class="l">
       <div><h1>Avant d'enregistrer votre offre</h1><p class="hint" style="margin:0">Rien n'est bloquant : vous restez libre d'enregistrer.</p></div>
       <div class="checks">${ck.map(([k, a, b, c]) => `<div class="ck ${k === "warn" ? "warn" : ""}">${ICON[k]}<div><b>${a}</b><small>${b}</small></div>${c || ""}</div>`).join("")}</div>
       <div class="g2"><div class="field"><label for="v-sig">Signataire</label><input class="in" id="v-sig" value="${esc(O.signataire || e.contact || "")}"></div>
         <div class="field"><label for="v-qual">Qualité</label><input class="in" id="v-qual" value="${esc(O.qualite || "")}" placeholder="ex. Gérant"></div></div>
+      ${nomChamp("v-nom", "Une copie du fichier reçu, avec vos prix. Le fichier reçu n'est pas modifié.")}
     </div>
     <div class="rr"><p class="lab">Votre offre</p>
       <div class="totbox"><span>Montant HT</span><span class="r">${eur(t.base)}</span><span class="hint">TVA</span><span class="r hint">${eur(t.tva)}</span>
@@ -556,9 +588,10 @@ function verifier() {
       <button class="btn big" id="v-print">Imprimer un exemplaire signé (PDF)</button>
       <button class="btn big" id="v-mail">Écrire à l'architecte</button>
       <button class="btn" id="v-close" style="align-self:flex-start">Revenir aux prix</button>
-      <p class="hint" style="margin:0">Votre offre est enregistrée dans une copie de ce fichier, « ${esc(nomFichier())} ». Joignez-la à votre e-mail : l'architecte l'importe directement dans son analyse des offres.</p>
+      <p class="hint" style="margin:0">Votre offre est enregistrée sous « <span id="v-nomaff">${esc(nomFichier())}</span> ». Joignez-la à votre e-mail : l'architecte l'importe directement dans son analyse des offres.</p>
     </div></div>`;
-  const keep = () => { O.signataire = $("#v-sig").value.trim(); O.qualite = $("#v-qual").value.trim(); persist(); };
+  const keep = () => { O.signataire = $("#v-sig").value.trim(); O.qualite = $("#v-qual").value.trim(); choisirNom($("#v-nom").value); persist(); };
+  $("#v-nom").oninput = ev => { $("#v-nomaff").textContent = nomPropre(ev.target.value); };
   d.onclick = ev => { const g = ev.target.closest("[data-goto],[data-close]"); if (!g) return; ev.preventDefault(); keep(); d.close();
     if (g.dataset.goto) { S.lot = g.dataset.goto; S.tab = "dpgf"; S.sel = null; render(); const first = [...document.querySelectorAll("input.pu")].find(i => !i.value); if (first) first.focus(); } };
   $("#v-close").onclick = () => { keep(); d.close(); };
