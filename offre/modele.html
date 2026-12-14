@@ -172,9 +172,14 @@ dialog::backdrop{background:rgba(27,36,48,.45)}
   #print table{width:100%;border-collapse:collapse;margin:8px 0 14px}
   #print th,#print td{border-bottom:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}
   #print .r{text-align:right}
-  #print h2{font-size:12pt;margin:16px 0 4px}
-  #print .sig{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
-  #print .sig div{border:1px solid #999;height:90px;padding:6px;font-size:9pt}
+  #print h2{font-size:12pt;margin:16px 0 4px;break-after:avoid;page-break-after:avoid}
+  #print tr{break-inside:avoid;page-break-inside:avoid}
+  #print thead{display:table-header-group}
+  /* Zone de signature d'un seul tenant : jamais coupée entre deux pages (bloc simple, mieux respecté qu'une grille) */
+  #print .fin{break-inside:avoid;page-break-inside:avoid}
+  #print .sig{margin-top:24px;break-inside:avoid;page-break-inside:avoid;display:block}
+  #print .sig div{display:inline-block;vertical-align:top;width:calc(50% - 12px);box-sizing:border-box;border:1px solid #999;height:90px;padding:6px;font-size:9pt}
+  #print .sig div+div{margin-left:24px}
 }
 </style>
 </head>
@@ -608,9 +613,10 @@ function imprimer() {
     h += `<h2>Lot ${esc(l.nr)} — ${esc(l.nom)}</h2><p>${ent ? "L'entreprise chiffre ses propres quantités (quantités du maître d'œuvre rappelées)." : "L'entreprise reprend à son compte le métré du maître d'œuvre."}</p><table><thead><tr><th>N°</th><th>Désignation</th><th>U</th>${ent ? '<th class="r">Qté MOE</th>' : ""}<th class="r">Qté</th><th class="r">PU HT</th><th class="r">Total HT</th></tr></thead><tbody>`;
     l.items.forEach(it => { const v = puOf(it); h += `<tr><td>${esc(it.nr)}</td><td>${esc(it.nom)}${it.pse ? " (PSE)" : ""}${O.rem[it.id] ? `<br><i>${esc(O.rem[it.id])}</i>` : ""}</td><td>${esc(it.u)}</td>${ent ? `<td class="r">${qteF.format(it.qte)}</td>` : ""}<td class="r">${qChg(it) ? `<b>${qteF.format(qOf(it))}</b>` : qteF.format(qOf(it))}</td><td class="r">${v == null ? "—" : eur(v)}</td><td class="r">${v == null ? "" : eur(v * qOf(it))}</td></tr>`; });
     h += `<tr><td></td><td><b>Total HT (base)</b></td><td></td>${ent ? "<td></td>" : ""}<td></td><td></td><td class="r"><b>${eur(s.base)}</b></td></tr>${s.nbPse ? `<tr><td></td><td>PSE HT</td><td></td>${ent ? "<td></td>" : ""}<td></td><td></td><td class="r">${s.nPse ? eur(s.pse) : "non chiffrée"}</td></tr>` : ""}</tbody></table>`; });
-  h += `<h2>Récapitulatif</h2><table><tbody><tr><td>Montant HT</td><td class="r">${eur(t.base)}</td></tr><tr><td>TVA</td><td class="r">${eur(t.tva)}</td></tr><tr><td><b>Total TTC</b></td><td class="r"><b>${eur(t.base + t.tva)}</b></td></tr>${t.pse ? `<tr><td>PSE HT (à part)</td><td class="r">${eur(t.pse)}</td></tr>` : ""}</tbody></table>`;
+  /* Questions d'abord ; puis récapitulatif et signature, toujours ensemble sur la même page */
   if (O.questions.length) h += `<h2>Questions</h2><ul>${O.questions.map(q => `<li>${q.art && ITEMS[q.art] ? esc(ITEMS[q.art].it.nr) + " : " : ""}${esc(q.texte)}</li>`).join("")}</ul>`;
-  h += `<div class="sig"><div>Fait à ………………, le ${new Date().toLocaleDateString("fr-FR")}<br><br>${esc(O.signataire || e.contact)}${O.qualite ? ", " + esc(O.qualite) : ""}</div><div>Cachet et signature de l'entreprise</div></div>`;
+  h += `<div class="fin"><h2>Récapitulatif</h2><table><tbody><tr><td>Montant HT</td><td class="r">${eur(t.base)}</td></tr><tr><td>TVA</td><td class="r">${eur(t.tva)}</td></tr><tr><td><b>Total TTC</b></td><td class="r"><b>${eur(t.base + t.tva)}</b></td></tr>${t.pse ? `<tr><td>PSE HT (à part)</td><td class="r">${eur(t.pse)}</td></tr>` : ""}</tbody></table>`;
+  h += `<div class="sig"><div>Fait à ………………, le ${new Date().toLocaleDateString("fr-FR")}<br><br>${esc(O.signataire || e.contact)}${O.qualite ? ", " + esc(O.qualite) : ""}</div><div>Cachet et signature de l'entreprise</div></div></div>`;
   $("#print").innerHTML = h; window.print();
 }
 
