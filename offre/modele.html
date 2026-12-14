@@ -107,6 +107,9 @@ header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .metre{display:flex;gap:6px 18px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--soft);font-size:13px;align-items:center}
 .metre label{display:flex;align-items:center;gap:7px;cursor:pointer;min-height:30px}
 .metre input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.psehead.trh{background:var(--accent-soft);color:var(--accent-dark)}
+.psehead.varh{background:#eee8f7;color:#5a3d8a}
+.psehead small{font-weight:500;letter-spacing:0;margin-left:6px}
 .psehead{padding:12px 10px 6px;font-weight:700;font-size:12px;letter-spacing:.04em;background:var(--warn-soft);color:var(--warn)}
 .tots{margin-top:auto;border-top:1px solid var(--ink);padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 24px;font-size:13px}
 .tots .m{color:var(--muted)}
@@ -297,15 +300,23 @@ const metre = l => O.metre[l.id] === "ent" ? "ent" : "moe";
 const qteEnt = it => { const v = num(O.qte[it.id]); return v == null || isNaN(v) ? null : v; };
 const qOf = it => { if (metre(lotOf(it)) !== "ent") return it.qte; const v = qteEnt(it); return v == null ? it.qte : v; };
 const qChg = it => metre(lotOf(it)) === "ent" && qteEnt(it) != null && qteEnt(it) !== it.qte;
+/* Tranches (Pro) : AO.tranches = [{id, nom, court}], la tranche ferme a l'identifiant "" ; une ligne porte it.tr.
+   Variantes exigées (Pro) : l.vars = [{id, num, nom, rempl}] ; une ligne de variante porte it.var. */
+const TRA = AO.tranches || [], multiTr = TRA.length > 1;
+const trOf = it => it.tr || "", trLab = k => { const t = TRA.find(x => x.id === k) || {}; return (t.court || "") + (t.nom ? " — " + t.nom : ""); };
+const varsOf = l => l.vars || [], varLab = v => "Variante n° " + v.num + (v.nom ? " — " + v.nom : "");
 function lotStat(l) {
-  let base = 0, pse = 0, n = 0, nb = 0; const tva = {};
-  l.items.forEach(it => { const v = puOf(it); if (!it.pse) nb++; if (v == null) return; const t = Math.round(v * qOf(it) * 100) / 100;
-    if (it.pse) pse += t; else { base += t; n++; tva[it.tva] = (tva[it.tva] || 0) + t; } });
+  let base = 0, pse = 0, n = 0, nb = 0; const tva = {}, opt = {}, vr = {};
+  l.items.forEach(it => { const v = puOf(it); if (!it.pse && !it.var) nb++; if (v == null) return; const t = Math.round(v * qOf(it) * 100) / 100;
+    if (it.pse) pse += t; else if (it.var) vr[it.var] = (vr[it.var] || 0) + t;
+    else { n++; if (trOf(it)) opt[trOf(it)] = (opt[trOf(it)] || 0) + t; else { base += t; tva[it.tva] = (tva[it.tva] || 0) + t; } } });
   const nbPse = l.items.filter(i => i.pse).length, nPse = l.items.filter(i => i.pse && puOf(i) != null).length;
-  return { base, pse, n, nb, nPse, nbPse, tva, tvaT: Object.entries(tva).reduce((s, [r, v]) => s + v * r / 100, 0) };
+  const nbVar = l.items.filter(i => i.var).length, nVar = l.items.filter(i => i.var && puOf(i) != null).length;
+  return { base, pse, opt, vr, n, nb, nPse, nbPse, nVar, nbVar, tva, tvaT: Object.entries(tva).reduce((s, [r, v]) => s + v * r / 100, 0) };
 }
 function totalOffre() {
-  return AO.lots.filter(answered).reduce((a, l) => { const s = lotStat(l); a.base += s.base; a.pse += s.pse; a.tva += s.tvaT; a.n += s.n; a.nb += s.nb; return a; }, { base: 0, pse: 0, tva: 0, n: 0, nb: 0 });
+  return AO.lots.filter(answered).reduce((a, l) => { const s = lotStat(l); a.base += s.base; a.pse += s.pse; a.tva += s.tvaT; a.n += s.n; a.nb += s.nb;
+    Object.entries(s.opt).forEach(([k, v]) => { a.opt[k] = (a.opt[k] || 0) + v; }); a.vr += Object.values(s.vr).reduce((x, y) => x + y, 0); return a; }, { base: 0, pse: 0, tva: 0, n: 0, nb: 0, opt: {}, vr: 0 });
 }
 
 /* ---------- affichage ---------- */
@@ -402,7 +413,7 @@ function lotsHTML() {
     <div>${AO.lots.map(l => { const on = answered(l), s = lotStat(l), done = on && s.n === s.nb;
       return `<div class="lot ${l.id === S.lot ? "cur" : ""} ${on ? "" : "off"}"><input type="checkbox" data-lotck="${esc(l.id)}" ${on ? "checked" : ""} aria-label="Répondre au lot ${esc(l.nr)}">
         <button data-lotpick="${esc(l.id)}"><b>${esc(l.nr)} ${esc(l.nom)}${adLot(l) ? '<span class="adtag" title="Lignes modifiées par l\'additif">additif</span>' : ""}</b><small class="${done ? "done" : ""}">${on ? (done ? "Chiffré · " + eur(s.base) : s.n + " prix sur " + s.nb) : "Non chiffré"}</small></button></div>`; }).join("")}</div>
-    <div class="sum"><span>Votre offre HT</span><b>${eur(t.base)}</b><span>Prix renseignés</span><b>${t.n} sur ${t.nb}</b>${t.pse ? `<span>PSE HT</span><b>${eur(t.pse)}</b>` : ""}</div>`;
+    <div class="sum"><span>Votre offre HT${multiTr ? " · tranche ferme" : ""}</span><b>${eur(t.base)}</b>${Object.entries(t.opt).map(([k, v]) => `<span>${esc((TRA.find(x => x.id === k) || {}).court || "TO")} HT</span><b>${eur(v)}</b>`).join("")}<span>Prix renseignés</span><b>${t.n} sur ${t.nb}</b>${t.pse ? `<span>PSE HT</span><b>${eur(t.pse)}</b>` : ""}</div>`;
 }
 
 /* -- colonne centrale -- */
@@ -418,7 +429,7 @@ function mainHTML() {
   if (ADD && adLot(l)) { const m = l.items.filter(it => adMod(it.id)).length, nv = l.items.filter(it => adNv(it.id)).length;
     h += `<div class="addbox"><span><b>Additif n°\u00a0${ADD.n}</b> : ${[m ? m + " ligne" + (m > 1 ? "s" : "") + " modifiée" + (m > 1 ? "s" : "") : "", nv ? nv + " ligne" + (nv > 1 ? "s" : "") + " nouvelle" + (nv > 1 ? "s" : "") : ""].filter(Boolean).join(", ")} dans ce lot. Vérifiez vos prix sur ces lignes.</span></div>`; }
   if (!answered(l)) return h + `<div class="empty"><p style="margin:0">Vous ne répondez pas à ce lot. Son CCTP reste consultable à droite.</p><button class="btn" data-lotck2="${esc(l.id)}">Répondre à ce lot</button></div>`;
-  const base = l.items.filter(i => !i.pse), pse = l.items.filter(i => i.pse);
+  const base = l.items.filter(i => !i.pse && !i.var), pse = l.items.filter(i => i.pse && !i.var);
   if (!S.sel || !ITEMS[S.sel] || ITEMS[S.sel].l !== l) S.sel = (l.items[0] || {}).id;
   const ent = metre(l) === "ent", q2 = ent ? " q2" : "";
   h += `<div class="metre" role="radiogroup" aria-label="Métré du lot ${esc(l.nr)}"><b style="font-size:12px">Métré</b>
@@ -435,16 +446,21 @@ function mainHTML() {
       <span class="pucell"><input class="pu ${bad ? "bad" : ""}" data-pu="${esc(it.id)}" inputmode="decimal" value="${esc(fmtIn(raw))}" placeholder="—" aria-label="Prix unitaire HT de ${esc(it.nr)}"></span>
       <span class="r" data-tot="${esc(it.id)}">${v == null ? "" : eur(v * qOf(it))}</span></div>`; };
   h += `<div class="scroll"><div class="grid"><div class="row h${q2}"><span>N°</span><span>Désignation</span><span class="c">U</span>${ent ? '<span class="r">Qté MOE</span><span class="r">Votre qté</span>' : '<span class="r">Qté</span>'}<span class="r">PU HT</span><span class="r">Total HT</span></div>
-    ${base.map(row).join("")}${pse.length ? `<div class="psehead">PRESTATIONS SUPPLÉMENTAIRES ÉVENTUELLES (PSE)</div>${pse.map(row).join("")}` : ""}</div></div>
+    ${(() => { let k = 0; const rows = a => a.map(it => row(it, k++)).join(""), nrs = ids => ids.map(id => ITEMS[id] ? ITEMS[id].it.nr : "").filter(Boolean).join(", ");
+      const bs = multiTr ? TRA.map(t => { const a = base.filter(i => trOf(i) === t.id); return a.length ? `<div class="psehead trh">${esc(trLab(t.id).toUpperCase())}</div>` + rows(a) : ""; }).join("") : rows(base);
+      const vs = varsOf(l).map(v => { const a = l.items.filter(i => i.var === v.id); return a.length ? `<div class="psehead varh">${esc(varLab(v).toUpperCase())}${(v.rempl || []).length ? `<small>remplace ${esc(nrs(v.rempl))}</small>` : ""}</div>` + rows(a) : ""; }).join("");
+      return bs + (pse.length ? `<div class="psehead">PRESTATIONS SUPPLÉMENTAIRES ÉVENTUELLES (PSE)</div>${rows(pse)}` : "") + vs; })()}</div></div>
     <div class="tots" id="tots">${totsHTML(l)}</div>`;
   return h;
 }
 function totsHTML(l) {
   const s = lotStat(l);
-  return `<span>Sous-total lot ${esc(l.nr)} HT</span><b class="r">${eur(s.base)}</b>
+  return `<span>Sous-total lot ${esc(l.nr)} HT${multiTr ? " · tranche ferme" : ""}</span><b class="r">${eur(s.base)}</b>
     ${Object.entries(s.tva).map(([r, v]) => `<span class="m">TVA à ${String(r).replace(".", ",")} %</span><span class="r m">${eur(v * r / 100)}</span>`).join("")}
     <b>Sous-total lot ${esc(l.nr)} TTC</b><b class="r">${eur(s.base + s.tvaT)}</b>
-    ${s.nbPse ? `<span class="p">PSE HT (à part, hors montant de base)</span><span class="r p">${s.nPse ? eur(s.pse) : "non chiffrée"}</span>` : ""}`;
+    ${Object.entries(s.opt).map(([k, v]) => `<span class="p">${esc(trLab(k))} HT</span><span class="r p">${eur(v)}</span>`).join("")}
+    ${s.nbPse ? `<span class="p">PSE HT (à part, hors montant de base)</span><span class="r p">${s.nPse ? eur(s.pse) : "non chiffrée"}</span>` : ""}
+    ${varsOf(l).filter(v => l.items.some(i => i.var === v.id)).map(v => `<span class="p">${esc(varLab(v))} HT</span><span class="r p">${s.vr[v.id] != null ? eur(s.vr[v.id]) : "non chiffrée"}</span>`).join("")}`;
 }
 
 /* -- colonne CCTP -- */
@@ -455,7 +471,7 @@ function sideHTML() {
   const qHTML = arr => arr.length ? `<div class="qlist">${arr.map(q => `<div class="q"><p>${esc(q.texte)}</p><button class="mini" data-qdel="${esc(q.id)}" aria-label="Supprimer la question">×</button></div>`).join("")}</div>` : "";
   return `<div class="col-h"><p class="lab">Extrait du CCTP</p></div>
     ${it ? `<div class="side-b">
-      <div class="side-t"><span>${esc(it.nr)}</span> ${esc(it.nom)}${it.pse ? ' <small style="color:var(--warn);font-size:12px">PSE</small>' : ""}</div>
+      <div class="side-t"><span>${esc(it.nr)}</span> ${esc(it.nom)}${it.pse ? ' <small style="color:var(--warn);font-size:12px">PSE</small>' : ""}${it.var ? ` <small style="color:#5a3d8a;font-size:12px">${esc(varLab(varsOf(l).find(v => v.id === it.var) || { num: "" }))}</small>` : ""}${multiTr && trOf(it) ? ` <small style="color:var(--accent-dark);font-size:12px">${esc(trLab(trOf(it)))}</small>` : ""}</div>
       <p style="margin:0;font-size:13px;white-space:pre-wrap">${esc(it.desc)}</p>
       <div class="hint">Quantité du maître d'œuvre : <span style="color:var(--ink)">${qteF.format(it.qte)} ${esc(it.u)}</span>${qChg(it) ? ` · votre quantité : <b style="color:var(--chg)">${qteF.format(qteEnt(it))} ${esc(it.u)}</b>` : ""}${it.loc ? ` · Localisation : <span style="color:var(--ink)">${esc(it.loc)}</span>` : ""}</div>
       ${l.dtu ? `<div class="hint">Références : <span style="color:var(--ink)">${esc(l.dtu)}</span></div>` : ""}
@@ -646,6 +662,7 @@ function verifier() {
       ck.push([ch.length ? "warn" : "ok", ch.length ? `Lot ${esc(l.nr)} : ${ch.length} quantité${ch.length > 1 ? "s" : ""} modifiée${ch.length > 1 ? "s" : ""}` : `Lot ${esc(l.nr)} : vos quantités sont celles du maître d'œuvre`,
         ch.length ? ch.map(it => `${esc(it.nr)} : ${qteF.format(it.qte)} → ${qteF.format(qteEnt(it))} ${esc(it.u)}`).join(" · ") + ". Expliquez l'écart en remarque si besoin." : "Vous chiffrez vos propres quantités ; aucune ne diffère de la DPGF.",
         ch.length ? `<a href="#" data-goto="${esc(l.id)}">Voir</a>` : ""]); }
+    if (s.nbVar && s.nVar < s.nbVar) ck.push(["warn", `Variante${varsOf(l).length > 1 ? "s" : ""} du lot ${esc(l.nr)} : ${s.nbVar - s.nVar} prix manquant${s.nbVar - s.nVar > 1 ? "s" : ""}`, "Les variantes sont demandées par le dossier : chiffrez-les à côté de la solution de base.", `<a href="#" data-goto="${esc(l.id)}">Chiffrer</a>`]);
     if (s.nbPse && s.nPse < s.nbPse) ck.push(["warn", `PSE du lot ${esc(l.nr)} non chiffrée${s.nbPse - s.nPse > 1 ? "s" : ""}`, "Les PSE sont facultatives, mais l'architecte compare aussi ces prix.", `<a href="#" data-goto="${esc(l.id)}">Chiffrer</a>`]);
   });
   if (ADD) { const tou = AO.lots.filter(answered).flatMap(l => l.items.filter(it => adMod(it.id) || adNv(it.id)));
@@ -695,11 +712,11 @@ function imprimer() {
   AO.lots.filter(answered).forEach(l => { const s = lotStat(l);
     const ent = metre(l) === "ent";
     h += `<h2>Lot ${esc(l.nr)} — ${esc(l.nom)}</h2><p>${ent ? "L'entreprise chiffre ses propres quantités (quantités du maître d'œuvre rappelées)." : "L'entreprise reprend à son compte le métré du maître d'œuvre."}</p><table><thead><tr><th>N°</th><th>Désignation</th><th>U</th>${ent ? '<th class="r">Qté MOE</th>' : ""}<th class="r">Qté</th><th class="r">PU HT</th><th class="r">Total HT</th></tr></thead><tbody>`;
-    l.items.forEach(it => { const v = puOf(it); h += `<tr><td>${esc(it.nr)}</td><td>${esc(it.nom)}${it.pse ? " (PSE)" : ""}${O.rem[it.id] ? `<br><i>${esc(O.rem[it.id])}</i>` : ""}</td><td>${esc(it.u)}</td>${ent ? `<td class="r">${qteF.format(it.qte)}</td>` : ""}<td class="r">${qChg(it) ? `<b>${qteF.format(qOf(it))}</b>` : qteF.format(qOf(it))}</td><td class="r">${v == null ? "—" : eur(v)}</td><td class="r">${v == null ? "" : eur(v * qOf(it))}</td></tr>`; });
-    h += `<tr><td></td><td><b>Total HT (base)</b></td><td></td>${ent ? "<td></td>" : ""}<td></td><td></td><td class="r"><b>${eur(s.base)}</b></td></tr>${s.nbPse ? `<tr><td></td><td>PSE HT</td><td></td>${ent ? "<td></td>" : ""}<td></td><td></td><td class="r">${s.nPse ? eur(s.pse) : "non chiffrée"}</td></tr>` : ""}</tbody></table>`; });
+    l.items.forEach(it => { const v = puOf(it); h += `<tr><td>${esc(it.nr)}</td><td>${esc(it.nom)}${it.pse ? " (PSE)" : ""}${it.var ? " (" + esc(varLab(varsOf(l).find(v => v.id === it.var) || { num: "" })) + ")" : ""}${multiTr && trOf(it) ? " (" + esc((TRA.find(x => x.id === trOf(it)) || {}).court || "") + ")" : ""}${O.rem[it.id] ? `<br><i>${esc(O.rem[it.id])}</i>` : ""}</td><td>${esc(it.u)}</td>${ent ? `<td class="r">${qteF.format(it.qte)}</td>` : ""}<td class="r">${qChg(it) ? `<b>${qteF.format(qOf(it))}</b>` : qteF.format(qOf(it))}</td><td class="r">${v == null ? "—" : eur(v)}</td><td class="r">${v == null ? "" : eur(v * qOf(it))}</td></tr>`; });
+    h += `<tr><td></td><td><b>Total HT (base)</b></td><td></td>${ent ? "<td></td>" : ""}<td></td><td></td><td class="r"><b>${eur(s.base)}</b></td></tr>${Object.entries(s.opt).map(([k, v]) => `<tr><td></td><td>${esc(trLab(k))} HT</td><td></td>${ent ? "<td></td>" : ""}<td></td><td></td><td class="r">${eur(v)}</td></tr>`).join("")}${varsOf(l).filter(v => s.vr[v.id] != null).map(v => `<tr><td></td><td>${esc(varLab(v))} HT</td><td></td>${ent ? "<td></td>" : ""}<td></td><td></td><td class="r">${eur(s.vr[v.id])}</td></tr>`).join("")}${s.nbPse ? `<tr><td></td><td>PSE HT</td><td></td>${ent ? "<td></td>" : ""}<td></td><td></td><td class="r">${s.nPse ? eur(s.pse) : "non chiffrée"}</td></tr>` : ""}</tbody></table>`; });
   /* Questions d'abord ; puis récapitulatif et signature, toujours ensemble sur la même page */
   if (O.questions.length) h += `<h2>Questions</h2><ul>${O.questions.map(q => `<li>${q.art && ITEMS[q.art] ? esc(ITEMS[q.art].it.nr) + " : " : ""}${esc(q.texte)}</li>`).join("")}</ul>`;
-  h += `<div class="fin"><h2>Récapitulatif</h2><table><tbody><tr><td>Montant HT</td><td class="r">${eur(t.base)}</td></tr><tr><td>TVA</td><td class="r">${eur(t.tva)}</td></tr><tr><td><b>Total TTC</b></td><td class="r"><b>${eur(t.base + t.tva)}</b></td></tr>${t.pse ? `<tr><td>PSE HT (à part)</td><td class="r">${eur(t.pse)}</td></tr>` : ""}</tbody></table>`;
+  h += `<div class="fin"><h2>Récapitulatif</h2><table><tbody><tr><td>Montant HT${multiTr ? " · tranche ferme" : ""}</td><td class="r">${eur(t.base)}</td></tr><tr><td>TVA</td><td class="r">${eur(t.tva)}</td></tr><tr><td><b>Total TTC</b></td><td class="r"><b>${eur(t.base + t.tva)}</b></td></tr>${t.pse ? `<tr><td>PSE HT (à part)</td><td class="r">${eur(t.pse)}</td></tr>` : ""}${Object.entries(t.opt).map(([k, v]) => `<tr><td>${esc(trLab(k))} HT (à part)</td><td class="r">${eur(v)}</td></tr>`).join("")}${t.vr ? `<tr><td>Variantes HT (à part)</td><td class="r">${eur(t.vr)}</td></tr>` : ""}</tbody></table>`;
   h += `<div class="sig"><div>Fait à ………………, le ${new Date().toLocaleDateString("fr-FR")}<br><br>${esc(O.signataire || e.contact)}${O.qualite ? ", " + esc(O.qualite) : ""}</div><div>Cachet et signature de l'entreprise</div></div></div>`;
   $("#print").innerHTML = h; window.print();
 }
