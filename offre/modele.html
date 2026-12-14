@@ -18,7 +18,7 @@
   --bg:#e9ecef; --panel:#f3f5f7; --soft:#f7f8fa; --ink:#1b2430; --muted:#5b6674; --line:#d3d9e0; --line-soft:#e6eaee;
   --accent:#0050c8; --accent-dark:#003d99; --accent-soft:#e8eefb; --paper:#ffffff;
   --danger:#a3361c; --danger-soft:#f7e6e1; --ok:#2c6e3f; --ok-soft:#e0efe4; --warn:#8a5a00; --warn-soft:#fbefd5;
-  --input:#fff6d5; --input-line:#eadb8c;
+  --input:#fff6d5; --input-line:#eadb8c; --chg:#b85a0c; --chg-soft:#fbe9d8;
   --f-body:"Archivo", -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --f-label:"Archivo Narrow", "Archivo", "Arial Narrow", "Helvetica Neue", sans-serif;
 }
@@ -89,6 +89,7 @@ header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .grid{min-width:660px;font-size:13px}
 .row{display:grid;grid-template-columns:64px minmax(200px,1fr) 44px 64px 132px 120px}
 .row>*{padding:8px 10px;border-bottom:1px solid var(--line-soft)}
+.row.q2{grid-template-columns:64px minmax(180px,1fr) 44px 72px 104px 124px 116px}
 .row.h>*{border-bottom:2px solid var(--ink);font-family:var(--f-label);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .row.z>*{background:var(--soft)}
 .row.sel>*{background:var(--accent-soft)}
@@ -100,7 +101,12 @@ header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .rq{display:block;font-size:12px;color:var(--accent-dark);margin-top:2px}
 .row .pucell{padding:4px 6px}
 .pu{width:100%;text-align:right;background:var(--input);border:1px solid var(--input-line);border-radius:3px;padding:6px 8px;min-height:32px}
-.pu.bad{border-color:var(--danger);background:var(--danger-soft)}
+.pu.bad,.qt.bad{border-color:var(--danger);background:var(--danger-soft)}
+.qt{width:100%;text-align:right;background:#fff;border:1px solid var(--line);border-radius:3px;padding:6px 8px;min-height:32px}
+.qt.chg{background:var(--chg-soft);border-color:var(--chg);color:var(--chg);font-weight:600}
+.metre{display:flex;gap:6px 18px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--soft);font-size:13px;align-items:center}
+.metre label{display:flex;align-items:center;gap:7px;cursor:pointer;min-height:30px}
+.metre input{accent-color:var(--accent);width:16px;height:16px;margin:0}
 .psehead{padding:12px 10px 6px;font-weight:700;font-size:12px;letter-spacing:.04em;background:var(--warn-soft);color:var(--warn)}
 .tots{margin-top:auto;border-top:1px solid var(--ink);padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 24px;font-size:13px}
 .tots .m{color:var(--muted)}
@@ -208,9 +214,9 @@ const ICON = {
 /* ---------- données ---------- */
 const ITEMS = {}; /* id -> {item, lot} */
 AO.lots.forEach(l => l.items.forEach(it => { ITEMS[it.id] = { it, l } }));
-const vide = () => ({ format: "prescrire-offre", version: 1, ao: AO.id, entreprise: {}, lots: [], pu: {}, rem: {}, questions: [], signataire: "", qualite: "", maj: null, enregistre: null });
+const vide = () => ({ format: "prescrire-offre", version: 1, ao: AO.id, entreprise: {}, lots: [], metre: {}, qte: {}, pu: {}, rem: {}, questions: [], signataire: "", qualite: "", maj: null, enregistre: null });
 let O = JSON.parse(document.getElementById("offre").textContent) || vide();
-O.pu = O.pu || {}; O.rem = O.rem || {}; O.questions = O.questions || []; O.lots = O.lots || []; O.entreprise = O.entreprise || {};
+O.pu = O.pu || {}; O.rem = O.rem || {}; O.metre = O.metre || {}; O.qte = O.qte || {}; O.questions = O.questions || []; O.lots = O.lots || []; O.entreprise = O.entreprise || {};
 /* Travail en cours gardé dans le navigateur, plus récent que le fichier ouvert ? */
 let repris = false;
 try {
@@ -233,9 +239,15 @@ function identOk() { const e = O.entreprise; return !!(e.rs && e.rs.trim() && si
 /* ---------- calculs ---------- */
 const answered = l => O.lots.includes(l.id);
 const puOf = it => { const v = num(O.pu[it.id]); return v == null || isNaN(v) ? null : v; };
+/* Métré : l'entreprise reprend celui du maître d'œuvre (« moe », par défaut) ou chiffre ses propres quantités (« ent ») */
+const lotOf = it => ITEMS[it.id].l;
+const metre = l => O.metre[l.id] === "ent" ? "ent" : "moe";
+const qteEnt = it => { const v = num(O.qte[it.id]); return v == null || isNaN(v) ? null : v; };
+const qOf = it => { if (metre(lotOf(it)) !== "ent") return it.qte; const v = qteEnt(it); return v == null ? it.qte : v; };
+const qChg = it => metre(lotOf(it)) === "ent" && qteEnt(it) != null && qteEnt(it) !== it.qte;
 function lotStat(l) {
   let base = 0, pse = 0, n = 0, nb = 0; const tva = {};
-  l.items.forEach(it => { const v = puOf(it); if (!it.pse) nb++; if (v == null) return; const t = Math.round(v * it.qte * 100) / 100;
+  l.items.forEach(it => { const v = puOf(it); if (!it.pse) nb++; if (v == null) return; const t = Math.round(v * qOf(it) * 100) / 100;
     if (it.pse) pse += t; else { base += t; n++; tva[it.tva] = (tva[it.tva] || 0) + t; } });
   const nbPse = l.items.filter(i => i.pse).length, nPse = l.items.filter(i => i.pse && puOf(i) != null).length;
   return { base, pse, n, nb, nPse, nbPse, tva, tvaT: Object.entries(tva).reduce((s, [r, v]) => s + v * r / 100, 0) };
@@ -352,14 +364,21 @@ function mainHTML() {
   if (!answered(l)) return h + `<div class="empty"><p style="margin:0">Vous ne répondez pas à ce lot. Son CCTP reste consultable à droite.</p><button class="btn" data-lotck2="${esc(l.id)}">Répondre à ce lot</button></div>`;
   const base = l.items.filter(i => !i.pse), pse = l.items.filter(i => i.pse);
   if (!S.sel || !ITEMS[S.sel] || ITEMS[S.sel].l !== l) S.sel = (l.items[0] || {}).id;
+  const ent = metre(l) === "ent", q2 = ent ? " q2" : "";
+  h += `<div class="metre" role="radiogroup" aria-label="Métré du lot ${esc(l.nr)}"><b style="font-size:12px">Métré</b>
+    <label><input type="radio" name="metre" data-metre="${esc(l.id)}" value="moe" ${ent ? "" : "checked"}>Je reprends à mon compte le métré du maître d'œuvre</label>
+    <label><input type="radio" name="metre" data-metre="${esc(l.id)}" value="ent" ${ent ? "checked" : ""}>Je chiffre mes propres quantités</label></div>`;
+  const qcell = it => { if (!ent) return `<span class="r">${qteF.format(it.qte)}</span>`;
+    const raw = O.qte[it.id], bad = raw != null && raw !== "" && isNaN(num(raw));
+    return `<span class="r">${qteF.format(it.qte)}</span><span class="pucell"><input class="qt ${bad ? "bad" : qChg(it) ? "chg" : ""}" data-qte="${esc(it.id)}" inputmode="decimal" value="${esc(fmtIn(raw))}" placeholder="${esc(qteF.format(it.qte))}" aria-label="Votre quantité pour ${esc(it.nr)}"></span>`; };
   const row = (it, k) => { const raw = O.pu[it.id], v = puOf(it), bad = raw != null && raw !== "" && isNaN(num(raw));
-    return `<div class="row ${it.id === S.sel ? "sel" : k % 2 ? "z" : ""}" data-row="${esc(it.id)}">
+    return `<div class="row${q2} ${it.id === S.sel ? "sel" : k % 2 ? "z" : ""}" data-row="${esc(it.id)}">
       <span class="nr">${esc(it.nr)}</span>
       <span><button class="desig" data-sel="${esc(it.id)}">${esc(it.nom)}</button><span class="loc">${esc(it.loc || "")}</span>${O.rem[it.id] ? `<span class="rq">Remarque : ${esc(O.rem[it.id])}</span>` : ""}</span>
-      <span class="c">${esc(it.u)}</span><span class="r">${qteF.format(it.qte)}</span>
+      <span class="c">${esc(it.u)}</span>${qcell(it)}
       <span class="pucell"><input class="pu ${bad ? "bad" : ""}" data-pu="${esc(it.id)}" inputmode="decimal" value="${esc(fmtIn(raw))}" placeholder="—" aria-label="Prix unitaire HT de ${esc(it.nr)}"></span>
-      <span class="r" data-tot="${esc(it.id)}">${v == null ? "" : eur(v * it.qte)}</span></div>`; };
-  h += `<div class="scroll"><div class="grid"><div class="row h"><span>N°</span><span>Désignation</span><span class="c">U</span><span class="r">Qté</span><span class="r">PU HT</span><span class="r">Total HT</span></div>
+      <span class="r" data-tot="${esc(it.id)}">${v == null ? "" : eur(v * qOf(it))}</span></div>`; };
+  h += `<div class="scroll"><div class="grid"><div class="row h${q2}"><span>N°</span><span>Désignation</span><span class="c">U</span>${ent ? '<span class="r">Qté MOE</span><span class="r">Votre qté</span>' : '<span class="r">Qté</span>'}<span class="r">PU HT</span><span class="r">Total HT</span></div>
     ${base.map(row).join("")}${pse.length ? `<div class="psehead">PRESTATIONS SUPPLÉMENTAIRES ÉVENTUELLES (PSE)</div>${pse.map(row).join("")}` : ""}</div></div>
     <div class="tots" id="tots">${totsHTML(l)}</div>`;
   return h;
@@ -382,7 +401,7 @@ function sideHTML() {
     ${it ? `<div class="side-b">
       <div class="side-t"><span>${esc(it.nr)}</span> ${esc(it.nom)}${it.pse ? ' <small style="color:var(--warn);font-size:12px">PSE</small>' : ""}</div>
       <p style="margin:0;font-size:13px;white-space:pre-wrap">${esc(it.desc)}</p>
-      <div class="hint">Quantité : <span style="color:var(--ink)">${qteF.format(it.qte)} ${esc(it.u)}</span>${it.loc ? ` · Localisation : <span style="color:var(--ink)">${esc(it.loc)}</span>` : ""}</div>
+      <div class="hint">Quantité du maître d'œuvre : <span style="color:var(--ink)">${qteF.format(it.qte)} ${esc(it.u)}</span>${qChg(it) ? ` · votre quantité : <b style="color:var(--chg)">${qteF.format(qteEnt(it))} ${esc(it.u)}</b>` : ""}${it.loc ? ` · Localisation : <span style="color:var(--ink)">${esc(it.loc)}</span>` : ""}</div>
       ${l.dtu ? `<div class="hint">Références : <span style="color:var(--ink)">${esc(l.dtu)}</span></div>` : ""}
       ${l.clauses ? `<details class="clauses"><summary>Clauses générales du lot ${esc(l.nr)}</summary><p style="white-space:pre-wrap;margin:8px 0 0">${esc(l.clauses)}</p></details>` : ""}
     </div>
@@ -423,16 +442,20 @@ document.addEventListener("change", ev => {
   if (t.dataset.lotck) { const id = t.dataset.lotck; O.lots = t.checked ? [...new Set([...O.lots, id])] : O.lots.filter(x => x !== id);
     if (!O.lots.length) { O.lots = [id]; t.checked = true; toast("Votre offre doit porter sur au moins un lot."); return; }
     S.lot = id; persist(); render(); }
+  if (t.dataset.metre) { O.metre[t.dataset.metre] = t.value; persist(); render();
+    if (t.value === "ent") { const q = document.querySelector("input.qt"); if (q) q.focus(); }
+    toast(t.value === "ent" ? "Saisissez vos quantités : une case vide garde celle du maître d'œuvre." : "Vos prix s'appliquent aux quantités du maître d'œuvre."); return; }
   if (t.dataset.rem) { const v = t.value.trim(); if (v) O.rem[t.dataset.rem] = v; else delete O.rem[t.dataset.rem]; persist(); render(); }
 });
 document.addEventListener("input", ev => {
   const t = ev.target;
-  if (!t.dataset.pu) return;
-  const id = t.dataset.pu, v = t.value.trim();
-  if (v === "") delete O.pu[id]; else O.pu[id] = v;
-  const n = num(v), it = ITEMS[id].it;
+  if (!t.dataset.pu && !t.dataset.qte) return;
+  const id = t.dataset.pu || t.dataset.qte, v = t.value.trim(), store = t.dataset.pu ? O.pu : O.qte;
+  if (v === "") delete store[id]; else store[id] = v;
+  const n = num(v), it = ITEMS[id].it, pu = puOf(it);
   t.classList.toggle("bad", v !== "" && isNaN(n));
-  $(`[data-tot="${CSS.escape(id)}"]`).textContent = n == null || isNaN(n) ? "" : eur(n * it.qte);
+  if (t.dataset.qte) t.classList.toggle("chg", qChg(it));
+  $(`[data-tot="${CSS.escape(id)}"]`).textContent = pu == null ? "" : eur(pu * qOf(it));
   $("#tots").innerHTML = totsHTML(ITEMS[id].l);
   $(".c-lots").innerHTML = lotsHTML();
   if (S.sel !== id) { S.sel = id; document.querySelectorAll(".row.sel").forEach(r => r.classList.remove("sel")); t.closest(".row").classList.add("sel"); $(".c-side").innerHTML = sideHTML(); }
@@ -441,15 +464,17 @@ document.addEventListener("input", ev => {
 /* Entrée ou flèches : passer au prix suivant ; prix enregistré au format numérique en quittant la case */
 document.addEventListener("keydown", ev => {
   if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "s") { ev.preventDefault(); if (S.ecran === "main") enregistrer(); return; }
-  const t = ev.target; if (!t.dataset || !t.dataset.pu) return;
+  const t = ev.target; if (!t.dataset || !(t.dataset.pu || t.dataset.qte)) return;
   if (ev.key === "Enter" || ev.key === "ArrowDown" || ev.key === "ArrowUp") {
-    const all = [...document.querySelectorAll("input.pu")], i = all.indexOf(t), n = all[i + (ev.key === "ArrowUp" ? -1 : 1)];
+    const all = [...document.querySelectorAll(t.dataset.pu ? "input.pu" : "input.qt")], i = all.indexOf(t), n = all[i + (ev.key === "ArrowUp" ? -1 : 1)];
     if (n) { ev.preventDefault(); n.focus(); n.select(); }
   }
 });
 document.addEventListener("focusout", ev => {
-  const t = ev.target; if (!t.dataset || !t.dataset.pu) return;
-  const n = num(t.value); if (n != null && !isNaN(n)) { O.pu[t.dataset.pu] = Math.round(n * 100) / 100; t.value = fmtIn(O.pu[t.dataset.pu]); }
+  const t = ev.target; if (!t.dataset || !(t.dataset.pu || t.dataset.qte)) return;
+  const id = t.dataset.pu || t.dataset.qte, store = t.dataset.pu ? O.pu : O.qte;
+  const n = num(t.value); if (n != null && !isNaN(n)) { store[id] = Math.round(n * 100) / 100; t.value = fmtIn(store[id]); }
+  if (t.dataset.qte) $(".c-side").innerHTML = sideHTML();
 });
 window.addEventListener("beforeunload", ev => { if (S.dirty) { ev.preventDefault(); ev.returnValue = ""; } });
 
@@ -498,6 +523,11 @@ function verifier() {
   AO.lots.filter(answered).forEach(l => { const s = lotStat(l);
     if (s.n === s.nb) ck.push(["ok", `Lot ${esc(l.nr)} entièrement chiffré`, `${s.n} prix sur ${s.nb} · ${eur(s.base)} HT`]);
     else ck.push(["warn", `Lot ${esc(l.nr)} : ${s.nb - s.n} prix manquant${s.nb - s.n > 1 ? "s" : ""}`, "Une ligne sans prix est comptée comme non chiffrée par l'architecte.", `<a href="#" data-goto="${esc(l.id)}">Compléter</a>`]);
+    if (metre(l) === "moe") ck.push(["ok", `Lot ${esc(l.nr)} : métré du maître d'œuvre repris à votre compte`, "Vos prix s'appliquent aux quantités de la DPGF."]);
+    else { const ch = l.items.filter(qChg);
+      ck.push([ch.length ? "warn" : "ok", ch.length ? `Lot ${esc(l.nr)} : ${ch.length} quantité${ch.length > 1 ? "s" : ""} modifiée${ch.length > 1 ? "s" : ""}` : `Lot ${esc(l.nr)} : vos quantités sont celles du maître d'œuvre`,
+        ch.length ? ch.map(it => `${esc(it.nr)} : ${qteF.format(it.qte)} → ${qteF.format(qteEnt(it))} ${esc(it.u)}`).join(" · ") + ". Expliquez l'écart en remarque si besoin." : "Vous chiffrez vos propres quantités ; aucune ne diffère de la DPGF.",
+        ch.length ? `<a href="#" data-goto="${esc(l.id)}">Voir</a>` : ""]); }
     if (s.nbPse && s.nPse < s.nbPse) ck.push(["warn", `PSE du lot ${esc(l.nr)} non chiffrée${s.nbPse - s.nPse > 1 ? "s" : ""}`, "Les PSE sont facultatives, mais l'architecte compare aussi ces prix.", `<a href="#" data-goto="${esc(l.id)}">Chiffrer</a>`]);
   });
   const bad = Object.entries(O.pu).filter(([, v]) => v !== "" && isNaN(num(v)));
@@ -541,9 +571,10 @@ function imprimer() {
     <p>${esc(p.adresse)}<br>Maître d'ouvrage : ${esc(p.moa)} · Maître d'œuvre : ${esc(p.moe)}<br>${esc(p.phase)} · indice ${esc(p.indice)}</p>
     <p><b>${esc(e.rs)}</b> · SIRET ${esc(e.siret)}<br>${esc(e.adresse || "")}<br>${esc(e.contact)} · ${esc(e.tel)} · ${esc(e.email)}</p>`;
   AO.lots.filter(answered).forEach(l => { const s = lotStat(l);
-    h += `<h2>Lot ${esc(l.nr)} — ${esc(l.nom)}</h2><table><thead><tr><th>N°</th><th>Désignation</th><th>U</th><th class="r">Qté</th><th class="r">PU HT</th><th class="r">Total HT</th></tr></thead><tbody>`;
-    l.items.forEach(it => { const v = puOf(it); h += `<tr><td>${esc(it.nr)}</td><td>${esc(it.nom)}${it.pse ? " (PSE)" : ""}${O.rem[it.id] ? `<br><i>${esc(O.rem[it.id])}</i>` : ""}</td><td>${esc(it.u)}</td><td class="r">${qteF.format(it.qte)}</td><td class="r">${v == null ? "—" : eur(v)}</td><td class="r">${v == null ? "" : eur(v * it.qte)}</td></tr>`; });
-    h += `<tr><td></td><td><b>Total HT (base)</b></td><td></td><td></td><td></td><td class="r"><b>${eur(s.base)}</b></td></tr>${s.nbPse ? `<tr><td></td><td>PSE HT</td><td></td><td></td><td></td><td class="r">${s.nPse ? eur(s.pse) : "non chiffrée"}</td></tr>` : ""}</tbody></table>`; });
+    const ent = metre(l) === "ent";
+    h += `<h2>Lot ${esc(l.nr)} — ${esc(l.nom)}</h2><p>${ent ? "L'entreprise chiffre ses propres quantités (quantités du maître d'œuvre rappelées)." : "L'entreprise reprend à son compte le métré du maître d'œuvre."}</p><table><thead><tr><th>N°</th><th>Désignation</th><th>U</th>${ent ? '<th class="r">Qté MOE</th>' : ""}<th class="r">Qté</th><th class="r">PU HT</th><th class="r">Total HT</th></tr></thead><tbody>`;
+    l.items.forEach(it => { const v = puOf(it); h += `<tr><td>${esc(it.nr)}</td><td>${esc(it.nom)}${it.pse ? " (PSE)" : ""}${O.rem[it.id] ? `<br><i>${esc(O.rem[it.id])}</i>` : ""}</td><td>${esc(it.u)}</td>${ent ? `<td class="r">${qteF.format(it.qte)}</td>` : ""}<td class="r">${qChg(it) ? `<b>${qteF.format(qOf(it))}</b>` : qteF.format(qOf(it))}</td><td class="r">${v == null ? "—" : eur(v)}</td><td class="r">${v == null ? "" : eur(v * qOf(it))}</td></tr>`; });
+    h += `<tr><td></td><td><b>Total HT (base)</b></td><td></td>${ent ? "<td></td>" : ""}<td></td><td></td><td class="r"><b>${eur(s.base)}</b></td></tr>${s.nbPse ? `<tr><td></td><td>PSE HT</td><td></td>${ent ? "<td></td>" : ""}<td></td><td></td><td class="r">${s.nPse ? eur(s.pse) : "non chiffrée"}</td></tr>` : ""}</tbody></table>`; });
   h += `<h2>Récapitulatif</h2><table><tbody><tr><td>Montant HT</td><td class="r">${eur(t.base)}</td></tr><tr><td>TVA</td><td class="r">${eur(t.tva)}</td></tr><tr><td><b>Total TTC</b></td><td class="r"><b>${eur(t.base + t.tva)}</b></td></tr>${t.pse ? `<tr><td>PSE HT (à part)</td><td class="r">${eur(t.pse)}</td></tr>` : ""}</tbody></table>`;
   if (O.questions.length) h += `<h2>Questions</h2><ul>${O.questions.map(q => `<li>${q.art && ITEMS[q.art] ? esc(ITEMS[q.art].it.nr) + " : " : ""}${esc(q.texte)}</li>`).join("")}</ul>`;
   h += `<div class="sig"><div>Fait à ………………, le ${new Date().toLocaleDateString("fr-FR")}<br><br>${esc(O.signataire || e.contact)}${O.qualite ? ", " + esc(O.qualite) : ""}</div><div>Cachet et signature de l'entreprise</div></div>`;
