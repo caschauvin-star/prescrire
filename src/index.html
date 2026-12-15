@@ -5016,13 +5016,13 @@ const HELP=[
   <p>Le bouton des entreprises permet de renommer une offre, d'y noter les variantes libres ou de la retirer. <b>Exporter l'analyse</b> produit un classeur avec la synthèse et une feuille par lot, aux mêmes couleurs.</p>`],
  ["dashboard","Tableau de bord",`<p>Le tableau de bord (icône des quatre cadres, à gauche du Descriptif) s'ouvre au lancement. Il rassemble les chiffres du projet, calculés en direct, et n'affiche que ce qui sert à la phase en cours : estimation HT et TTC, ratio au m², état de la rédaction lot par lot, répartition de l'estimation, meilleures offres, et la liste « À faire » (aussi accessible par la cloche).</p>
   <p>Une valeur passe en rouge quand elle mérite votre attention. Un clic sur un lot l'ouvre dans la rédaction ; « Personnaliser… » masque les cartes inutiles.</p>`],
- ["publier","Publier les documents",`<p>Le bouton <b>Publier…</b> produit les documents à diffuser :</p>
+ ["publier","Publier les documents",`<p>Le bouton <b>Publier…</b> produit les documents à diffuser, en deux étapes : <b>1. Que publier ?</b> (la pièce), puis <b>2. Format</b> (Word, PDF, Excel… selon la pièce choisie).</p>
   <ul><li><b>DPGF</b> en Excel ou en PDF, pour le maître d'ouvrage (avec les prix) ou pour les entreprises (prix unitaires vides ; en Excel, les totaux se calculent par formules) ;</li>
   <li><b>CCTP</b> en Word (modifiable, avec sommaire) ou en PDF ;</li>
   <li><b>Tableau des choix</b> : les finitions à arbitrer par le maître d'ouvrage, sans prix ;</li>
-  <li><b>Dossier de consultation (Prescrire Offre)</b> : un seul fichier <code>.html</code> à envoyer aux entreprises.</li></ul>
+  <li><b>Dossier de consultation complet</b> : le CCTP et la DPGF version entreprises réunis, au choix en <b>PDF</b> (un seul document, avec une page de garde et le sommaire des pièces et de leurs pages), en <b>Excel</b> (un classeur : une feuille « Dossier » avec la garde et le sommaire, le CCTP, puis la DPGF à remplir, une feuille par lot) ou en <b>Prescrire Offre</b> (un seul fichier <code>.html</code> à envoyer aux entreprises).</li></ul>
   <p>On publie tous les lots ou seulement certains, en un seul fichier ou un fichier par lot. Le récapitulatif (total HT, TVA, TTC) n'est ajouté que si plusieurs lots sont publiés. Une <b>check-list</b> peut s'afficher avant la publication (TVA vérifiée, page de garde à jour…) ; elle se règle dans la fenêtre Paramètres.</p>
-  <h4>Dossier de consultation (Prescrire Offre)</h4><p>Choisissez <b>Dossier de consultation</b>, puis <b>Continuer…</b>. Indiquez la date et l'heure limites de remise des offres et l'e-mail qui recevra les offres ; joignez si besoin des PDF (RC, CCAP, plans). Prescrire produit un fichier <code>.html</code> unique, sans aucun prix de votre estimation : CCTP et cadre de DPGF des lots choisis. L'entreprise l'ouvre dans son navigateur, sans installer de logiciel ni créer de compte : elle s'identifie (raison sociale, SIRET, contact), choisit ses lots, saisit ses prix, puis enregistre son offre (le même fichier, complété) et vous la renvoie par e-mail. Elle peut rouvrir le fichier pour reprendre sa saisie.</p>
+  <h4>Dossier de consultation (Prescrire Offre)</h4><p>Choisissez <b>Dossier de consultation complet</b>, le format <b>Prescrire Offre</b>, puis <b>Continuer…</b>. Indiquez la date et l'heure limites de remise des offres et l'e-mail qui recevra les offres ; joignez si besoin des PDF (RC, CCAP, plans). Prescrire produit un fichier <code>.html</code> unique, sans aucun prix de votre estimation : CCTP et cadre de DPGF des lots choisis. L'entreprise l'ouvre dans son navigateur, sans installer de logiciel ni créer de compte : elle s'identifie (raison sociale, SIRET, contact), choisit ses lots, saisit ses prix, puis enregistre son offre (le même fichier, complété) et vous la renvoie par e-mail. Elle peut rouvrir le fichier pour reprendre sa saisie.</p>
   <h4>Questions des entreprises et additif</h4><p>Les entreprises posent leurs questions dans Prescrire Offre, ligne par ligne, et peuvent vous les envoyer aussitôt par e-mail. Dans la fenêtre du dossier, rubrique <b>Questions des entreprises et réponses</b>, notez chaque question (reformulée, sans le nom de l'entreprise), rattachez-la à un lot ou à une ligne, et écrivez la réponse. Publiez ensuite à nouveau : si une ligne du CCTP ou de la DPGF, une réponse ou la date limite a changé, vous obtenez un <b>additif numéroté</b>, avec son objet. L'entreprise qui l'ouvre retrouve son identification et ses prix déjà saisis (gardés dans son navigateur, ou repris de son offre enregistrée), voit les lignes modifiées ou nouvelles signalées, et lit les réponses à côté des lignes concernées. Si rien n'a changé, le même dossier est publié à nouveau. <b>Repartir d'une nouvelle consultation</b> donne un nouvel identifiant, sans lien avec les offres en cours.</p>
   <h4>Votre propre modèle Word</h4><p>Dans Publier, CCTP Word : <b>Utiliser un modèle Word…</b>. Partez du <b>modèle de départ</b> téléchargeable, habillez-le dans Word (page de garde, logo, en-têtes, styles), puis placez les repères <code>{sommaire}</code>, <code>{dispositions}</code> et <code>{contenu}</code>, chacun seul sur sa ligne. Les champs <code>{projet}</code> <code>{adresse}</code> <code>{moa}</code> <code>{moe}</code> <code>{phase}</code> <code>{indice}</code> <code>{date}</code> <code>{lots}</code> se remplissent partout, en-têtes et pieds de page compris. Les styles sont reconnus par leur nom : Titre 1, Titre 2, Titre 3, Corps, Clause, Généralités… Un rapport indique ce qui a été trouvé.</p>`],
  ["parametres","Paramètres",`<p>La fenêtre <b>Paramètres</b> (menu Données, au-dessus d'Agence) réunit les réglages de ce poste ou de ce navigateur qui ne sont ni l'identité de l'agence ni le projet. Les rubriques sont à gauche :</p><ul><li><b>Moi</b> : votre nom, noté quand vous changez l'état d'une prestation et dans le journal, et vos initiales, posées devant chaque ligne des notes internes et sur les visas.</li><li><b>Relances et rappels</b> : le nombre de jours avant l'échéance où une action ou une tâche passe en orange dans la cloche, et le message type du bouton « Relancer ».</li><li><b>Publication</b> : la check-liste qui s'affiche avant chaque publication, à modifier ou à désactiver.</li><li><b>Numérotation</b> : le format de l'ID-affaire, et les types de réunion proposés par défaut dans chaque nouveau projet (un projet peut garder les siens, réglés dans Notes et CR).</li><li><b>Application</b> : l'apparence (claire, sombre ou comme l'ordinateur), la version et ses nouveautés et, dans l'application installée, le dossier de la bibliothèque d'articles.</li></ul>`],
@@ -5638,14 +5638,14 @@ async function exportLibXlsx(){
    Export : DPGF Excel et CCTP Word
    ====================================================================== */
 function sheetName(t,used){let n=t.replace(/[\[\]:*?\/\\]/g,"-").slice(0,31).trim(),b=n,k=2;while(used.has(n.toLowerCase())){n=b.slice(0,27).trim()+" ("+k++ +")"}used.add(n.toLowerCase());return n}
-async function exportXlsx(mode,lotIds,withRecap,recapIds){
+async function exportXlsx(mode,lotIds,withRecap,recapIds,xo={}){
   if(!needLib("ExcelJS"))return null;
   reindex();
   const lots=S.tree.filter(l=>lotIds.includes(l.id));
   if(!lots.length&&!withRecap){toast("Choisissez au moins un lot ou le récapitulatif.");return null}
   const PCT='0.0%',rateCrit=t=>t/100;let VONLY=null;const ROWOF={};
   const cons=mode==="cons",P=S.projet;
-  const wb=new ExcelJS.Workbook();wb.creator="Prescrire";wb.calcProperties.fullCalcOnLoad=true;
+  const wb=new ExcelJS.Workbook();wb.creator="Prescrire";wb.calcProperties.fullCalcOnLoad=true;if(xo.avant)xo.avant(wb);
   const MONEY='#,##0.00 "€"',QTY='#,##0.##',FONT="Arial",ink="FF1B2430",band="FFE6EAEE",pseFill="FFFBEFD5",input="FFFFF6D5",thin={style:"thin",color:{argb:"FFC9D0D8"}};
   const page={paperSize:9,orientation:"portrait",fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.5,right:.5,top:.6,bottom:.6,header:.3,footer:.3}};
   const mkPut=ws=>(r,vals,opt={})=>{const row=ws.getRow(r);vals.forEach((v,i)=>{if(v!==undefined&&v!==null)row.getCell(i+1).value=v});row.eachCell({includeEmpty:true},c=>{c.font={name:FONT,size:opt.size||10,bold:!!opt.bold,italic:!!opt.italic,color:{argb:ink}};if(opt.fill)c.fill={type:"pattern",pattern:"solid",fgColor:{argb:opt.fill}}});return row};
@@ -5783,7 +5783,7 @@ async function exportXlsx(mode,lotIds,withRecap,recapIds){
   wb.views=[{activeTab:0}];
   const buf=await wb.xlsx.writeBuffer();
   const scope=lots.length===S.tree.length?"":lots.length===1?" - lot "+IDX[lots[0].id].nr+" "+slug(lots[0].nom).slice(0,40):lots.length?" - lots "+lots.map(l=>IDX[l.id].nr).join(", "):" - récapitulatif";
-  return{name:`${slug(P.nom)} - DPGF ${cons?"consultation":"MOA"}${scope} - ind ${P.indice||"A"}.xlsx`,blob:new Blob([buf],{type:XLSX_MIME})};
+  return{name:xo.name||`${slug(P.nom)} - DPGF ${cons?"consultation":"MOA"}${scope} - ind ${P.indice||"A"}.xlsx`,blob:new Blob([buf],{type:XLSX_MIME})};
 }
 
 /* DPGF au format PDF : même contenu que le classeur Excel ; montants de l'estimation (MOA) ou cases vides à remplir (entreprises) */
@@ -6211,6 +6211,66 @@ async function runExport(doc,type,ids,recap,split,fmt){
   return saveMany(files);
 }
 
+/* ---------- dossier de consultation complet : un seul PDF (page de garde et sommaire, puis CCTP et DPGF) ou un classeur Excel ---------- */
+const PDFLIB_URL="vendor/pdf-lib.min.js";let PDFLIB_P=null;
+function libPdfLib(){if(window.PDFLib)return Promise.resolve(window.PDFLib);
+  return PDFLIB_P=PDFLIB_P||new Promise((ok,ko)=>{const x=document.createElement("script");x.src=PDFLIB_URL;x.onload=()=>window.PDFLib?ok(window.PDFLib):ko(new Error("module PDF absent"));
+    x.onerror=()=>{PDFLIB_P=null;ko(new Error("le module d'assemblage des PDF n'a pas pu être chargé"))};document.head.appendChild(x)})}
+const DCE_T={cctp:"Cahier des clauses techniques particulières",dpgf:"Décomposition du prix global et forfaitaire"};
+const dceScope=ids=>ids.length===S.tree.length?"":ids.length===1?" - lot "+IDX[ids[0]].nr:" - lots "+ids.map(id=>IDX[id].nr).join(", ");
+function dceGardeInfo(ids){const P=S.projet,ag=getAg();
+  return[["Maître d'ouvrage",P.moa],["Maître d'œuvre",P.moe||ag.nom],["Adresse de l'opération",P.adresse],["Phase",[P.phase,"indice "+(P.indice||"A")].filter(Boolean).join(" · ")],
+    ["Lots",ids.map(id=>IDX[id].nr+" — "+(IDX[id].n.nom||"")).join("\n")],["Date",new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})]].filter(r=>String(r[1]||"").trim())}
+async function exportDce(ids,pcs,fmt){reindex();const P=S.projet;
+  if(fmt==="xlsx")return exportDceXlsx(ids,pcs);
+  if(!needLib("pdfMake"))return;toast("Préparation du dossier de consultation…",120000);
+  let L;try{L=await libPdfLib()}catch(e){$("#toast").hidden=true;return toast(String(e.message||e),6000)}
+  const parts=[];for(const k of pcs){const f=k==="cctp"?await exportPdf(ids):await exportDpgfPdf("cons",ids,ids.length>1);if(f&&f.blob)parts.push({k,t:DCE_T[k],d:await L.PDFDocument.load(await f.blob.arrayBuffer())})}
+  if(!parts.length){$("#toast").hidden=true;return toast("Rien à assembler.",4000)}
+  parts.forEach(x=>x.n=x.d.getPageCount());
+  const MUT="#5b6674",ACC="#003d99",ag=getAg(),lay={hLineWidth:()=>.4,vLineWidth:()=>0,hLineColor:()=>"#d3d9e0",paddingTop:()=>4,paddingBottom:()=>4};
+  const garde=async off=>{let pg=off+1;parts.forEach(x=>{x.p=pg;pg+=x.n});
+    const dd={pageSize:"A4",pageMargins:[56,60,56,50],defaultStyle:{fontSize:10,color:"#1b2430"},info:{title:"Dossier de consultation — "+(P.nom||"")},
+      content:[{text:ag.nom||"",bold:true,fontSize:10},...(agLines(ag).length?[{text:agLines(ag).join("\n"),fontSize:8.5,color:MUT}]:[]),
+        {text:P.nom||"",fontSize:20,bold:true,margin:[0,70,0,6]},{text:"DOSSIER DE CONSULTATION DES ENTREPRISES",fontSize:13,bold:true,color:ACC,margin:[0,0,0,24]},
+        {table:{widths:[150,"*"],body:dceGardeInfo(ids).map(([k,v])=>[{text:k,color:MUT,fontSize:9},{text:String(v),fontSize:10}])},layout:lay},
+        {text:"Pièces du dossier",fontSize:12,bold:true,margin:[0,26,0,6]},
+        {table:{widths:[18,"*",60],body:parts.map((x,i)=>[{text:String(i+1),color:MUT},{text:x.t},{text:"page "+x.p,alignment:"right",color:MUT}])},layout:lay}],
+      footer:()=>({text:(P.nom||"")+" · Dossier de consultation · "+indTxt(),fontSize:7.5,color:MUT,margin:[56,16,56,0]})};
+    const b=await new Promise((ok,ko)=>{try{pdfMake.createPdf(dd).getBlob(ok)}catch(e){ko(e)}});return L.PDFDocument.load(await b.arrayBuffer())};
+  let G=await garde(1);if(G.getPageCount()>1)G=await garde(G.getPageCount());
+  const out=await L.PDFDocument.create();
+  for(const d of [G,...parts.map(x=>x.d)])(await out.copyPages(d,d.getPageIndices())).forEach(pg=>out.addPage(pg));
+  out.setTitle("Dossier de consultation — "+(P.nom||""));out.setCreator("Prescrire");out.setProducer("Prescrire");
+  const blob=new Blob([await out.save()],{type:"application/pdf"});$("#toast").hidden=true;
+  return saveMany([{name:`${slug(P.nom)} - Dossier de consultation${dceScope(ids)} - ind ${P.indice||"A"}.pdf`,blob}])}
+/* Excel : une feuille « Dossier » (garde et sommaire), le CCTP, puis la DPGF version entreprises */
+function dceXlSheets(wb,ids,pcs){const P=S.projet,F="Arial",MUT="FF5B6674",band="FFE6EAEE",acc="FF003D99";
+  const page={paperSize:9,orientation:"portrait",fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.5,right:.5,top:.6,bottom:.6,header:.3,footer:.3}};
+  const mk=(n,o)=>{const ws=wb.addWorksheet(n,{pageSetup:page});ws.orderNo=o;ws.headerFooter={oddFooter:`&8${(P.nom||"").replace(/&/g,"&&")} · ${n} · page &P / &N`};return ws};
+  const tit=(ws,t,w)=>{ws.mergeCells(1,1,1,w);const a=ws.getCell(1,1);a.value=P.nom||"";a.font={name:F,size:13,bold:true};
+    ws.mergeCells(2,1,2,w);const b=ws.getCell(2,1);b.value=t;b.font={name:F,size:12,bold:true,color:{argb:acc}};ws.addRow([])};
+  const sheets=[];const G=mk("Dossier",-10);G.columns=[{width:34},{width:80}];tit(G,"DOSSIER DE CONSULTATION DES ENTREPRISES",2);
+  dceGardeInfo(ids).forEach(([k,v])=>{const r=G.addRow([k,String(v)]);r.getCell(1).font={name:F,size:9,color:{argb:MUT}};r.getCell(2).font={name:F,size:10};r.getCell(2).alignment={wrapText:true,vertical:"top"};r.getCell(1).alignment={vertical:"top"}});
+  G.addRow([]);G.addRow(["Pièces du dossier"]).font={name:F,size:11,bold:true};const somm=G.rowCount+1;
+  if(pcs.includes("cctp")){const ws=mk("CCTP",-7);ws.columns=[{width:10},{width:44},{width:7},{width:90}];tit(ws,DCE_T.cctp,4);
+    const hd=ws.addRow(["N°","Désignation","U","Descriptif"]);hd.font={name:F,size:9,bold:true,color:{argb:MUT}};
+    const row=(v,o={})=>{const r=ws.addRow(v);r.eachCell({includeEmpty:true},c=>{c.font={name:F,size:o.sz||9.5,bold:!!o.b};c.alignment={wrapText:true,vertical:"top"};if(o.fill)c.fill={type:"pattern",pattern:"solid",fgColor:{argb:o.fill}}});return r};
+    if((P.dispo||"").trim())row(["","Dispositions générales","",String(P.dispo).trim()]);
+    ids.filter(id=>IDX[id]).forEach(id=>{const l=IDX[id].n;row([IDX[id].nr,l.nom||"","",""],{b:true,sz:10.5,fill:band});
+      const gen=[(l.dtu||"").trim()?"Documents de référence : "+l.dtu.trim():"",(l.intro||"").trim(),aoClTxt(l)].filter(Boolean).join("\n\n");if(gen)row(["","Généralités du lot","",gen]);
+      const rec=arr=>arr.forEach(n=>{if(n.suppr)return;if(n.kind==="g"){row([IDX[n.id]?IDX[n.id].nr:"",n.nom||"","",""],{b:true});return rec(n.children||[])}
+        const d=[n.desc||"",aoClTxt(n),n.finOn&&(n.fin||"").trim()?"Finition : "+n.fin.trim():"",n.lieux&&n.lieux.length?"Localisation : "+locTxt(n):""].filter(x=>x&&String(x).trim()).join("\n");
+        row([IDX[n.id]?IDX[n.id].nr:"",(ttl(n)||"Prestation sans nom")+(n.pse?" (PSE)":""),n.u||"",d])});
+      rec(l.children||[])});
+    sheets.push(["CCTP",DCE_T.cctp])}
+  if(pcs.includes("dpgf"))sheets.push([ids.length>1?"Récapitulatif":"",DCE_T.dpgf+" (une feuille par lot, à remplir)"]);
+  sheets.forEach(([n,t],i)=>{const r=G.getRow(somm+i);r.getCell(1).value=n?{text:n,hyperlink:`#'${n}'!A1`}:"";r.getCell(1).font={name:F,size:10,color:{argb:acc},underline:!!n};r.getCell(2).value=t;r.getCell(2).font={name:F,size:10}})}
+async function exportDceXlsx(ids,pcs){const P=S.projet;if(!needLib("ExcelJS"))return;toast("Préparation du dossier de consultation…",60000);
+  const name=`${slug(P.nom)} - Dossier de consultation${dceScope(ids)} - ind ${P.indice||"A"}.xlsx`;let f;
+  if(pcs.includes("dpgf"))f=await exportXlsx("cons",ids,ids.length>1,undefined,{name,avant:wb=>dceXlSheets(wb,ids,pcs)});
+  else{const wb=new ExcelJS.Workbook();wb.creator="Prescrire";dceXlSheets(wb,ids,pcs);f={name,blob:new Blob([await wb.xlsx.writeBuffer()],{type:XLSX_MIME})}}
+  $("#toast").hidden=true;if(!f)return;return saveMany([f])}
 /* Variantes exigées : section de la fiche lot */
 function varsHTML(l){
   const vs=varsOf(l),base=flatP([l]).filter(n=>!n.vid&&!n.pse);
@@ -6350,7 +6410,7 @@ function aboutHTML(){
       <button class="link" id="ab-more" aria-expanded="false" aria-controls="ab-clip">Lire plus</button></section></div>`;
 }
 const CHANGES=[
- ["0.19.11","14 décembre 2026",["Publier : nouveau document « Dossier de consultation (Prescrire Offre) ». Un fichier .html unique, sans les prix de l'estimation, à envoyer aux entreprises : elles l'ouvrent dans leur navigateur sans rien installer, s'identifient, choisissent leurs lots, saisissent leurs prix et renvoient le fichier complété. Date limite de remise, e-mail de réception et PDF joints (RC, CCAP, plans) se règlent dans la fenêtre et restent gardés dans le projet.","Prescrire Offre : questions des entreprises et additif. Les réponses de l'architecte, communes à toutes les entreprises, sont publiées dans le dossier, à côté des lignes concernées. Une nouvelle publication après un changement devient un additif numéroté : l'entreprise retrouve ses prix déjà saisis, et les lignes modifiées ou nouvelles sont signalées. L'entreprise peut aussi envoyer ses questions par e-mail avant de remettre son offre."]],
+ ["0.19.11","14 décembre 2026",["Publier en deux étapes : d'abord la pièce (CCTP, DPGF, tableau des choix, dossier de consultation complet), puis le format proposé pour cette pièce.","Dossier de consultation complet : CCTP et DPGF version entreprises réunis en un seul PDF (page de garde et sommaire avec les pages) ou en un classeur Excel (garde, CCTP, DPGF à remplir), en plus du fichier Prescrire Offre pour les entreprises.","Publier : nouveau document « Dossier de consultation (Prescrire Offre) ». Un fichier .html unique, sans les prix de l'estimation, à envoyer aux entreprises : elles l'ouvrent dans leur navigateur sans rien installer, s'identifient, choisissent leurs lots, saisissent leurs prix et renvoient le fichier complété. Date limite de remise, e-mail de réception et PDF joints (RC, CCAP, plans) se règlent dans la fenêtre et restent gardés dans le projet.","Prescrire Offre : questions des entreprises et additif. Les réponses de l'architecte, communes à toutes les entreprises, sont publiées dans le dossier, à côté des lignes concernées. Une nouvelle publication après un changement devient un additif numéroté : l'entreprise retrouve ses prix déjà saisis, et les lignes modifiées ou nouvelles sont signalées. L'entreprise peut aussi envoyer ses questions par e-mail avant de remettre son offre."]],
  ["0.19.10","14 décembre 2026",["Nouvelle fenêtre Paramètres (menu Données, au-dessus d'Agence), avec ses rubriques à gauche : Moi (nom et initiales), Relances et rappels, Publication (check-liste), Numérotation (types de réunion par défaut, proposés dans chaque nouveau projet) et Application (version, dossier de la bibliothèque). La fenêtre Agence ne garde que l'identité de l'agence : coordonnées et logo.","Fiche lot : le repère « Conforme à la fiche lot de la bibliothèque » se met à jour quand la fiche est modifiée dans la bibliothèque (fenêtre Bibliothèque ou bibliothèque partagée par un autre poste) ; il signalait toujours la fiche comme conforme."]],
  ["0.19.9","14 décembre 2026",["Comptes rendus : types de réunion (conception, maître d'ouvrage, bureaux d'études, comité de pilotage…), choisis à la création, avec leur propre numérotation (CR-MOA-01…) et un ordre du jour type. Filtre par type dans la liste.","Comptes rendus : case « À suivre » sous chaque point du développement ; le point est repris à l'ordre du jour du compte rendu suivant, avec la mention « suite du CR-04 ».","Convoquer : e-mail aux participants avec la date, le lieu et l'ordre du jour, et une invitation d'agenda (.ics) pour Outlook, Google Agenda ou Calendrier.","Relancer tout le monde : un seul e-mail par intervenant, avec toutes ses actions et tâches en retard, comptes rendus et notes confondus.","Registre des décisions : onglet « Décisions » dans la colonne de droite, avec recherche, filtre par lot et export PDF.","Pièces jointes dans les comptes rendus et les notes : photos et fichiers, par bouton ou glisser-déposer ; photos à inclure dans le PDF du compte rendu.","Rappel avant échéance : les actions et tâches dont l'échéance approche (2 jours par défaut, réglable dans Données › Paramètres) s'affichent en orange dans la cloche et le tableau de bord."]],
  ["0.19.8","13 décembre 2026",["Une nouvelle prestation n'entre plus seule dans la bibliothèque : on l'ajoute au cas par cas, depuis sa fiche ou depuis l'onglet « À ajouter » de la fenêtre Bibliothèque (prestations du projet absentes de la bibliothèque). Ouvrir un projet n'y verse plus ses articles.","Bibliothèque du projet : « Nouvelle bibliothèque vide… » crée un fichier relié au projet (vide ou avec les articles du projet), chargé à chaque ouverture du projet ; « Délier le projet » revient à la bibliothèque de l'agence. Fichier introuvable : alerte, recherche, rien n'est perdu.","Prescrire BIB : nouvelle bibliothèque vide, lots et sous-lots réordonnés par glisser-déposer, clic sur un lot pour ouvrir sa fiche lot, Maj+clic et Ctrl+clic pour cocher, export d'une fiche, de la sélection ou d'un lot avec ou sans les prix."]],
@@ -6449,7 +6509,14 @@ function hGo(d){
 $("#b-undo").onclick=()=>hGo(-1);$("#b-redo").onclick=()=>hGo(1);
 
 /* Fenêtre d'export unique */
-const X={doc:"dpgf",type:"moa",fmt:"xlsx",scope:"all",lots:new Set(),recap:true,split:false};
+const X={doc:"dpgf",type:"moa",fmt:"xlsx",scope:"all",lots:new Set(),recap:true,split:false,
+  what:"dpgf",fm:{cctp:"docx",dpgf:"xlsx",choix:"xlsx",dce:"pdf"},pcs:{}};
+/* formats proposés pour chaque pièce, à l'étape 2 de la fenêtre Publier */
+const XF={cctp:[["docx","Word","Modifiable, avec sommaire"],["pdf","PDF","Prêt à diffuser"]],
+  dpgf:[["xlsx","Excel","Totaux calculés par formules"],["pdf","PDF","Prêt à imprimer ou diffuser"]],
+  choix:[["xlsx","Excel","La MOA peut le remplir"],["pdf","PDF","À imprimer et annoter"]],
+  dce:[["pdf","PDF","Un seul document, avec page de garde et sommaire"],["xlsx","Excel","Un classeur : CCTP, puis la DPGF à remplir"],["html","Prescrire Offre","Fichier .html que l'entreprise remplit et renvoie"]]};
+function xApply(){const w=X.what,f=X.fm[w];if(w==="cctp")X.doc=f==="pdf"?"pdf":"docx";else if(w==="dpgf"||w==="choix"){X.doc=w;X.fmt=f}else X.doc=f==="html"?"ao":"dce"}
 /* Contrôle avant diffusion : oublis dans les lots choisis (prévient, n'empêche pas d'exporter) */
 function checkList(ids,doc,type){
   const G=[["prix","Sans prix unitaire"],["qte","Sans quantité"],["u","Sans unité"],["desc","Sans descriptif"],["etat","Pas encore validées"],["vide","Lots ou sous-lots vides"],["var","Variantes sans prestation de base remplacée"]];
@@ -6479,18 +6546,13 @@ function openExport(){
   if(!S.tree.length)return toast("Aucun lot à exporter.");
   if(!X.lots.size){const sel=S.sel&&IDX[S.sel]?rootOf(S.sel):null;if(sel)X.lots.add(sel.id)}
   [...X.lots].forEach(id=>{if(!IDX[id])X.lots.delete(id)});
-  if(S.tab==="cctp"&&X.doc==="dpgf")X.doc="docx";else if(S.tab==="dpgf")X.doc="dpgf";
+  if(S.tab==="cctp"&&X.what==="dpgf")X.what="cctp";else if(S.tab==="dpgf"&&X.what==="cctp")X.what="dpgf";xApply();
+  const XW=[["cctp","CCTP","Cahier des clauses techniques, avec sommaire"],["dpgf","DPGF","Décomposition du prix, lot par lot"],["choix","Tableau des choix","Finitions, sans prix, pour la MOA"],["dce","Dossier de consultation complet","CCTP et DPGF réunis"]];
   openModal("Publier",`
-    <fieldset><legend>Document</legend><div class="optrow">
-      <label class="opt"><input type="radio" name="x-doc" value="dpgf" ${X.doc==="dpgf"?"checked":""}><span><b>DPGF</b><small>Excel ou PDF</small></span></label>
-      <label class="opt"><input type="radio" name="x-doc" value="docx" ${X.doc==="docx"?"checked":""}><span><b>CCTP Word</b><small>Modifiable, avec sommaire</small></span></label>
-      <label class="opt"><input type="radio" name="x-doc" value="pdf" ${X.doc==="pdf"?"checked":""}><span><b>CCTP PDF</b><small>Prêt à diffuser</small></span></label>
-      <label class="opt"><input type="radio" name="x-doc" value="choix" ${X.doc==="choix"?"checked":""}><span><b>Tableau des choix</b><small>Finitions, sans prix, pour la MOA</small></span></label>
-      <label class="opt"><input type="radio" name="x-doc" value="ao" ${X.doc==="ao"?"checked":""}><span><b>Dossier de consultation</b><small>Prescrire Offre : CCTP et DPGF à remplir par l'entreprise</small></span></label></div></fieldset>
+    <fieldset><legend>1. Que publier ?</legend><div class="optrow">${XW.map(([v,t,d])=>`<label class="opt"><input type="radio" name="x-what" value="${v}" ${X.what===v?"checked":""}><span><b>${t}</b><small>${d}</small></span></label>`).join("")}</div></fieldset>
+    <fieldset><legend>2. Format</legend><div class="optrow" id="x-fopts"></div></fieldset>
+    <fieldset id="x-pcs"><legend>Pièces du dossier</legend><div class="lotlist">${[["cctp","CCTP"],["dpgf","DPGF, version entreprises, avec le récapitulatif"]].map(([v,t])=>`<label><input type="checkbox" data-xp="${v}" ${X.pcs[v]!==false?"checked":""}><span class="n"></span><span>${t}</span><span></span></label>`).join("")}</div></fieldset>
     <div id="x-chk"></div>
-    <fieldset id="x-fmt"><legend>Format</legend><div class="optrow">
-      <label class="opt"><input type="radio" name="x-fmt" value="xlsx" ${X.fmt==="xlsx"?"checked":""}><span><b>Excel</b><small id="x-fx">La MOA peut le remplir</small></span></label>
-      <label class="opt"><input type="radio" name="x-fmt" value="pdf" ${X.fmt==="pdf"?"checked":""}><span><b>PDF</b><small id="x-fp">À imprimer et annoter</small></span></label></div></fieldset>
     <fieldset id="x-dest"><legend>Destinataire</legend><div class="optrow">
       <label class="opt"><input type="radio" name="x-type" value="moa" ${X.type==="moa"?"checked":""}><span><b>Maître d'ouvrage</b><small>Prix et montants de l'estimation</small></span></label>
       <label class="opt"><input type="radio" name="x-type" value="cons" ${X.type==="cons"?"checked":""}><span><b>Entreprises</b><small>Prix unitaires vides, totaux par formules</small></span></label></div></fieldset>
@@ -6503,24 +6565,28 @@ function openExport(){
       <label class="recap-opt" style="margin-top:8px"><input type="checkbox" id="x-split" ${X.split?"checked":""}><span></span><span><b>Un fichier par lot</b> <small class="hint">au lieu d'un seul document</small></span><span></span></label></fieldset>`,
     `<span class="x-sum" id="x-sum"></span><button class="btn" data-m="cancel">Annuler</button><button class="btn primary" id="x-go">Publier</button>`,{focus:false});
   const body=$("#m-body");
-  const sync=()=>{
-    const all=X.scope==="all",ao=X.doc==="ao",docx=X.doc!=="dpgf",split=$("#x-split").checked,ch=X.doc==="choix";
+  const xPieces=()=>["cctp","dpgf"].filter(k=>X.pcs[k]!==false);
+  const drawF=()=>{$("#x-fopts").innerHTML=XF[X.what].map(([v,t,d])=>`<label class="opt"><input type="radio" name="x-f" value="${v}" ${X.fm[X.what]===v?"checked":""}><span><b>${t}</b><small>${d}</small></span></label>`).join("")};drawF();
+  const sync=()=>{xApply();
+    const all=X.scope==="all",ao=X.doc==="ao",dce=X.doc==="dce",docx=X.doc!=="dpgf",split=$("#x-split").checked,ch=X.doc==="choix";
     const dp=X.doc==="dpgf",dpdf=dp&&X.fmt==="pdf";
-    $("#x-dest").hidden=docx;$("#x-recapl").hidden=docx;$("#x-fmt").hidden=!ch&&!dp;$("#x-tpl").hidden=X.doc!=="docx";
-    $("#x-fx").textContent=dp?"Totaux calculés par formules":"La MOA peut le remplir";$("#x-fp").textContent=dp?"Prêt à imprimer ou diffuser":"À imprimer et annoter";
+    $("#x-dest").hidden=docx;$("#x-recapl").hidden=docx;$("#x-tpl").hidden=X.doc!=="docx";$("#x-pcs").hidden=!dce;
     body.querySelectorAll("[data-xl]").forEach(c=>{c.checked=all||X.lots.has(c.dataset.xl);c.disabled=all;c.closest("label").style.opacity=all?.55:1});
     const ids=[...body.querySelectorAll("[data-xl]:checked")].map(c=>c.dataset.xl),rc=!docx&&$("#x-recap").checked&&ids.length!==1;
     $("#x-recapl").title=!docx&&ids.length===1?"Un seul lot : le récapitulatif n'est pas utile, il n'est pas produit.":"";$("#x-recapl").style.opacity=!docx&&ids.length===1?.55:1;
     const parts=[...(rc?["Récapitulatif"]:[]),...ids.map(id=>"Lot "+IDX[id].nr)],n=parts.length;
     const kind=ch||dp?(X.fmt==="pdf"?"PDF":"Excel"):X.doc==="pdf"?"PDF":"Word";
-    const wasOpen=!!(body.querySelector("#x-chk details")||{}).open;$("#x-chk").innerHTML=checkHTML(ids,ao?"dpgf":X.doc,ao?"cons":X.type);{const d=body.querySelector("#x-chk details");if(d&&wasOpen)d.open=true}
+    const wasOpen=!!(body.querySelector("#x-chk details")||{}).open;$("#x-chk").innerHTML=checkHTML(ids,ao||dce?"dpgf":X.doc,ao||dce?"cons":X.type);{const d=body.querySelector("#x-chk details");if(d&&wasOpen)d.open=true}
     $("#x-sum").textContent=!n?"Rien de sélectionné":split?(docx?`${ids.length} fichier${ids.length>1?"s":""} ${kind}, un par lot`:`${ids.length} ${dpdf?"PDF":"classeur"}${ids.length>1&&!dpdf?"s":""}, un par lot${rc?", plus le récapitulatif":""}`):ch?`Tableau des choix ${kind} : ${ids.length===S.tree.length?"tous les lots":parts.join(", ")}`:docx||dpdf?`Un document ${kind} : ${ids.length===S.tree.length&&!dpdf?"tous les lots":parts.join(", ")}`:`Un classeur de ${n} onglet${n>1?"s":""} : ${parts.join(", ")}`;
     $("#x-go").disabled=!(docx?ids.length:n);
-    $("#x-split").closest("label").hidden=ao;if(ao){$("#x-fmt").hidden=true;$("#x-tpl").hidden=true;$("#x-dest").hidden=true;$("#x-recapl").hidden=true;
+    $("#x-split").closest("label").hidden=ao||dce;if(dce){$("#x-tpl").hidden=$("#x-dest").hidden=$("#x-recapl").hidden=true;const pc=xPieces();
+      $("#x-sum").textContent=!ids.length?"Rien de sélectionné":!pc.length?"Aucune pièce choisie":`Dossier de consultation ${X.fm.dce==="pdf"?"PDF":"Excel"} : ${pc.map(k=>k.toUpperCase()).join(", ")} · ${ids.length===S.tree.length?"tous les lots":ids.length+" lot"+(ids.length>1?"s":"")}`;$("#x-go").disabled=!ids.length||!pc.length}
+    if(ao){$("#x-tpl").hidden=true;$("#x-dest").hidden=true;$("#x-recapl").hidden=true;
       $("#x-sum").textContent=ids.length?`Un fichier .html pour les entreprises : ${ids.length===S.tree.length?"tous les lots":ids.length+" lot"+(ids.length>1?"s":"")}`:"Rien de sélectionné";$("#x-go").textContent="Continuer…"}else $("#x-go").textContent="Publier";
   };
   body.onchange=e=>{const t=e.target;
-    if(t.name==="x-doc")X.doc=t.value;if(t.name==="x-type")X.type=t.value;if(t.name==="x-fmt")X.fmt=t.value;if(t.name==="x-scope")X.scope=t.value;
+    if(t.name==="x-what"){X.what=t.value;drawF()}if(t.name==="x-f")X.fm[X.what]=t.value;if(t.dataset.xp)X.pcs[t.dataset.xp]=t.checked;
+    if(t.name==="x-type")X.type=t.value;if(t.name==="x-scope")X.scope=t.value;
     if(t.dataset.xl)t.checked?X.lots.add(t.dataset.xl):X.lots.delete(t.dataset.xl);
     if(t.id==="x-recap")X.recap=t.checked;if(t.id==="x-split")X.split=t.checked;sync()};
   sync();
@@ -6539,6 +6605,7 @@ function openExport(){
   $("#x-go").onclick=()=>{
     const ids=[...body.querySelectorAll("[data-xl]:checked")].map(c=>c.dataset.xl),rc=$("#x-recap").checked&&ids.length!==1,sp=$("#x-split").checked;closeModal();
     if(X.doc==="ao"){const A=getAg(),go=()=>openAO(ids);if(!A.chkOff&&chkItems(A).length)openChk(go,openExport);else go();return}
+    if(X.doc==="dce"){const pc=xPieces(),f=X.fm.dce,go=()=>exportDce(ids,pc,f).catch(e=>toast("Publication impossible : "+(e&&e.message||e),6000));const A=getAg();if(!A.chkOff&&chkItems(A).length)openChk(go,openExport);else go();return}
     const go=()=>runExport(X.doc,X.doc==="choix"?X.fmt:X.type,ids,rc,sp,X.fmt).then(r=>{if(X.open&&X.doc==="docx"&&T&&typeof r==="string")openInWord(r)}).catch(e=>toast("Publication impossible : "+(e&&e.message||e),5000));
     const A=getAg();if(!A.chkOff&&chkItems(A).length)openChk(go,openExport);else go();
   };
