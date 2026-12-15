@@ -20,6 +20,7 @@ remplace('<script src="vendor/exceljs.min.js"></script>', '<script async src="ht
 remplace('<script src="vendor/pdfmake.min.js"></script>', '<script src="https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/pdfmake.min.js" defer></script>');
 remplace('<script src="vendor/vfs_fonts.js"></script>', '<script src="https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/vfs_fonts.js" defer></script>');
 remplace('<script src="vendor/jszip.min.js"></script>', '<script async src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>');
+remplace('const PDFLIB_URL="vendor/pdf-lib.min.js";', 'const PDFLIB_URL="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js";');
 
 // Prescrire BIB : même code, lancé en mode bibliothèque (comme outils/fabriquer-bib.mjs).
 let bib = app.replace("<title>Prescrire</title>", "<title>Prescrire BIB</title>");
