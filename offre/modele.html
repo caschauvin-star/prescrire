@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--
+  Prescrire Offre — dossier de consultation interactif envoyé aux entreprises
+  Copyright (C) 2026 Casimir Chauvin
+  SPDX-License-Identifier: GPL-3.0-or-later
+  Ce fichier contient à la fois l'appel d'offres (bloc « ao ») et l'offre de
+  l'entreprise (bloc « offre »). Il fonctionne sans connexion et sans serveur.
+-->
+<title>__TITRE__</title>
+<link rel="icon" href="__LOGO__">
+<style>
+/*__POLICES__*/
+:root{
+  --bg:#e9ecef; --panel:#f3f5f7; --soft:#f7f8fa; --ink:#1b2430; --muted:#5b6674; --line:#d3d9e0; --line-soft:#e6eaee;
+  --accent:#0050c8; --accent-dark:#003d99; --accent-soft:#e8eefb; --paper:#ffffff;
+  --danger:#a3361c; --danger-soft:#f7e6e1; --ok:#2c6e3f; --ok-soft:#e0efe4; --warn:#8a5a00; --warn-soft:#fbefd5;
+  --input:#fff6d5; --input-line:#eadb8c; --chg:#b85a0c; --chg-soft:#fbe9d8;
+  --f-body:"Archivo", -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --f-label:"Archivo Narrow", "Archivo", "Arial Narrow", "Helvetica Neue", sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+[hidden]{display:none!important}
+a{color:var(--accent)}
+.app{min-height:100%;display:flex;flex-direction:column;gap:10px;padding:10px 12px}
+.lab{font-family:var(--f-label);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0}
+.hint{font-size:12.5px;color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:4px;padding:6px 12px;cursor:pointer;font-size:12.5px;white-space:nowrap;min-height:32px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.btn.primary:hover{background:var(--accent-dark);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:disabled:hover{border-color:var(--line);color:inherit}
+.btn.big{font-size:14px;padding:10px 18px;min-height:44px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:12px;font-weight:600}
+.field .req{color:var(--danger)}
+.in{border:1px solid var(--line);border-radius:4px;padding:8px;background:#fff;font-size:13px;min-width:0;width:100%}
+.in.bad{border-color:var(--danger)}
+textarea.in{resize:vertical}
+/* en-tête */
+header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;flex:none}
+.brand img{width:38px;height:38px;border-radius:8px}
+.brand span{font-weight:800;font-size:22px;letter-spacing:-.01em}
+.brand span i{font-style:normal;font-weight:300;color:var(--accent)}
+.proj{display:flex;align-items:center;gap:10px;flex:1 1 360px;min-width:0;flex-wrap:wrap}
+.proj b{font-size:15px}
+.tag{font-size:11.5px;border:1px solid var(--line);border-radius:3px;padding:1px 7px}
+.acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.saved{font-size:12px;color:var(--ok)}
+.saved.dirty{color:var(--warn)}
+/* colonnes */
+.cols{flex:1;display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;min-height:0}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column;min-width:0}
+.col-h{padding:10px 12px;border-bottom:1px solid var(--line)}
+.c-lots{flex:1 1 250px;max-width:300px}
+.c-main{flex:999 1 560px;background:#fff}
+.c-side{flex:1 1 300px;max-width:390px}
+.lot{display:flex;align-items:center;gap:8px;padding:6px 10px;border-top:1px solid var(--line-soft)}
+.lot.cur{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+.lot input{width:16px;height:16px;accent-color:var(--accent);margin:0;flex:none}
+.lot button{flex:1;min-width:0;text-align:left;border:0;background:transparent;padding:4px;border-radius:4px;cursor:pointer}
+.lot button:hover{color:var(--accent)}
+.lot b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lot small{display:block;font-size:11.5px;color:var(--muted)}
+.lot.off b{color:var(--muted);font-weight:500}
+.lot small.done{color:var(--ok)}
+.sum{margin-top:auto;padding:12px;border-top:1px solid var(--line);font-size:12.5px;display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+.sum span{color:var(--muted)}
+/* onglets */
+.tabs{display:flex;gap:2px;padding:8px 12px 0;border-bottom:1px solid var(--line);background:var(--panel);border-radius:6px 6px 0 0;flex-wrap:wrap}
+.tab{font-family:var(--f-label);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:9px 16px;min-height:40px;border:1px solid transparent;border-bottom:0;border-radius:6px 6px 0 0;margin-bottom:-1px;background:transparent;color:var(--muted);cursor:pointer}
+.tab[aria-selected="true"]{background:#fff;border-color:var(--line);color:var(--ink)}
+.tab:hover{color:var(--accent)}
+.lothead{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lothead b{font-size:15px}
+.legend{font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.legend i{width:12px;height:12px;background:var(--input);border:1px solid var(--input-line);display:inline-block}
+/* DPGF */
+.scroll{overflow-x:auto}
+.grid{min-width:660px;font-size:13px}
+.row{display:grid;grid-template-columns:64px minmax(200px,1fr) 44px 64px 132px 120px}
+.row>*{padding:8px 10px;border-bottom:1px solid var(--line-soft)}
+.row.q2{grid-template-columns:64px minmax(180px,1fr) 44px 72px 104px 124px 116px}
+.row.h>*{border-bottom:2px solid var(--ink);font-family:var(--f-label);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.row.z>*{background:var(--soft)}
+.row.sel>*{background:var(--accent-soft)}
+.r{text-align:right}.c{text-align:center}
+.nr{color:var(--muted)}
+.desig{border:0;background:transparent;padding:0;text-align:left;cursor:pointer;font-weight:500;color:var(--ink)}
+.desig:hover{color:var(--accent)}
+.loc{display:block;font-size:12px;color:var(--muted)}
+.rq{display:block;font-size:12px;color:var(--accent-dark);margin-top:2px}
+.row .pucell{padding:4px 6px}
+.pu{width:100%;text-align:right;background:var(--input);border:1px solid var(--input-line);border-radius:3px;padding:6px 8px;min-height:32px}
+.pu.bad,.qt.bad{border-color:var(--danger);background:var(--danger-soft)}
+.qt{width:100%;text-align:right;background:#fff;border:1px solid var(--line);border-radius:3px;padding:6px 8px;min-height:32px}
+.qt.chg{background:var(--chg-soft);border-color:var(--chg);color:var(--chg);font-weight:600}
+.metre{display:flex;gap:6px 18px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--soft);font-size:13px;align-items:center}
+.metre label{display:flex;align-items:center;gap:7px;cursor:pointer;min-height:30px}
+.metre input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.psehead.trh{background:var(--accent-soft);color:var(--accent-dark)}
+.psehead.varh{background:#eee8f7;color:#5a3d8a}
+.psehead small{font-weight:500;letter-spacing:0;margin-left:6px}
+.psehead{padding:12px 10px 6px;font-weight:700;font-size:12px;letter-spacing:.04em;background:var(--warn-soft);color:var(--warn)}
+.tots{margin-top:auto;border-top:1px solid var(--ink);padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 24px;font-size:13px}
+.tots .m{color:var(--muted)}
+.tots .p{color:var(--warn)}
+.adtag{display:inline-block;font-family:var(--f-label);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:0 5px;margin-left:6px;vertical-align:1px;background:var(--chg-soft);color:var(--chg)}
+.adtag.nv{background:var(--ok-soft);color:var(--ok)}
+.addbox{margin:12px 14px 0;background:var(--chg-soft);border-left:3px solid var(--chg);border-radius:4px;padding:10px 12px;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.addbox b{color:var(--chg)}
+.rep{display:flex;flex-direction:column;gap:12px;padding:14px;overflow:auto}
+.qr{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.qr .qq{margin:0;white-space:pre-wrap;color:var(--muted)}
+.qr .rr{margin:0;white-space:pre-wrap;border-left:3px solid var(--accent);padding-left:9px}
+.qr .ref{font-family:var(--f-label);font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-dark)}
+.linkbtn{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font-size:inherit}
+.empty{padding:40px 24px;text-align:center;color:var(--muted);display:flex;flex-direction:column;gap:12px;align-items:center}
+/* pièces */
+.pieces{padding:20px 24px;display:flex;flex-direction:column;gap:12px}
+.piece{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.piece div{flex:1;min-width:0}
+/* colonne CCTP */
+.side-b{padding:14px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line)}
+.side-t{font-size:16px;font-weight:700;line-height:1.3}
+.side-t span{color:var(--accent)}
+.clauses{font-size:12.5px}
+.clauses summary{cursor:pointer;color:var(--accent)}
+.qlist{display:flex;flex-direction:column;gap:6px}
+.q{background:#fff;border:1px solid var(--line);border-radius:4px;padding:8px 10px;font-size:13px;display:flex;gap:8px;align-items:flex-start}
+.q p{margin:0;flex:1;white-space:pre-wrap}
+.mini{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:0 6px;font-size:11px;cursor:pointer;color:var(--muted);line-height:20px}
+.mini:hover{color:var(--danger);border-color:var(--danger)}
+/* identification */
+.ident{flex:1;display:flex;justify-content:center;align-items:flex-start;padding:12px 0}
+.card{width:100%;max-width:1040px;background:#fff;border:1px solid var(--line);border-radius:6px;display:flex;flex-wrap:wrap;overflow:hidden}
+.card .info{flex:1 1 320px;background:var(--panel);border-right:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:16px}
+.card .form{flex:999 1 480px;padding:28px 32px;display:flex;flex-direction:column;gap:16px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px}
+.kv span:nth-child(odd){color:var(--muted)}
+.due{background:var(--warn-soft);color:#5b4a1a;border-radius:6px;padding:10px 12px;font-size:13px}
+.due b{color:var(--warn)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g2 .span{grid-column:span 2}
+fieldset{border:1px solid var(--line);border-radius:6px;padding:10px 14px 12px;margin:0}
+legend{font-size:12px;font-weight:600;padding:0 4px}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;min-height:30px;cursor:pointer}
+.chk input{width:16px;height:16px;accent-color:var(--accent);margin:0}
+h1{margin:0 0 4px;font-size:24px;font-weight:700}
+/* boîte de dialogue */
+dialog{border:1px solid var(--line);border-radius:8px;padding:0;max-width:920px;width:calc(100% - 32px);color:var(--ink)}
+dialog::backdrop{background:rgba(27,36,48,.45)}
+.dlg{display:flex;flex-wrap:wrap}
+.dlg .l{flex:999 1 440px;padding:28px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.dlg .rr{flex:1 1 280px;padding:28px;background:var(--panel);display:flex;flex-direction:column;gap:14px;min-width:0}
+.dlg .rr .btn.big{white-space:normal;justify-content:center;text-align:center}
+.checks{border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ck{display:flex;gap:12px;padding:10px 14px;border-top:1px solid var(--line-soft);align-items:flex-start}
+.ck:first-child{border-top:0}
+.ck svg{flex:none;margin-top:2px}
+.ck.warn{background:var(--warn-soft)}
+.ck div{flex:1}
+.ck small{display:block;font-size:12.5px;color:var(--muted)}
+.ck.warn small{color:#5b4a1a}
+.totbox{display:grid;grid-template-columns:1fr auto;gap:6px 16px;font-size:13.5px}
+.totbox .t{font-weight:700;border-top:1px solid var(--ink);padding-top:6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:6px;font-size:13px;box-shadow:0 6px 24px rgba(0,0,0,.2);z-index:10;max-width:90vw}
+#print{display:none}
+@media (max-width:700px){.g2{grid-template-columns:1fr}.g2 .span{grid-column:auto}.c-lots,.c-side{max-width:none}}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff}
+  .app,dialog,.toast{display:none!important}
+  #print{display:block;font-size:10.5pt}
+  #print h1{font-size:16pt}
+  #print table{width:100%;border-collapse:collapse;margin:8px 0 14px}
+  #print th,#print td{border-bottom:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}
+  #print .r{text-align:right}
+  #print h2{font-size:12pt;margin:16px 0 4px;break-after:avoid;page-break-after:avoid}
+  #print tr{break-inside:avoid;page-break-inside:avoid}
+  #print thead{display:table-header-group}
+  /* Zone de signature d'un seul tenant : jamais coupée entre deux pages (bloc simple, mieux respecté qu'une grille) */
+  #print .fin{break-inside:avoid;page-break-inside:avoid}
+  #print .sig{margin-top:24px;break-inside:avoid;page-break-inside:avoid;display:block}
+  #print .sig div{display:inline-block;vertical-align:top;width:calc(50% - 12px);box-sizing:border-box;border:1px solid #999;height:90px;padding:6px;font-size:9pt}
+  #print .sig div+div{margin-left:24px}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div id="print"></div>
+<dialog id="dlg"></dialog>
+<script type="application/json" id="ao">__AO__</script>
+<script type="application/json" id="offre">null</script>
+<script>
+"use strict";
+/* Le texte source de ce fichier, tel qu'il a été reçu : sert à enregistrer l'offre dans une copie du même fichier. */
+const SRC = "<!doctype html>\n" + document.documentElement.outerHTML;
+const LOGO = document.querySelector('link[rel="icon"]').href;
+const AO = JSON.parse(document.getElementById("ao").textContent);
+const KEY = "prescrire-offre:" + AO.id;
+/* Consultation : commune au dossier initial et à ses additifs, pour reprendre l'offre en cours */
+const CONSULT = AO.consult || String(AO.id).split("-")[0], KEYC = "prescrire-offre:c:" + CONSULT;
+const ADD = AO.additif || null, QR = (AO.qr || []).filter(x => x && x.r);
+
+/* ---------- utilitaires ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+/* Comme Prescrire : 2 décimales, espace des milliers dès 1 000 */
+const eurF = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: "always" });
+/* Pays du dossier (Prescrire Pro) : monnaie et numéro d'entreprise ; France par défaut */
+const PAYS = (AO.projet && AO.projet.pays) || "FR", DEVISE = (AO.projet && AO.projet.devise) || "€";
+const IDENTS = { FR: { lab: "SIRET", ph: "14 chiffres", aide: "Figure sur votre extrait Kbis.", ok: v => /^\d{14}$/.test(v.replace(/\s/g, "")) },
+  CH: { lab: "Numéro IDE", ph: "CHE-123.456.789", aide: "Figure au registre du commerce (UID).", ok: v => /^CHE-?\d{3}\.?\d{3}\.?\d{3}( ?(TVA|MWST|IVA))?$/i.test(v.trim()) },
+  BE: { lab: "Numéro d'entreprise (BCE)", ph: "0123.456.789", aide: "Figure à la Banque-Carrefour des Entreprises.", ok: v => /^(BE)?[01]\d{9}$/i.test(v.replace(/[\s.]/g, "")) } }, IDENT = IDENTS[PAYS] || IDENTS.FR;
+const eur = v => eurF.format(v || 0) + "\u00a0" + DEVISE;
+const qteF = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 });
+const num = s => { if (s == null || s === "") return null; const v = parseFloat(String(s).replace(/[\s  €]/g, "").replace(",", ".")); return isFinite(v) ? v : NaN; };
+const fmtIn = v => v == null ? "" : String(v).replace(".", ",");
+const dateFr = iso => iso ? new Date(iso).toLocaleDateString("fr-FR") : "";
+const heureFr = iso => { const d = new Date(iso); return d.toLocaleDateString("fr-FR") + " à " + d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); };
+const uid = () => Math.random().toString(36).slice(2, 10);
+const ICON = {
+  ok: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2c6e3f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>',
+  warn: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a5a00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>',
+  pdf: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#a3361c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>',
+  save: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>'
+};
+
+/* ---------- données ---------- */
+const ITEMS = {}; /* id -> {item, lot} */
+AO.lots.forEach(l => l.items.forEach(it => { ITEMS[it.id] = { it, l } }));
+const vide = () => ({ format: "prescrire-offre", version: 1, ao: AO.id, consult: CONSULT, additif: ADD ? ADD.n : 0, entreprise: {}, lots: [], metre: {}, qte: {}, pu: {}, rem: {}, questions: [], signataire: "", qualite: "", maj: null, enregistre: null });
+let O = JSON.parse(document.getElementById("offre").textContent) || vide();
+O.pu = O.pu || {}; O.rem = O.rem || {}; O.metre = O.metre || {}; O.qte = O.qte || {}; O.questions = O.questions || []; O.lots = O.lots || []; O.entreprise = O.entreprise || {};
+/* Travail en cours gardé dans le navigateur, plus récent que le fichier ouvert ? */
+let repris = false;
+try {
+  const loc = JSON.parse(localStorage.getItem(KEY) || "null");
+  if (loc && loc.ao === AO.id && (!O.maj || (loc.maj && loc.maj > O.maj))) { O = Object.assign(vide(), loc); repris = true; }
+} catch (e) { }
+/* Additif : l'offre commencée sur le dossier précédent (même consultation) est reprise */
+const consultOf = o => o && (o.consult || String(o.ao || "").split("-")[0]);
+function reprendre(prev) {
+  const n = vide(), ids = new Set(AO.lots.map(l => l.id)), keep = src => Object.fromEntries(Object.entries(src || {}).filter(([k]) => ITEMS[k]));
+  n.entreprise = Object.assign({}, prev.entreprise || {}); delete n.entreprise._pre;
+  n.lots = (prev.lots || []).filter(id => ids.has(id)); n.metre = Object.fromEntries(Object.entries(prev.metre || {}).filter(([k]) => ids.has(k)));
+  n.pu = keep(prev.pu); n.qte = keep(prev.qte); n.rem = keep(prev.rem);
+  n.questions = (prev.questions || []).filter(q => !q.art || ITEMS[q.art]); n.signataire = prev.signataire || ""; n.qualite = prev.qualite || "";
+  n.base = prev.ao; n.nom = prev.nom; return n;
+}
+let repriseAdd = false;
+if (!repris && !O.maj) try {
+  const loc = JSON.parse(localStorage.getItem(KEYC) || "null");
+  if (loc && loc.ao !== AO.id && consultOf(loc) === CONSULT && loc.format === "prescrire-offre") { O = reprendre(loc); repriseAdd = true; }
+} catch (e) { }
+/* L'identité de l'entreprise est proposée d'une consultation à l'autre */
+try { if (!O.entreprise.rs) { const e = JSON.parse(localStorage.getItem("prescrire-offre:entreprise") || "null"); if (e) O.entreprise = Object.assign({}, e, { _pre: true }); } } catch (e) { }
+
+const S = { ecran: identOk() && !O.entreprise._pre ? "main" : "ident", lot: (O.lots[0] || (AO.lots[0] && AO.lots[0].id)), sel: null, tab: "dpgf", dirty: false, handle: null };
+
+function persist() {
+  O.maj = new Date().toISOString(); S.dirty = true;
+  try { localStorage.setItem(KEY, JSON.stringify(O)); localStorage.setItem(KEYC, JSON.stringify(O)); } catch (e) { }
+  majStatut();
+}
+/* Lignes touchées par l'additif */
+const adMod = id => !!ADD && (ADD.mod || []).includes(id), adNv = id => !!ADD && (ADD.nouv || []).includes(id);
+const adTag = id => adNv(id) ? '<span class="adtag nv">nouvelle</span>' : adMod(id) ? '<span class="adtag">modifiée</span>' : "";
+const adLot = l => l.items.some(it => adMod(it.id) || adNv(it.id));
+const addTxt = () => ADD ? "additif n°\u00a0" + ADD.n + " du " + dateFr(ADD.date) : "";
+const qrRef = x => x.art && ITEMS[x.art] ? "Ligne " + ITEMS[x.art].it.nr : x.lot ? "Lot " + ((AO.lots.find(l => l.id === x.lot) || {}).nr || "") : "Question générale";
+const qrHTML = arr => arr.map(x => `<div class="qr"><span class="ref">${esc(qrRef(x))}</span>${x.q ? `<p class="qq">${esc(x.q)}</p>` : ""}<p class="rr">${esc(x.r)}</p></div>`).join("");
+/* Reprendre une offre enregistrée sur un autre poste (fichier .html de l'offre précédente) */
+function reprendreFichier() {
+  const i = document.createElement("input"); i.type = "file"; i.accept = ".html,.htm,text/html";
+  i.onchange = async () => { const f = i.files[0]; if (!f) return;
+    try { const t = await f.text(), m = t.match(/<script type="application\/json" id="offre">([\s\S]*?)<\/script>/), prev = m && JSON.parse(m[1]);
+      if (!prev || prev.format !== "prescrire-offre") return toast("Ce fichier ne contient pas d'offre Prescrire.");
+      if (consultOf(prev) !== CONSULT) return toast("Cette offre concerne une autre consultation.");
+      O = reprendre(prev); S.ecran = identOk() ? "main" : "ident"; S.lot = O.lots[0] || S.lot; persist(); render();
+      toast("Offre reprise : " + Object.keys(O.pu).length + " prix, depuis « " + f.name + " »."); }
+    catch (e) { toast("Lecture impossible : " + (e && e.message || e)); } };
+  i.click();
+}
+function siretOk(s) { return IDENT.ok(s || ""); }
+function identOk() { const e = O.entreprise; return !!(e.rs && e.rs.trim() && siretOk(e.siret) && e.contact && e.contact.trim() && /.+@.+\..+/.test(e.email || "") && e.tel && e.tel.trim() && O.lots.length); }
+
+/* ---------- calculs ---------- */
+const answered = l => O.lots.includes(l.id);
+const puOf = it => { const v = num(O.pu[it.id]); return v == null || isNaN(v) ? null : v; };
+/* Métré : l'entreprise reprend celui du maître d'œuvre (« moe », par défaut) ou chiffre ses propres quantités (« ent ») */
+const lotOf = it => ITEMS[it.id].l;
+const metre = l => O.metre[l.id] === "ent" ? "ent" : "moe";
+const qteEnt = it => { const v = num(O.qte[it.id]); return v == null || isNaN(v) ? null : v; };
+const qOf = it => { if (metre(lotOf(it)) !== "ent") return it.qte; const v = qteEnt(it); return v == null ? it.qte : v; };
+const qChg = it => metre(lotOf(it)) === "ent" && qteEnt(it) != null && qteEnt(it) !== it.qte;
+/* Tranches (Pro) : AO.tranches = [{id, nom, court}], la tranche ferme a l'identifiant "" ; une ligne porte it.tr.
+   Variantes exigées (Pro) : l.vars = [{id, num, nom, rempl}] ; une ligne de variante porte it.var. */
+const TRA = AO.tranches || [], multiTr = TRA.length > 1;
+const trOf = it => it.tr || "", trLab = k => { const t = TRA.find(x => x.id === k) || {}; return (t.court || "") + (t.nom ? " — " + t.nom : ""); };
+const varsOf = l => l.vars || [], varLab = v => "Variante n° " + v.num + (v.nom ? " — " + v.nom : "");
+function lotStat(l) {
+  let base = 0, pse = 0, n = 0, nb = 0; const tva = {}, opt = {}, vr = {};
+  l.items.forEach(it => { const v = puOf(it); if (!it.pse && !it.var) nb++; if (v == null) return; const t = Math.round(v * qOf(it) * 100) / 100;
+    if (it.pse) pse += t; else if (it.var) vr[it.var] = (vr[it.var] || 0) + t;
+    else { n++; if (trOf(it)) opt[trOf(it)] = (opt[trOf(it)] || 0) + t; else { base += t; tva[it.tva] = (tva[it.tva] || 0) + t; } } });
+  const nbPse = l.items.filter(i => i.pse).length, nPse = l.items.filter(i => i.pse && puOf(i) != null).length;
+  const nbVar = l.items.filter(i => i.var).length, nVar = l.items.filter(i => i.var && puOf(i) != null).length;
+  return { base, pse, opt, vr, n, nb, nPse, nbPse, nVar, nbVar, tva, tvaT: Object.entries(tva).reduce((s, [r, v]) => s + v * r / 100, 0) };
+}
+function totalOffre() {
+  return AO.lots.filter(answered).reduce((a, l) => { const s = lotStat(l); a.base += s.base; a.pse += s.pse; a.tva += s.tvaT; a.n += s.n; a.nb += s.nb;
+    Object.entries(s.opt).forEach(([k, v]) => { a.opt[k] = (a.opt[k] || 0) + v; }); a.vr += Object.values(s.vr).reduce((x, y) => x + y, 0); return a; }, { base: 0, pse: 0, tva: 0, n: 0, nb: 0, opt: {}, vr: 0 });
+}
+
+/* ---------- affichage ---------- */
+function header(full) {
+  const p = AO.projet;
+  return `<header class="top">
+    <div class="brand"><img src="${LOGO}" alt=""><span>Prescrire <i>Offre</i></span></div>
+    <div class="proj"><b>${esc(p.nom)}</b><span class="tag">${esc(p.phase)} · ind. ${esc(p.indice)}${ADD ? " · additif n°\u00a0" + ADD.n : ""}</span><span class="hint">Remise des offres avant le ${esc(heureFr(p.remise))}</span></div>
+    ${full ? `<div class="acts">
+      <span class="hint">Entreprise : <b style="color:var(--ink)">${esc(O.entreprise.rs)}</b> · <a href="#" data-act="ident">modifier</a></span>
+      <span class="saved" id="statut"></span>
+      <button class="btn" data-act="save" title="Enregistrer (Ctrl+S)">${ICON.save}Enregistrer</button>
+      <button class="btn primary" data-act="verif">Vérifier et enregistrer l'offre…</button>
+    </div>` : ""}
+  </header>`;
+}
+
+function render() {
+  const app = $("#app");
+  if (S.ecran === "ident") { app.innerHTML = header(false) + identHTML(); bindIdent(); return; }
+  app.innerHTML = header(true) + `<div class="cols">
+    <section class="col c-lots" aria-label="Lots">${lotsHTML()}</section>
+    <section class="col c-main">${mainHTML()}</section>
+    <aside class="col c-side" aria-label="Extrait du CCTP">${sideHTML()}</aside></div>`;
+  majStatut();
+}
+function majStatut() {
+  const st = $("#statut"); if (!st) return;
+  if (S.dirty) { st.className = "saved dirty"; st.textContent = "Pas encore enregistré dans le fichier"; }
+  else if (O.enregistre) { st.className = "saved"; st.textContent = "Enregistré le " + heureFr(O.enregistre); }
+  else st.textContent = "";
+}
+
+/* -- identification -- */
+function identHTML() {
+  const p = AO.projet, e = O.entreprise;
+  return `<div class="ident"><div class="card">
+    <div class="info">
+      <p class="lab">Appel d'offres</p>
+      <div><div style="font-size:20px;font-weight:700;line-height:1.25">${esc(p.nom)}</div><div class="hint" style="margin-top:4px">${esc(p.phase)} · indice ${esc(p.indice)} · publié le ${esc(dateFr(p.publie))}</div></div>
+      <div class="kv"><span>Adresse</span><span>${esc(p.adresse)}</span><span>Maître d'ouvrage</span><span>${esc(p.moa)}</span><span>Maître d'œuvre</span><span>${esc(p.moe)}</span><span>Lots</span><span>${AO.lots.length} lots</span>${ADD ? `<span>Additif</span><span>n°\u00a0${ADD.n} du ${esc(dateFr(ADD.date))}</span>` : ""}${QR.length ? `<span>Réponses</span><span>${QR.length} réponse${QR.length > 1 ? "s" : ""} aux questions</span>` : ""}</div>
+      <div class="due"><b>Remise des offres</b><br>avant le ${esc(heureFr(p.remise))}</div>
+      <div><div style="font-size:12px;font-weight:600;margin-bottom:6px">Pièces du dossier</div>
+        <ul style="margin:0;padding-left:18px;font-size:13px"><li>CCTP</li><li>DPGF</li>${AO.pieces.map(x => `<li>${esc(x.nom)}</li>`).join("")}</ul></div>
+      <p class="hint" style="margin:auto 0 0">Le dossier s'ouvre une fois votre entreprise identifiée.${ADD ? ` Vous avez commencé votre offre sur le dossier précédent, sur un autre ordinateur ? <button type="button" class="linkbtn" data-act="reprendre">Reprendre mon offre enregistrée…</button>` : ""}</p>
+    </div>
+    <form class="form" id="f-ident" novalidate>
+      <div><h1>Identifiez votre entreprise</h1><p class="hint" style="margin:0">Obligatoire : ces informations figurent sur votre offre et permettent à l'architecte de la reconnaître. Elles sont gardées dans ce navigateur pour vos prochaines consultations.</p></div>
+      <div class="g2">
+        <div class="field span"><label for="i-rs">Raison sociale <span class="req">*</span></label><input class="in" id="i-rs" data-k="rs" value="${esc(e.rs)}" autocomplete="organization"></div>
+        <div class="field"><label for="i-siret">${esc(IDENT.lab)} <span class="req">*</span></label><input class="in" id="i-siret" data-k="siret" ${PAYS === "FR" ? 'inputmode="numeric"' : ""} value="${esc(e.siret)}" placeholder="${esc(IDENT.ph)}"><span class="hint" id="i-siret-m" style="font-size:11.5px">${esc(IDENT.aide)}</span></div>
+        <div class="field"><label for="i-contact">Nom du contact <span class="req">*</span></label><input class="in" id="i-contact" data-k="contact" value="${esc(e.contact)}" autocomplete="name"></div>
+        <div class="field"><label for="i-email">E-mail <span class="req">*</span></label><input class="in" id="i-email" data-k="email" type="email" value="${esc(e.email)}" autocomplete="email"></div>
+        <div class="field"><label for="i-tel">Téléphone <span class="req">*</span></label><input class="in" id="i-tel" data-k="tel" type="tel" value="${esc(e.tel)}" autocomplete="tel"></div>
+        <div class="field span"><label for="i-adr">Adresse</label><input class="in" id="i-adr" data-k="adresse" value="${esc(e.adresse)}" placeholder="Rue, code postal, ville" autocomplete="street-address"></div>
+      </div>
+      <fieldset><legend>Lots auxquels vous répondez <span class="req">*</span></legend>
+        <div class="g2" style="gap:4px 16px">${AO.lots.map(l => `<label class="chk"><input type="checkbox" data-lot="${esc(l.id)}" ${answered(l) ? "checked" : ""}>${esc(l.nr)} ${esc(l.nom)}</label>`).join("")}</div>
+      </fieldset>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><button class="btn primary big" id="i-go" type="submit">Ouvrir le dossier de consultation</button><span class="hint" id="i-reste"></span></div>
+    </form></div></div>`;
+}
+function bindIdent() {
+  const f = $("#f-ident");
+  const check = () => {
+    const e = O.entreprise, d = (e.siret || "").replace(/\s/g, ""), m = $("#i-siret-m");
+    m.textContent = !d ? IDENT.aide : siretOk(e.siret || "") ? IDENT.lab + " complet." : PAYS === "FR" ? d.length + " chiffres sur 14" : "Format attendu : " + IDENT.ph;
+    m.style.color = d && !siretOk(d) ? "var(--danger)" : ""; $("#i-siret").classList.toggle("bad", !!d && !siretOk(e.siret || ""));
+    const manque = [];
+    if (!(e.rs || "").trim()) manque.push("raison sociale"); if (!siretOk(e.siret || "")) manque.push(IDENT.lab);
+    if (!(e.contact || "").trim()) manque.push("contact"); if (!/.+@.+\..+/.test(e.email || "")) manque.push("e-mail");
+    if (!(e.tel || "").trim()) manque.push("téléphone"); if (!O.lots.length) manque.push("au moins un lot");
+    $("#i-go").disabled = manque.length > 0;
+    $("#i-reste").textContent = manque.length ? "À compléter : " + manque.join(", ") + "." : "Tout est prêt.";
+  };
+  f.oninput = ev => { const t = ev.target;
+    if (t.dataset.k) { O.entreprise[t.dataset.k] = t.value; delete O.entreprise._pre; }
+    if (t.dataset.lot) { const id = t.dataset.lot; O.lots = t.checked ? [...new Set([...O.lots, id])] : O.lots.filter(x => x !== id); O.lots.sort((a, b) => AO.lots.findIndex(l => l.id === a) - AO.lots.findIndex(l => l.id === b)); }
+    check(); };
+  f.onsubmit = ev => { ev.preventDefault(); if (!identOk()) return;
+    delete O.entreprise._pre;
+    try { localStorage.setItem("prescrire-offre:entreprise", JSON.stringify(Object.assign({}, O.entreprise))); } catch (e) { }
+    if (!answered(AO.lots.find(l => l.id === S.lot) || {})) S.lot = O.lots[0];
+    S.ecran = "main"; persist(); render(); };
+  check();
+  const first = [...f.querySelectorAll("input.in")].find(i => !i.value); (first || $("#i-go")).focus();
+}
+
+/* -- colonne des lots -- */
+function lotsHTML() {
+  const t = totalOffre();
+  return `<div class="col-h"><p class="lab">Lots de la consultation</p></div>
+    <p class="hint" style="margin:0;padding:10px 12px">Cochez les lots auxquels vous répondez. Les autres restent lisibles, mais vides dans votre offre.</p>
+    <div>${AO.lots.map(l => { const on = answered(l), s = lotStat(l), done = on && s.n === s.nb;
+      return `<div class="lot ${l.id === S.lot ? "cur" : ""} ${on ? "" : "off"}"><input type="checkbox" data-lotck="${esc(l.id)}" ${on ? "checked" : ""} aria-label="Répondre au lot ${esc(l.nr)}">
+        <button data-lotpick="${esc(l.id)}"><b>${esc(l.nr)} ${esc(l.nom)}${adLot(l) ? '<span class="adtag" title="Lignes modifiées par l\'additif">additif</span>' : ""}</b><small class="${done ? "done" : ""}">${on ? (done ? "Chiffré · " + eur(s.base) : s.n + " prix sur " + s.nb) : "Non chiffré"}</small></button></div>`; }).join("")}</div>
+    <div class="sum"><span>Votre offre HT${multiTr ? " · tranche ferme" : ""}</span><b>${eur(t.base)}</b>${Object.entries(t.opt).map(([k, v]) => `<span>${esc((TRA.find(x => x.id === k) || {}).court || "TO")} HT</span><b>${eur(v)}</b>`).join("")}<span>Prix renseignés</span><b>${t.n} sur ${t.nb}</b>${t.pse ? `<span>PSE HT</span><b>${eur(t.pse)}</b>` : ""}</div>`;
+}
+
+/* -- colonne centrale -- */
+function mainHTML() {
+  const tabs = [["dpgf", "DPGF · prix"], ["pieces", "Pièces administratives (" + AO.pieces.length + ")"]];
+  if (ADD || QR.length) tabs.push(["rep", ADD ? "Additif et réponses" : "Réponses (" + QR.length + ")"]);
+  if (S.tab === "rep" && (ADD || QR.length)) return `<div class="tabs" role="tablist">${tabs.map(([k, t]) => `<button class="tab" role="tab" aria-selected="${S.tab === k}" data-tab="${k}">${t}</button>`).join("")}</div>` + repHTML();
+  let h = `<div class="tabs" role="tablist">${tabs.map(([k, t]) => `<button class="tab" role="tab" aria-selected="${S.tab === k}" data-tab="${k}">${t}</button>`).join("")}</div>`;
+  if (S.tab === "pieces") return h + `<div class="pieces"><p class="hint" style="margin:0">Pièces jointes par l'architecte. Elles sont rangées dans ce fichier et s'ouvrent sans connexion.</p>
+    ${AO.pieces.map((x, i) => `<div class="piece">${ICON.pdf}<div><b>${esc(x.nom)}</b><div class="hint">${esc(x.info || "")}</div></div><button class="btn" data-piece="${i}">Ouvrir</button><button class="btn" data-piecedl="${i}">Enregistrer</button></div>`).join("") || '<p class="hint">Aucune pièce jointe.</p>'}</div>`;
+  const l = AO.lots.find(x => x.id === S.lot) || AO.lots[0];
+  h += `<div class="lothead"><p class="lab">DPGF</p><b>Lot ${esc(l.nr)} — ${esc(l.nom)}</b>${answered(l) ? '<span class="legend"><i></i>Cases à compléter</span>' : ""}</div>`;
+  if (ADD && adLot(l)) { const m = l.items.filter(it => adMod(it.id)).length, nv = l.items.filter(it => adNv(it.id)).length;
+    h += `<div class="addbox"><span><b>Additif n°\u00a0${ADD.n}</b> : ${[m ? m + " ligne" + (m > 1 ? "s" : "") + " modifiée" + (m > 1 ? "s" : "") : "", nv ? nv + " ligne" + (nv > 1 ? "s" : "") + " nouvelle" + (nv > 1 ? "s" : "") : ""].filter(Boolean).join(", ")} dans ce lot. Vérifiez vos prix sur ces lignes.</span></div>`; }
+  if (!answered(l)) return h + `<div class="empty"><p style="margin:0">Vous ne répondez pas à ce lot. Son CCTP reste consultable à droite.</p><button class="btn" data-lotck2="${esc(l.id)}">Répondre à ce lot</button></div>`;
+  const base = l.items.filter(i => !i.pse && !i.var), pse = l.items.filter(i => i.pse && !i.var);
+  if (!S.sel || !ITEMS[S.sel] || ITEMS[S.sel].l !== l) S.sel = (l.items[0] || {}).id;
+  const ent = metre(l) === "ent", q2 = ent ? " q2" : "";
+  h += `<div class="metre" role="radiogroup" aria-label="Métré du lot ${esc(l.nr)}"><b style="font-size:12px">Métré</b>
+    <label><input type="radio" name="metre" data-metre="${esc(l.id)}" value="moe" ${ent ? "" : "checked"}>Je reprends à mon compte le métré du maître d'œuvre</label>
+    <label><input type="radio" name="metre" data-metre="${esc(l.id)}" value="ent" ${ent ? "checked" : ""}>Je chiffre mes propres quantités</label></div>`;
+  const qcell = it => { if (!ent) return `<span class="r">${qteF.format(it.qte)}</span>`;
+    const raw = O.qte[it.id], bad = raw != null && raw !== "" && isNaN(num(raw));
+    return `<span class="r">${qteF.format(it.qte)}</span><span class="pucell"><input class="qt ${bad ? "bad" : qChg(it) ? "chg" : ""}" data-qte="${esc(it.id)}" inputmode="decimal" value="${esc(fmtIn(raw))}" placeholder="${esc(qteF.format(it.qte))}" aria-label="Votre quantité pour ${esc(it.nr)}"></span>`; };
+  const row = (it, k) => { const raw = O.pu[it.id], v = puOf(it), bad = raw != null && raw !== "" && isNaN(num(raw));
+    return `<div class="row${q2} ${it.id === S.sel ? "sel" : k % 2 ? "z" : ""}" data-row="${esc(it.id)}">
+      <span class="nr">${esc(it.nr)}</span>
+      <span><button class="desig" data-sel="${esc(it.id)}">${esc(it.nom)}</button>${adTag(it.id)}<span class="loc">${esc(it.loc || "")}</span>${O.rem[it.id] ? `<span class="rq">Remarque : ${esc(O.rem[it.id])}</span>` : ""}</span>
+      <span class="c">${esc(it.u)}</span>${qcell(it)}
+      <span class="pucell"><input class="pu ${bad ? "bad" : ""}" data-pu="${esc(it.id)}" inputmode="decimal" value="${esc(fmtIn(raw))}" placeholder="—" aria-label="Prix unitaire HT de ${esc(it.nr)}"></span>
+      <span class="r" data-tot="${esc(it.id)}">${v == null ? "" : eur(v * qOf(it))}</span></div>`; };
+  h += `<div class="scroll"><div class="grid"><div class="row h${q2}"><span>N°</span><span>Désignation</span><span class="c">U</span>${ent ? '<span class="r">Qté MOE</span><span class="r">Votre qté</span>' : '<span class="r">Qté</span>'}<span class="r">PU HT</span><span class="r">Total HT</span></div>
+    ${(() => { let k = 0; const rows = a => a.map(it => row(it, k++)).join(""), nrs = ids => ids.map(id => ITEMS[id] ? ITEMS[id].it.nr : "").filter(Boolean).join(", ");
+      const bs = multiTr ? TRA.map(t => { const a = base.filter(i => trOf(i) === t.id); return a.length ? `<div class="psehead trh">${esc(trLab(t.id).toUpperCase())}</div>` + rows(a) : ""; }).join("") : rows(base);
+      const vs = varsOf(l).map(v => { const a = l.items.filter(i => i.var === v.id); return a.length ? `<div class="psehead varh">${esc(varLab(v).toUpperCase())}${(v.rempl || []).length ? `<small>remplace ${esc(nrs(v.rempl))}</small>` : ""}</div>` + rows(a) : ""; }).join("");
+      return bs + (pse.length ? `<div class="psehead">PRESTATIONS SUPPLÉMENTAIRES ÉVENTUELLES (PSE)</div>${rows(pse)}` : "") + vs; })()}</div></div>
+    <div class="tots" id="tots">${totsHTML(l)}</div>`;
+  return h;
+}
+function totsHTML(l) {
+  const s = lotStat(l);
+  return `<span>Sous-total lot ${esc(l.nr)} HT${multiTr ? " · tranche ferme" : ""}</span><b class="r">${eur(s.base)}</b>
+    ${Object.entries(s.tva).map(([r, v]) => `<span class="m">TVA à ${String(r).replace(".", ",")} %</span><span class="r m">${eur(v * r / 100)}</span>`).join("")}
+    <b>Sous-total lot ${esc(l.nr)} TTC</b><b class="r">${eur(s.base + s.tvaT)}</b>
+    ${Object.entries(s.opt).map(([k, v]) => `<span class="p">${esc(trLab(k))} HT</span><span class="r p">${eur(v)}</span>`).join("")}
+    ${s.nbPse ? `<span class="p">PSE HT (à part, hors montant de base)</span><span class="r p">${s.nPse ? eur(s.pse) : "non chiffrée"}</span>` : ""}
+    ${varsOf(l).filter(v => l.items.some(i => i.var === v.id)).map(v => `<span class="p">${esc(varLab(v))} HT</span><span class="r p">${s.vr[v.id] != null ? eur(s.vr[v.id]) : "non chiffrée"}</span>`).join("")}`;
+}
+
+/* -- colonne CCTP -- */
+function sideHTML() {
+  const l = AO.lots.find(x => x.id === S.lot) || AO.lots[0];
+  const it = S.sel && ITEMS[S.sel] && ITEMS[S.sel].l === l ? ITEMS[S.sel].it : l.items[0];
+  const qs = O.questions.filter(q => it ? q.art === it.id : !q.art), gen = O.questions.filter(q => !q.art);
+  const qHTML = arr => arr.length ? `<div class="qlist">${arr.map(q => `<div class="q"><p>${esc(q.texte)}</p><button class="mini" data-qdel="${esc(q.id)}" aria-label="Supprimer la question">×</button></div>`).join("")}</div>` : "";
+  return `<div class="col-h"><p class="lab">Extrait du CCTP</p></div>
+    ${it ? `<div class="side-b">
+      <div class="side-t"><span>${esc(it.nr)}</span> ${esc(it.nom)}${it.pse ? ' <small style="color:var(--warn);font-size:12px">PSE</small>' : ""}${it.var ? ` <small style="color:#5a3d8a;font-size:12px">${esc(varLab(varsOf(l).find(v => v.id === it.var) || { num: "" }))}</small>` : ""}${multiTr && trOf(it) ? ` <small style="color:var(--accent-dark);font-size:12px">${esc(trLab(trOf(it)))}</small>` : ""}</div>
+      <p style="margin:0;font-size:13px;white-space:pre-wrap">${esc(it.desc)}</p>
+      <div class="hint">Quantité du maître d'œuvre : <span style="color:var(--ink)">${qteF.format(it.qte)} ${esc(it.u)}</span>${qChg(it) ? ` · votre quantité : <b style="color:var(--chg)">${qteF.format(qteEnt(it))} ${esc(it.u)}</b>` : ""}${it.loc ? ` · Localisation : <span style="color:var(--ink)">${esc(it.loc)}</span>` : ""}</div>
+      ${l.dtu ? `<div class="hint">Références : <span style="color:var(--ink)">${esc(l.dtu)}</span></div>` : ""}
+      ${l.clauses ? `<details class="clauses"><summary>Clauses générales du lot ${esc(l.nr)}</summary><p style="white-space:pre-wrap;margin:8px 0 0">${esc(l.clauses)}</p></details>` : ""}
+    </div>
+    <div class="side-b">
+      ${(() => { const r = QR.filter(x => x.art === it.id || (!x.art && x.lot === l.id)); return r.length ? `<p class="lab" style="margin:0">Réponse${r.length > 1 ? "s" : ""} de l'architecte</p>${qrHTML(r)}` : ""; })()}
+      <label class="lab" for="q-new">Question à l'architecte</label>
+      ${qHTML(qs)}
+      <textarea class="in" id="q-new" rows="3" placeholder="Sur cette ligne : ex. le seuil PMR est-il à prévoir partout ?"></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-qadd="art">Ajouter sur ${esc(it.nr)}</button><button class="btn" data-qadd="gen">Question générale</button></div>
+      ${gen.length ? `<p class="hint" style="margin:6px 0 0">Questions générales</p>${qHTML(gen)}` : ""}
+      ${O.questions.length ? `<p class="hint" style="margin:0">Vos questions partent avec votre offre. Pour obtenir une réponse avant la remise des offres : <button class="linkbtn" data-act="qmail">les envoyer maintenant par e-mail</button>.</p>` : ""}
+    </div>
+    ${answered(l) ? `<div class="side-b" style="border-bottom:0">
+      <label class="lab" for="rem">Remarque sur cette ligne</label>
+      <input class="in" id="rem" data-rem="${esc(it.id)}" value="${esc(O.rem[it.id] || "")}" placeholder="ex. Quantité relevée sur plan : 3 U">
+      <span class="hint">Imprimée dans votre offre, à côté du prix.</span>
+    </div>` : ""}` : '<p class="hint" style="padding:14px">Ce lot ne contient aucune prestation.</p>'}`;
+}
+
+/* ---------- événements ---------- */
+document.addEventListener("click", ev => {
+  const t = ev.target.closest("[data-act],[data-goadd],[data-tab],[data-lotpick],[data-sel],[data-piece],[data-piecedl],[data-qadd],[data-qdel],[data-lotck2]");
+  if (!t) return;
+  const d = t.dataset;
+  if (d.act === "ident") { ev.preventDefault(); S.ecran = "ident"; render(); }
+  else if (d.act === "save") enregistrerRapide();
+  else if (d.act === "verif") verifier();
+  else if (d.act === "reprendre") reprendreFichier();
+  else if (d.act === "qmail") envoyerQuestions();
+  else if (d.goadd) { const it = ITEMS[d.goadd]; S.lot = it.l.id; S.sel = d.goadd; S.tab = "dpgf"; render(); }
+  else if (d.tab) { S.tab = d.tab; render(); }
+  else if (d.lotpick) { S.lot = d.lotpick; S.sel = null; S.tab = "dpgf"; render(); }
+  else if (d.sel) { S.sel = d.sel; render(); }
+  else if (d.piece != null) ouvrirPiece(+d.piece, false);
+  else if (d.piecedl != null) ouvrirPiece(+d.piecedl, true);
+  else if (d.lotck2) { O.lots.push(d.lotck2); persist(); render(); }
+  else if (d.qadd) { const ta = $("#q-new"), txt = ta.value.trim(); if (!txt) { ta.focus(); return; }
+    O.questions.push({ id: uid(), art: d.qadd === "art" ? S.sel || null : null, texte: txt, date: new Date().toISOString() }); persist(); render(); toast("Question ajoutée : elle partira avec votre offre."); }
+  else if (d.qdel) { O.questions = O.questions.filter(q => q.id !== d.qdel); persist(); render(); }
+});
+document.addEventListener("change", ev => {
+  const t = ev.target;
+  if (t.dataset.lotck) { const id = t.dataset.lotck; O.lots = t.checked ? [...new Set([...O.lots, id])] : O.lots.filter(x => x !== id);
+    if (!O.lots.length) { O.lots = [id]; t.checked = true; toast("Votre offre doit porter sur au moins un lot."); return; }
+    S.lot = id; persist(); render(); }
+  if (t.dataset.metre) { O.metre[t.dataset.metre] = t.value; persist(); render();
+    if (t.value === "ent") { const q = document.querySelector("input.qt"); if (q) q.focus(); }
+    toast(t.value === "ent" ? "Saisissez vos quantités : une case vide garde celle du maître d'œuvre." : "Vos prix s'appliquent aux quantités du maître d'œuvre."); return; }
+  if (t.dataset.rem) { const v = t.value.trim(); if (v) O.rem[t.dataset.rem] = v; else delete O.rem[t.dataset.rem]; persist(); render(); }
+});
+document.addEventListener("input", ev => {
+  const t = ev.target;
+  if (!t.dataset.pu && !t.dataset.qte) return;
+  const id = t.dataset.pu || t.dataset.qte, v = t.value.trim(), store = t.dataset.pu ? O.pu : O.qte;
+  if (v === "") delete store[id]; else store[id] = v;
+  const n = num(v), it = ITEMS[id].it, pu = puOf(it);
+  t.classList.toggle("bad", v !== "" && isNaN(n));
+  if (t.dataset.qte) t.classList.toggle("chg", qChg(it));
+  $(`[data-tot="${CSS.escape(id)}"]`).textContent = pu == null ? "" : eur(pu * qOf(it));
+  $("#tots").innerHTML = totsHTML(ITEMS[id].l);
+  $(".c-lots").innerHTML = lotsHTML();
+  if (S.sel !== id) { S.sel = id; document.querySelectorAll(".row.sel").forEach(r => r.classList.remove("sel")); t.closest(".row").classList.add("sel"); $(".c-side").innerHTML = sideHTML(); }
+  persist();
+});
+/* Entrée ou flèches : passer au prix suivant ; prix enregistré au format numérique en quittant la case */
+document.addEventListener("keydown", ev => {
+  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "s") { ev.preventDefault(); if (S.ecran === "main" && !$("#dlg").open) enregistrerRapide(); return; }
+  const t = ev.target; if (!t.dataset || !(t.dataset.pu || t.dataset.qte)) return;
+  if (ev.key === "Enter" || ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+    const all = [...document.querySelectorAll(t.dataset.pu ? "input.pu" : "input.qt")], i = all.indexOf(t), n = all[i + (ev.key === "ArrowUp" ? -1 : 1)];
+    if (n) { ev.preventDefault(); n.focus(); n.select(); }
+  }
+});
+document.addEventListener("focusout", ev => {
+  const t = ev.target; if (!t.dataset || !(t.dataset.pu || t.dataset.qte)) return;
+  const id = t.dataset.pu || t.dataset.qte, store = t.dataset.pu ? O.pu : O.qte;
+  const n = num(t.value); if (n != null && !isNaN(n)) { store[id] = Math.round(n * 100) / 100; t.value = fmtIn(store[id]); }
+  if (t.dataset.qte) $(".c-side").innerHTML = sideHTML();
+});
+window.addEventListener("beforeunload", ev => { if (S.dirty) { ev.preventDefault(); ev.returnValue = ""; } });
+
+/* ---------- additif et réponses ---------- */
+function repHTML() {
+  let h = '<div class="rep">';
+  if (ADD) { const lien = id => { const x = ITEMS[id]; return x ? `<li><button class="linkbtn" data-goadd="${esc(id)}">${esc(x.it.nr)} ${esc(x.it.nom)}</button>${O.lots.includes(x.l.id) && puOf(x.it) != null ? ` <span class="hint">· votre prix : ${eur(puOf(x.it))}</span>` : ""}</li>` : ""; };
+    const mod = (ADD.mod || []).filter(id => ITEMS[id]), nv = (ADD.nouv || []).filter(id => ITEMS[id]), su = ADD.suppr || [];
+    h += `<div class="qr" style="border-left:3px solid var(--chg)"><span class="ref" style="color:var(--chg)">Additif n°\u00a0${ADD.n} du ${esc(dateFr(ADD.date))}</span>
+      ${ADD.objet ? `<p class="rr" style="border-color:var(--chg)">${esc(ADD.objet)}</p>` : ""}
+      ${ADD.remisePrec ? `<p style="margin:0"><b>Date limite de remise changée</b> : avant le ${esc(heureFr(AO.projet.remise))} (au lieu du ${esc(heureFr(ADD.remisePrec))}).</p>` : ""}
+      ${mod.length ? `<b>Lignes modifiées (${mod.length})</b><ul style="margin:0;padding-left:18px">${mod.map(lien).join("")}</ul>` : ""}
+      ${nv.length ? `<b>Lignes nouvelles (${nv.length})</b><ul style="margin:0;padding-left:18px">${nv.map(lien).join("")}</ul>` : ""}
+      ${su.length ? `<b>Lignes supprimées (${su.length})</b><ul style="margin:0;padding-left:18px">${su.map(x => `<li>${esc(x.nr)} ${esc(x.nom)}</li>`).join("")}</ul>` : ""}
+      ${!mod.length && !nv.length && !su.length ? '<p class="hint" style="margin:0">Aucune ligne de la DPGF n\'est modifiée.</p>' : ""}
+      <p class="hint" style="margin:0">${O.base && O.base !== AO.id ? "Vos prix et votre identification ont été repris de votre offre précédente." : `Offre commencée sur le dossier précédent, sur un autre ordinateur ? <button class="linkbtn" data-act="reprendre">Reprendre mon offre enregistrée…</button>`}</p></div>`; }
+  h += `<p class="lab" style="margin:4px 0 0">Réponses aux questions des entreprises (${QR.length})</p>`;
+  h += QR.length ? `<p class="hint" style="margin:0">Les mêmes réponses sont envoyées à toutes les entreprises consultées.</p>` + qrHTML(QR) : '<p class="hint" style="margin:0">Aucune réponse publiée pour l\'instant.</p>';
+  return h + "</div>";
+}
+function envoyerQuestions() {
+  const p = AO.projet, e = O.entreprise;
+  const lignes = O.questions.map((q, i) => `${i + 1}. ${q.art && ITEMS[q.art] ? "Lot " + ITEMS[q.art].l.nr + ", ligne " + ITEMS[q.art].it.nr + " (" + ITEMS[q.art].it.nom + ") : " : "Question générale : "}${q.texte}`).join("\n\n");
+  const body = `Bonjour,\n\nNous avons les questions suivantes sur la consultation « ${p.nom} » :\n\n${lignes}\n\nCordialement,\n${e.contact || ""}\n${e.rs || ""}${e.tel ? "\n" + e.tel : ""}`;
+  location.href = `mailto:${encodeURIComponent(p.email || "")}?subject=${encodeURIComponent("Questions " + (e.rs || "") + " – " + p.nom)}&body=${encodeURIComponent(body)}`;
+  O.questions.forEach(q => { if (!q.envoye) q.envoye = new Date().toISOString(); }); persist();
+  toast("Votre messagerie s'ouvre avec vos questions.");
+}
+
+/* ---------- pièces jointes ---------- */
+function blobOf(x) { const b = atob(x.data), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new Blob([u], { type: x.type || "application/pdf" }); }
+function ouvrirPiece(i, dl) {
+  const x = AO.pieces[i], url = URL.createObjectURL(blobOf(x));
+  if (dl) { const a = document.createElement("a"); a.href = url; a.download = x.fichier || x.nom + ".pdf"; document.body.appendChild(a); a.click(); a.remove(); }
+  else if (!window.open(url, "_blank")) toast("Votre navigateur a bloqué l'ouverture : utilisez « Enregistrer ».");
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+/* ---------- enregistrement ---------- */
+/* Nom du fichier de l'offre : proposé (« AO … - Entreprise.html »), modifiable par l'entreprise */
+const nomDefaut = () => (AO.fichier || "AO") + " - " + (O.entreprise.rs || "offre");
+function nomPropre(v) {
+  const n = String(v || "").replace(/[\\/:*?"<>|\u0000-\u001f]/g, " ").replace(/\.html?$/i, "").replace(/\s+/g, " ").replace(/^[\s.]+|[\s.]+$/g, "");
+  return (n || nomDefaut()).slice(0, 150) + ".html";
+}
+function nomFichier() { return nomPropre(O.nom || nomDefaut()); }
+/* Champ du nom : la partie modifiable, sans l'extension, qui reste .html */
+const nomChamp = (id, autre) => `<div class="field"><label for="${id}">Nom du fichier de votre offre</label>
+  <div style="display:flex;align-items:center;gap:6px"><input class="in" id="${id}" value="${esc(nomFichier().replace(/\.html$/, ""))}" spellcheck="false"><span class="hint">.html</span></div>
+  <span class="hint" style="font-size:11.5px">${autre}</span></div>`;
+function choisirNom(v) {
+  const n = nomPropre(v);
+  if (n !== nomFichier()) { O.nom = n.replace(/\.html$/, ""); if (S.handle && S.handle.name !== n) S.handle = null; persist(); }
+  S.nomVu = true; return n;
+}
+/* Enregistrer depuis la barre ou Ctrl+S : Chrome et Edge ouvrent leur propre fenêtre (nom modifiable) ;
+   ailleurs, le nom est demandé au premier enregistrement, puis réutilisé. */
+function enregistrerRapide() {
+  if (window.showSaveFilePicker || S.nomVu) return enregistrer();
+  const d = $("#dlg");
+  d.innerHTML = `<form class="dlg" id="n-form" method="dialog" style="flex-direction:column;padding:28px;gap:16px">
+    <div><h1>Enregistrer votre offre</h1><p class="hint" style="margin:0">Une copie de ce fichier est créée avec vos prix ; le fichier reçu n'est pas modifié.</p></div>
+    ${nomChamp("n-nom", "Le fichier sera déposé dans votre dossier Téléchargements.")}
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" type="button" id="n-annuler">Annuler</button><button class="btn primary" type="submit">${ICON.save}Enregistrer</button></div></form>`;
+  d.style.maxWidth = "560px";
+  $("#n-annuler").onclick = () => d.close();
+  $("#n-form").onsubmit = ev => { ev.preventDefault(); choisirNom($("#n-nom").value); d.close(); enregistrer(); };
+  d.showModal(); const i = $("#n-nom"); i.focus(); i.select();
+}
+function fichierHTML() {
+  const json = JSON.stringify(O).replace(/</g, "\\u003c");
+  return SRC.replace(/(<script type="application\/json" id="offre">)[\s\S]*?(<\/script>)/, (m, a, b) => a + json + b);
+}
+async function enregistrer() {
+  O.enregistre = new Date().toISOString();
+  const blob = new Blob([fichierHTML()], { type: "text/html" });
+  try {
+    if (window.showSaveFilePicker) {
+      if (!S.handle) S.handle = await window.showSaveFilePicker({ suggestedName: nomFichier(), types: [{ description: "Offre Prescrire", accept: { "text/html": [".html"] } }] });
+      const w = await S.handle.createWritable(); await w.write(blob); await w.close();
+      if (S.handle.name !== nomFichier()) O.nom = S.handle.name.replace(/\.html?$/i, ""); /* nom changé dans la fenêtre du système */
+      S.nomVu = true;
+      toast("Offre enregistrée dans « " + S.handle.name + " ».");
+    } else {
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nomFichier(); document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+      toast("Offre enregistrée dans vos Téléchargements : « " + nomFichier() + " ».");
+    }
+    S.dirty = false;
+    try { localStorage.setItem(KEY, JSON.stringify(O)); localStorage.setItem(KEYC, JSON.stringify(O)); } catch (e) { }
+    majStatut(); return true;
+  } catch (e) {
+    if (e && e.name === "AbortError") { O.enregistre = null; return false; }
+    S.handle = null; toast("Enregistrement impossible : " + (e && e.message || e)); return false;
+  }
+}
+
+/* ---------- vérification avant enregistrement ---------- */
+function verifier() {
+  const t = totalOffre(), ck = [];
+  const e = O.entreprise;
+  ck.push(["ok", "Entreprise identifiée", `${esc(e.rs)} · ${esc(IDENT.lab)} ${esc(e.siret)}`, '<a href="#" data-act="ident" data-close>Modifier</a>']);
+  AO.lots.filter(answered).forEach(l => { const s = lotStat(l);
+    if (s.n === s.nb) ck.push(["ok", `Lot ${esc(l.nr)} entièrement chiffré`, `${s.n} prix sur ${s.nb} · ${eur(s.base)} HT`]);
+    else ck.push(["warn", `Lot ${esc(l.nr)} : ${s.nb - s.n} prix manquant${s.nb - s.n > 1 ? "s" : ""}`, "Une ligne sans prix est comptée comme non chiffrée par l'architecte.", `<a href="#" data-goto="${esc(l.id)}">Compléter</a>`]);
+    if (metre(l) === "moe") ck.push(["ok", `Lot ${esc(l.nr)} : métré du maître d'œuvre repris à votre compte`, "Vos prix s'appliquent aux quantités de la DPGF."]);
+    else { const ch = l.items.filter(qChg);
+      ck.push([ch.length ? "warn" : "ok", ch.length ? `Lot ${esc(l.nr)} : ${ch.length} quantité${ch.length > 1 ? "s" : ""} modifiée${ch.length > 1 ? "s" : ""}` : `Lot ${esc(l.nr)} : vos quantités sont celles du maître d'œuvre`,
+        ch.length ? ch.map(it => `${esc(it.nr)} : ${qteF.format(it.qte)} → ${qteF.format(qteEnt(it))} ${esc(it.u)}`).join(" · ") + ". Expliquez l'écart en remarque si besoin." : "Vous chiffrez vos propres quantités ; aucune ne diffère de la DPGF.",
+        ch.length ? `<a href="#" data-goto="${esc(l.id)}">Voir</a>` : ""]); }
+    if (s.nbVar && s.nVar < s.nbVar) ck.push(["warn", `Variante${varsOf(l).length > 1 ? "s" : ""} du lot ${esc(l.nr)} : ${s.nbVar - s.nVar} prix manquant${s.nbVar - s.nVar > 1 ? "s" : ""}`, "Les variantes sont demandées par le dossier : chiffrez-les à côté de la solution de base.", `<a href="#" data-goto="${esc(l.id)}">Chiffrer</a>`]);
+    if (s.nbPse && s.nPse < s.nbPse) ck.push(["warn", `PSE du lot ${esc(l.nr)} non chiffrée${s.nbPse - s.nPse > 1 ? "s" : ""}`, "Les PSE sont facultatives, mais l'architecte compare aussi ces prix.", `<a href="#" data-goto="${esc(l.id)}">Chiffrer</a>`]);
+  });
+  if (ADD) { const tou = AO.lots.filter(answered).flatMap(l => l.items.filter(it => adMod(it.id) || adNv(it.id)));
+    ck.push([tou.length ? "warn" : "ok", `Additif n°\u00a0${ADD.n} pris en compte`, tou.length ? `${tou.length} ligne${tou.length > 1 ? "s" : ""} modifiée${tou.length > 1 ? "s" : ""} ou nouvelle${tou.length > 1 ? "s" : ""} dans vos lots : ${tou.map(it => esc(it.nr)).join(", ")}. Vérifiez vos prix.` : "Aucune ligne modifiée dans les lots auxquels vous répondez.", tou.length ? `<a href="#" data-goto="${esc(ITEMS[tou[0].id].l.id)}">Voir</a>` : ""]); }
+  const bad = Object.entries(O.pu).filter(([, v]) => v !== "" && isNaN(num(v)));
+  if (bad.length) ck.push(["warn", `${bad.length} prix illisible${bad.length > 1 ? "s" : ""}`, "Saisissez des nombres, par exemple 1 250,50."]);
+  const nq = O.questions.length, nr = Object.keys(O.rem).length;
+  ck.push(["ok", nq || nr ? `${nq} question${nq > 1 ? "s" : ""} et ${nr} remarque${nr > 1 ? "s" : ""} jointes` : "Aucune question ni remarque", "Elles sont enregistrées avec vos prix, dans le même fichier."]);
+  const d = $("#dlg"); d.style.maxWidth = "";
+  d.innerHTML = `<div class="dlg"><div class="l">
+      <div><h1>Avant d'enregistrer votre offre</h1><p class="hint" style="margin:0">Rien n'est bloquant : vous restez libre d'enregistrer.</p></div>
+      <div class="checks">${ck.map(([k, a, b, c]) => `<div class="ck ${k === "warn" ? "warn" : ""}">${ICON[k]}<div><b>${a}</b><small>${b}</small></div>${c || ""}</div>`).join("")}</div>
+      <div class="g2"><div class="field"><label for="v-sig">Signataire</label><input class="in" id="v-sig" value="${esc(O.signataire || e.contact || "")}"></div>
+        <div class="field"><label for="v-qual">Qualité</label><input class="in" id="v-qual" value="${esc(O.qualite || "")}" placeholder="ex. Gérant"></div></div>
+      ${nomChamp("v-nom", "Une copie du fichier reçu, avec vos prix. Le fichier reçu n'est pas modifié.")}
+    </div>
+    <div class="rr"><p class="lab">Votre offre</p>
+      <div class="totbox"><span>Montant HT</span><span class="r">${eur(t.base)}</span><span class="hint">TVA</span><span class="r hint">${eur(t.tva)}</span>
+        <span class="t">Total TTC</span><span class="t r" style="font-size:16px">${eur(t.base + t.tva)}</span>${t.pse ? `<span style="color:var(--warn)">PSE HT</span><span class="r" style="color:var(--warn)">${eur(t.pse)}</span>` : ""}</div>
+      <button class="btn primary big" id="v-save">${ICON.save}Enregistrer mon offre</button>
+      <button class="btn big" id="v-print">Imprimer un exemplaire signé (PDF)</button>
+      <button class="btn big" id="v-mail">Écrire à l'architecte</button>
+      <button class="btn" id="v-close" style="align-self:flex-start">Revenir aux prix</button>
+      <p class="hint" style="margin:0">Votre offre est enregistrée sous « <span id="v-nomaff">${esc(nomFichier())}</span> ». Joignez-la à votre e-mail : l'architecte l'importe directement dans son analyse des offres.</p>
+    </div></div>`;
+  const keep = () => { O.signataire = $("#v-sig").value.trim(); O.qualite = $("#v-qual").value.trim(); choisirNom($("#v-nom").value); persist(); };
+  $("#v-nom").oninput = ev => { $("#v-nomaff").textContent = nomPropre(ev.target.value); };
+  d.onclick = ev => { const g = ev.target.closest("[data-goto],[data-close]"); if (!g) return; ev.preventDefault(); keep(); d.close();
+    if (g.dataset.goto) { S.lot = g.dataset.goto; S.tab = "dpgf"; S.sel = null; render(); const first = [...document.querySelectorAll("input.pu")].find(i => !i.value); if (first) first.focus(); } };
+  $("#v-close").onclick = () => { keep(); d.close(); };
+  $("#v-save").onclick = async () => { keep(); if (await enregistrer()) d.close(); };
+  $("#v-print").onclick = () => { keep(); imprimer(); };
+  $("#v-mail").onclick = () => { keep();
+    const p = AO.projet, sub = `Offre ${O.entreprise.rs} – ${p.nom}`;
+    const body = `Bonjour,\n\nVeuillez trouver ci-joint notre offre pour « ${p.nom} » (lot${O.lots.length > 1 ? "s" : ""} ${AO.lots.filter(answered).map(l => l.nr).join(", ")}) : ${eur(t.base)} HT.\nLe fichier joint « ${nomFichier()} » s'importe directement dans Prescrire.\n\nCordialement,\n${O.signataire || O.entreprise.contact}\n${O.entreprise.rs}\n${O.entreprise.tel}`;
+    location.href = `mailto:${encodeURIComponent(p.email || "")}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
+    toast("Pensez à joindre le fichier de votre offre à l'e-mail."); };
+  d.showModal();
+}
+
+/* ---------- impression ---------- */
+function imprimer() {
+  const p = AO.projet, e = O.entreprise, t = totalOffre();
+  let h = `<h1>Offre — ${esc(p.nom)}</h1>
+    <p>${esc(p.adresse)}<br>Maître d'ouvrage : ${esc(p.moa)} · Maître d'œuvre : ${esc(p.moe)}<br>${esc(p.phase)} · indice ${esc(p.indice)}${ADD ? ` · offre établie en tenant compte de l'${esc(addTxt())}` : ""}</p>
+    <p><b>${esc(e.rs)}</b> · ${esc(IDENT.lab)} ${esc(e.siret)}<br>${esc(e.adresse || "")}<br>${esc(e.contact)} · ${esc(e.tel)} · ${esc(e.email)}</p>`;
+  AO.lots.filter(answered).forEach(l => { const s = lotStat(l);
+    const ent = metre(l) === "ent";
+    h += `<h2>Lot ${esc(l.nr)} — ${esc(l.nom)}</h2><p>${ent ? "L'entreprise chiffre ses propres quantités (quantités du maître d'œuvre rappelées)." : "L'entreprise reprend à son compte le métré du maître d'œuvre."}</p><table><thead><tr><th>N°</th><th>Désignation</th><th>U</th>${ent ? '<th class="r">Qté MOE</th>' : ""}<th class="r">Qté</th><th class="r">PU HT</th><th class="r">Total HT</th></tr></thead><tbody>`;
+    l.items.forEach(it => { const v = puOf(it); h += `<tr><td>${esc(it.nr)}</td><td>${esc(it.nom)}${it.pse ? " (PSE)" : ""}${it.var ? " (" + esc(varLab(varsOf(l).find(v => v.id === it.var) || { num: "" })) + ")" : ""}${multiTr && trOf(it) ? " (" + esc((TRA.find(x => x.id === trOf(it)) || {}).court || "") + ")" : ""}${O.rem[it.id] ? `<br><i>${esc(O.rem[it.id])}</i>` : ""}</td><td>${esc(it.u)}</td>${ent ? `<td class="r">${qteF.format(it.qte)}</td>` : ""}<td class="r">${qChg(it) ? `<b>${qteF.format(qOf(it))}</b>` : qteF.format(qOf(it))}</td><td class="r">${v == null ? "—" : eur(v)}</td><td class="r">${v == null ? "" : eur(v * qOf(it))}</td></tr>`; });
+    h += `<tr><td></td><td><b>Total HT (base)</b></td><td></td>${ent ? "<td></td>" : ""}<td></td><td></td><td class="r"><b>${eur(s.base)}</b></td></tr>${Object.entries(s.opt).map(([k, v]) => `<tr><td></td><td>${esc(trLab(k))} HT</td><td></td>${ent ? "<td></td>" : ""}<td></td><td></td><td class="r">${eur(v)}</td></tr>`).join("")}${varsOf(l).filter(v => s.vr[v.id] != null).map(v => `<tr><td></td><td>${esc(varLab(v))} HT</td><td></td>${ent ? "<td></td>" : ""}<td></td><td></td><td class="r">${eur(s.vr[v.id])}</td></tr>`).join("")}${s.nbPse ? `<tr><td></td><td>PSE HT</td><td></td>${ent ? "<td></td>" : ""}<td></td><td></td><td class="r">${s.nPse ? eur(s.pse) : "non chiffrée"}</td></tr>` : ""}</tbody></table>`; });
+  /* Questions d'abord ; puis récapitulatif et signature, toujours ensemble sur la même page */
+  if (O.questions.length) h += `<h2>Questions</h2><ul>${O.questions.map(q => `<li>${q.art && ITEMS[q.art] ? esc(ITEMS[q.art].it.nr) + " : " : ""}${esc(q.texte)}</li>`).join("")}</ul>`;
+  h += `<div class="fin"><h2>Récapitulatif</h2><table><tbody><tr><td>Montant HT${multiTr ? " · tranche ferme" : ""}</td><td class="r">${eur(t.base)}</td></tr><tr><td>TVA</td><td class="r">${eur(t.tva)}</td></tr><tr><td><b>Total TTC</b></td><td class="r"><b>${eur(t.base + t.tva)}</b></td></tr>${t.pse ? `<tr><td>PSE HT (à part)</td><td class="r">${eur(t.pse)}</td></tr>` : ""}${Object.entries(t.opt).map(([k, v]) => `<tr><td>${esc(trLab(k))} HT (à part)</td><td class="r">${eur(v)}</td></tr>`).join("")}${t.vr ? `<tr><td>Variantes HT (à part)</td><td class="r">${eur(t.vr)}</td></tr>` : ""}</tbody></table>`;
+  h += `<div class="sig"><div>Fait à ………………, le ${new Date().toLocaleDateString("fr-FR")}<br><br>${esc(O.signataire || e.contact)}${O.qualite ? ", " + esc(O.qualite) : ""}</div><div>Cachet et signature de l'entreprise</div></div></div>`;
+  $("#print").innerHTML = h; window.print();
+}
+
+function toast(m) { const o = document.querySelector(".toast"); if (o) o.remove(); const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 4200); }
+
+render();
+if (repris) { S.dirty = true; majStatut(); toast("Votre travail en cours a été repris depuis ce navigateur."); }
+else if (repriseAdd) { S.dirty = true; persist(); toast(ADD ? "Additif n° " + ADD.n + " : votre offre précédente a été reprise. Vérifiez les lignes signalées « modifiée »." : "Votre offre précédente a été reprise."); }
+</script>
+</body>
+</html>
