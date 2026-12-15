@@ -1462,6 +1462,9 @@ body.pil-solo header.top,body.pil-solo #upd{display:none!important}
 <script src="vendor/vfs_fonts.js"></script>
 <script src="vendor/jszip.min.js"></script>
 <script>
+/* Erreurs ignorées sans gêner l'utilisateur (stockage plein, presse-papiers refusé, fichier absent…) :
+   elles restent visibles dans la console du développeur et dans window.PRESCRIRE_ERREURS (30 dernières). */
+function dbg(e){try{const L=window.PRESCRIRE_ERREURS||(window.PRESCRIRE_ERREURS=[]);L.push({t:new Date().toISOString(),m:String(e&&e.message||e),pile:e&&e.stack?String(e.stack).split("\n").slice(0,4).join("\n"):""});if(L.length>30)L.shift();console.debug("[Prescrire] erreur ignorée :",e)}catch(_){/* rien à faire */}}
 /* ======================================================================
    Référentiels
    ====================================================================== */
@@ -1483,13 +1486,13 @@ const APP_VERSION="0.19.11",GITHUB_REPO="caschauvin-star/prescrire";
      Désactivable dans Aide > À propos. */
 var PING_RELAIS="https://prescrire-licences.cas-chauvin.workers.dev",PING_K="prescrire-ping",COPIE_RAPPEL_J=7;
 function pingGet(){try{return JSON.parse(localStorage.getItem(PING_K))||{}}catch(e){return{}}}
-function pingSet(P){try{localStorage.setItem(PING_K,JSON.stringify(P))}catch(e){}}
+function pingSet(P){try{localStorage.setItem(PING_K,JSON.stringify(P))}catch(e){dbg(e)}}
 function pingId(P){if(!P.id){P.id=crypto.randomUUID?crypto.randomUUID():Date.now().toString(16)+Math.random().toString(16).slice(2);pingSet(P)}return P.id}
 function pingOS(){const u=navigator.userAgent;return/Mac/.test(u)?"mac":/Win/.test(u)?"windows":/Linux/.test(u)?"linux":"autre"}
 async function pingEnvoi(force){const P=pingGet();if(P.off||/REMPLACER/.test(PING_RELAIS))return;pingId(P);
   if(!force&&Date.now()-(P.t||0)<7*864e5)return;
   try{const r=await fetch(PING_RELAIS+"/ping",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:P.id,app:"libre",v:APP_VERSION,os:pingOS(),cle:P.cle||undefined})});
-    if(r.ok){const Q=pingGet();Q.t=Date.now();pingSet(Q)}}catch(e){}}
+    if(r.ok){const Q=pingGet();Q.t=Date.now();pingSet(Q)}}catch(e){dbg(e)}}
 async function copieValider(cle){cle=String(cle||"").trim().toUpperCase();
   if(!/^[A-Z0-9-]{10,80}$/.test(cle))throw new Error("Saisissez la clé reçue par e-mail (cinq groupes de lettres et de chiffres).");
   const P=pingGet();pingId(P);let d;
@@ -1789,7 +1792,7 @@ function bibStart(){BIB.on=true;document.body.classList.add("bib-mode");document
 /* colonnes de BIB : largeurs réglables, colonnes repliables (préférences de ce poste) */
 const KEY_BUI="prescrire-bib-colonnes",BUI_DEF={wr:440,wp:480,fold:[]};
 let BUI=(()=>{try{return Object.assign({},BUI_DEF,JSON.parse(localStorage.getItem(KEY_BUI)||"{}"))}catch(e){return{...BUI_DEF}}})();
-const saveBUI=()=>{try{localStorage.setItem(KEY_BUI,JSON.stringify(BUI))}catch(e){}};
+const saveBUI=()=>{try{localStorage.setItem(KEY_BUI,JSON.stringify(BUI))}catch(e){dbg(e)}};
 function bibClamp(){const W=$("#bib-fic").clientWidth||1500;BUI.wr=Math.max(340,Math.min(BUI.wr,W-BUI.wp-320,900));BUI.wp=Math.max(300,Math.min(BUI.wp,W-BUI.wr-320,1000))}
 function bibLayout(){const f=k=>BUI.fold.includes(k),g=$("#bib-fic");if(!g)return;
   [1,2,3].forEach(k=>$("#bcol"+k).classList.toggle("folded",f(k)));
@@ -1821,7 +1824,7 @@ function bibRender(keepEdit){if(!BIB.on)return;
   $("#bib-src").innerHTML=bibSrc();$("#bib-save").hidden=!BIB.file;$("#bib-home").hidden=!BIB.file;
   document.querySelectorAll("[data-bt]").forEach(b=>b.setAttribute("aria-selected",b.dataset.bt===BIB.tab));
   $("#bib-fic").hidden=BIB.tab!=="fic";$("#bib-dbl").hidden=BIB.tab!=="dbl";
-  try{dblCount()}catch(e){}
+  try{dblCount()}catch(e){dbg(e)}
   if(BIB.tab==="dbl"){dblView();return}
   if(BIB.lot!=="*"&&BIB.lot!=="__none"&&!bibLotNames().some(n=>norm(n)===norm(BIB.lot)))BIB.lot="*";
   const c=$("#bib-c"),sc=c.scrollTop;c.innerHTML=bibCenterHTML();c.scrollTop=sc;bindBibCenter(c);
@@ -2199,9 +2202,9 @@ function migrate(s){
 }
 function loadAll(){
   let p=null,b=null,old=null;
-  try{b=JSON.parse(localStorage.getItem(KEY_B)||"null")}catch(e){}
-  try{p=JSON.parse(localStorage.getItem(KEY_P)||"null")}catch(e){}
-  if(!p){try{old=JSON.parse(localStorage.getItem(KEY_OLD)||"null")}catch(e){}}
+  try{b=JSON.parse(localStorage.getItem(KEY_B)||"null")}catch(e){dbg(e)}
+  try{p=JSON.parse(localStorage.getItem(KEY_P)||"null")}catch(e){dbg(e)}
+  if(!p){try{old=JSON.parse(localStorage.getItem(KEY_OLD)||"null")}catch(e){dbg(e)}}
   if(!b&&old&&old.db)b=old.db;
   const arts=b?(Array.isArray(b)?b:b.articles):null;
   if(b&&!Array.isArray(b)&&Array.isArray(b.categories)&&b.categories.length){CATS=b.categories;CATS_MAJ=b.catsMaj||0}
@@ -2213,7 +2216,7 @@ function loadAll(){
   if(src&&Array.isArray(src.tree)){S=migrate(src)}else demoProject();
 }
 function save(){if(PIL_CHILD){clearTimeout(save.ct);save.ct=setTimeout(()=>pilBus().send({from:"child",t:"edit",crs:S.crs,pnotes:S.pnotes,contacts:S.contacts}),150);return}if(PILW.ctx)PILW.ctx();S.dirty=true;persist();if(typeof hPush==="function"){clearTimeout(hT);hT=setTimeout(hPush,500)}}
-function persist(){if(PIL_CHILD)return;try{localStorage.setItem(KEY_P,JSON.stringify(S))}catch(e){}renderMeta()}
+function persist(){if(PIL_CHILD)return;try{localStorage.setItem(KEY_P,JSON.stringify(S))}catch(e){dbg(e)}renderMeta()}
 /* ======================================================================
    Bibliothèque partagée : chaque article porte sa date de modification ;
    à l'enregistrement, on relit le fichier et on fusionne article par article
@@ -2249,8 +2252,8 @@ let sbT=null;
 function saveBase(){stamp();bibChanged();if(BIB.file)return;clearTimeout(sbT);sbT=setTimeout(flushBase,T?400:50)}
 async function flushBase(){
   sbT=null;
-  if(!T){let disk={};try{disk=parseLib(localStorage.getItem(KEY_B)||"[]")||{}}catch(e){}
-    const m=mergeLib(disk);applyMerge(m);TOMB=[];try{localStorage.setItem(KEY_B,libDoc(m))}catch(e){}return}
+  if(!T){let disk={};try{disk=parseLib(localStorage.getItem(KEY_B)||"[]")||{}}catch(e){dbg(e)}
+    const m=mergeLib(disk);applyMerge(m);TOMB=[];try{localStorage.setItem(KEY_B,libDoc(m))}catch(e){dbg(e)}return}
   if(!LIB_PATH)return;
   if(FLUSHING){FLUSH_AGAIN=true;return}
   FLUSHING=true;
@@ -2316,9 +2319,9 @@ function reindex(){
 
 const lineT=n=>num(n.qte)*num(n.prix);
 /* Variantes exigées : l.vars=[{id,nom,rempl:[ids des prestations de base remplacées]}] ; une prestation de variante porte n.vid */
-const baseT=n=>n.kind==="p"?(n.pse||n.vid?0:lineT(n)):n.children.reduce((s,c)=>s+baseT(c),0);
-const pseT=n=>n.kind==="p"?(n.pse&&!n.vid?lineT(n):0):n.children.reduce((s,c)=>s+pseT(c),0);
-const hasMode=(n,pse)=>n.kind==="p"?!n.vid&&!!n.pse===pse:n.children.some(c=>hasMode(c,pse));
+const baseT=n=>n.kind==="p"?(n.pse||n.vid||n.suppr?0:lineT(n)):n.children.reduce((s,c)=>s+baseT(c),0);
+const pseT=n=>n.kind==="p"?(n.pse&&!n.vid&&!n.suppr?lineT(n):0):n.children.reduce((s,c)=>s+pseT(c),0);
+const hasMode=(n,pse)=>n.kind==="p"?!n.vid&&!n.suppr&&!!n.pse===pse:n.children.some(c=>hasMode(c,pse));
 const hasNonVar=n=>n.kind==="p"?!n.vid:n.children.some(hasNonVar);
 const varsOf=l=>l&&l.kind==="g"?(l.vars||(l.vars=[])):[];
 const varItems=(l,v)=>flatP([l]).filter(n=>n.vid===v.id);
@@ -2335,7 +2338,7 @@ const countP=n=>n.kind==="p"?1:n.children.reduce((s,c)=>s+countP(c),0);
 const rootOf=id=>{const a=ancestors(id);return a.length?a[0]:IDX[id].n};
 const lotRef=n=>{const l=rootOf(n.id);return "Lot "+IDX[l.id].nr+" — "+l.nom};
 const flatAll=arr=>{const o=[];walkP(arr,n=>o.push(n));return o};
-const flatP=arr=>{const o=[];walkP(arr,n=>o.push(n));return o};
+const flatP=arr=>{const o=[];walkP(arr,n=>{if(!n.suppr)o.push(n)});return o};
 
 /* ======================================================================
    Lieux et quantités (formules : S surface, P périmètre, H hauteur)
@@ -2349,7 +2352,7 @@ const lieuLbl=nom=>{const li=LO(nom);return li&&!li.lv&&li.niv?`${nom} (${li.niv
 const isExpr=s=>/[^\d.,\s]/.test(String(s??""));
 function evalQ(expr,lieu){
   let e=String(expr??"").replace(/\s+/g,"");if(!e)return{v:0};
-  e=e.replace(/,/g,".").replace(/[x×]/g,"*").replace(/÷/g,"/");
+  e=e.replace(/,/g,".").replace(/[xX×]/g,"*").replace(/÷/g,"/");
   const names={s:"la surface",p:"le périmètre",h:"la hauteur"};
   try{
     e=e.replace(/[SPH]/gi,m=>{const k=m.toLowerCase();
@@ -2358,8 +2361,10 @@ function evalQ(expr,lieu){
       if(!v)throw new Error(`Renseignez ${names[k]} de « ${lieu} » (bouton Lieux)`);
       return "("+v+")"});
   }catch(err){return{v:0,err:err.message}}
+  /* multiplication implicite, comme sur le papier : 2S, PH, (P-1)H, 3(2+1) */
+  e=e.replace(/([\d.)])\(/g,"$1*(").replace(/\)([\d.])/g,")*$1");
   if(!/^[0-9.+\-*/()]+$/.test(e))return{v:0,err:"Formule non reconnue"};
-  try{const v=Function('"use strict";return('+e+")")();if(!isFinite(v))return{v:0,err:"Formule incomplète"};return{v:r2(v)}}
+  try{const v=Function('"use strict";return('+e+")")();if(!isFinite(v))return{v:0,err:"Division par zéro"};return{v:r2(v)}}
   catch(x){return{v:0,err:"Formule incomplète"}}
 }
 function syncQ(n){if(n.lieux.length>1)n.qte=r2(n.lieux.reduce((s,l)=>s+num(n.ql[l]),0))}
@@ -2498,7 +2503,7 @@ $("#tree").addEventListener("click",e=>{
 let MSEL=new Set(),ANCH=null;
 let dragId=null;
 const treeEl=$("#tree");
-treeEl.addEventListener("dragstart",e=>{const r=e.target.closest(".row");if(!r)return;dragId=r.dataset.id;r.classList.add("dragging");e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",dragId)}catch(_){}});
+treeEl.addEventListener("dragstart",e=>{const r=e.target.closest(".row");if(!r)return;dragId=r.dataset.id;r.classList.add("dragging");e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",dragId)}catch(_){dbg(_)}});
 treeEl.addEventListener("dragend",()=>{dragId=null;clearDrop();document.querySelectorAll(".dragging").forEach(x=>x.classList.remove("dragging"))});
 function clearDrop(){document.querySelectorAll(".drop-before,.drop-after,.drop-in").forEach(x=>x.classList.remove("drop-before","drop-after","drop-in"))}
 function zone(e,r){
@@ -2684,7 +2689,7 @@ function bindCl(el,n,after){const host=el.querySelector("#clx-host");if(!host)re
 /* Nom de l'utilisateur : session de l'ordinateur dans l'application, demandé une fois dans le navigateur */
 const KEY_NOM="prescrire-nom";
 function myName(){if(CFG&&CFG.nom)return CFG.nom;if(T)return ME||"";try{return localStorage.getItem(KEY_NOM)||""}catch(e){return""}}
-async function setMyName(v){v=(v||"").trim();if(T){CFG.nom=v||undefined;ME=v||await inv("whoami").catch(()=>ME);try{await inv("write_text",{path:CFG_PATH,content:JSON.stringify(CFG,null,1)})}catch(e){}}else{try{localStorage.setItem(KEY_NOM,v)}catch(e){}ME=v}}
+async function setMyName(v){v=(v||"").trim();if(T){CFG.nom=v||undefined;ME=v||await inv("whoami").catch(()=>ME);try{await inv("write_text",{path:CFG_PATH,content:JSON.stringify(CFG,null,1)})}catch(e){dbg(e)}}else{try{localStorage.setItem(KEY_NOM,v)}catch(e){dbg(e)}ME=v}}
 function withName(fn){
   if(myName())return fn();
   openModal("Votre nom",`<p style="margin:0">Prescrire note qui change l'état d'une prestation, pour savoir qui a relu ou validé quoi. Ce nom n'est demandé qu'une fois ; vous pourrez le modifier dans la fenêtre Projet.</p>
@@ -2768,7 +2773,7 @@ function bindLieuPick(n){
   const close=lxClose;
   const open=()=>{LXP.open=true;pop.hidden=false;$("#lx-open").setAttribute("aria-expanded","true");redraw();q.focus()};
   const toggle=l=>{toggleLieu(n,l);commit();const st=list.scrollTop,qs=q.selectionStart;renderFiche();
-    if(LXP.open){const q2=$("#lx-q"),l2=$("#lx-list");if(l2)l2.scrollTop=st;if(q2){q2.focus();try{q2.setSelectionRange(qs,qs)}catch(e){}}}};
+    if(LXP.open){const q2=$("#lx-q"),l2=$("#lx-list");if(l2)l2.scrollTop=st;if(q2){q2.focus();try{q2.setSelectionRange(qs,qs)}catch(e){dbg(e)}}}};
   if(LXP.open)mark();
   box.onclick=e=>{
     const rm=e.target.closest("[data-rm]");if(rm){toggleLieu(n,rm.dataset.rm);commit();renderFiche();return}
@@ -3158,7 +3163,7 @@ function importLibText(text){
   arr.forEach((x,k)=>{const hasP=raw[k]&&raw[k].prix!=null,z=BASE.find(b=>norm(b.nom)===norm(x.nom));
     if(z){Object.assign(z,{lot:x.lot||z.lot,cat:x.cat||z.cat,u:x.u||z.u,desc:x.desc||z.desc,cls:clCount(x)?clCopy(x):z.cls});if(hasP)z.prix=x.prix;u++}
     else{BASE.push(x);a++}});
-  saveBase();if(!$("#modal").hidden&&$("#lb-list"))try{libList();libEdit()}catch(e){}
+  saveBase();if(!$("#modal").hidden&&$("#lb-list"))try{libList();libEdit()}catch(e){dbg(e)}
   toast(`Bibliothèque : ${a} fiche${a>1?"s":""} ajoutée${a>1?"s":""}, ${u} mise${u>1?"s":""} à jour${la+lu?` · fiches lot : ${la} ajoutée${la>1?"s":""}, ${lu} mise${lu>1?"s":""} à jour`:""}.`,4500);
 }
 /* Glisser un fichier sur la fenêtre : fiche ou recueil (.cazb ou .json) → bibliothèque ; projet (.caz) → ouverture */
@@ -3167,7 +3172,7 @@ window.addEventListener("drop",e=>{
   const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(!f)return;e.preventDefault();
   if(/\.caz$/i.test(f.name))return guardDirty("Ouvrir",()=>openProjectFile(f,null));
   if(!/\.(json|cazb)$/i.test(f.name))return toast("Glissez une fiche ou un recueil (.cazb), ou un projet (.caz).");
-  const r=new FileReader();r.onload=()=>{let d=null;try{d=JSON.parse(r.result)}catch(err){}
+  const r=new FileReader();r.onload=()=>{let d=null;try{d=JSON.parse(r.result)}catch(err){dbg(err)}
     if(d&&d.format==="prescrire-projet")return guardDirty("Ouvrir",()=>openProjectText(r.result,f.name,null));importLibText(r.result)};r.readAsText(f);
 });
 function acPick(k){
@@ -3508,7 +3513,7 @@ function dashHTML(){
   const nP=d.all.length,pv=nP?d.et.validee/nP*100:0;
   const kpi=(l,v,s="",cls="",key="")=>`<div class="db-k ${cls}" data-kp="${key}"><span>${l}</span><b>${v}</b>${s?`<small>${s}</small>`:""}</div>`;
   const hid=new Set(getAg().dashHide||[]);
-  let TD=[];try{TD=todoItems();TODO=TD}catch(e){}
+  let TD=[];try{TD=todoItems();TODO=TD}catch(e){dbg(e)}
   const phg=phGrp(P.phase);
   let h=`<div class="db"><div class="db-top"><div class="db-ph">${PH_GRP.map(([gl,ps],i)=>`<span class="${i<phg?"past":i===phg?"cur":""}">${gl}${i===phg?` <b>${esc(P.phase)} ind. ${esc(P.indice||"A")}</b>`:""}</span>`).join('<i aria-hidden="true">›</i>')}<button class="link" data-dash="ph">changer…</button></div><span style="flex:1"></span><button class="btn" data-dash="cfg">Personnaliser…</button></div>
     <div class="db-kpi" data-card="kpi">
@@ -3557,7 +3562,7 @@ function openDashCfg(){const A=getAg(),hid=new Set(A.dashHide||[]);
   $("#m-body").onclick=async e=>{const m=e.target.closest("[data-dcm]");if(m){const[k,d]=m.dataset.dcm.split(":"),o=dashOrd(),i=o.indexOf(k),j=i+ +d;if(j<0||j>=o.length)return;o.splice(i,1);o.splice(j,0,k);await dashSetOrd(o);closeModal();openDashCfg();const f=$(`[data-dcm="${k}:${d}"]`);if(f)f.focus();return}
     if(e.target.closest("#dcf-raz")){const A=getAg();delete A.dashOrder;delete A.dashW;await setAg(A);closeModal();openDashCfg();toast("Disposition par défaut rétablie.")}}}
 function bindDash(o){let dk=null;
-  o.ondragstart=e=>{const g=e.target.closest&&e.target.closest("[data-dgrip]");if(!g)return;dk=g.dataset.dgrip;const c=g.closest(".db-c");c.classList.add("dragging");e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",dk);e.dataTransfer.setDragImage(c,20,20)}catch(er){}};
+  o.ondragstart=e=>{const g=e.target.closest&&e.target.closest("[data-dgrip]");if(!g)return;dk=g.dataset.dgrip;const c=g.closest(".db-c");c.classList.add("dragging");e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",dk);e.dataTransfer.setDragImage(c,20,20)}catch(er){dbg(er)}};
   const clr=()=>o.querySelectorAll(".db-c.drop-b,.db-c.drop-a").forEach(x=>x.classList.remove("drop-b","drop-a"));
   o.ondragover=e=>{if(!dk)return;const c=e.target.closest(".db-g>.db-c");if(!c||c.dataset.card===dk)return;e.preventDefault();e.dataTransfer.dropEffect="move";const r=c.getBoundingClientRect(),af=(e.clientY-r.top)/r.height>.5||(e.clientX-r.left)/r.width>.66;clr();c.classList.add(af?"drop-a":"drop-b")};
   o.ondragleave=e=>{if(!o.contains(e.relatedTarget))clr()};
@@ -3573,7 +3578,7 @@ function todoItems(){reindex();const out=[],P=S.projet,pi=PHASES.indexOf(P.phase
   if(pi>=PHASES.indexOf("PRO")){const np=all.filter(n=>!n.pse&&!num(n.prix));if(np.length)add("info","Descriptif",`${np.length} prestation${np.length>1?"s":""} sans prix`,np.slice(0,3).map(n=>IDX[n.id].nr+" "+ttl(n)).join(" · "),()=>{setTab("dpgf");select(np[0].id,true)})}
   if(P.phase==="DCE"&&!S.indices.some(x=>x.phase==="DCE"))add("info","Descriptif","Indice DCE pas encore figé","Figez-le au moment de diffuser le dossier, pour pouvoir comparer ensuite.",()=>openProjet());
   if(P.phase==="ACT"){const O=S.offres||[],nc=S.tree.filter(l=>baseT(l)>0.004&&!O.some(o=>covered(o,l)));if(nc.length)add("info","Offres",`${nc.length} lot${nc.length>1?"s":""} sans offre`,nc.slice(0,3).map(l=>IDX[l.id].nr+" "+l.nom).join(" · "),()=>setTab("off"))}
-  try{pilTodo(add)}catch(e){}
+  try{pilTodo(add)}catch(e){dbg(e)}
   const R={ko:0,warn:1,info:2};return out.sort((a,b)=>R[a.sev]-R[b.sev])}
 let TODO=[];
 function todoListHTML(items,max){const it=max?items.slice(0,max):items;
@@ -3709,7 +3714,7 @@ function homeShow(){let h=$("#home");if(!h){h=document.createElement("div");h.id
   h.hidden=false;
   h.onclick=e=>{const b=e.target.closest("[data-h]");if(!b)return;const k=b.dataset.h;
     if(k==="new")$("#b-new").click();else if(k==="open")$("#b-open").click();else if(T&&S.chemin)openPath(S.chemin);else homeHide()}}
-function closeProject(){guardDirty("Fermer",async()=>{try{await releaseLock()}catch(e){}if(PILW.open)pilAttach();S.dirty=false;persist();homeShow()})}
+function closeProject(){guardDirty("Fermer",async()=>{try{await releaseLock()}catch(e){dbg(e)}if(PILW.open)pilAttach();S.dirty=false;persist();homeShow()})}
 $("#b-close").onclick=closeProject;
 {const a=$("#b-annu");if(a)a.onclick=()=>pilAnnu(null)}
 /* ---------- fenêtre séparée des comptes rendus et notes ---------- */
@@ -3927,7 +3932,7 @@ function fmtBar(){let b=$("#pil-fmt");if(b)return b;b=document.createElement("di
   b.addEventListener("mousedown",e=>{e.preventDefault();const x=e.target.closest("[data-cmd]");if(!x||!FMT_EL)return;document.execCommand(x.dataset.cmd,false,null);fmtState()});return b}
 function fmtPlace(){const b=fmtBar();if(!FMT_EL||!document.contains(FMT_EL)){b.hidden=true;return}const r=FMT_EL.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){b.style.visibility="hidden";return}
   b.style.visibility="";b.style.top=Math.max(4,r.top-36)+"px";b.style.left=Math.max(4,Math.min(innerWidth-b.offsetWidth-4,r.right-b.offsetWidth))+"px"}
-function fmtState(){const b=$("#pil-fmt");if(!b||b.hidden)return;b.querySelectorAll("[data-cmd]").forEach(x=>{let on=false;try{on=document.queryCommandState(x.dataset.cmd)}catch(e){}x.classList.toggle("on",on)})}
+function fmtState(){const b=$("#pil-fmt");if(!b||b.hidden)return;b.querySelectorAll("[data-cmd]").forEach(x=>{let on=false;try{on=document.queryCommandState(x.dataset.cmd)}catch(e){dbg(e)}x.classList.toggle("on",on)})}
 document.addEventListener("focusin",e=>{const ce=e.target.closest&&e.target.closest("[data-fmt]");if(!ce)return;FMT_EL=ce;const b=fmtBar();b.hidden=false;fmtPlace();fmtState()});
 document.addEventListener("focusout",()=>setTimeout(()=>{const a=document.activeElement;if(!(a&&a.closest&&a.closest("[data-fmt]"))){FMT_EL=null;const b=$("#pil-fmt");if(b)b.hidden=true}},0));
 document.addEventListener("scroll",()=>{if(FMT_EL)fmtPlace()},true);addEventListener("resize",()=>{if(FMT_EL)fmtPlace()});
@@ -4076,7 +4081,6 @@ function pilRefocus(el){const at=["data-f","data-dv","data-a","data-s","data-n",
   const sel=at?row+`[${at}="${CSS.escape(el.getAttribute(at))}"]`:null;renderOut();if(!sel)return;
   const n=document.querySelector("#out "+sel);if(!n)return;n.focus();
   if(n.isContentEditable){const r=document.createRange();r.selectNodeContents(n);r.collapse(false);const g=getSelection();g.removeAllRanges();g.addRange(r)}}
-function pilFit(t){t.style.height="auto";t.style.height=Math.max(32,Math.ceil(t.scrollHeight/32)*32)+"px"}
 function pilNdUi(t,nd){t.classList.toggle("nd",nd);if(nd)t.title="Pas dans l'annuaire de l'opération : choisissez un contact pour pouvoir le relancer par e-mail";else t.removeAttribute("title")}
 /* ======================================================================
    Pilotage transversal : points à suivre, convocation, relance groupée,
@@ -4240,8 +4244,8 @@ function pjHTML(o,cr,ro){const L=o.pj||[],ph=typeof crPhAll==="function";
     :`<span class="pj-f"><button class="pil-lk" data-pjo="${p.id}" title="Enregistrer pour l'ouvrir">${esc(p.name)}</button><small>${pjSize(p.size||0)}</small>${ro?"":`<button class="pil-x" data-pjx="${p.id}" aria-label="Retirer ${esc(p.name)}">✕</button>`}</span>`).join("")||`<span class="pil-empty">${ro?"Aucune pièce jointe.":"Aucune pièce jointe. Glissez ici des photos ou des fichiers (croquis, e-mail reçu, plan annoté)."}</span>`}</div>
   ${cr&&L.some(pjIsImg)?`<label class="pil-sv" style="margin:6px 0 0"><input type="checkbox" data-pjpdf ${o.pjPdf?"checked":""}${ro?" disabled":""}> Inclure les photos dans le PDF du compte rendu</label>`:""}`}
 /* photothèque du chantier (Pro) : photos des comptes rendus de chantier et du dossier de photos */
-async function pjFromPh(o){const C=[];try{crPhAll().forEach(([cr,ob,p])=>{const s=crPhSrc(p);if(s)C.push({p,src:s,lb:crCode(cr)})})}catch(e){}
-  try{if(typeof crPhScan==="function"&&T&&CRD().phDir){const sc=await crPhScan();if(sc&&!sc.err)sc.list.filter(x=>PH_OK.test(x.rel)).sort((a,b)=>b.mt-a.mt).slice(0,300).forEach(x=>{if(!C.some(z=>z.p.f===x.rel))C.push({p:{name:pbase(x.rel),f:x.rel},src:T.core.convertFileSrc(absJoin(sc.dir,x.rel)),lb:x.rel})})}}catch(e){}
+async function pjFromPh(o){const C=[];try{crPhAll().forEach(([cr,ob,p])=>{const s=crPhSrc(p);if(s)C.push({p,src:s,lb:crCode(cr)})})}catch(e){dbg(e)}
+  try{if(typeof crPhScan==="function"&&T&&CRD().phDir){const sc=await crPhScan();if(sc&&!sc.err)sc.list.filter(x=>PH_OK.test(x.rel)).sort((a,b)=>b.mt-a.mt).slice(0,300).forEach(x=>{if(!C.some(z=>z.p.f===x.rel))C.push({p:{name:pbase(x.rel),f:x.rel},src:T.core.convertFileSrc(absJoin(sc.dir,x.rel)),lb:x.rel})})}}catch(e){dbg(e)}
   if(!C.length)return toast("La photothèque est vide.",3000);const sel=new Set();
   openModal("Photos de la photothèque",`<div class="php-g" id="pjp-g">${C.map((z,i)=>`<button class="php-i" data-pjp="${i}" title="${esc(z.lb)}"><img src="${z.src}" alt="" loading="lazy" decoding="async"><span>${esc(z.p.name||pbase(z.p.f||""))}</span><small>${esc(z.lb)}</small></button>`).join("")}</div>`,
     `<button class="btn" data-m="cancel">Annuler</button><button class="btn primary" id="pjp-go" disabled>Joindre</button>`,{wide:true,help:""});
@@ -4329,7 +4333,7 @@ function bindPil(o){
   /* glisser-déposer des points de l'ordre du jour, par leur numéro */
   let dragI=null;const odjRow=e=>{const r=e.target.closest&&e.target.closest("#pil-odj .pil-li");return r};
   const clrDrop=()=>o.querySelectorAll("#pil-odj .drop-b,#pil-odj .drop-a").forEach(x=>x.classList.remove("drop-b","drop-a"));
-  o.ondragstart=e=>{const h=e.target.closest&&e.target.closest("[data-odrag]");if(!h)return;dragI=+h.dataset.odrag;e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain","odj")}catch(er){}h.closest(".pil-li").classList.add("dragging")};
+  o.ondragstart=e=>{const h=e.target.closest&&e.target.closest("[data-odrag]");if(!h)return;dragI=+h.dataset.odrag;e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain","odj")}catch(er){dbg(er)}h.closest(".pil-li").classList.add("dragging")};
   o.ondragover=e=>{if(dragI==null)return;const r=odjRow(e);if(!r)return;e.preventDefault();e.dataTransfer.dropEffect="move";clrDrop();const b=r.getBoundingClientRect();r.classList.add(e.clientY<b.top+b.height/2?"drop-b":"drop-a")};
   o.ondragleave=e=>{if(dragI!=null&&!e.relatedTarget||(e.relatedTarget&&!o.contains(e.relatedTarget)))clrDrop()};
   o.ondrop=e=>{if(dragI==null)return;const r=odjRow(e);e.preventDefault();clrDrop();if(!r){dragI=null;return}
@@ -4581,7 +4585,7 @@ const grpT=(g,pse)=>flatP([g]).reduce((s,n)=>s+(!!n.pse===pse&&!n.vid?lineT(n):0
 function dpgfRows(arr,pse,d=1){let z=0;const pl=`style="padding-left:${8+16*d}px"`;
   return arr.map(n=>{const nr=IDX[n.id].nr;
     if(n.kind==="g")return hasMode(n,pse)?`<tr class="grp"><td class="n" ${pl}>${nr}</td><td colspan="6" ${pl}>${esc(n.nom)}</td></tr>${dpgfRows(n.children,pse,d+1)}<tr class="gst"><td></td><td colspan="4" ${pl}>Sous-total ${esc(n.nom)}</td><td class="r">${nf.format(grpT(n,pse))}</td><td></td></tr>`:"";
-    if(!!n.pse!==pse||n.vid)return"";
+    if(!!n.pse!==pse||n.vid||n.suppr)return"";
     return`<tr class="art ${z++%2?"z":""} ${S.sel===n.id?"sel":""}" data-id="${n.id}"><td class="n" ${pl}>${nr}</td><td ${pl}>${esc(ttl(n)||"Prestation sans nom")}${n.lieux.length?`<div class="hint">${esc(locTxt(n,true))}</div>`:""}</td><td class="c">${esc(n.u)}</td><td class="r">${n.qte===""?"":qf.format(num(n.qte))}</td><td class="r ${num(n.prix)?"":"zero"}">${nf.format(num(n.prix))}</td><td class="r">${nf.format(lineT(n))}</td><td class="tv ${n.tva!=null&&n.tva!==""?"x":""}" title="${n.tva!=null&&n.tva!==""?"Taux propre à cette prestation":"TVA du projet"}">${fmtT(tvaOf(n))}</td></tr>`;
   }).join("");
 }
@@ -4671,13 +4675,13 @@ function dpgfLots(){
   return bar+`<div class="tblwrap">${body}</div>`;
 }
 let CCTP_SEEN=null;
-function renderOut(){try{wsExp(wsExpFor())}catch(e){}clearTimeout(renderOut.td);renderOut.td=setTimeout(todoRefresh,250);
+function renderOut(){try{wsExp(wsExpFor())}catch(e){dbg(e)}clearTimeout(renderOut.td);renderOut.td=setTimeout(todoRefresh,250);
   reindex();
   const o=$("#out");
   {const wt=$("#ws-tabs");if(wt)wt.innerHTML=S.tab==="off"&&S.offres.length?`<button role="tab" aria-selected="true">Prix</button><button role="tab" aria-selected="false" class="tab-pro" data-propop="note" title="Notation des offres · disponible dans Prescrire Pro">Notation<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>`:""}
   if(S.tab==="off"){o.innerHTML=offresHTML();bindOffres();return}
   if(S.tab==="dash"){const st=o.scrollTop;o.innerHTML=dashHTML();o.scrollTop=st;bindDash(o);return}
-  if(S.tab==="pil"){const st=o.scrollTop,ae=document.activeElement,fid=ae&&o.contains(ae)&&ae.id;o.innerHTML=pilHTML();o.scrollTop=st;bindPil(o);if(fid){const x=o.querySelector("#"+fid);if(x){x.focus();try{x.setSelectionRange(x.value.length,x.value.length)}catch(e){}}}return}
+  if(S.tab==="pil"){const st=o.scrollTop,ae=document.activeElement,fid=ae&&o.contains(ae)&&ae.id;o.innerHTML=pilHTML();o.scrollTop=st;bindPil(o);if(fid){const x=o.querySelector("#"+fid);if(x){x.focus();try{x.setSelectionRange(x.value.length,x.value.length)}catch(e){dbg(e)}}}return}
   if(!S.tree.length){o.innerHTML=`<div class="empty">Le CCTP et la DPGF apparaîtront ici dès le premier lot.</div>`;return}
   if(S.tab==="cctp"){const st=o.scrollTop;o.innerHTML=`<article class="cctp" id="cctp">${S.view==="lieux"?cctpLieuxHTML():cctpHTML()}</article>`;const cb=o.querySelector("#cctp>.lotbar");if(cb){o.prepend(cb);navify(o)}o.scrollTop=st;
     if(S.sel&&S.sel!==CCTP_SEEN){CCTP_SEEN=S.sel;const a=o.querySelector(`[data-id="${S.sel}"]`);if(a){const r=a.getBoundingClientRect(),q=o.getBoundingClientRect();if(r.top<q.top||r.bottom>q.bottom)a.scrollIntoView({block:"nearest"})}}return}
@@ -4747,14 +4751,14 @@ $("#b-copy").onclick=async()=>{
   reindex();let ok=false;
   if(S.tab==="cctp"){
     const html=$("#cctp")?$("#cctp").innerHTML:"",text=$("#cctp")?$("#cctp").innerText:"";
-    try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([text],{type:"text/plain"})})]);ok=true}}catch(e){}
-    if(!ok){try{await navigator.clipboard.writeText(text);ok=true}catch(e){}}
+    try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([text],{type:"text/plain"})})]);ok=true}}catch(e){dbg(e)}
+    if(!ok){try{await navigator.clipboard.writeText(text);ok=true}catch(e){dbg(e)}}
     if(ok)return toast("CCTP copié : collez-le dans Word (Cmd+V).");
     const r=document.createRange();r.selectNodeContents($("#cctp"));const s=getSelection();s.removeAllRanges();s.addRange(r);
     return toast("Texte sélectionné : appuyez sur Cmd+C pour le copier.");
   }
   const tsv=dpgfTSV();
-  try{await navigator.clipboard.writeText(tsv);ok=true}catch(e){}
+  try{await navigator.clipboard.writeText(tsv);ok=true}catch(e){dbg(e)}
   if(ok)return toast("DPGF copiée (tous les lots) : collez-la dans une feuille Excel.");
   const o=$("#out");o.innerHTML=`<div style="padding:12px"><p class="hint">Copie automatique refusée : sélectionnez le texte ci-dessous puis Cmd+C.</p><textarea style="width:100%;height:320px;font-family:var(--f-mono);font-size:12px" readonly>${esc(tsv)}</textarea></div>`;
   o.querySelector("textarea").select();
@@ -4817,9 +4821,9 @@ async function writeProject(path){
 /* Verrou : signale aux autres postes qu'un projet est ouvert */
 const lockOf=p=>pjoin(pdir(p),"."+pbase(p)+".verrou");
 async function readLock(p){try{const t=await inv("read_text",{path:lockOf(p)});const l=JSON.parse(t);return l&&l.par?l:null}catch(e){return null}}
-async function takeLock(p){if(!T||!p)return;try{await inv("write_text",{path:lockOf(p),content:JSON.stringify({par:ME,depuis:new Date().toISOString()})})}catch(e){}}
+async function takeLock(p){if(!T||!p)return;try{await inv("write_text",{path:lockOf(p),content:JSON.stringify({par:ME,depuis:new Date().toISOString()})})}catch(e){dbg(e)}}
 function touchLock(p){takeLock(p)}
-async function releaseLock(){if(!T||!S||!S.chemin)return;const l=await readLock(S.chemin);if(l&&l.par===ME){try{await inv("remove_file",{path:lockOf(S.chemin)})}catch(e){}}}
+async function releaseLock(){if(!T||!S||!S.chemin)return;const l=await readLock(S.chemin);if(l&&l.par===ME){try{await inv("remove_file",{path:lockOf(S.chemin)})}catch(e){dbg(e)}}}
 async function openPath(path){
   try{
     const l=await readLock(path);
@@ -4876,7 +4880,7 @@ function guardDirty(label,fn){
 }
 /* Bouton 💡 : formulaire « nouvelle demande » du dépôt GitHub, version déjà indiquée */
 async function ideaUrl(){
-  let v=APP_VERSION;try{if(T&&T.app&&T.app.getVersion)v=await T.app.getVersion()}catch(e){}
+  let v=APP_VERSION;try{if(T&&T.app&&T.app.getVersion)v=await T.app.getVersion()}catch(e){dbg(e)}
   const ua=navigator.userAgent||"",os=/Mac/i.test(ua)?"Mac":/Win/i.test(ua)?"Windows":/Linux/i.test(ua)?"Linux":"";
   const env=T?"application "+os:"navigateur"+(os?" ("+os+")":"");
   const body=`Décrivez votre demande ou le problème rencontré :\n\n\n\n---\nPrescrire ${v} · ${env}`;
@@ -4896,7 +4900,7 @@ const RECENT_MAX=6;
 async function addRecent(path,nom){
   if(!T||!path||!CFG_PATH)return;
   const r=(CFG.recents||[]).filter(x=>x.path!==path);r.unshift({path,nom:nom||pbase(path).replace(/\.caz$/i,""),date:Date.now()});
-  CFG.recents=r.slice(0,RECENT_MAX);try{await inv("write_text",{path:CFG_PATH,content:JSON.stringify(CFG,null,1)})}catch(e){}
+  CFG.recents=r.slice(0,RECENT_MAX);try{await inv("write_text",{path:CFG_PATH,content:JSON.stringify(CFG,null,1)})}catch(e){dbg(e)}
 }
 async function openRecents(){
   const list=CFG.recents||[];
@@ -4909,7 +4913,7 @@ async function openRecents(){
   draw();
   $("#rc-browse").onclick=()=>{closeModal();pickFile(".caz,.json",openProjectFile)};
   $("#m-body").onclick=async e=>{
-    const x=e.target.closest("[data-rx]");if(x){CFG.recents.splice(+x.dataset.rx,1);try{await inv("write_text",{path:CFG_PATH,content:JSON.stringify(CFG,null,1)})}catch(err){}draw();return}
+    const x=e.target.closest("[data-rx]");if(x){CFG.recents.splice(+x.dataset.rx,1);try{await inv("write_text",{path:CFG_PATH,content:JSON.stringify(CFG,null,1)})}catch(err){dbg(err)}draw();return}
     const o=e.target.closest("[data-rp]");if(o&&!o.disabled){const r=CFG.recents[+o.dataset.rp];closeModal();LASTDIR=pdir(r.path);openPath(r.path)}};
 }
 $("#b-open").onclick=()=>guardDirty("Ouvrir",()=>T?openRecents():pickFile(".caz,.json",openProjectFile));
@@ -4992,7 +4996,7 @@ const HELP=[
   <p><b>Notes</b> : notes datées et signées (appel, visite, décision…), jamais diffusées. Chaque note a sa liste <b>À faire</b> : des tâches à cocher, avec un responsable et une échéance. « → Action » transforme une tâche en action MOE du dernier compte rendu : elle se coche alors d'un côté comme de l'autre. Les tâches en attente de toutes les notes se retrouvent dans l'onglet <b>Notes</b> du suivi des actions ; les tâches cochées passent dans <b>Tâches faites</b>, avec leur date de validation, et peuvent y être rouvertes. « Donner suite » fait de la note entière une action ou un point de l'ordre du jour du dernier compte rendu.</p>`],
  ["quantites","Lieux et quantités",`<p>Les <b>lieux</b> (pièces, niveaux, façades…) se gèrent dans <b>Données › Lieux…</b>, en arborescence : chaque <b>niveau</b> (RDC, R+1…) regroupe ses pièces. Glissez une ligne par sa poignée ⠿ pour la déplacer ou ranger une pièce dans un autre niveau. Chaque lieu a une surface au sol, un périmètre et une hauteur ; laissée vide, la surface d'un niveau est la somme de celles de ses pièces.</p>
   <p>Un niveau est un lieu comme un autre : il se sélectionne dans une prestation pour un ouvrage qui concerne tout l'étage. Une pièce s'imprime avec son niveau, par exemple « Cuisine (RDC) ».</p>
-  <p>Dans une prestation, le bouton <b>+ Choisir…</b> ouvre la liste des lieux, rangés par niveau : tapez quelques lettres pour filtrer, Entrée pour cocher ; « Niveau entier » retient l'étage complet. Cochez les lieux concernés et saisissez une quantité par lieu : un nombre ou une formule, par exemple <code>3,2*2,5</code>. Trois lettres reprennent les dimensions du lieu : <b>S</b> la surface au sol, <b>P</b> le périmètre, <b>H</b> la hauteur. Ainsi <code>P*H-8</code> donne la surface des murs moins 8 m² d'ouvertures.</p>
+  <p>Dans une prestation, le bouton <b>+ Choisir…</b> ouvre la liste des lieux, rangés par niveau : tapez quelques lettres pour filtrer, Entrée pour cocher ; « Niveau entier » retient l'étage complet. Cochez les lieux concernés et saisissez une quantité par lieu : un nombre ou une formule, par exemple <code>3,2*2,5</code>. Trois lettres reprennent les dimensions du lieu : <b>S</b> la surface au sol, <b>P</b> le périmètre, <b>H</b> la hauteur. Ainsi <code>P*H-8</code> donne la surface des murs moins 8 m² d'ouvertures. Le signe × peut s'omettre, comme sur le papier : <code>2S</code> ou <code>PH-8</code>.</p>
   <p>La quantité de la prestation est la somme des lieux. Le CCTP et la DPGF peuvent aussi s'afficher <b>par lieux</b> (bouton épingle de la colonne de droite).</p>`],
  ["prix","Prix, TVA, PSE et variantes",`<ul><li>Le <b>prix unitaire</b> vient de la bibliothèque et peut être changé dans le projet. Un prix qui n'a pas été révisé depuis longtemps est signalé.</li>
   <li>La <b>TVA</b> est celle du projet, sauf si une prestation a son propre taux (10 % ou 5,5 % en rénovation, par exemple).</li>
@@ -5062,8 +5066,6 @@ function openHelp(sec,back){
   $("#hl-about").onclick=()=>{closeModal();openAbout(false)};
   show(HELP_SEC)}
 
-function openKeys(){const mac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
-  openModal("Raccourcis clavier",`<table class="keys">${KEYS.map(([k,l])=>`<tr><td>${k.split("+").map(x=>`<kbd>${esc(mac?x:x.replace("Cmd","Ctrl"))}</kbd>`).join(" + ")}</td><td>${esc(l)}</td></tr>`).join("")}</table>`,`<button class="btn primary" data-m="close">Fermer</button>`)}
 
 document.addEventListener("keydown",e=>{if(e.key!=="?"||e.metaKey||e.ctrlKey||!$("#modal").hidden)return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;e.preventDefault();openHelp()});
 $("#m-x").onclick=()=>closeModal();
@@ -5121,7 +5123,7 @@ function openProjet(){
 }
 $("#b-proj").onclick=openProjet;
 /* une erreur inattendue s'affiche à l'écran, pour pouvoir la signaler */
-window.addEventListener("error",e=>{if(!e.message||/ResizeObserver/.test(e.message))return;try{toast("Erreur inattendue : "+e.message+" (ligne "+(e.lineno||"?")+"). Signalez-la avec ce message.",9000)}catch(er){}});$("#b-cmp").onclick=openCompare;$("#b-src").onclick=openSearch;$("#b-todo").onclick=e=>{e.stopPropagation();todoPop()};
+window.addEventListener("error",e=>{if(!e.message||/ResizeObserver/.test(e.message))return;try{toast("Erreur inattendue : "+e.message+" (ligne "+(e.lineno||"?")+"). Signalez-la avec ce message.",9000)}catch(er){dbg(er)}});$("#b-cmp").onclick=openCompare;$("#b-src").onclick=openSearch;$("#b-todo").onclick=e=>{e.stopPropagation();todoPop()};
 function showDiff(idA,idB="cur",fromProj=true){reindex();
   const pick=id=>{if(id==="cur")return{lbl:`${S.projet.phase} ind. ${S.projet.indice} (en cours)`,tree:S.tree,date:"",ht:S.tree.reduce((s,l)=>s+baseT(l),0)};const x=S.indices.find(z=>z.id===id);return x?{lbl:indLbl(x),tree:x.tree,date:x.date,ht:x.ht}:null};
   const A=pick(idA),B=pick(idB);if(!A||!B)return;
@@ -5236,7 +5238,7 @@ function openLieux(){
   const ok=X=>X&&X!==DRG&&!(DRG.lv&&!X.lv&&X.niv===DRG.nom);
   body.addEventListener("mousedown",e=>{const g=e.target.closest(".lx-grip");if(g)g.closest("tr").draggable=true});
   body.addEventListener("mouseup",()=>body.querySelectorAll("tr[draggable]").forEach(t=>t.removeAttribute("draggable")));
-  body.addEventListener("dragstart",e=>{const tr=e.target.closest&&e.target.closest("tr[data-i]");if(!tr||!tr.draggable){e.preventDefault();return}DRG=S.lieux[+tr.dataset.i];e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",DRG.nom)}catch(x){}tr.classList.add("drag")});
+  body.addEventListener("dragstart",e=>{const tr=e.target.closest&&e.target.closest("tr[data-i]");if(!tr||!tr.draggable){e.preventDefault();return}DRG=S.lieux[+tr.dataset.i];e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",DRG.nom)}catch(x){dbg(x)}tr.classList.add("drag")});
   body.addEventListener("dragend",()=>{body.querySelectorAll("tr[draggable],tr.drag").forEach(t=>{t.removeAttribute("draggable");t.classList.remove("drag")});clr();DRG=null});
   body.addEventListener("dragover",e=>{if(!DRG)return;const tr=e.target.closest("tr[data-i]");clr();if(!tr||!ok(S.lieux[+tr.dataset.i]))return;e.preventDefault();e.dataTransfer.dropEffect="move";tr.classList.add("drop-"+zone(tr,e))});
   body.addEventListener("drop",e=>{if(!DRG)return;e.preventDefault();clr();const tr=e.target.closest("tr[data-i]"),X=tr&&S.lieux[+tr.dataset.i],z=X&&ok(X)?zone(tr,e):null,D=DRG;DRG=null;if(z&&lxDrop(D,X,z)){save();draw()}});
@@ -5304,7 +5306,7 @@ function dice(A,B){if(!A.size||!B.size)return 0;let c=0;A.forEach(x=>{if(B.has(x
 function jacc(a,b){const A=new Set(a.split(" ").filter(Boolean)),B=new Set(b.split(" ").filter(Boolean));if(!A.size||!B.size)return 0;let c=0;A.forEach(x=>{if(B.has(x))c++});return c/(A.size+B.size-c)}
 function nodupSet(){try{return new Set(T?(CFG.nodup||[]):JSON.parse(localStorage.getItem("prescrire-nondoublons")||"[]"))}catch(e){return new Set()}}
 async function nodupAdd(k){const s=nodupSet();s.add(k);const a=[...s];
-  if(T){CFG.nodup=a;try{await inv("write_text",{path:CFG_PATH,content:JSON.stringify(CFG,null,1)})}catch(e){}}else{try{localStorage.setItem("prescrire-nondoublons",JSON.stringify(a))}catch(e){}}}
+  if(T){CFG.nodup=a;try{await inv("write_text",{path:CFG_PATH,content:JSON.stringify(CFG,null,1)})}catch(e){dbg(e)}}else{try{localStorage.setItem("prescrire-nondoublons",JSON.stringify(a))}catch(e){dbg(e)}}}
 const pairKey=(a,b)=>[a.id,b.id].sort().join("|");
 function dblPairs(mode){
   const thr=(mode||DBL.mode)==="large"?.6:.76,no=nodupSet();
@@ -5375,8 +5377,8 @@ function dblBind(cur,A,B){
 }
 async function dblBackup(){
   if(DBL.backup)return;DBL.backup=true;const doc=JSON.stringify({format:"prescrire-bibliotheque",version:9,categories:catList(),articles:BASE},null,1);
-  if(T&&DIRS){try{await inv("write_text",{path:pjoin(DIRS.data,`bibliotheque-avant-fusion-${new Date().toISOString().slice(0,10)}.json`),content:doc})}catch(e){}}
-  else{try{localStorage.setItem("prescrire-biblio-avant-fusion",doc)}catch(e){}}
+  if(T&&DIRS){try{await inv("write_text",{path:pjoin(DIRS.data,`bibliotheque-avant-fusion-${new Date().toISOString().slice(0,10)}.json`),content:doc})}catch(e){dbg(e)}}
+  else{try{localStorage.setItem("prescrire-biblio-avant-fusion",doc)}catch(e){dbg(e)}}
 }
 async function dblMerge(A,B,ch){
   await dblBackup();
@@ -5473,7 +5475,7 @@ async function chooseLibDir(){
   $("#ld-merge").onclick=()=>{closeModal();setLibDir(dir,"merge")};
 }
 async function setLibDir(dir,mode){
-  CFG.libDir=dir||null;try{await inv("write_text",{path:CFG_PATH,content:JSON.stringify(CFG,null,1)})}catch(e){}
+  CFG.libDir=dir||null;try{await inv("write_text",{path:CFG_PATH,content:JSON.stringify(CFG,null,1)})}catch(e){dbg(e)}
   await loadSharedLib(mode);openLib();
   toast(dir?"Bibliothèque partagée : "+dir:"Bibliothèque de ce poste.",4000);
 }
@@ -6002,9 +6004,9 @@ const xmlUnesc=t=>String(t).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&
 function tplStyles(xml){const m={},ids=new Set();(xml.match(/<w:style\b[\s\S]*?<\/w:style>/g)||[]).forEach(st=>{const id=(/w:styleId="([^"]+)"/.exec(st)||[])[1],nm=(/<w:name w:val="([^"]+)"/.exec(st)||[])[1];if(id){ids.add(id);if(nm)m[xmlUnesc(nm).toLowerCase()]=id}});return{m,ids}}
 /* texte de chaque paragraphe, recollé par-dessus les morceaux de Word */
 function tplParas(xml,fn){return xml.replace(/<w:p\b(?:[^>]*)>[\s\S]*?<\/w:p>|<w:p\/>/g,p=>{const toks=[];p.replace(/(<w:t(?:\s[^>]*)?>)([\s\S]*?)(<\/w:t>)/g,(a,o,t,c,i)=>{toks.push({o,t:xmlUnesc(t),c,i,len:a.length})});return fn(p,toks)})}
-function tplFillFields(xml,vals){return tplParas(xml,(p,toks)=>{const full=toks.map(t=>t.t).join("");if(!/\{[a-zé]+\}/i.test(full))return p;
+function tplFillFields(xml,vals){return tplParas(xml,(p,toks)=>{const full=toks.map(t=>t.t).join("");if(!/\{[a-zé-]+\}/i.test(full))return p;
   const starts=[];let k=0;toks.forEach(t=>{starts.push(k);k+=t.t.length});
-  const re=/\{([a-zé]+)\}/gi,ms=[];let m;while((m=re.exec(full)))if(vals[m[1].toLowerCase()]!==undefined)ms.push([m.index,m.index+m[0].length,vals[m[1].toLowerCase()]]);
+  const re=/\{([a-zé-]+)\}/gi,ms=[];let m;while((m=re.exec(full)))if(vals[m[1].toLowerCase()]!==undefined)ms.push([m.index,m.index+m[0].length,vals[m[1].toLowerCase()]]);
   if(!ms.length)return p;
   ms.reverse().forEach(([a,e,v])=>{const ti=starts.findIndex((s,i)=>a>=s&&a<s+toks[i].t.length),te=starts.findIndex((s,i)=>e>s&&e<=s+toks[i].t.length);
     if(ti<0||te<0)return;if(ti===te){const t=toks[ti],o=a-starts[ti];t.t=t.t.slice(0,o)+v+t.t.slice(o+(e-a))}
@@ -6129,7 +6131,7 @@ async function exportPdf(lotIds){
 /* Tableau des choix pour la MOA : finitions, sans aucun prix */
 function choixData(lotIds){
   const lots=S.tree.filter(l=>lotIds.includes(l.id)&&hasFin(l)),rows=[];
-  const rec=(arr,d)=>arr.forEach(n=>{if(!hasFin(n))return;
+  const rec=(arr,d)=>arr.forEach(n=>{if(n.suppr)return;if(!hasFin(n))return;
     if(n.kind==="g"){rows.push({g:d,nr:IDX[n.id].nr,nom:n.nom});rec(n.children,d+1)}
     else rows.push({nr:IDX[n.id].nr,nom:(ttl(n)||"Prestation sans nom")+(n.pse?" (PSE)":"")+(n.vid&&varOfP(n)?" (variante n° "+vNum(rootOf(n.id),varOfP(n))+")":""),loc:locTxt(n),fin:n.fin.trim()})});
   lots.forEach(l=>{rows.push({g:0,nr:IDX[l.id].nr,nom:"LOT "+IDX[l.id].nr+" — "+l.nom.toUpperCase()});rec(l.children,1)});
@@ -6228,7 +6230,7 @@ async function exportDce(ids,pcs){reindex();const P=S.projet,base=dceNom(`${slug
   if(T){const dir=await T.dialog.open({directory:true,defaultPath:LASTDIR||(S.chemin?pdir(S.chemin):(DIRS&&DIRS.documents))||undefined,title:"Où créer le dossier de consultation ?"});if(!dir)return false;
     const root=pjoin(dir,base);let ok=0;
     for(const f of files){try{await inv("write_b64",{path:f.rel.reduce((a,x)=>pjoin(a,x),root),data:await blobB64(f.blob)});ok++}catch(e){toast("Échec : "+f.rel.join("/")+" ("+e+")",6000)}}
-    if(ao&&ok)aoNote(ao);LASTDIR=dir;toast(`Dossier « ${base} » créé : ${ok} fichier${ok>1?"s":""}, un sous-dossier par lot.`,6000);try{await T.opener.revealItemInDir(root)}catch(e){}return true}
+    if(ao&&ok)aoNote(ao);LASTDIR=dir;toast(`Dossier « ${base} » créé : ${ok} fichier${ok>1?"s":""}, un sous-dossier par lot.`,6000);try{await T.opener.revealItemInDir(root)}catch(e){dbg(e)}return true}
   if(!needLib("JSZip"))return;const z=new JSZip();files.forEach(f=>z.file([base,...f.rel].join("/"),f.blob));
   const r=await saveFile(base+".zip",await z.generateAsync({type:"blob"}));if(r!==false&&ao)aoNote(ao);return r}
 /* Variantes exigées : section de la fiche lot */
@@ -6257,7 +6259,7 @@ function bindVars(l){
 /* Agence : réglages propres à ce poste (application) ou à ce navigateur */
 const KEY_AG="prescrire-agence";
 function getAg(){if(T)return CFG.agence||{};try{return JSON.parse(localStorage.getItem(KEY_AG)||"{}")}catch(e){return{}}}
-async function setAg(a){if(T){CFG.agence=a;try{await inv("write_text",{path:CFG_PATH,content:JSON.stringify(CFG,null,1)})}catch(e){}}else{try{localStorage.setItem(KEY_AG,JSON.stringify(a))}catch(e){toast("Logo trop lourd pour ce navigateur.")}}}
+async function setAg(a){if(T){CFG.agence=a;try{await inv("write_text",{path:CFG_PATH,content:JSON.stringify(CFG,null,1)})}catch(e){dbg(e)}}else{try{localStorage.setItem(KEY_AG,JSON.stringify(a))}catch(e){toast("Logo trop lourd pour ce navigateur.")}}}
 const agLines=a=>[a.adresse,[a.tel,a.mail].filter(Boolean).join(" · ")].filter(x=>(x||"").trim());
 const CHK_DEF=["Taux de TVA vérifiés pour les prestations concernées (rénovation 10 % ou 5,5 %, neuf 20 %)",
   "Page de garde à jour : phase, indice et date",
@@ -6346,7 +6348,7 @@ function openParams(tab){
     if(e=q("#ag-reudef"))e.onclick=()=>{SV(B=>{delete B.reuT});body.innerHTML=draw();bind()};
     body.querySelectorAll(".ag-th [data-th]").forEach(b=>b.onclick=()=>{setTheme(b.dataset.th);body.querySelectorAll(".ag-th [data-th]").forEach(x=>x.setAttribute("aria-checked",x===b))});
     if(e=q("#ag-new"))e.onclick=()=>openAbout();
-    if(e=q("#ag-maj"))e.onclick=()=>{closeModal();try{localStorage.removeItem("prescrire-maj-ignoree")}catch(x){}checkUpdate(true)};
+    if(e=q("#ag-maj"))e.onclick=()=>{closeModal();try{localStorage.removeItem("prescrire-maj-ignoree")}catch(x){dbg(x)}checkUpdate(true)};
     if(e=q("#ag-lib"))e.onclick=()=>{closeModal();chooseLibDir()};
   };bind();
   if(typeof tab==="string"){const id=Object.keys(PAR_OF).find(k=>PAR_OF[k]===PAR_T&&k===tab);if(id)setTimeout(()=>{const x=document.getElementById(id);if(x){x.scrollIntoView({block:"center"});if(x.focus)x.focus()}},80)}
@@ -6432,7 +6434,7 @@ function openAbout(first){
 async function firstLaunch(){
   if(!T||window.PRESCRIRE_MODE==="bib")return; /* à l'installation de l'application, puis à chaque mise à jour */
   const prev=CFG.accueil;if(prev===APP_VERSION)return;
-  CFG.accueil=APP_VERSION;try{await inv("write_text",{path:CFG_PATH,content:JSON.stringify(CFG,null,1)})}catch(e){}
+  CFG.accueil=APP_VERSION;try{await inv("write_text",{path:CFG_PATH,content:JSON.stringify(CFG,null,1)})}catch(e){dbg(e)}
   if($("#modal").hidden)openAbout(prev?"maj":true);
 }
 /* Coefficient sur les prix (projet ou lot), réversible */
@@ -6482,7 +6484,7 @@ function checkList(ids,doc,type){
   const G=[["prix","Sans prix unitaire"],["qte","Sans quantité"],["u","Sans unité"],["desc","Sans descriptif"],["etat","Pas encore validées"],["vide","Lots ou sous-lots vides"],["var","Variantes sans prestation de base remplacée"]];
   const out=Object.fromEntries(G.map(([k])=>[k,[]])),dp=doc==="dpgf";
   const it=n=>({id:n.id,nr:IDX[n.id].nr,nom:n.kind==="g"?n.nom:(ttl(n)||"Prestation sans nom")});
-  const rec=arr=>arr.forEach(n=>{
+  const rec=arr=>arr.forEach(n=>{if(n.suppr)return;
     if(n.kind==="g"){if(!countP(n))out.vide.push(it(n));else rec(n.children);return}
     if(dp&&type==="moa"&&!num(n.prix))out.prix.push(it(n));
     if(dp&&!num(n.qte))out.qte.push(it(n));
@@ -6678,14 +6680,14 @@ function fitPNom(){const i=$("#p-nom");if(!i)return;FITC=FITC||document.createEl
   const w=FITC.measureText(i.value||i.placeholder).width;i.style.width=Math.ceil(w+parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+6)+"px"}
 function renderHead(){$("#p-nom").value=S.projet.nom;fitPNom();renderMeta()}
 let lastTitle="";
-function winTitle(){if(!T)return;const t=`${S.fichier||S.projet.nom||"Prescrire"}${S.dirty?" •":""} — Prescrire`;if(t!==lastTitle){lastTitle=t;try{T.window.getCurrentWindow().setTitle(t)}catch(e){}}}
+function winTitle(){if(!T)return;const t=`${S.fichier||S.projet.nom||"Prescrire"}${S.dirty?" •":""} — Prescrire`;if(t!==lastTitle){lastTitle=t;try{T.window.getCurrentWindow().setTitle(t)}catch(e){dbg(e)}}}
 $("#p-nom").oninput=e=>{S.projet.nom=e.target.value;fitPNom();save();renderOut()};
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitPNom);
 if(!T)window.addEventListener("beforeunload",e=>{if(S&&S.dirty){e.preventDefault();e.returnValue=""}});
 /* Colonnes : largeurs réglables, colonnes repliables ; préférences de ce poste */
 const KEY_UI="prescrire-colonnes",UI_DEF={w1:300,w3:560,fold:[]};
 let UI=(()=>{try{return Object.assign({},UI_DEF,JSON.parse(localStorage.getItem(KEY_UI)||"{}"))}catch(e){return{...UI_DEF}}})();
-const saveUI=()=>{try{localStorage.setItem(KEY_UI,JSON.stringify(UI))}catch(e){}};
+const saveUI=()=>{try{localStorage.setItem(KEY_UI,JSON.stringify(UI))}catch(e){dbg(e)}};
 const narrow=()=>matchMedia("(max-width: 1100px)").matches;
 const autoFold3=()=>innerWidth<1280&&!UI.keep3&&!narrow();
 function layoutCols(){
@@ -6734,14 +6736,14 @@ async function checkUpdate(){
     const r=await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases/latest`,{headers:{Accept:"application/vnd.github+json"}});
     if(!r.ok)return;const j=await r.json(),v=String(j.tag_name||"").replace(/^v/i,"");
     if(!v||!vNewer(v,cur))return;
-    let skip="";try{skip=localStorage.getItem("prescrire-maj-ignoree")||""}catch(e){}
+    let skip="";try{skip=localStorage.getItem("prescrire-maj-ignoree")||""}catch(e){dbg(e)}
     if(skip===v)return;
     const b=$("#upd"),url=j.html_url||`https://github.com/${GITHUB_REPO}/releases/latest`;
     b.innerHTML=`<span><b>Prescrire ${esc(v)} est disponible</b> (vous avez la ${esc(cur)}).</span><button class="btn primary" id="upd-go">Télécharger</button><button class="link" id="upd-no">Plus tard</button>`;
     b.hidden=false;
     $("#upd-go").onclick=()=>{const o=T.opener;if(o&&o.openUrl)o.openUrl(url).catch(()=>{});else window.open(url,"_blank")};
-    $("#upd-no").onclick=()=>{try{localStorage.setItem("prescrire-maj-ignoree",v)}catch(e){}b.hidden=true};
-  }catch(e){}
+    $("#upd-no").onclick=()=>{try{localStorage.setItem("prescrire-maj-ignoree",v)}catch(e){dbg(e)}b.hidden=true};
+  }catch(e){dbg(e)}
 }
 async function initApp(){
   document.documentElement.classList.add("app-bureau");
