@@ -129,6 +129,7 @@ ul.tree ul{list-style:none;margin:0;padding:0}
 @media (max-width:560px){.nomrow{grid-template-columns:1fr}}
 .oldp{display:inline-flex;align-items:center;gap:3px;font-family:var(--f-label);font-size:10.5px;font-weight:600;letter-spacing:.03em;text-transform:none;color:var(--warn);background:var(--warn-soft);border-radius:10px;padding:0 7px;line-height:17px;white-space:nowrap}
 .oldhint{font-size:12px;color:var(--warn);margin-top:4px}
+.hp{font-size:12px;margin-top:6px}.hp summary{cursor:pointer;color:var(--muted)}.hp-t{width:100%;border-collapse:collapse;margin-top:4px}.hp-t td{padding:2px 6px 2px 0;border-bottom:1px solid var(--line);vertical-align:top}.hp-t td.r{text-align:right;white-space:nowrap}.hp-r{color:var(--ok);font-weight:600}.hp-f{margin-top:4px}
 .idea{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-size:16px;line-height:1;text-decoration:none;flex:none;cursor:pointer}
 .idea:hover{border-color:var(--accent);background:var(--accent-soft)}
 .finchk{display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;user-select:none}
@@ -1954,6 +1955,7 @@ function bibEdit(){const box=$("#bib-r");
       <div class="f"><label for="bib-prix">Prix HT</label><input type="text" inputmode="decimal" class="numin" id="bib-prix" value="${esc(fmtIn(a.prix))}"></div></div></div>
     <div class="f"><label for="bib-desc">Descriptif</label><textarea id="bib-desc" rows="6">${esc(a.desc||"")}</textarea></div>
     <div class="f"><span class="lab">Descriptif détaillé</span><div id="bib-clx">${clEdHTML(clList(a),{tpl:true})}</div></div>
+    ${hpHTML(a.hp,false)}
     ${a.prixMaj?`<p class="hint" style="margin:0">${prixAge(a)?'<span class="oldp">⚠ '+prixAge(a)+' mois</span> ':""}Prix révisé le ${esc(dateFr(a.prixMaj))}. <button class="link" id="bib-prixok">Prix vérifié aujourd'hui</button></p>`:""}
     ${a.maj?`<p class="hint" style="margin:0">Modifié${a.par?" par "+esc(a.par):""} le ${esc(new Date(a.maj).toLocaleString("fr-FR",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"}))}.</p>`:""}
     <div class="actions"><button class="btn" id="bib-dup">Dupliquer</button><button class="btn" id="bib-exp1" title="Fiche à partager, avec ou sans le prix (.cazb)">Exporter la fiche…</button><span style="flex:1"></span><button class="btn danger" id="bib-del">Supprimer l'article</button></div></div>`;
@@ -2082,7 +2084,8 @@ function toast(m,ms){const t=$("#toast");t.textContent=m;t.hidden=false;clearTim
    ====================================================================== */
 const KEY_P="prescrire-projet",KEY_B="prescrire-bibliotheque",KEY_OLD="prescrire-v1";
 let S,BASE,LIVE=null;
-const normBase=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.nom).map(x=>({id:x.id||uid(),nom:String(x.nom),lot:x.lot||"",cat:x.cat||catList()[0],u:fixU(x.u||"U"),prix:num(x.prix),desc:x.desc||"",cls:clCopy(x),maj:x.maj||0,par:x.par||"",prixMaj:x.prixMaj||x.maj||0,...(x.sl?{sl:String(x.sl)}:{}),...(Number.isFinite(x.o)?{o:x.o}:{}),...(ETATS.some(e=>e[0]===x.etat)?{etat:x.etat}:{}),...(Array.isArray(x.al)&&x.al.length?{al:x.al}:{})}));
+const HP_MAX=30;
+const normBase=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.nom).map(x=>({id:x.id||uid(),nom:String(x.nom),lot:x.lot||"",cat:x.cat||catList()[0],u:fixU(x.u||"U"),prix:num(x.prix),desc:x.desc||"",cls:clCopy(x),maj:x.maj||0,par:x.par||"",prixMaj:x.prixMaj||x.maj||0,...(x.sl?{sl:String(x.sl)}:{}),...(Number.isFinite(x.o)?{o:x.o}:{}),...(ETATS.some(e=>e[0]===x.etat)?{etat:x.etat}:{}),...(Array.isArray(x.al)&&x.al.length?{al:x.al}:{}),...(Array.isArray(x.hp)&&x.hp.length?{hp:x.hp.filter(h=>h&&isFinite(+h.p)&&h.d).slice(-HP_MAX)}:{})}));
 /* Exemples de descriptif détaillé */
 const DEMO_CL={
  "Peinture acrylique murs 2 couches":{support:"Supports réceptionnés secs, sains et dépoussiérés, humidité inférieure à 5 %. Les rebouchages importants restent à la charge du lot plâtrerie.",entrepreneur:"Présentation d'un échantillon de chaque teinte sur 1 m² pour validation par l'architecte avant exécution.",realisation:"Application à la brosse ou au rouleau, température ambiante supérieure à 8 °C, respect des temps de séchage entre couches.",finalisation:"Nettoyage des projections sur menuiseries, sols et appareillages ; retouches après passage des autres corps d'état.",limites:"Les menuiseries extérieures et les boiseries sont traitées au lot Menuiseries."},
@@ -2236,26 +2239,42 @@ function persist(){if(PIL_CHILD)return;try{localStorage.setItem(KEY_P,JSON.strin
 const T=window.__TAURI__||null,inv=(c,a)=>T.core.invoke(c,a);
 let SNAP=new Map(),TOMB=[],ME=(()=>{try{return localStorage.getItem("prescrire-nom")||""}catch(e){return""}})(),LIB_ERR="",CFG={},CFG_PATH=null,DIRS=null;
 const LIB_DEF="Bibliothèque.cazb",LIB_REG="reglages-bibliotheque.json";
-let LIB_DIR=null,LIB_FILES=new Map(),LIB_DIRTY=new Set(),SNAPF=new Map(),SNAPM=new Map(),REG={mt:0,sig:"",migres:[]};
+let LIB_DIR=null,LIB_FILES=new Map(),LIB_DIRTY=new Set(),SNAPF=new Map(),SNAPM=new Map(),SNAPH=new Map(),REG={mt:0,sig:"",migres:[]};
 const sansF=(k,v)=>k==="_f"?undefined:v;
 const artKey=a=>JSON.stringify([a.nom,a.lot,a.cat,a.u,r2(num(a.prix)),a.desc,clSig(a),a.al||0,a.sl||"",a.etat||"",a.o??""]);
 let SNAPP=new Map();
 function resnap(){SNAPL=new Map(LOTB.map(L=>[L.id,lotKey(L)]));SNAP=new Map(BASE.map(a=>[a.id,artKey(a)]));SNAPP=new Map(BASE.map(a=>[a.id,r2(num(a.prix))]));
-  SNAPF=new Map([...BASE,...LOTB].map(x=>[x.id,x._f||""]));SNAPM=new Map([...BASE,...LOTB].map(x=>[x.id,x.maj||0]))}
+  SNAPF=new Map([...BASE,...LOTB].map(x=>[x.id,x._f||""]));SNAPM=new Map([...BASE,...LOTB].map(x=>[x.id,x.maj||0]));SNAPH=new Map(BASE.map(a=>[a.id,hpSig(a)]))}
 const libFic=()=>!!(T&&LIB_DIR&&!BIB.file);
+/* Historique des prix (#27) : chaque article garde ses prix datés (30 au plus) et leur origine : la bibliothèque,
+   ou une offre d'entreprise (Prescrire Pro). Les historiques écrits par deux postes s'additionnent. */
+const hpKey=h=>h.k||[h.d,h.p,h.s,h.e||""].join("|");
+function hpUnion(x,y){const m=new Map();[...(x||[]),...(y||[])].forEach(h=>{if(!h||!isFinite(+h.p)||!h.d)return;const k=hpKey(h),c=m.get(k);if(!c||(h.t||h.d)>=(c.t||c.d))m.set(k,h)});
+  const r=[...m.values()].sort((a,b)=>a.d-b.d).slice(-HP_MAX);return r.length?r:undefined}
+const hpSig=a=>a.hp&&a.hp.length?a.hp.length+":"+a.hp.map(h=>h.d+"/"+h.p+"/"+(h.r||0)).join(","):"";
+/* garde l'article le plus récent, avec l'historique des prix des deux */
+function hpPick(map,a){const c=map.get(a.id);if(!c){map.set(a.id,a);return}
+  let w=(a.maj||0)>=(c.maj||0)?a:c;if(c.hp||a.hp){const hp=hpUnion(c.hp,a.hp);if(hpSig({hp})!==hpSig(w))w=Object.assign({},w,{hp})}map.set(a.id,w)}
 function stamp(){const now=Date.now(),seen=new Set(),fic=libFic();
   /* fichier d'un élément nouveau : celui de son lot s'il existe ; une fiche lot va dans le fichier de son lot */
   const suivre=(x,ch,lot)=>{if(!fic)return;if(!x._f)x._f=lot?(fichierPour(x.nom)||nomFichier(x.nom)):(fichierPour(x.lot)||LIB_DEF);
     const of=SNAPF.get(x.id);if(of&&of!==x._f){TOMB.push({id:x.id,maj:now,_f:of});LIB_DIRTY.add(of);x.maj=now;ch=true}
-    if(ch||!of||SNAPM.get(x.id)!==(x.maj||0))LIB_DIRTY.add(x._f)};
-  BASE.forEach(a=>{seen.add(a.id);const ch=SNAP.get(a.id)!==artKey(a);if(ch){a.maj=now;a.par=ME||a.par||""}if(SNAPP.get(a.id)!==r2(num(a.prix)))a.prixMaj=now;suivre(a,ch,false)});
+    if(ch||!of||SNAPM.get(x.id)!==(x.maj||0)||(!lot&&SNAPH.get(x.id)!==hpSig(x)))LIB_DIRTY.add(x._f)};
+  BASE.forEach(a=>{seen.add(a.id);const ch=SNAP.get(a.id)!==artKey(a);if(ch){a.maj=now;a.par=ME||a.par||""}
+    const pr=r2(num(a.prix)),old=SNAPP.get(a.id);
+    if(old!==pr){/* historique : l'ancien prix s'il n'y en a pas encore, puis le nouveau ; une saisie en cours (10 min, même personne) remplace la précédente */
+      const neuf=old>0&&!(a.hp&&a.hp.length);if(neuf)a.hp=hpUnion(a.hp,[{p:old,d:Math.min(a.prixMaj||a.maj||now,now-1),s:"bib"}]);
+      const L=a.hp&&a.hp[a.hp.length-1];
+      if(pr>0){if(!neuf&&L&&L.s==="bib"&&!L.k&&now-L.d<6e5&&(L.par||"")===(ME||""))Object.assign(L,{p:pr,d:now});else a.hp=hpUnion(a.hp,[{p:pr,d:now,s:"bib",...(ME?{par:ME}:{})}])}
+      a.prixMaj=now}
+    suivre(a,ch,false)});
   LOTB.forEach(L=>{seen.add(L.id);const ch=SNAPL.get(L.id)!==lotKey(L);if(ch){L.maj=now;L.par=ME||L.par||""}suivre(L,ch,true)});
   const mort=id=>{if(seen.has(id))return;const f=SNAPF.get(id);TOMB.push({id,maj:now,...(f?{_f:f}:{})});if(fic&&f)LIB_DIRTY.add(f)};
   SNAP.forEach((k,id)=>mort(id));SNAPL.forEach((k,id)=>mort(id));resnap()}
 /* bibliothèque du navigateur, ou fichier ouvert à part dans Prescrire BIB : un seul document */
 function mergeLib(disk){
   const tomb=new Map();[...(disk.suppr||[]),...TOMB].forEach(t=>{if(!tomb.has(t.id)||tomb.get(t.id)<t.maj)tomb.set(t.id,t.maj)});
-  const map=new Map();[...normBase(disk.articles||[]),...BASE].forEach(a=>{const c=map.get(a.id);if(!c||(a.maj||0)>=(c.maj||0))map.set(a.id,a)});
+  const map=new Map();[...normBase(disk.articles||[]),...BASE].forEach(a=>hpPick(map,a));
   const lmap=new Map();[...normLots(disk.lots||[]),...LOTB].forEach(L=>{const c=lmap.get(L.id);if(!c||(L.maj||0)>=(c.maj||0))lmap.set(L.id,L)});
   const cutoff=Date.now()-120*864e5;
   const dc=Array.isArray(disk.categories)&&disk.categories.length&&(disk.catsMaj||0)>CATS_MAJ;
@@ -2281,7 +2300,7 @@ function mergeFile(f,disk){const own=propre(f);
   const tomb=new Map();[...(disk.suppr||[]),...TOMB.filter(own)].forEach(t=>{if(!tomb.has(t.id)||tomb.get(t.id)<t.maj)tomb.set(t.id,t.maj)});
   /* un élément rangé depuis dans un autre fichier (déplacé, ou en double) n'est plus repris de celui-ci */
   const ail=new Map();[...BASE,...LOTB].forEach(x=>{if(!own(x))ail.set(x.id,x.maj||0)});const hors=x=>ail.has(x.id)&&ail.get(x.id)>=(x.maj||0);
-  const map=new Map();[...normBase(disk.articles||[]).filter(a=>!hors(a)),...BASE.filter(own)].forEach(a=>{const c=map.get(a.id);if(!c||(a.maj||0)>=(c.maj||0))map.set(a.id,a)});
+  const map=new Map();[...normBase(disk.articles||[]).filter(a=>!hors(a)),...BASE.filter(own)].forEach(a=>hpPick(map,a));
   const lmap=new Map();[...normLots(disk.lots||[]).filter(L=>!hors(L)),...LOTB.filter(own)].forEach(L=>{const c=lmap.get(L.id);if(!c||(L.maj||0)>=(c.maj||0))lmap.set(L.id,L)});
   const cutoff=Date.now()-120*864e5,vif=x=>!(tomb.has(x.id)&&tomb.get(x.id)>=(x.maj||0));
   return{articles:[...map.values()].filter(vif),lots:[...lmap.values()].filter(vif),suppr:[...tomb].filter(([,m])=>m>cutoff).map(([id,maj])=>({id,maj}))}}
@@ -2696,6 +2715,13 @@ function commit(){save();renderTree();renderOut()}
 const lotNameOf=n=>{reindex();return IDX[n.id]?rootOf(n.id).nom:""};
 /* Âge du prix d'un article de bibliothèque, en mois (0 si inconnu ou récent) */
 const PRIX_MOIS=6;
+/* ---------- historique des prix, dans la fiche et dans la bibliothèque ---------- */
+function hpOf(n){const a=baseOf(n)||snapOf(n);return a&&Array.isArray(a.hp)&&a.hp.length?a.hp:null}
+const hpSrc=h=>h.s==="offre"?`Offre ${esc(h.e||"")}${h.pj?` <span class="hint">· ${esc(h.pj)}</span>`:""}${h.r?' <b class="hp-r">retenue</b>':""}`:`Bibliothèque${h.par?` <span class="hint">· ${esc(h.par)}</span>`:""}`;
+function hpHTML(H,use){if(!H||!H.length)return"";const ps=H.map(h=>+h.p).sort((a,b)=>a-b),k=ps.length,med=r2(k%2?ps[(k-1)/2]:(ps[k/2-1]+ps[k/2])/2),no=H.filter(h=>h.s==="offre").length;
+  return`<details class="hp" ${use?'id="f-hp"':""}><summary>Historique des prix · ${k} prix${no?` dont ${no} d'offres`:""} · ${k>1?`de ${eur(ps[0])} à ${eur(ps[k-1])}, médiane ${eur(med)}`:eur(ps[0])}</summary>
+    <table class="hp-t"><tbody>${H.slice().reverse().slice(0,12).map(h=>`<tr><td>${esc(new Date(h.d).toLocaleDateString("fr-FR"))}</td><td>${hpSrc(h)}</td><td class="r">${eur(+h.p)}</td>${use?`<td class="r"><button class="link" data-hpu="${+h.p}">Utiliser</button></td>`:""}</tr>`).join("")}</tbody></table>
+    ${use&&k>1?`<div class="hp-f"><button class="link" data-hpu="${med}">Utiliser la médiane (${eur(med)})</button></div>`:""}${k>12?`<div class="hint">et ${k-12} prix plus anciens.</div>`:""}</details>`}
 function prixAge(a){if(!a||!a.prixMaj)return 0;const m=(Date.now()-a.prixMaj)/(30.44*864e5);return m>=PRIX_MOIS?Math.floor(m):0}
 const dateFr=t=>new Date(t).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
 function prixOk(a){a.prixMaj=Date.now();a.maj=Date.now();a.par=ME||a.par||"";saveBase()}
@@ -3029,6 +3055,7 @@ function renderTrFiche(){const k=TRSEL,el=$("#fiche"),t=k?TRS().find(z=>z.id===k
         <div class="cell pu">
           <div class="line"><label class="lb" for="f-prix">Prix unitaire :</label>${oldM?`<span class="oldp" title="Prix de l'article « ${esc(oldA.nom)} » révisé dans la bibliothèque le ${esc(dateFr(oldA.prixMaj))}">⚠ ${oldM} mois</span>`:""}<input type="text" inputmode="decimal" class="numin" id="f-prix" value="${esc(fmtIn(n.prix))}"><span class="unit">€</span></div>
           <div class="coefhint" id="f-coef">${coefHint(n)}</div>
+          ${hpHTML(hpOf(n),true)}
           ${oldM?`<div class="oldhint">Prix de la bibliothèque non révisé depuis ${oldM} mois (${esc(dateFr(oldA.prixMaj))}). <button class="link" id="f-prixok">Il est toujours valable</button></div>`:""}
         </div>
       </div>
@@ -3094,6 +3121,7 @@ function renderTrFiche(){const k=TRSEL,el=$("#fiche"),t=k?TRS().find(z=>z.id===k
     if(window.ResizeObserver){const ro=new ResizeObserver(()=>drawNoteGut(n));ro.observe(ta)}drawNoteGut(n)}
   $("#f-note").oninput=e=>{n.nm=noteMeta(n,n.note||"",e.target.value);n.note=e.target.value;drawNoteGut(n);$("#f-ndot").hidden=!n.note.trim();save();renderTree()};
   $("#f-share").onclick=()=>openShare(n);
+  {const h=$("#f-hp");if(h)h.onclick=e=>{const b=e.target.closest("[data-hpu]");if(!b)return;const i=$("#f-prix");i.value=fmtIn(+b.dataset.hpu);i.dispatchEvent(new Event("input"));toast("Prix repris de l'historique.",2000)}}
   {const b=$("#f-prixok");if(b)b.onclick=()=>{const a=baseOf(n);if(a){prixOk(a);toast("Prix confirmé dans la bibliothèque.");renderFiche()}}}
   {const b=$("#f-coefoff");if(b)b.onclick=()=>{n.prix=n.prixOrig;delete n.prixOrig;delete n.coef;commit();renderFiche()}}
   bindLieuPick(n);
@@ -5114,6 +5142,7 @@ const HELP=[
   <h4>Bibliothèque intégrée au projet</h4><p>Chaque projet garde, dans son fichier .caz, une copie des articles et des fiches lot qu'il utilise, avec leur fichier d'origine. Sur un poste qui n'a pas ces fichiers, rien n'est perdu : la fiche indique d'où vient la prestation. Inversement, rien du projet n'entre seul dans les fichiers .cazb.</p>
   <ul><li>Quand vous modifiez une prestation, Prescrire indique si elle est conforme à la bibliothèque et dans quel fichier, et propose d'y reporter vos changements (« Reporter dans « Menuiseries.cazb » ») ou de revenir à la bibliothèque.</li>
   <li>Si l'article a été amélioré dans la bibliothèque depuis, la fiche indique <b>Bibliothèque plus récente</b> : « Mettre à jour » reprend la nouvelle version, « Garder la version du projet » laisse la prestation telle quelle. Rien n'est automatique.</li>
+  <li><b>Historique des prix</b> : chaque article garde ses derniers prix (30 au plus), datés, à chaque changement de prix dans la bibliothèque. Dans la fiche d'une prestation, sous le prix unitaire, « Historique des prix » donne le plus bas, le plus haut et la médiane ; « Utiliser » reprend un prix.</li>
   <li>Une <b>nouvelle prestation</b> reste propre au projet : elle n'entre pas seule dans la bibliothèque. Ajoutez-la depuis sa fiche (« Ajouter à la bibliothèque »), ou depuis l'onglet <b>À ajouter</b> de la fenêtre Bibliothèque, qui liste les prestations du projet absentes des fichiers de la bibliothèque : une par une, ou par sélection. Une fenêtre demande alors quel fichier .cazb les reçoit : celui du lot est proposé, vous pouvez en choisir un autre ou en créer un. « Écarter » retire de la liste celles qui n'ont pas à y figurer.</li>
   <li>Dans la fenêtre Bibliothèque, la liste se filtre par fichier, et « Fichier de la bibliothèque » range un article ou une fiche lot dans un autre fichier.</li>
   <li>L'outil <b>Doublons</b> repère, dans tous les fichiers, les articles aux noms proches, indique le fichier de chacun, les compare champ par champ et les fusionne.</li>
@@ -5678,6 +5707,7 @@ function libEdit(){
     <div class="f"><label for="lb-desc">Descriptif</label><textarea id="lb-desc" rows="6">${esc(a.desc)}</textarea></div>
     <details ${clCount(a)?"open":""}><summary class="lab" style="cursor:pointer">Descriptif détaillé (${clCount(a)} clause${clCount(a)>1?"s":""})</summary><div id="lb-clx" style="margin-top:8px">${clEdHTML(clList(a),{tpl:true})}</div>
     </details>
+    ${hpHTML(a.hp,false)}
     ${a.prixMaj?`<p class="hint" style="margin:0">${prixAge(a)?'<span class="oldp">⚠ '+prixAge(a)+' mois</span> ':""}Prix révisé le ${esc(dateFr(a.prixMaj))}. <button class="link" id="lb-prixok">Prix vérifié aujourd'hui</button></p>`:""}
     ${a.maj?`<p class="hint">Modifié${a.par?" par "+esc(a.par):""} le ${esc(new Date(a.maj).toLocaleString("fr-FR",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"}))}.</p>`:""}
     <p class="hint">${usedIn?`Utilisé dans ce projet (${usedIn} fois). Modifier l'article ici ne change pas les prestations déjà placées.`:"Non utilisé dans ce projet."}</p>
