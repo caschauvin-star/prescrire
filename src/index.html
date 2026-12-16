@@ -1637,8 +1637,8 @@ const lotbByName=nm=>LOTB.find(L=>norm(L.nom)===norm(nm||""));
 const lotbOf=g=>g&&g.blot&&LOTB.find(L=>L.id===g.blot)||null;
 function lotDiff(g,L){if(!L)return[];const d=[];if((L.dtu||"").trim()!==(g.dtu||"").trim())d.push("DTU et normes");if((L.intro||"").trim()!==(g.intro||"").trim())d.push("clauses générales");if(clSig(L)!==clSig(g))d.push("clauses communes");return d}
 const lotEmpty=g=>!(g.dtu||"").trim()&&!(g.intro||"").trim()&&!clCount(g);
-function lotApply(g,L){Object.assign(g,{dtu:L.dtu||"",intro:L.intro||"",cls:clCopy(L),blot:L.id});if(!g.cls)delete g.cls}
-function lotToLib(g,L){Object.assign(L,{dtu:g.dtu||"",intro:g.intro||"",cls:clCopy(g)});if(!L.cls)delete L.cls;saveBase()}
+function lotApply(g,L){Object.assign(g,{dtu:L.dtu||"",intro:L.intro||"",cls:clCopy(L),blot:L.id});if(!g.cls)delete g.cls;snapPut(projBib().lots,L)}
+function lotToLib(g,L){Object.assign(L,{dtu:g.dtu||"",intro:g.intro||"",cls:clCopy(g)});if(!L.cls)delete L.cls;saveBase();snapPut(projBib().lots,L)}
 const verifTxt=L=>L.verif?`références vérifiées le ${new Date(L.verif).toLocaleDateString("fr-FR")}`:"références jamais vérifiées";
 const verifOld=L=>!L.verif||Date.now()-L.verif>365*864e5;
 const lotbUsed=L=>{let n=0;(function w(a){a.forEach(g=>{if(g.kind==="g"){if(g.blot===L.id)n++;w(g.children)}})})(S.tree);return n};
@@ -1646,7 +1646,9 @@ const lotbUsed=L=>{let n=0;(function w(a){a.forEach(g=>{if(g.kind==="g"){if(g.bl
 /* ---------- dans la fiche d'un lot ou d'un sous-lot du projet ---------- */
 function lotLibHTML(g){const L=lotbOf(g);
   if(L){const d=lotDiff(g,L);
-    return`<div class="libhint ${d.length?"mod":""}" id="g-lib"><span class="dotc"></span><span>${d.length?`Adapté de la fiche lot « ${esc(L.nom)} » (${d.join(", ")})`:`Conforme à la fiche lot « ${esc(L.nom)} » de la bibliothèque`} <span class="hint">· ${verifTxt(L)}</span></span>${d.length?`<button class="link" data-gl="push">Reporter dans la bibliothèque</button><button class="link" data-gl="pull">Revenir à la bibliothèque</button>`:""}<button class="link" data-gl="unlink">Détacher</button></div>`}
+    return`<div class="libhint ${d.length?"mod":""}" id="g-lib"><span class="dotc"></span><span>${d.length?`Adapté de la fiche lot « ${esc(L.nom)} » (${d.join(", ")})`:`Conforme à la fiche lot « ${esc(L.nom)} » de la bibliothèque`} <span class="hint">· ${T&&L._f?esc(L._f)+" · ":""}${verifTxt(L)}</span></span>${d.length?`<button class="link" data-gl="push">Reporter dans ${T&&L._f?`« ${esc(L._f)} »`:"la bibliothèque"}</button><button class="link" data-gl="pull">Revenir à la bibliothèque</button>`:""}<button class="link" data-gl="unlink">Détacher</button></div>`}
+  const sn=snapLotOf(g);
+  if(sn)return`<div class="libhint new" id="g-lib"><span class="dotc"></span><span>Fiche lot « ${esc(sn.nom)} »${sn.src?` issue de « ${esc(sn.src)} »`:""}, absente du dossier de bibliothèque de ce poste.</span><button class="link" data-gl="addlib">Ajouter à la bibliothèque</button><button class="link" data-gl="unlink">Détacher</button></div>`;
   const m=lotbByName(g.nom);
   return`<div class="libhint" id="g-lib"><span>${m?`Une fiche lot « ${esc(m.nom)} » existe dans la bibliothèque.`:"Aucune fiche lot de la bibliothèque."}</span>${m?`<button class="link" data-gl="apply" data-glid="${m.id}">Appliquer</button>`:""}${LOTB.length?`<select data-gl="pick" aria-label="Appliquer une fiche lot de la bibliothèque"><option value="">Appliquer une fiche lot…</option>${LOTB.slice().sort((a,b)=>a.nom.localeCompare(b.nom,"fr")).map(L=>`<option value="${L.id}">${esc(L.nom)}</option>`).join("")}</select>`:""}<button class="link" data-gl="save">Enregistrer comme fiche lot</button></div>`}
 function bindLotLib(el,g){const box=el.querySelector("#g-lib");if(!box)return;const kind=IDX[g.id]&&IDX[g.id].parent?"sous-lot":"lot";
@@ -1660,9 +1662,10 @@ function bindLotLib(el,g){const box=el.querySelector("#g-lib");if(!box)return;co
     else if(k==="pull")b.onclick=()=>{const L=lotbOf(g);confirmIn(`Revenir à la fiche « ${esc(L.nom)} » ? Les adaptations faites pour ce projet seront perdues.`,()=>{lotApply(g,L);done("Généralités reprises de la bibliothèque.")})};
     else if(k==="push")b.onclick=()=>{const L=lotbOf(g);lotToLib(g,L);done(`Fiche lot « ${L.nom} » mise à jour dans la bibliothèque.`)};
     else if(k==="unlink")b.onclick=()=>{delete g.blot;done()};
+    else if(k==="addlib")b.onclick=()=>{const sn=snapLotOf(g);if(!sn)return;const L=normLots([sn])[0];L.id=sn.id;const f=libFic()?(fichierPour(L.nom)||(sn.src&&fichiersLib().includes(sn.src)?sn.src:nomFichier(L.nom))):null;if(f)L._f=f;LOTB.push(L);saveBase();lotToLib(g,L);done(`Fiche lot « ${L.nom} » ajoutée à la bibliothèque${f?` (${f})`:""}.`)};
     else if(k==="save")b.onclick=()=>{const nm=(g.nom||"").trim()||"Lot",ex=lotbByName(nm);
       if(ex)return confirmIn(`Une fiche lot « ${esc(ex.nom)} » existe déjà : la mettre à jour avec les généralités de ce ${kind} ?`,()=>{g.blot=ex.id;lotToLib(g,ex);done(`Fiche lot « ${ex.nom} » mise à jour.`)});
-      const L={id:uid(),nom:nm,dtu:g.dtu||"",intro:g.intro||"",verif:0};const c=clCopy(g);if(c)L.cls=c;LOTB.push(L);g.blot=L.id;saveBase();done(`Fiche lot « ${nm} » ajoutée à la bibliothèque.`)}})}
+      const L={id:uid(),nom:nm,dtu:g.dtu||"",intro:g.intro||"",verif:0};const c=clCopy(g);if(c)L.cls=c;LOTB.push(L);g.blot=L.id;saveBase();snapPut(projBib().lots,L);done(`Fiche lot « ${nm} » ajoutée à la bibliothèque${L._f&&T?` (${L._f})`:""}.`)}})}
 const LOT_CLX_EMPTY="Aucune clause commune. Ajoutez des paragraphes titrés (interfaces, échantillons, protections…) : ils s'impriment dans l'encadré de généralités, avant les prestations.";
 function bindLotFiche(el,g){
   const hint=()=>{const h=el.querySelector("#g-lib");if(h){h.outerHTML=lotLibHTML(g);bindLotLib(el,g)}};
@@ -1673,11 +1676,12 @@ function bindLotFiche(el,g){
 /* ---------- onglet « Fiches lot » de la fenêtre Bibliothèque ---------- */
 function lotbList(){const c=$("#lb-nlot");if(c)c.textContent=LOTB.length;const box=$("#lb-llist");if(!box)return;
   const words=norm(LIB.lq||"").split(/\s+/).filter(Boolean),list=LOTB.filter(L=>words.every(w=>norm(L.nom+" "+L.dtu).includes(w))).sort((a,b)=>a.nom.localeCompare(b.nom,"fr"));
-  box.innerHTML=list.length?`<table class="lt"><thead><tr><th>Fiche lot</th><th class="r">Articles</th></tr></thead><tbody>${list.map(L=>`<tr class="it ${L.id===LIB.lsel?"on":""}" data-l="${L.id}"><td>${esc(L.nom)}<div class="lotc">${verifOld(L)?'<span class="oldp">⚠</span> ':""}${esc(verifTxt(L))}</div></td><td class="r">${BASE.filter(a=>norm(a.lot)===norm(L.nom)).length}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">${LOTB.length?"Aucune fiche lot ne correspond.":"Aucune fiche lot pour l'instant."}</div>`}
+  box.innerHTML=list.length?`<table class="lt"><thead><tr><th>Fiche lot</th><th class="r">Articles</th></tr></thead><tbody>${list.map(L=>`<tr class="it ${L.id===LIB.lsel?"on":""}" data-l="${L.id}"><td>${esc(L.nom)}<div class="lotc">${verifOld(L)?'<span class="oldp">⚠</span> ':""}${esc(verifTxt(L))}${T&&L._f?" · "+esc(L._f):""}</div></td><td class="r">${BASE.filter(a=>norm(a.lot)===norm(L.nom)).length}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">${LOTB.length?"Aucune fiche lot ne correspond.":"Aucune fiche lot pour l'instant."}</div>`}
 function lotbEdit(){const box=$("#lb-ledit");if(!box)return;const L=LOTB.find(x=>x.id===LIB.lsel);
   if(!L){box.innerHTML=`<div class="empty">Sélectionnez une fiche lot, ou créez-en une.<br><br>Une fiche lot réunit les DTU et normes de référence, les clauses générales et les clauses communes d'un lot. Dans un projet, elle s'applique depuis la fiche du lot ; quand vous la mettez à jour ici, les lots qui l'utilisent signalent l'écart.</div>`;return}
   const nArt=BASE.filter(a=>norm(a.lot)===norm(L.nom)).length,used=lotbUsed(L);
   box.innerHTML=`<div class="f"><label for="lbl-nom">Nom du lot</label><input type="text" id="lbl-nom" value="${esc(L.nom)}"></div>
+    ${libFic()?`<div class="f"><label for="lbl-fich">Fichier de la bibliothèque</label>${ficSel("lbl-fich",L._f,L.nom)}</div>`:""}
     <div class="f"><label for="lbl-dtu">DTU et normes de référence</label><textarea id="lbl-dtu" rows="4" placeholder="Ex. NF DTU 25.41 Ouvrages en plaques de plâtre ; NF DTU 45.10 Isolation des combles…">${esc(L.dtu)}</textarea></div>
     <div class="f"><label for="lbl-intro">Clauses générales</label><textarea id="lbl-intro" rows="6" placeholder="Prescriptions communes à l'ensemble du lot : interfaces avec les autres lots, échantillons, protections, nettoyage…">${esc(L.intro)}</textarea></div>
     <div class="f"><span class="lab">Clauses communes</span><div id="lbl-clx">${clEdHTML(Array.isArray(L.cls)?L.cls:[],{empty:LOT_CLX_EMPTY})}</div></div>
@@ -1686,6 +1690,7 @@ function lotbEdit(){const box=$("#lb-ledit");if(!box)return;const L=LOTB.find(x=
     ${L.maj?`<p class="hint" style="margin:0">Modifiée${L.par?" par "+esc(L.par):""} le ${esc(new Date(L.maj).toLocaleString("fr-FR",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"}))}.</p>`:""}
     <div class="actions"><span style="flex:1"></span><button class="btn danger" id="lbl-del">Supprimer la fiche lot</button></div>`;
   $("#lbl-nom").oninput=e=>{L.nom=e.target.value;saveBase();lotbList();libHints()};
+  ficBind("lbl-fich",L,()=>{lotbList();lotbEdit()});
   $("#lbl-dtu").oninput=e=>{L.dtu=e.target.value;saveBase();libHints()};
   $("#lbl-intro").oninput=e=>{L.intro=e.target.value;saveBase();libHints()};
   {const h=$("#lbl-clx");const o={get:()=>Array.isArray(L.cls)?L.cls:[],set:x=>{L.cls=x},after:()=>{saveBase();libHints()},struct:()=>{saveBase();libHints()},redraw:()=>{h.innerHTML=clEdHTML(Array.isArray(L.cls)?L.cls:[],{empty:LOT_CLX_EMPTY});clEdBind(h,o)}};clEdBind(h,o)}
@@ -1760,7 +1765,7 @@ function bibStats(arts){const n=arts.length,v=arts.filter(a=>bibEt(a)==="validee
 function bibList(){const words=norm(BIB.q).split(/\s+/).filter(Boolean);
   return bibArts(BIB.lot).filter(a=>(!BIB.sl||norm(a.sl||"")===norm(BIB.sl))&&(!BIB.et||bibEt(a)===BIB.et)&&(!BIB.inc||bibInc(a).length)&&words.every(w=>norm(a.nom+" "+(a.desc||"")+" "+(a.sl||"")).includes(w)))
     .sort(bibCmp)}
-const bibSrc=()=>BIB.file?`Fichier « ${esc(BIB.file.name)} »${BIB.file.dirty?' · <b class="bib-dirty">modifications non enregistrées</b>':" · enregistré"}`:T?(CFG.libDir?`Bibliothèque partagée · ${esc(CFG.libDir)}`:"Bibliothèque de ce poste, partagée avec Prescrire"):"Bibliothèque de ce navigateur, partagée avec Prescrire";
+const bibSrc=()=>BIB.file?`Fichier « ${esc(BIB.file.name)} »${BIB.file.dirty?' · <b class="bib-dirty">modifications non enregistrées</b>':" · enregistré"}`:T?`Dossier de la bibliothèque · ${esc(LIB_DIR||"")} · ${fichiersLib().length} fichier${fichiersLib().length>1?"s":""} .cazb, partagé avec Prescrire`:"Bibliothèque de ce navigateur, partagée avec Prescrire";
 
 function bibStart(){BIB.on=true;document.body.classList.add("bib-mode");document.title="Prescrire BIB";
   const d=document.createElement("div");d.id="bib";document.body.insertBefore(d,document.body.firstChild);
@@ -1818,7 +1823,7 @@ function bibColsInit(){const g=$("#bib-fic");
     sp.addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;e.preventDefault();bibSplitMove(which,e.key==="ArrowRight"?16:-16,BUI.wr,BUI.wp);saveBUI();bibLayout()})});
   window.addEventListener("resize",()=>{if(BIB.on){bibClamp();bibLayout()}});
   bibClamp();bibLayout()}
-const bibDoc=()=>JSON.stringify({format:"prescrire-bibliotheque",version:10,categories:catList(),...(Array.isArray(PHR)?{phrases:PHR,phrMaj:PHR_MAJ}:{}),...(ORD.length?{ordre:ORD,ordMaj:ORD_MAJ}:{}),articles:BASE,lots:LOTB},null,1);
+const bibDoc=()=>JSON.stringify({format:"prescrire-bibliotheque",version:10,categories:catList(),...(Array.isArray(PHR)?{phrases:PHR,phrMaj:PHR_MAJ}:{}),...(ORD.length?{ordre:ORD,ordMaj:ORD_MAJ}:{}),articles:BASE,lots:LOTB},sansF,1);
 let bibT=null;function bibChanged(){if(!BIB.on)return;if(BIB.file){BIB.file.dirty=true}clearTimeout(bibT);bibT=setTimeout(()=>bibRender(true),250)}
 function bibRender(keepEdit){if(!BIB.on)return;
   $("#bib-src").innerHTML=bibSrc();$("#bib-save").hidden=!BIB.file;$("#bib-home").hidden=!BIB.file;
@@ -2218,19 +2223,36 @@ function loadAll(){
 function save(){if(PIL_CHILD){clearTimeout(save.ct);save.ct=setTimeout(()=>pilBus().send({from:"child",t:"edit",crs:S.crs,pnotes:S.pnotes,contacts:S.contacts}),150);return}if(PILW.ctx)PILW.ctx();S.dirty=true;persist();if(typeof hPush==="function"){clearTimeout(hT);hT=setTimeout(hPush,500)}}
 function persist(){if(PIL_CHILD)return;try{localStorage.setItem(KEY_P,JSON.stringify(S))}catch(e){dbg(e)}renderMeta()}
 /* ======================================================================
-   Bibliothèque partagée : chaque article porte sa date de modification ;
-   à l'enregistrement, on relit le fichier et on fusionne article par article
-   (le plus récent l'emporte), pour que plusieurs postes puissent écrire.
+   Bibliothèque en fichiers .cazb : Prescrire lit tous les fichiers .cazb d'un
+   dossier (Documents/Prescrire/Bibliothèque par défaut, ou un dossier de l'agence)
+   et les réunit ; chaque article et chaque fiche lot garde son fichier (_f).
+   À l'enregistrement, seuls les fichiers modifiés sont réécrits : relecture,
+   fusion article par article (le plus récent l'emporte), écriture, contrôle,
+   pour que plusieurs postes puissent écrire. Catégories, phrases types et ordre
+   sont gardés dans reglages-bibliotheque.json, dans le même dossier.
+   Le dossier est commun à Prescrire, Prescrire Pro et Prescrire BIB
+   (Documents/Prescrire/reglages-communs.json).
    ====================================================================== */
 const T=window.__TAURI__||null,inv=(c,a)=>T.core.invoke(c,a);
-let SNAP=new Map(),TOMB=[],ME=(()=>{try{return localStorage.getItem("prescrire-nom")||""}catch(e){return""}})(),LIB_PATH=null,LIB_MTIME=0,LIB_ERR="",CFG={},CFG_PATH=null,DIRS=null;
+let SNAP=new Map(),TOMB=[],ME=(()=>{try{return localStorage.getItem("prescrire-nom")||""}catch(e){return""}})(),LIB_ERR="",CFG={},CFG_PATH=null,DIRS=null;
+const LIB_DEF="Bibliothèque.cazb",LIB_REG="reglages-bibliotheque.json";
+let LIB_DIR=null,LIB_FILES=new Map(),LIB_DIRTY=new Set(),SNAPF=new Map(),SNAPM=new Map(),REG={mt:0,sig:"",migres:[]};
+const sansF=(k,v)=>k==="_f"?undefined:v;
 const artKey=a=>JSON.stringify([a.nom,a.lot,a.cat,a.u,r2(num(a.prix)),a.desc,clSig(a),a.al||0,a.sl||"",a.etat||"",a.o??""]);
 let SNAPP=new Map();
-function resnap(){SNAPL=new Map(LOTB.map(L=>[L.id,lotKey(L)]));SNAP=new Map(BASE.map(a=>[a.id,artKey(a)]));SNAPP=new Map(BASE.map(a=>[a.id,r2(num(a.prix))]))}
-function stamp(){const now=Date.now(),seen=new Set();
-  BASE.forEach(a=>{seen.add(a.id);if(SNAP.get(a.id)!==artKey(a)){a.maj=now;a.par=ME||a.par||""}if(SNAPP.get(a.id)!==r2(num(a.prix)))a.prixMaj=now});
-  LOTB.forEach(L=>{seen.add(L.id);if(SNAPL.get(L.id)!==lotKey(L)){L.maj=now;L.par=ME||L.par||""}});
-  SNAP.forEach((k,id)=>{if(!seen.has(id))TOMB.push({id,maj:now})});SNAPL.forEach((k,id)=>{if(!seen.has(id))TOMB.push({id,maj:now})});resnap()}
+function resnap(){SNAPL=new Map(LOTB.map(L=>[L.id,lotKey(L)]));SNAP=new Map(BASE.map(a=>[a.id,artKey(a)]));SNAPP=new Map(BASE.map(a=>[a.id,r2(num(a.prix))]));
+  SNAPF=new Map([...BASE,...LOTB].map(x=>[x.id,x._f||""]));SNAPM=new Map([...BASE,...LOTB].map(x=>[x.id,x.maj||0]))}
+const libFic=()=>!!(T&&LIB_DIR&&!BIB.file);
+function stamp(){const now=Date.now(),seen=new Set(),fic=libFic();
+  /* fichier d'un élément nouveau : celui de son lot s'il existe ; une fiche lot va dans le fichier de son lot */
+  const suivre=(x,ch,lot)=>{if(!fic)return;if(!x._f)x._f=lot?(fichierPour(x.nom)||nomFichier(x.nom)):(fichierPour(x.lot)||LIB_DEF);
+    const of=SNAPF.get(x.id);if(of&&of!==x._f){TOMB.push({id:x.id,maj:now,_f:of});LIB_DIRTY.add(of);x.maj=now;ch=true}
+    if(ch||!of||SNAPM.get(x.id)!==(x.maj||0))LIB_DIRTY.add(x._f)};
+  BASE.forEach(a=>{seen.add(a.id);const ch=SNAP.get(a.id)!==artKey(a);if(ch){a.maj=now;a.par=ME||a.par||""}if(SNAPP.get(a.id)!==r2(num(a.prix)))a.prixMaj=now;suivre(a,ch,false)});
+  LOTB.forEach(L=>{seen.add(L.id);const ch=SNAPL.get(L.id)!==lotKey(L);if(ch){L.maj=now;L.par=ME||L.par||""}suivre(L,ch,true)});
+  const mort=id=>{if(seen.has(id))return;const f=SNAPF.get(id);TOMB.push({id,maj:now,...(f?{_f:f}:{})});if(fic&&f)LIB_DIRTY.add(f)};
+  SNAP.forEach((k,id)=>mort(id));SNAPL.forEach((k,id)=>mort(id));resnap()}
+/* bibliothèque du navigateur, ou fichier ouvert à part dans Prescrire BIB : un seul document */
 function mergeLib(disk){
   const tomb=new Map();[...(disk.suppr||[]),...TOMB].forEach(t=>{if(!tomb.has(t.id)||tomb.get(t.id)<t.maj)tomb.set(t.id,t.maj)});
   const map=new Map();[...normBase(disk.articles||[]),...BASE].forEach(a=>{const c=map.get(a.id);if(!c||(a.maj||0)>=(c.maj||0))map.set(a.id,a)});
@@ -2246,45 +2268,87 @@ function applyMerge(m){const byId=new Map(BASE.map(a=>[a.id,a]));
   if(Array.isArray(m.ordre)){ORD=m.ordre;ORD_MAJ=m.ordMaj||0}
   BASE=m.articles.map(a=>{const l=byId.get(a.id);if(l){if(l!==a)Object.assign(l,a);return l}return a});
   if(m.lots){const lb=new Map(LOTB.map(L=>[L.id,L]));LOTB=m.lots.map(L=>{const l=lb.get(L.id);if(l){if(l!==L)Object.assign(l,L);return l}return L})}resnap()}
-const libDoc=m=>JSON.stringify({format:"prescrire-bibliotheque",version:10,categories:m.categories||catList(),catsMaj:m.catsMaj||CATS_MAJ,...(Array.isArray(m.phrases)?{phrases:m.phrases,phrMaj:m.phrMaj||PHR_MAJ}:{}),...(Array.isArray(m.ordre)&&m.ordre.length?{ordre:m.ordre,ordMaj:m.ordMaj||ORD_MAJ}:{}),articles:m.articles,lots:m.lots||LOTB,suppr:m.suppr});
+const libDoc=m=>JSON.stringify({format:"prescrire-bibliotheque",version:10,categories:m.categories||catList(),catsMaj:m.catsMaj||CATS_MAJ,...(Array.isArray(m.phrases)?{phrases:m.phrases,phrMaj:m.phrMaj||PHR_MAJ}:{}),...(Array.isArray(m.ordre)&&m.ordre.length?{ordre:m.ordre,ordMaj:m.ordMaj||ORD_MAJ}:{}),articles:m.articles,lots:m.lots||LOTB,suppr:m.suppr},sansF);
 function parseLib(txt){try{const d=JSON.parse(txt);return Array.isArray(d)?{articles:d,suppr:[]}:{articles:d.articles||[],lots:d.lots||[],suppr:d.suppr||[],categories:d.categories,catsMaj:d.catsMaj||0,phrases:Array.isArray(d.phrases)?d.phrases:undefined,phrMaj:d.phrMaj||0,ordre:Array.isArray(d.ordre)?d.ordre:undefined,ordMaj:d.ordMaj||0,fmt:d.format||""}}catch(e){return null}}
+/* ---------- un fichier .cazb du dossier ---------- */
+const libHash=t=>{let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
+const propre=f=>x=>(x._f||LIB_DEF)===f;
+/* les fiches sans identifiant (fichier fait à la main ou ailleurs) en reçoivent un stable, tiré du fichier, du lot et du nom */
+function lireDoc(f,txt){const d=parseLib(txt);if(!d||!d.articles)return null;
+  d.articles=(Array.isArray(d.articles)?d.articles:[]).filter(a=>a&&a.nom).map(a=>a.id?a:Object.assign({},a,{id:"b"+libHash(f+"|"+(a.lot||"")+"|"+a.nom)}));
+  d.lots=(Array.isArray(d.lots)?d.lots:[]).filter(l=>l&&l.nom).map(l=>l.id?l:Object.assign({},l,{id:"l"+libHash(f+"|"+l.nom)}));return d}
+function mergeFile(f,disk){const own=propre(f);
+  const tomb=new Map();[...(disk.suppr||[]),...TOMB.filter(own)].forEach(t=>{if(!tomb.has(t.id)||tomb.get(t.id)<t.maj)tomb.set(t.id,t.maj)});
+  /* un élément rangé depuis dans un autre fichier (déplacé, ou en double) n'est plus repris de celui-ci */
+  const ail=new Map();[...BASE,...LOTB].forEach(x=>{if(!own(x))ail.set(x.id,x.maj||0)});const hors=x=>ail.has(x.id)&&ail.get(x.id)>=(x.maj||0);
+  const map=new Map();[...normBase(disk.articles||[]).filter(a=>!hors(a)),...BASE.filter(own)].forEach(a=>{const c=map.get(a.id);if(!c||(a.maj||0)>=(c.maj||0))map.set(a.id,a)});
+  const lmap=new Map();[...normLots(disk.lots||[]).filter(L=>!hors(L)),...LOTB.filter(own)].forEach(L=>{const c=lmap.get(L.id);if(!c||(L.maj||0)>=(c.maj||0))lmap.set(L.id,L)});
+  const cutoff=Date.now()-120*864e5,vif=x=>!(tomb.has(x.id)&&tomb.get(x.id)>=(x.maj||0));
+  return{articles:[...map.values()].filter(vif),lots:[...lmap.values()].filter(vif),suppr:[...tomb].filter(([,m])=>m>cutoff).map(([id,maj])=>({id,maj}))}}
+function applyFile(f,m){const own=propre(f);
+  const put=(arr,list)=>{const byId=new Map(arr.map(x=>[x.id,x])),keep=new Set(list.map(x=>x.id));
+    list.forEach(x=>{const l=byId.get(x.id);if(l){if(l!==x)Object.assign(l,x);l._f=f}else{x._f=f;arr.push(x)}});
+    return arr.filter(x=>!own(x)||keep.has(x.id))};
+  BASE=put(BASE,m.articles);LOTB=put(LOTB,m.lots);resnap()}
+const fileDoc=m=>JSON.stringify({format:"prescrire-bibliotheque",version:10,articles:m.articles,lots:m.lots,suppr:m.suppr},sansF);
+function coversF(f,d){const own=propre(f),dm=new Map([...(d.articles||[]),...(d.lots||[])].map(x=>[x.id,x.maj||0])),ds=new Set((d.suppr||[]).map(t=>t.id));
+  return[...BASE,...LOTB].filter(own).every(x=>dm.has(x.id)&&dm.get(x.id)>=(x.maj||0))&&TOMB.filter(own).every(t=>ds.has(t.id))}
+async function ecrireFichier(f){const p=pjoin(LIB_DIR,f);
+  /* lecture, fusion, écriture, puis relecture de contrôle : si un autre poste a écrit au même instant, on recommence */
+  for(let k=0;k<5;k++){
+    const txt=await inv("read_text",{path:p}).catch(()=>null);
+    const m=mergeFile(f,txt&&lireDoc(f,txt)||{});applyFile(f,m);
+    await inv("write_text",{path:p,content:fileDoc(m)});
+    await new Promise(r=>setTimeout(r,150+Math.random()*350));
+    const back=lireDoc(f,await inv("read_text",{path:p}).catch(()=>"")||"");
+    if(back&&coversF(f,back)){TOMB=TOMB.filter(t=>!propre(f)(t));break}}
+  LIB_FILES.set(f,await inv("mtime",{path:p}).catch(()=>0)||0)}
+/* ---------- réglages du dossier : catégories, phrases types, ordre, anciennes bibliothèques déjà reprises ---------- */
+const regSig=()=>[CATS_MAJ,PHR_MAJ,ORD_MAJ,REG.migres.length].join("|");
+function lireReg(d,force){if(!d)return;
+  if(Array.isArray(d.categories)&&d.categories.length&&(force||(d.catsMaj||0)>CATS_MAJ)){CATS=d.categories;CATS_MAJ=d.catsMaj||0}
+  if(Array.isArray(d.phrases)&&(force||(d.phrMaj||0)>PHR_MAJ)){PHR=d.phrases;PHR_MAJ=d.phrMaj||0}
+  if(Array.isArray(d.ordre)&&(force||(d.ordMaj||0)>ORD_MAJ)){ORD=d.ordre;ORD_MAJ=d.ordMaj||0}
+  if(Array.isArray(d.migres))REG.migres=[...new Set([...REG.migres,...d.migres])]}
+async function ecrireReglages(){const p=pjoin(LIB_DIR,LIB_REG);
+  const txt=await inv("read_text",{path:p}).catch(()=>null);let d=null;try{d=txt?JSON.parse(txt):null}catch(e){dbg(e)}
+  lireReg(d,false);
+  await inv("write_text",{path:p,content:JSON.stringify({format:"prescrire-reglages-bibliotheque",version:1,categories:catList(),catsMaj:CATS_MAJ,...(Array.isArray(PHR)?{phrases:PHR,phrMaj:PHR_MAJ}:{}),ordre:ORD,ordMaj:ORD_MAJ,migres:REG.migres},null,1)});
+  REG.sig=regSig();REG.mt=await inv("mtime",{path:p}).catch(()=>0)||0}
 let sbT=null;
 function saveBase(){stamp();bibChanged();if(BIB.file)return;clearTimeout(sbT);sbT=setTimeout(flushBase,T?400:50)}
 async function flushBase(){
   sbT=null;
   if(!T){let disk={};try{disk=parseLib(localStorage.getItem(KEY_B)||"[]")||{}}catch(e){dbg(e)}
     const m=mergeLib(disk);applyMerge(m);TOMB=[];try{localStorage.setItem(KEY_B,libDoc(m))}catch(e){dbg(e)}return}
-  if(!LIB_PATH)return;
+  if(!LIB_DIR||BIB.file)return;
   if(FLUSHING){FLUSH_AGAIN=true;return}
-  FLUSHING=true;
-  try{
-    /* Lecture, fusion, écriture, puis relecture de contrôle : si un autre poste a écrit
-       au même instant, on recommence pour ne perdre aucune modification. */
-    for(let k=0;k<5;k++){
-      const txt=await inv("read_text",{path:LIB_PATH}).catch(()=>null);
-      const m=mergeLib(txt?parseLib(txt)||{}:{});applyMerge(m);
-      await inv("write_text",{path:LIB_PATH,content:libDoc(m)});
-      await new Promise(r=>setTimeout(r,150+Math.random()*350));
-      const back=parseLib(await inv("read_text",{path:LIB_PATH}).catch(()=>"")||"");
-      if(back&&covers(back)){TOMB=[];break}
-    }
-    LIB_MTIME=await inv("mtime",{path:LIB_PATH})||0;LIB_ERR="";
-  }catch(e){LIB_ERR=String(e);toast("La bibliothèque partagée n'a pas pu être enregistrée : "+LIB_ERR,6000)}
+  FLUSHING=true;const fs=[...LIB_DIRTY];LIB_DIRTY.clear();
+  try{for(const f of fs)await ecrireFichier(f);if(regSig()!==REG.sig)await ecrireReglages();LIB_ERR=""}
+  catch(e){fs.forEach(f=>LIB_DIRTY.add(f));LIB_ERR=String(e);toast("La bibliothèque n'a pas pu être enregistrée : "+LIB_ERR,6000)}
   FLUSHING=false;libStatus();
   if(FLUSH_AGAIN){FLUSH_AGAIN=false;flushBase()}
 }
 let FLUSHING=false,FLUSH_AGAIN=false;
-function covers(d){const dm=new Map((d.articles||[]).map(a=>[a.id,a.maj||0])),ds=new Set((d.suppr||[]).map(t=>t.id));
-  const dl=new Map((d.lots||[]).map(L=>[L.id,L.maj||0]));
-  return BASE.every(a=>dm.has(a.id)&&dm.get(a.id)>=(a.maj||0))&&LOTB.every(L=>dl.has(L.id)&&dl.get(L.id)>=(L.maj||0))&&TOMB.every(t=>ds.has(t.id))}
+/* Lecture du dossier : seuls les fichiers nouveaux ou modifiés depuis la dernière lecture sont relus */
+async function lireDossier(force){
+  const noms=(await inv("list_dir",{path:LIB_DIR})||[]).filter(nm=>/\.cazb$/i.test(nm)&&!/^[.~]/.test(nm));let ch=false;
+  [...LIB_FILES.keys()].forEach(f=>{if(noms.includes(f)||LIB_DIRTY.has(f))return;
+    LIB_FILES.delete(f);BASE=BASE.filter(a=>a._f!==f);LOTB=LOTB.filter(L=>L._f!==f);ch=true});
+  for(const f of noms){const p=pjoin(LIB_DIR,f),mt=await inv("mtime",{path:p}).catch(()=>0)||0;
+    if(!force&&LIB_FILES.has(f)&&LIB_FILES.get(f)===mt)continue;
+    const txt=await inv("read_text",{path:p}).catch(()=>null);if(txt==null)continue;
+    LIB_FILES.set(f,mt);const d=lireDoc(f,txt);if(!d)continue;
+    applyFile(f,mergeFile(f,d));ch=true;if(!coversF(f,d))LIB_DIRTY.add(f)}
+  {const p=pjoin(LIB_DIR,LIB_REG),mt=await inv("mtime",{path:p}).catch(()=>0)||0;
+    if(mt&&(force||mt!==REG.mt)){let d=null;try{d=JSON.parse(await inv("read_text",{path:p}))}catch(e){dbg(e)}lireReg(d,force);REG.mt=mt;REG.sig=regSig();ch=true}}
+  if(ch)resnap();return ch}
 async function reloadLib(force){
-  if(!T||!LIB_PATH||sbT||FLUSHING||BIB.file)return;
-  try{const nx=await libExtras(false);if(nx){resnap();flushBase();if($("#lb-list"))libList();if(typeof bibChanged==="function")bibChanged()}
-    const mt=await inv("mtime",{path:LIB_PATH});if(!force&&(!mt||mt===LIB_MTIME))return;
-    const txt=await inv("read_text",{path:LIB_PATH});const d=parseLib(txt);if(!d)return;
-    applyMerge(mergeLib(d));LIB_MTIME=mt||0;LIB_ERR="";
-    if(!covers(d))flushBase();
-    if($("#lb-list"))libList();libHints();libStatus();
+  if(!T||!LIB_DIR||sbT||FLUSHING||BIB.file)return;
+  try{const ch=await lireDossier(force);LIB_ERR="";
+    if(LIB_DIRTY.size)flushBase();
+    if(ch){if($("#lb-list")){libList();addCount();{const c=$("#lb-nlot");if(c)c.textContent=LOTB.length}}libHints();if(BIB.on)bibRender(true)}
+    libStatus();
   }catch(e){LIB_ERR=String(e);libStatus()}
 }
 
@@ -2544,7 +2608,9 @@ function openImportLots(text,fname){
   if(d&&(Array.isArray(d)||d.format==="prescrire-fiches"||d.format==="prescrire-bibliotheque"||(!d.tree&&!d.projet&&Array.isArray(d.articles))))return openImportFiches(d,fname);
   const p=d&&d.format==="prescrire-projet"?d.projet:d;
   if(!p||!Array.isArray(p.tree)||!p.tree.length)return toast("Ce fichier n'est pas un projet Prescrire, ou il ne contient aucun lot.");
-  const src=migrate(JSON.parse(JSON.stringify(p))),lib=normBase(d.bibliotheque||p.db||[]);
+  const src=migrate(JSON.parse(JSON.stringify(p)));
+  /* la bibliothèque intégrée de l'autre projet accompagne ses prestations (gardée seulement si elle sert) */
+  {const t={db:p.db};projBibLire(d,t);const B=projBib();t.bibInt.articles.forEach(a=>{if(!B.articles.some(x=>x.id===a.id))B.articles.push(a)});t.bibInt.lots.forEach(L=>{if(!B.lots.some(x=>x.id===L.id))B.lots.push(L)})}
   const nr={};(function w(a,pre){a.forEach((n,i)=>{const k=pre?pre+"."+(i+1):String(i+1).padStart(2,"0");nr[n.id]=k;if(n.kind==="g")w(n.children,k)})})(src.tree,"");
   const tg=targetGroup(),lot=tg?rootOf(tg.id):null;
   const li=(arr,d)=>arr.map(n=>`<li><label style="padding-left:${d*18}px"><input type="checkbox" data-il="${n.id}"><span class="n">${esc(nr[n.id])}</span>${n.kind==="g"?`<b>${esc(n.nom)}</b>`:esc(ttl(n)||"Prestation sans nom")}</label>${n.kind==="g"?`<ul>${li(n.children,d+1)}</ul>`:""}</li>`).join("");
@@ -2639,33 +2705,73 @@ function baseDiff(n,a){if(!a)return[];const d=[];if(a.cat!==n.cat)d.push("catég
 /* une prestation nouvelle n'entre pas seule dans la bibliothèque : on l'y ajoute au cas par cas (fiche ou fenêtre Bibliothèque) */
 function autoBase(n){
   const nm=(n.nom||"").trim();if(!nm)return;
-  const a=byName(nm);if(a)n.bid=a.id;libHint(n);
+  const a=byName(nm);if(a)linkArt(n,a);libHint(n);
 }
-function addToBase(n,quiet){const nm=(n.nom||"").trim();if(!nm)return null;let a=byName(nm);if(a){n.bid=a.id;return a}
-  a={id:uid(),nom:nm,lot:lotNameOf(n),cat:n.cat,u:n.u,prix:num(n.prix),desc:n.desc||"",cls:clCopy(n)};if(n.sl)a.sl=n.sl;
-  BASE.push(a);n.bid=a.id;n.prixBase=a.prix;delete n.noLib;saveBase();save();if(!quiet)toast(`« ${nm} » est ajoutée à la bibliothèque.`);return a}
+function addToBase(n,quiet,f){const nm=(n.nom||"").trim();if(!nm)return null;let a=byName(nm);if(a){linkArt(n,a);return a}
+  a={id:uid(),nom:nm,lot:lotNameOf(n),cat:n.cat,u:n.u,prix:num(n.prix),desc:n.desc||"",cls:clCopy(n)};if(n.sl)a.sl=n.sl;if(f&&libFic())a._f=f;
+  BASE.push(a);n.prixBase=a.prix;delete n.noLib;saveBase();linkArt(n,a);save();if(!quiet)toast(`« ${nm} » est ajoutée à la bibliothèque${a._f?` (${a._f})`:""}.`);return a}
 /* prestations du projet absentes de la bibliothèque */
 function horsBase(all){const out=[];walkP(S.tree,n=>{if(n.suppr||!(n.nom||"").trim()||baseOf(n)||(n.noLib&&!all))return;out.push(n)});return out}
-function syncLive(n){
-  if(LIVE!==n.id)return;
-  const a=BASE.find(z=>z.id===n.bid);if(!a){LIVE=null;return}
-  Object.assign(a,{nom:(n.nom||"").trim()||a.nom,cat:n.cat,u:n.u,prix:num(n.prix),desc:n.desc||"",cls:clCopy(n)});n.prixBase=a.prix;saveBase();
-}
+/* ======================================================================
+   Bibliothèque intégrée au projet : copie des articles et des fiches lot qu'il utilise,
+   avec leur fichier d'origine (src). Elle voyage avec le .caz ; rien n'en sort seul vers
+   les fichiers .cazb du dossier : l'onglet « À ajouter » le propose au cas par cas.
+   ====================================================================== */
+function projBib(){if(!S.bibInt||typeof S.bibInt!=="object")S.bibInt={articles:[],lots:[]};const B=S.bibInt;if(!Array.isArray(B.articles))B.articles=[];if(!Array.isArray(B.lots))B.lots=[];return B}
+const projSnap=x=>{const c=JSON.parse(JSON.stringify(x,sansF));if(x._f||x.src)c.src=x._f||x.src;return c};
+function snapPut(arr,x){const i=arr.findIndex(z=>z.id===x.id),c=projSnap(x);if(i<0)arr.push(c);else arr[i]=c}
+function linkArt(n,a){n.bid=a.id;n.bmaj=a.maj||0;snapPut(projBib().articles,a)}
+const snapOf=n=>n.bid&&projBib().articles.find(x=>x.id===n.bid||(x.al||[]).some(z=>z.id===n.bid))||null;
+const snapLotOf=g=>g.blot&&projBib().lots.find(x=>x.id===g.blot)||null;
+/* à l'enregistrement : on garde ce qui sert, on complète ce qui manque (projets d'avant) */
+function projBibSync(){const B=projBib(),ua=new Set(),ul=new Set();
+  walkP(S.tree,n=>{const a=baseOf(n);if(a){ua.add(a.id);if(!B.articles.some(x=>x.id===a.id))snapPut(B.articles,a)}else if(n.bid)ua.add(n.bid)});
+  (function w(arr){arr.forEach(g=>{if(g.kind!=="g")return;if(g.blot){ul.add(g.blot);const L=LOTB.find(x=>x.id===g.blot);if(L&&!B.lots.some(x=>x.id===L.id))snapPut(B.lots,L)}w(g.children)})})(S.tree);
+  B.articles=B.articles.filter(x=>ua.has(x.id)||(x.al||[]).some(z=>ua.has(z.id)));B.lots=B.lots.filter(x=>ul.has(x.id))}
+/* à l'ouverture : les prestations déjà liées sont notées à jour de la bibliothèque actuelle */
+function projBibInit(){if(!S||!S.tree||(T&&!LIB_DIR))return;walkP(S.tree,n=>{if(n.bmaj)return;const a=baseOf(n);if(a&&n.bid===a.id)n.bmaj=a.maj||0});projBibSync()}
+/* lecture de la bibliothèque intégrée d'un fichier projet */
+function projBibLire(d,p){const keep=(raw,fn)=>(Array.isArray(raw)?raw:[]).filter(x=>x&&x.nom).map(x=>Object.assign(fn([x])[0],x.src?{src:String(x.src)}:{}));
+  p.bibInt={articles:keep(d.bibliotheque||p.db,normBase),lots:keep(d.fichesLot,normLots)}}
+const projRep=(k,v)=>k==="bibInt"?undefined:v;
+function projBibOut(){projBibSync();const B=projBib();return{bibliotheque:B.articles,...(B.lots.length?{fichesLot:B.lots}:{})}}
+/* Choix du fichier .cazb qui reçoit les prestations ajoutées : celui du lot est proposé, on peut en choisir
+   un autre ou en créer un. Une ligne par prestation quand il y en a plusieurs. */
+function choisirFichier(items,go){
+  if(!libFic())return go(items.map(()=>null));
+  const fs=fichiersLib(),opts=it=>{const pre=fichierPour(it.lot),neu=nomFichier(it.lot||"Bibliothèque"),def=pre||(it.lot?neu:LIB_DEF);
+    const L=[...new Set([...fs,...(fs.includes(neu)||!it.lot?[]:[neu]),...(fs.length?[]:[LIB_DEF])])];
+    return L.map(f=>`<option value="${esc(f)}" ${f===def?"selected":""}>${esc(f)}${fs.includes(f)?"":" (nouveau fichier)"}</option>`).join("")+`<option value="__new">Autre nouveau fichier…</option>`};
+  const one=items.length===1;
+  openModal(one?"Ajouter à la bibliothèque":`Ajouter ${items.length} prestations à la bibliothèque`,`<p style="margin:0 0 8px">${one?`Dans quel fichier de la bibliothèque ranger « ${esc(items[0].nom)} » ?`:"Choisissez le fichier de la bibliothèque qui reçoit chaque prestation. Celui de son lot est proposé."}</p>
+    ${(()=>{const ctl=i=>`<select data-cf="${i}" aria-label="Fichier de la bibliothèque" style="width:100%">${opts(items[i])}</select><input type="text" data-cn="${i}" hidden placeholder="Nom du nouveau fichier" aria-label="Nom du nouveau fichier" style="margin-top:4px;width:100%">`;
+      return one?`<div class="f">${ctl(0)}</div>`:`<table class="lbadd-t"><tbody>${items.map((it,i)=>`<tr><td><b>${esc(it.nom)}</b><div class="hint">${esc(it.lot||"Sans lot")}</div></td><td style="width:45%">${ctl(i)}</td></tr>`).join("")}</tbody></table>`})()}
+    <p class="hint" style="margin:8px 0 0">Dossier : ${esc(LIB_DIR||"")}</p>`,
+    `<button class="btn" data-m="cancel">Annuler</button><button class="btn primary" id="cf-go">Ajouter</button>`,{focus:false,wide:!one});
+  const body=$("#m-body");
+  body.onchange=e=>{const i=e.target.dataset.cf;if(i==null)return;const t=body.querySelector(`[data-cn="${i}"]`);t.hidden=e.target.value!=="__new";if(!t.hidden)t.focus()};
+  $("#cf-go").onclick=()=>{const out=items.map((it,i)=>{const v=body.querySelector(`[data-cf="${i}"]`).value;if(v!=="__new")return v;const t=body.querySelector(`[data-cn="${i}"]`).value.trim();return t?nomFichier(t.replace(/\.cazb$/i,"")):null});
+    if(out.some(f=>!f))return toast("Donnez un nom au nouveau fichier.");closeModal();go(out)}}
+function ajouterBib(ns,after){choisirFichier(ns.map(n=>({nom:ttl(n)||n.nom,lot:lotNameOf(n)})),fs=>{let k=0;ns.forEach((n,i)=>{if(addToBase(n,true,fs[i]))k++});
+  if(after)after(k);if(k)toast(ns.length===1?`« ${ns[0].nom} » est ajoutée à la bibliothèque${fs[0]?` (${fs[0]})`:""}.`:`${k} prestation${k>1?"s":""} ajoutée${k>1?"s":""} à la bibliothèque.`,3500)})}
 /* Repères « bibliothèque » de la fiche ouverte (prestation ou lot), à rafraîchir quand la bibliothèque change ailleurs */
 function libHints(){const n=S.sel&&IDX[S.sel]&&IDX[S.sel].n;if(!n)return;if(n.kind==="p")return libHint(n);
   if(n.kind==="g"){const h=$("#g-lib");if(h&&!h.querySelector("#gl-ok")){h.outerHTML=lotLibHTML(n);bindLotLib(document,n)}}}
 function libHint(n){
   const h=$("#f-lib");if(!h)return;
-  const a=baseOf(n);
   if(!(n.nom||"").trim()){h.className="libhint";h.innerHTML=`<span>Choisissez un article de la bibliothèque ou saisissez un nouveau nom.</span>`;return}
-  if(!a){h.className="libhint new";h.innerHTML=`<span class="dotc"></span><span>Prestation propre à ce projet : elle n'est pas dans la bibliothèque.</span><button class="link" id="f-addb">Ajouter à la bibliothèque</button>`;
-    $("#f-addb").onclick=()=>{if(addToBase(n))libHint(n)};return}
-  if(LIVE===n.id){h.className="libhint new";h.innerHTML=`<span class="dotc"></span><span>Nouvel article de la bibliothèque : vos saisies y sont reportées.</span>`;return}
-  const d=baseDiff(n,a);
-  if(!d.length){h.className="libhint";h.innerHTML=`<span class="dotc"></span><span>Conforme à la bibliothèque.</span>`;return}
-  h.className="libhint mod";h.innerHTML=`<span class="dotc"></span><span>Adapté pour ce projet (${d.join(", ")}).</span><button class="link" id="f-updb">Reporter dans la bibliothèque</button><button class="link" id="f-revert">Revenir à la bibliothèque</button>`;
-  $("#f-updb").onclick=()=>{Object.assign(a,{cat:n.cat,u:n.u,prix:num(n.prix),desc:n.desc,cls:clCopy(n)});n.prixBase=a.prix;n.bid=a.id;saveBase();save();toast("Bibliothèque mise à jour.");libHint(n)};
-  $("#f-revert").onclick=()=>{Object.assign(n,{cat:a.cat,u:a.u,prix:a.prix,prixBase:a.prix,desc:a.desc,cls:clCopy(a),bid:a.id});commit();renderFiche()};
+  const a=baseOf(n),fic=x=>T&&x&&x._f?` · ${esc(x._f)}`:"";
+  if(!a){const s=snapOf(n);h.className="libhint new";
+    h.innerHTML=`<span class="dotc"></span><span>${s&&s.src?`Issue de « ${esc(s.src)} », absente du dossier de bibliothèque de ce poste.`:"Prestation propre à ce projet : elle n'est pas dans la bibliothèque."}</span><button class="link" id="f-addb">Ajouter à la bibliothèque${libFic()?"…":""}</button>`;
+    $("#f-addb").onclick=()=>ajouterBib([n],()=>libHint(n));return}
+  const d=baseDiff(n,a),back=()=>{Object.assign(n,{cat:a.cat,u:a.u,prix:a.prix,prixBase:a.prix,desc:a.desc,cls:clCopy(a)});linkArt(n,a);commit();renderFiche()};
+  if(d.length&&n.bmaj&&(a.maj||0)>n.bmaj){h.className="libhint mod";
+    h.innerHTML=`<span class="dotc"></span><span>Bibliothèque plus récente : l'article a été modifié${a.par?" par "+esc(a.par):""}${a.maj?" le "+esc(dateFr(a.maj)):""}${fic(a)} (${d.join(", ")}).</span><button class="link" id="f-majb">Mettre à jour</button><button class="link" id="f-keep">Garder la version du projet</button>`;
+    $("#f-majb").onclick=back;$("#f-keep").onclick=()=>{n.bmaj=a.maj||0;save();libHint(n)};return}
+  if(!d.length){h.className="libhint";h.innerHTML=`<span class="dotc"></span><span>Conforme à la bibliothèque${fic(a)}.</span>`;return}
+  h.className="libhint mod";h.innerHTML=`<span class="dotc"></span><span>Adapté pour ce projet (${d.join(", ")}).</span><button class="link" id="f-updb">Reporter dans ${T&&a._f?`« ${esc(a._f)} »`:"la bibliothèque"}</button><button class="link" id="f-revert">Revenir à la bibliothèque</button>`;
+  $("#f-updb").onclick=()=>{Object.assign(a,{cat:n.cat,u:n.u,prix:num(n.prix),desc:n.desc,cls:clCopy(n)});n.prixBase=a.prix;saveBase();linkArt(n,a);save();toast(`Bibliothèque mise à jour${a._f&&T?` (${a._f})`:""}.`);libHint(n)};
+  $("#f-revert").onclick=back;
 }
 
 /* ======================================================================
@@ -2961,12 +3067,12 @@ function renderTrFiche(){const k=TRSEL,el=$("#fiche"),t=k?TRS().find(z=>z.id===k
   </div>`;
   libHint(n);
   el.querySelectorAll("[data-ft]").forEach(b=>b.onclick=()=>{FTAB=b.dataset.ft;el.querySelectorAll("[data-ft]").forEach(z=>z.setAttribute("aria-selected",z===b));$("#fp-fiche").hidden=FTAB!=="fiche";$("#fp-det").hidden=FTAB!=="det";$("#fp-notes").hidden=FTAB!=="notes";$("#fiche").scrollTop=0;if(FTAB==="notes"){$("#f-note").focus();drawNoteGut(n)}});
-  bindCl(el,n,()=>{const c=clCount(n),b=$("#f-clc");b.textContent=c;b.hidden=!c;syncLive(n);libHint(n)});
+  bindCl(el,n,()=>{const c=clCount(n),b=$("#f-clc");b.textContent=c;b.hidden=!c;libHint(n)});
   el.querySelectorAll("[data-et]").forEach(b=>b.onclick=()=>withName(()=>{if(n.etat===b.dataset.et)return;n.etat=b.dataset.et;n.etatPar=myName();n.etatLe=Date.now();
     el.querySelectorAll("[data-et]").forEach(z=>z.setAttribute("aria-checked",z===b));$("#f-etm").innerHTML=etatMeta(n);save();renderTree()}));
   {const g=$("#f-gcats");if(g)g.onclick=e=>{e.preventDefault();openCats()}}
   const tots=()=>{const v=lineT(n)*tvaOf(n)/100;$("#f-tot").textContent=eur(lineT(n));$("#f-vat").textContent=eur(v);$("#f-ttc").textContent=eur(lineT(n)+v)};
-  const upd=()=>{tots();syncLive(n);commit();libHint(n)};
+  const upd=()=>{tots();commit();libHint(n)};
   const setH=()=>el.querySelectorAll(".f-h").forEach(h=>h.textContent=ttl(n)||"Nouvelle prestation");
   const nomI=$("#f-nom");
   nomI.oninput=e=>{n.nom=e.target.value;setH();upd();acShow()};
@@ -2974,7 +3080,7 @@ function renderTrFiche(){const k=TRSEL,el=$("#fiche"),t=k?TRS().find(z=>z.id===k
   nomI.onkeydown=acKey;nomI.onblur=()=>setTimeout(()=>{acHide();if(IDX[n.id]&&S.sel===n.id)autoBase(n)},150);nomI.onfocus=()=>{if(nomI.value)acShow()};
   $("#f-cat").onchange=e=>{n.cat=e.target.value;upd()};
   $("#f-u").onchange=e=>{n.u=e.target.value;upd();renderFiche()};
-  $("#f-desc").oninput=e=>{n.desc=e.target.value;syncLive(n);save();renderOut();libHint(n)};
+  $("#f-desc").oninput=e=>{n.desc=e.target.value;save();renderOut();libHint(n)};
   $("#f-qte").oninput=e=>{if(n.lieux.length>1)return;setQ(n,e.target.value);$("#f-qres").innerHTML=qresHTML(n);upd()};
   el.querySelectorAll("[data-ql]").forEach(inp=>inp.oninput=e=>{
     const l=e.target.dataset.ql,r=setQL(n,l,e.target.value);
@@ -3054,7 +3160,7 @@ function acShow(){
   const q=norm(i.value);if(!q){acHide();return}
   const words=q.split(/\s+/),n=IDX[S.sel]&&IDX[S.sel].n,lot=n?norm(lotNameOf(n)):"";
   const same=a=>lot&&a.lot&&(norm(a.lot)===lot||lot.includes(norm(a.lot))||norm(a.lot).includes(lot));
-  acItems=BASE.filter(d=>{const t=norm(d.nom);return words.every(w=>t.includes(w))})
+  acItems=[...BASE,...projBib().articles.filter(x=>!BASE.some(b=>b.id===x.id))].filter(d=>{const t=norm(d.nom);return words.every(w=>t.includes(w))})
     .sort((a,b)=>(same(b)-same(a))||(norm(a.nom).startsWith(words[0])?-1:0)-(norm(b.nom).startsWith(words[0])?-1:0)||a.nom.localeCompare(b.nom,"fr")).slice(0,10);
   if(!acItems.length||(acItems.length===1&&norm(acItems[0].nom)===q)){acHide();return}
   acI=-1;
@@ -3178,6 +3284,7 @@ window.addEventListener("drop",e=>{
 function acPick(k){
   const d=acItems[k],n=IDX[S.sel].n;
   Object.assign(n,{nom:d.nom,cat:d.cat,u:d.u,prix:d.prix,prixBase:d.prix,desc:d.desc,cls:clCopy(d),bid:d.id});
+  if(BASE.includes(d))linkArt(n,d);else n.bmaj=d.maj||0;
   LIVE=null;acHide();recalc(n);commit();renderFiche();
 }
 
@@ -4805,14 +4912,13 @@ async function saveProject(saveAs){
   if(PIL_CHILD){pilBus().send({from:"child",t:"save"});return}
   reindex();
   if(T&&S.chemin&&saveAs!==true){return writeProject(S.chemin)}
-  const used=new Set();walkP(S.tree,n=>{const a=baseOf(n);if(a)used.add(a.id)});
-  const data={format:"prescrire-projet",version:6,enregistre:new Date().toISOString(),projet:S,bibliotheque:BASE.filter(a=>used.has(a.id))};
+  const data={format:"prescrire-projet",version:6,enregistre:new Date().toISOString(),projet:S,...projBibOut()};
   const caz=T||!(await dlP),name=`${slug(S.projet.nom)}.${caz?"caz":"json"}`;
-  const ok=await saveFile(name,new Blob([JSON.stringify(data,null,1)],{type:caz?"application/octet-stream":"application/json"}));
+  const ok=await saveFile(name,new Blob([JSON.stringify(data,projRep,1)],{type:caz?"application/octet-stream":"application/json"}));
   if(ok){if(T&&typeof ok==="string"){await releaseLock();S.chemin=ok;await takeLock(ok);addRecent(ok,S.projet.nom)}S.dirty=false;S.fichier=T&&typeof ok==="string"?pbase(ok):name;persist()}
 }
-function projectData(){const used=new Set(),ul=new Set();walkP(S.tree,n=>{const a=baseOf(n);if(a)used.add(a.id)});(function w(a){a.forEach(g=>{if(g.kind==="g"){if(g.blot)ul.add(g.blot);w(g.children)}})})(S.tree);
-  return JSON.stringify({format:"prescrire-projet",version:8,enregistre:new Date().toISOString(),projet:S,bibliotheque:BASE.filter(a=>used.has(a.id)),...(ul.size?{fichesLot:LOTB.filter(L=>ul.has(L.id))}:{})},null,1)}
+function projectData(){
+  return JSON.stringify({format:"prescrire-projet",version:8,enregistre:new Date().toISOString(),projet:S,...projBibOut()},projRep,1)}
 async function writeProject(path){
   try{const old=await inv("read_text",{path}).catch(()=>null);if(old)await inv("write_text",{path:path+".precedent",content:old}).catch(()=>{});
     const c=JSON.parse(projectData());delete c.projet.chemin;await inv("write_text",{path,content:JSON.stringify(c,null,1)});S.dirty=false;S.fichier=pbase(path);persist();touchLock(path);toast("Projet enregistré.")}
@@ -4844,8 +4950,8 @@ function openProjectText(text,name,path){
     let d;try{d=JSON.parse(text)}catch(e){return toast("Ce fichier n'est pas un projet Prescrire lisible.")}
     const p=d&&d.format==="prescrire-projet"?d.projet:d;
     if(!p||!Array.isArray(p.tree))return toast("Ce fichier n'est pas un projet Prescrire.");
-    /* les fiches lot liées au projet restent reprises ; les articles s'ajoutent au cas par cas (onglet « À ajouter ») */
-    let fl=0;normLots(d.fichesLot||[]).forEach(L=>{if(!LOTB.some(z=>z.id===L.id||norm(z.nom)===norm(L.nom))){LOTB.push(L);fl++}});if(fl)saveBase();
+    /* la bibliothèque intégrée au projet reste dans le projet : rien n'est versé seul dans les fichiers .cazb (onglet « À ajouter ») */
+    projBibLire(d,p);
     S=migrate(p);S.fichier=name;S.chemin=path||null;S.dirty=false;LIVE=null;boot();
     const hb=horsBase().length;
     toast(`Projet ouvert : ${S.projet.nom}${hb?` · ${hb} prestation${hb>1?"s":""} absente${hb>1?"s":""} de votre bibliothèque (fenêtre Bibliothèque, onglet « À ajouter »)`:""}`,hb?5500:4000);
@@ -4856,8 +4962,8 @@ async function newFromText(text,name){
   let d;try{d=JSON.parse(text)}catch(e){return toast("Ce fichier n'est pas un projet Prescrire lisible.")}
   const p=d&&d.format==="prescrire-projet"?d.projet:d;
   if(!p||!Array.isArray(p.tree))return toast("Ce fichier n'est pas un projet Prescrire.");
-  {let fl=0;normLots(d.fichesLot||[]).forEach(L=>{if(!LOTB.some(z=>z.id===L.id||norm(z.nom)===norm(L.nom))){LOTB.push(L);fl++}});if(fl)saveBase()}
-  const s=migrate(JSON.parse(JSON.stringify(p)));
+  projBibLire(d,p);
+  const s=migrate(JSON.parse(JSON.stringify(p)));delete s.projet.biblio;
   const src=s.projet.nom||name;
   s.projet=Object.assign({},s.projet,{nom:"Nouvelle opération",adresse:"",moa:"",indice:indFirst(s.projet.indFmt),surf:""});
   s.indices=[];s.offres=[];s.open={};s.olot="synth";s.lot="recap";s.filtre=null;s.finOnly=false;
@@ -5004,15 +5110,18 @@ const HELP=[
   <li>Une <b>variante exigée</b> remplace une partie de la solution de base ; elle se crée dans la fiche du lot et se chiffre à part, avec sa plus ou moins-value.</li>
   <li>Un <b>coefficient</b> peut s'appliquer à tous les prix d'un lot (fiche du lot) ou du projet (fenêtre Projet), pour actualiser une estimation.</li></ul>`],
  ["biblio","La bibliothèque",`<p>La bibliothèque rassemble vos articles types : nom, catégorie, unité, prix, descriptif et clauses. Elle est commune à tous vos projets.</p>
-  <ul><li>Quand vous modifiez une prestation, Prescrire indique si elle est conforme à la bibliothèque, et propose d'y enregistrer vos changements.</li>
-  <li>Une <b>nouvelle prestation</b> reste propre au projet : elle n'entre pas seule dans la bibliothèque. Ajoutez-la depuis sa fiche (« Ajouter à la bibliothèque »), ou depuis l'onglet <b>À ajouter</b> de la fenêtre Bibliothèque, qui liste les prestations du projet absentes de la bibliothèque : une par une, ou par sélection. « Écarter » retire de la liste celles qui n'ont pas à y figurer.</li>
-  <li>Dans l'application, la bibliothèque peut être un fichier placé dans un dossier partagé de l'agence : chacun l'enrichit, les modifications sont fusionnées article par article.</li>
-  <li>L'outil <b>Doublons</b> repère les articles aux noms proches, les compare champ par champ et les fusionne.</li>
+  <h4>Un dossier de fichiers .cazb</h4><p>Dans l'application, la bibliothèque est un <b>dossier</b> (par défaut <b>Documents/Prescrire/Bibliothèque</b>) qui contient un ou plusieurs fichiers .cazb, par exemple « Menuiseries.cazb », « Maçonnerie.cazb ». Prescrire les lit tous et les réunit ; chaque article et chaque fiche lot garde son fichier. Les catégories et les phrases types sont gardées dans le même dossier. Le dossier est commun à Prescrire, Prescrire Pro et Prescrire BIB ; « Changer de dossier… » (fenêtre Bibliothèque ou Paramètres) le place par exemple sur le serveur de l'agence : chacun l'enrichit, les modifications sont fusionnées article par article. Au premier lancement, l'ancienne bibliothèque est copiée telle quelle dans « Bibliothèque.cazb » ; l'ancien fichier est conservé à part.</p>
+  <h4>Bibliothèque intégrée au projet</h4><p>Chaque projet garde, dans son fichier .caz, une copie des articles et des fiches lot qu'il utilise, avec leur fichier d'origine. Sur un poste qui n'a pas ces fichiers, rien n'est perdu : la fiche indique d'où vient la prestation. Inversement, rien du projet n'entre seul dans les fichiers .cazb.</p>
+  <ul><li>Quand vous modifiez une prestation, Prescrire indique si elle est conforme à la bibliothèque et dans quel fichier, et propose d'y reporter vos changements (« Reporter dans « Menuiseries.cazb » ») ou de revenir à la bibliothèque.</li>
+  <li>Si l'article a été amélioré dans la bibliothèque depuis, la fiche indique <b>Bibliothèque plus récente</b> : « Mettre à jour » reprend la nouvelle version, « Garder la version du projet » laisse la prestation telle quelle. Rien n'est automatique.</li>
+  <li>Une <b>nouvelle prestation</b> reste propre au projet : elle n'entre pas seule dans la bibliothèque. Ajoutez-la depuis sa fiche (« Ajouter à la bibliothèque »), ou depuis l'onglet <b>À ajouter</b> de la fenêtre Bibliothèque, qui liste les prestations du projet absentes des fichiers de la bibliothèque : une par une, ou par sélection. Une fenêtre demande alors quel fichier .cazb les reçoit : celui du lot est proposé, vous pouvez en choisir un autre ou en créer un. « Écarter » retire de la liste celles qui n'ont pas à y figurer.</li>
+  <li>Dans la fenêtre Bibliothèque, la liste se filtre par fichier, et « Fichier de la bibliothèque » range un article ou une fiche lot dans un autre fichier.</li>
+  <li>L'outil <b>Doublons</b> repère, dans tous les fichiers, les articles aux noms proches, indique le fichier de chacun, les compare champ par champ et les fusionne.</li>
   <li><b>Importer des fiches</b> reprend des fiches partagées par un confrère ou un recueil (.cazb).</li></ul>
   <p>Pour mettre une fiche reçue (.cazb ou .json) <b>directement dans le projet</b>, utilisez le bouton d'import de la colonne des lots (celui qui importe aussi des lots d'un autre projet) : chaque fiche cochée devient une prestation, dans le lot sélectionné ou dans le lot de la fiche.</p>
-  <h4>Bibliothèque du projet</h4><p>Dans l'application, <b>Nouvelle bibliothèque vide…</b> (en haut de la fenêtre Bibliothèque) crée un fichier de bibliothèque à l'endroit choisi et le relie au projet ouvert : vide, ou avec les articles déjà utilisés dans le projet. Les catégories et les phrases types sont reprises. « Relier une bibliothèque existante » fait de même avec un fichier déjà prêt. Le projet garde le lien : à son ouverture, c'est sa bibliothèque qui est utilisée ; en ouvrant un autre projet, vous retrouvez celle de l'agence ou du poste. « Délier le projet » y revient tout de suite. Si le fichier a été déplacé ou si le disque réseau manque, Prescrire le signale, travaille en attendant avec la bibliothèque habituelle et propose de rechercher le fichier ; rien n'est perdu.</p>
-  <h4>Fiches lot</h4><p>L'onglet <b>Fiches lot</b> garde, pour chaque lot, les DTU et normes de référence, les clauses générales et les clauses communes, avec la date de la dernière vérification des références. Dans un projet, la fiche d'un lot propose d'appliquer la fiche lot de la bibliothèque ; si l'une ou l'autre change ensuite, l'écart est signalé, avec « Reporter dans la bibliothèque » ou « Revenir à la bibliothèque ». « Enregistrer comme fiche lot » crée une fiche à partir d'un lot du projet : c'est toujours un geste volontaire, pour que rien de propre à une opération ne remonte dans la bibliothèque.</p>
-  <h4>Prescrire BIB</h4><p>Pour entretenir la bibliothèque au calme, sans projet ouvert, utilisez l'application gratuite <b>Prescrire BIB</b> : classement par lots et sous-lots, état de rédaction de chaque article, articles incomplets signalés, fiches lot, doublons, exports Excel et JSON. Elle travaille sur la même bibliothèque que Prescrire.</p>
+  <p>Un projet relié à une ancienne « bibliothèque du projet » (fichier à part) la reprend dans sa bibliothèque intégrée à l'ouverture ; ses fiches apparaissent dans « À ajouter ».</p>
+  <h4>Fiches lot</h4><p>L'onglet <b>Fiches lot</b> garde, pour chaque lot, les DTU et normes de référence, les clauses générales et les clauses communes, avec la date de la dernière vérification des références. Dans un projet, la fiche d'un lot propose d'appliquer la fiche lot de la bibliothèque ; si l'une ou l'autre change ensuite, l'écart est signalé, avec « Reporter dans la bibliothèque » ou « Revenir à la bibliothèque ». « Enregistrer comme fiche lot » crée une fiche à partir d'un lot du projet, rangée dans le fichier .cazb de ce lot : c'est toujours un geste volontaire, pour que rien de propre à une opération ne remonte dans la bibliothèque.</p>
+  <h4>Prescrire BIB</h4><p>Pour entretenir la bibliothèque au calme, sans projet ouvert, utilisez l'application gratuite <b>Prescrire BIB</b> : classement par lots et sous-lots, état de rédaction de chaque article, articles incomplets signalés, fiches lot, doublons, exports Excel et JSON. Elle travaille sur le même dossier que Prescrire.</p>
   <p>Dans BIB, un clic sur le titre d'un lot ouvre sa fiche lot (ou propose de la créer). Les lots et les sous-lots se réordonnent par glisser-déposer de leur titre ; un sous-lot glissé sur un autre lot y part avec ses articles. Maj+clic coche une plage d'articles, Ctrl+clic (Cmd+clic sur Mac) en coche un de plus. Une fiche, la sélection ou un lot s'exportent en .cazb, avec ou sans les prix. <b>Nouvelle bibliothèque vide…</b> commence une bibliothèque à part, enregistrée où vous voulez, sans toucher à celle du poste.</p>`],
  ["offres","Analyser les offres",`<ol><li>Publiez la DPGF <b>Entreprises</b> en Excel et envoyez-la aux entreprises consultées.</li>
   <li>Quand elles la renvoient remplie, <b>importez</b> chaque fichier dans l'espace <b>Analyse des offres</b> (icône de la balance dans la barre du haut). Les prix sont reconnus par le numéro d'article.</li>
@@ -5249,7 +5358,7 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#lx
 /* ======================================================================
    Bibliothèque
    ====================================================================== */
-const LIB={q:"",lot:"",sel:null,lq:"",lsel:null};
+const LIB={q:"",lot:"",sel:null,lq:"",lsel:null,fic:""};
 function openLib(){
   openModal("Bibliothèque d'articles","",`
     <button class="btn" id="lb-imp">Importer depuis Excel…</button><button class="btn" id="lb-exp">Exporter en Excel</button>
@@ -5257,7 +5366,7 @@ function openLib(){
     <button class="btn" id="lb-save">Sauvegarder la bibliothèque</button><button class="btn" id="lb-load" title="Fiche partagée, recueil de fiches ou sauvegarde de bibliothèque">Importer des fiches ou une sauvegarde…</button>
     <span style="flex:1"></span><button class="btn primary" data-m="close">Fermer</button>`,{wide:true,focus:false,onClose:()=>{renderFiche()}});
   $("#m-body").innerHTML=`<div class="libloc" id="lb-loc"></div><div class="fx-tabs lbtabs" role="tablist" aria-label="Bibliothèque"><button class="fx-tab" role="tab" data-lt="art" aria-selected="true">Articles <span class="cnt" id="lb-nart">${BASE.length}</span></button><button class="fx-tab" role="tab" data-lt="lot" aria-selected="false">Fiches lot <span class="cnt" id="lb-nlot">${LOTB.length}</span></button><button class="fx-tab" role="tab" data-lt="dbl" aria-selected="false">Doublons <span class="cnt" id="lb-ndbl"></span></button><button class="fx-tab" role="tab" data-lt="add" aria-selected="false" title="Prestations du projet absentes de la bibliothèque">À ajouter <span class="cnt" id="lb-nadd"></span></button></div>
-    <div class="lbart" id="lb-art"><div class="lib-tools"><input type="search" id="lb-q" placeholder="Rechercher un article…" value="${esc(LIB.q)}" aria-label="Rechercher"><select id="lb-lot" aria-label="Filtrer par lot"></select><button class="btn primary" id="lb-new">+ Nouvel article</button></div>
+    <div class="lbart" id="lb-art"><div class="lib-tools"><input type="search" id="lb-q" placeholder="Rechercher un article…" value="${esc(LIB.q)}" aria-label="Rechercher"><select id="lb-lot" aria-label="Filtrer par lot"></select>${T?'<select id="lb-fic" aria-label="Filtrer par fichier"></select>':""}<button class="btn primary" id="lb-new">+ Nouvel article</button></div>
     <div class="lib"><div class="lib-list" id="lb-list"></div><div class="lib-edit" id="lb-edit"></div></div></div><div class="lbart" id="lb-lotp" hidden><div class="lib-tools"><input type="search" id="lb-lq" placeholder="Rechercher une fiche lot…" aria-label="Rechercher une fiche lot"><span style="flex:1"></span><button class="btn primary" id="lb-lnew">+ Nouvelle fiche lot</button></div>
     <div class="lib"><div class="lib-list" id="lb-llist"></div><div class="lib-edit" id="lb-ledit"></div></div></div><div class="dbl" id="lb-dbl" hidden></div><div class="lbadd" id="lb-add" hidden></div>`;
   bindLotbTab();addCount();
@@ -5265,11 +5374,12 @@ function openLib(){
   $("#m-body").querySelectorAll("[data-lt]").forEach(b=>b.onclick=()=>libTab(b.dataset.lt));
   $("#lb-q").oninput=e=>{LIB.q=e.target.value;libList()};
   $("#lb-lot").onchange=e=>{LIB.lot=e.target.value;libList()};
-  $("#lb-new").onclick=()=>{const a={id:uid(),nom:"Nouvel article",lot:LIB.lot||"",cat:catList()[0],u:"U",prix:0,desc:""};BASE.unshift(a);saveBase();LIB.sel=a.id;LIB.q="";$("#lb-q").value="";libList();libEdit();const i=$("#lb-nom");i.focus();i.select()};
+  {const f=$("#lb-fic");if(f)f.onchange=e=>{LIB.fic=e.target.value;libList()}}
+  $("#lb-new").onclick=()=>{const a={id:uid(),nom:"Nouvel article",lot:LIB.lot==="__none"?"":LIB.lot||"",cat:catList()[0],u:"U",prix:0,desc:""};if(libFic()&&LIB.fic)a._f=LIB.fic;BASE.unshift(a);saveBase();LIB.sel=a.id;LIB.q="";$("#lb-q").value="";libList();libEdit();const i=$("#lb-nom");i.focus();i.select()};
   $("#lb-list").onclick=e=>{const tr=e.target.closest("tr[data-a]");if(!tr)return;LIB.sel=tr.dataset.a;libList();libEdit()};
   $("#lb-imp").onclick=()=>pickFile(".xlsx",f=>importLibXlsx(f).catch(err=>toast("Import impossible : "+(err&&err.message||err))));
   $("#lb-exp").onclick=()=>exportLibXlsx().catch(err=>toast("Export impossible : "+(err&&err.message||err)));
-  $("#lb-save").onclick=()=>saveFile(`Bibliothèque Prescrire ${today().replace(/\//g,"-")}.cazb`,new Blob([JSON.stringify({format:"prescrire-bibliotheque",version:10,categories:catList(),articles:BASE,lots:LOTB},null,1)],{type:"application/json"}));
+  $("#lb-save").onclick=()=>saveFile(`Bibliothèque Prescrire ${today().replace(/\//g,"-")}.cazb`,new Blob([JSON.stringify({format:"prescrire-bibliotheque",version:10,categories:catList(),articles:BASE,lots:LOTB},sansF,1)],{type:"application/json"}));
   $("#lb-load").onclick=()=>pickFile(".cazb,.json",f=>{const r=new FileReader();r.onload=()=>{importLibText(r.result);libList();libEdit()};r.readAsText(f)});
 }
 $("#b-lib").onclick=openLib;
@@ -5278,10 +5388,10 @@ const ADD={all:false};
 function addCount(){const c=$("#lb-nadd");if(!c)return;const n=horsBase().length;c.textContent=n||"";c.hidden=!n}
 function addView(){const el=$("#lb-add");if(!el)return;reindex();const L=horsBase(ADD.all),nIgn=horsBase(true).filter(n=>n.noLib).length;
   const byLot=new Map();L.forEach(n=>{const l=rootOf(n.id);if(!byLot.has(l))byLot.set(l,[]);byLot.get(l).push(n)});
-  el.innerHTML=`<p class="hint" style="margin:0 0 10px">Une prestation créée dans le projet n'entre pas seule dans la bibliothèque : ajoutez ici celles qui méritent d'y figurer, une par une ou par sélection. Elles gardent leur lot, leur unité, leur prix et leur descriptif.</p>
+  el.innerHTML=`<p class="hint" style="margin:0 0 10px">Prestations du projet (et de sa bibliothèque intégrée) absentes ${T?"des fichiers .cazb du dossier de la bibliothèque":"de la bibliothèque"}. Rien n'y entre seul : ajoutez ici celles qui méritent d'y figurer, une par une ou par sélection${T?" ; vous choisissez le fichier qui les reçoit":""}. Elles gardent leur lot, leur unité, leur prix et leur descriptif.</p>
     <div class="lib-tools"><label class="hint"><input type="checkbox" id="ad-all" ${L.length&&L.every(n=>ADD.sel&&ADD.sel.has(n.id))?"checked":""}> Tout cocher</label><button class="btn primary" id="ad-go" disabled>Ajouter la sélection</button><span style="flex:1"></span>
       ${nIgn||ADD.all?`<label class="hint"><input type="checkbox" id="ad-ign" ${ADD.all?"checked":""}> Montrer les ${nIgn} prestation${nIgn>1?"s":""} écartée${nIgn>1?"s":""}</label>`:""}</div>
-    ${L.length?`<table class="lbadd-t"><tbody>${[...byLot].map(([l,a])=>`<tr class="lbadd-g"><td colspan="5">Lot ${esc(IDX[l.id].nr)} — ${esc(l.nom||"")}</td></tr>`+a.map(n=>`<tr data-n="${n.id}" class="${n.noLib?"ign":""}"><td><input type="checkbox" data-adc="${n.id}" ${ADD.sel&&ADD.sel.has(n.id)?"checked":""} aria-label="Choisir ${esc(ttl(n))}"></td><td class="n">${esc(IDX[n.id].nr)}</td><td><b>${esc(ttl(n))}</b>${n.desc?`<div class="hint">${esc(n.desc.slice(0,140))}${n.desc.length>140?"…":""}</div>`:""}</td><td class="r">${esc(n.u||"")} · ${eur(num(n.prix))}</td>
+    ${L.length?`<table class="lbadd-t"><tbody>${[...byLot].map(([l,a])=>`<tr class="lbadd-g"><td colspan="5">Lot ${esc(IDX[l.id].nr)} — ${esc(l.nom||"")}</td></tr>`+a.map(n=>`<tr data-n="${n.id}" class="${n.noLib?"ign":""}"><td><input type="checkbox" data-adc="${n.id}" ${ADD.sel&&ADD.sel.has(n.id)?"checked":""} aria-label="Choisir ${esc(ttl(n))}"></td><td class="n">${esc(IDX[n.id].nr)}</td><td><b>${esc(ttl(n))}</b>${(()=>{const z=snapOf(n);return z&&z.src?` <span class="hint">· issue de ${esc(z.src)}</span>`:""})()}${n.desc?`<div class="hint">${esc(n.desc.slice(0,140))}${n.desc.length>140?"…":""}</div>`:""}</td><td class="r">${esc(n.u||"")} · ${eur(num(n.prix))}</td>
       <td class="r"><button class="btn" data-ada="${n.id}">Ajouter</button>${n.noLib?`<button class="link" data-adr="${n.id}">reproposer</button>`:`<button class="link" data-adi="${n.id}" title="Ne plus proposer cette prestation">écarter</button>`}</td></tr>`).join("")).join("")}</tbody></table>`
       :`<p class="hint" style="margin:14px 0">✓ Toutes les prestations du projet sont dans la bibliothèque${nIgn?`, sauf ${nIgn} écartée${nIgn>1?"s":""}`:""}.</p>`}`;
   ADD.sel=ADD.sel||new Set();const go=$("#ad-go");const upd=()=>{go.disabled=!ADD.sel.size;go.textContent=ADD.sel.size?`Ajouter la sélection (${ADD.sel.size})`:"Ajouter la sélection"};upd();
@@ -5290,8 +5400,8 @@ function addView(){const el=$("#lb-add");if(!el)return;reindex();const L=horsBas
     else if(t.id==="ad-all"){L.forEach(n=>t.checked?ADD.sel.add(n.id):ADD.sel.delete(n.id));el.querySelectorAll("[data-adc]").forEach(c=>c.checked=t.checked);upd()}
     else if(t.id==="ad-ign"){ADD.all=t.checked;addView()}};
   el.onclick=e=>{const b=e.target.closest("button");if(!b)return;
-    if(b.id==="ad-go"){let k=0;[...ADD.sel].forEach(id=>{if(IDX[id]&&addToBase(IDX[id].n,true))k++});done(k)}
-    else if(b.dataset.ada){if(addToBase(IDX[b.dataset.ada].n,true))done(1)}
+    if(b.id==="ad-go"){const ns=[...ADD.sel].filter(id=>IDX[id]).map(id=>IDX[id].n);if(ns.length)ajouterBib(ns,k=>{openLib();libTab("add");done(0)})}
+    else if(b.dataset.ada){ajouterBib([IDX[b.dataset.ada].n],k=>{openLib();libTab("add");done(0)})}
     else if(b.dataset.adi){IDX[b.dataset.adi].n.noLib=true;save();ADD.sel.delete(b.dataset.adi);addCount();addView()}
     else if(b.dataset.adr){delete IDX[b.dataset.adr].n.noLib;save();addCount();addView()}}}
 /* ======================================================================
@@ -5345,13 +5455,13 @@ function dblView(){
   let cur=P.find(p=>pairKey(p.a,p.b)===DBL.cur)||P[0]||null;DBL.cur=cur?pairKey(cur.a,cur.b):null;
   const last=DBL.last?`<div class="dbl-last">Dernière fusion : « ${esc(DBL.last.b.nom)} » fusionné dans « ${esc(DBL.last.a.nom)} ». <button class="link" id="dk-undo">Annuler cette fusion</button></div>`:"";
   const list=`<div class="dbl-side"><div class="dbl-sh"><span class="lab">Paires à examiner</span><span class="seg" role="radiogroup" aria-label="Sensibilité"><button role="radio" data-dm="strict" aria-checked="${DBL.mode==="strict"}">Strict</button><button role="radio" data-dm="large" aria-checked="${DBL.mode==="large"}">Large</button></span></div>
-    ${P.length?`<ul class="dbl-list">${P.map(p=>{const k=pairKey(p.a,p.b);return`<li><button data-dp="${k}" class="${k===DBL.cur?"on":""}"><span class="nm">${esc(p.a.nom)}</span><span class="sc">${Math.round(p.s*100)} %</span><span class="nm">${esc(p.b.nom)}</span><span></span><span class="why">${esc(p.why.join(" · "))}</span></button></li>`}).join("")}</ul>`
+    ${P.length?`<ul class="dbl-list">${P.map(p=>{const k=pairKey(p.a,p.b);return`<li><button data-dp="${k}" class="${k===DBL.cur?"on":""}"><span class="nm">${esc(p.a.nom)}</span><span class="sc">${Math.round(p.s*100)} %</span><span class="nm">${esc(p.b.nom)}</span><span></span><span class="why">${esc(p.why.join(" · "))}${T&&p.a._f&&p.b._f?esc(p.a._f===p.b._f?" · "+p.a._f:" · "+p.a._f+" / "+p.b._f):""}</span></button></li>`}).join("")}</ul>`
       :`<p class="hint" style="padding:0 14px">Aucun doublon probable${DBL.mode==="strict"?". Essayez le réglage Large pour une recherche plus souple.":"."}</p>`}</div>`;
   if(!cur){box.innerHTML=last+`<div class="dbl-grid">${list}<div class="dbl-main"><div class="empty">Rien à comparer.</div></div></div>`;dblBind(null);return}
   let A=cur.a,B=cur.b;{const ua=useCnt(A),ub=useCnt(B);if(ub>ua||(ub===ua&&(B.desc||"").length+clCount(B)*50>(A.desc||"").length+clCount(A)*50))[A,B]=[B,A]}
   if(DBL.inv)[A,B]=[B,A];
   const ua=useCnt(A),ub=useCnt(B);
-  const head=(a,lab,u)=>`<th scope="col"><span class="lab">${lab}</span><b>${esc(a.nom)}</b><small class="hint">${a.maj?`Modifié${a.par?" par "+esc(a.par):""} le ${esc(dateFr(a.maj))} · `:""}${u?`utilisé ${u} fois dans ce projet`:"non utilisé dans ce projet"}</small></th>`;
+  const head=(a,lab,u)=>`<th scope="col"><span class="lab">${lab}</span><b>${esc(a.nom)}</b><small class="hint">${T&&a._f?`Fichier « ${esc(a._f)} » · `:""}${a.maj?`Modifié${a.par?" par "+esc(a.par):""} le ${esc(dateFr(a.maj))} · `:""}${u?`utilisé ${u} fois dans ce projet`:"non utilisé dans ce projet"}</small></th>`;
   const rows=DBL_F.map(([k,l])=>{
     if(dblVal(A,k)===dblVal(B,k))return`<tr class="same"><th scope="row">${l}</th><td colspan="2">${dblShow(A,k,B)} <small class="hint" style="margin-left:6px">· identique</small></td></tr>`;
     const d=dblDefault(A,B,k);
@@ -5376,7 +5486,7 @@ function dblBind(cur,A,B){
   $("#dk-go").onclick=()=>{const ch={};DBL_F.forEach(([k])=>{const r=box.querySelector(`input[name="dk-${k}"]:checked`);if(r)ch[k]=r.value});dblMerge(A,B,ch)};
 }
 async function dblBackup(){
-  if(DBL.backup)return;DBL.backup=true;const doc=JSON.stringify({format:"prescrire-bibliotheque",version:9,categories:catList(),articles:BASE},null,1);
+  if(DBL.backup)return;DBL.backup=true;const doc=JSON.stringify({format:"prescrire-bibliotheque",version:9,categories:catList(),articles:BASE,lots:LOTB},sansF,1);
   if(T&&DIRS){try{await inv("write_text",{path:pjoin(DIRS.data,`bibliotheque-avant-fusion-${new Date().toISOString().slice(0,10)}.json`),content:doc})}catch(e){dbg(e)}}
   else{try{localStorage.setItem("prescrire-biblio-avant-fusion",doc)}catch(e){dbg(e)}}
 }
@@ -5402,7 +5512,7 @@ function saveCats(){CATS_MAJ=Date.now();saveBase();save()}
 function savePhr(){PHR_MAJ=Date.now();saveBase()}
 function openPhrases(){
   const draw=()=>{const L=phrList();
-    $("#m-body").innerHTML=`<p class="hint" style="margin:0">Les phrases types s'insèrent d'un clic dans le paragraphe « Limites de prestation ». Elles sont gardées dans la bibliothèque${T&&CFG.libDir?", donc partagées avec les autres postes de l'agence":""}. Le libellé est le texte du bouton.</p>
+    $("#m-body").innerHTML=`<p class="hint" style="margin:0">Les phrases types s'insèrent d'un clic dans le paragraphe « Limites de prestation ». Elles sont gardées avec la bibliothèque${T?", dans son dossier, donc partagées avec les postes qui utilisent le même dossier":""}. Le libellé est le texte du bouton.</p>
     <table class="cats phr-t"><thead><tr><th style="width:170px">Libellé du bouton</th><th>Phrase insérée</th><th style="width:96px"></th></tr></thead><tbody>
     ${L.map(([lb,t],i)=>`<tr data-i="${i}"><td><input type="text" data-pk="0" value="${esc(lb)}" aria-label="Libellé du bouton"></td><td><textarea data-pk="1" rows="2" aria-label="Phrase insérée">${esc(t)}</textarea></td>
       <td class="act"><button class="mini" data-mv="-1" title="Monter">↑</button> <button class="mini" data-mv="1" title="Descendre">↓</button> <button class="mini" data-del title="Supprimer">✕</button></td></tr>`).join("")||'<tr><td colspan="3" class="hint">Aucune phrase type.</td></tr>'}
@@ -5425,7 +5535,7 @@ function openPhrases(){
 function openCats(){
   if(!CATS)CATS=[...CATS_DEF];
   const draw=()=>{
-    $("#m-body").innerHTML=`<p class="hint" style="margin:0">Les catégories sont communes à tous vos projets et à la bibliothèque${T&&CFG.libDir?", donc partagées avec les autres postes de l'agence":""}. Renommer une catégorie la met à jour partout.</p>
+    $("#m-body").innerHTML=`<p class="hint" style="margin:0">Les catégories sont communes à tous vos projets et à la bibliothèque${T?", donc partagées avec les postes qui utilisent le même dossier":""}. Renommer une catégorie la met à jour partout.</p>
     <table class="cats"><thead><tr><th>Catégorie</th><th class="r" style="width:110px">Utilisée</th><th style="width:220px"></th></tr></thead><tbody>
     ${CATS.map((c,i)=>{const u=catUse(c);return`<tr data-i="${i}"><td><input type="text" data-ck value="${esc(c)}" aria-label="Nom de la catégorie"></td><td class="u">${u?u+" fois":"—"}</td>
       <td class="act"><span data-rep hidden>remplacer par <select aria-label="Catégorie de remplacement">${CATS.filter((z,j)=>j!==i).map(z=>`<option>${esc(z)}</option>`).join("")}</select> <button class="btn armed" data-ok>Confirmer</button></span>
@@ -5452,107 +5562,107 @@ function openCats(){
   };
 }
 $("#b-cats").onclick=openCats;
+/* ---------- dossier de la bibliothèque ---------- */
+const fnorm=s=>norm(String(s||"").replace(/\.cazb$/i,"")).replace(/^[\d.\s\-–—_]+/,"").replace(/[^a-z0-9]+/g," ").trim();
+function fichiersLib(){const s=new Set(LIB_FILES.keys());[...BASE,...LOTB].forEach(x=>{if(x._f)s.add(x._f)});return[...s].sort((a,b)=>a.localeCompare(b,"fr"))}
+/* fichier existant dont le nom correspond au lot (« Menuiseries extérieures » → Menuiseries.cazb), le plus précis l'emporte */
+function fichierPour(lot){const k=fnorm(lot);if(!k)return null;let best=null,bl=0;
+  fichiersLib().forEach(f=>{const b=fnorm(f);if(b.length<4)return;if((k.includes(b)||b.includes(k))&&b.length>bl){best=f;bl=b.length}});return best}
+function nomFichier(lot){const t=String(lot||"").replace(/^[\d.\s\-–—_]+/,"").replace(/[\\/:*?"<>|]+/g," ").replace(/\s+/g," ").trim().slice(0,80);return(t||"Bibliothèque")+".cazb"}
+const libDirDef=()=>pjoin(pjoin(DIRS.documents||DIRS.data,"Prescrire"),"Bibliothèque");
+const libPtr=()=>pjoin(pjoin(DIRS.documents||DIRS.config,"Prescrire"),"reglages-communs.json");
+async function lirePointeur(){try{return JSON.parse(await inv("read_text",{path:libPtr()}))||{}}catch(e){return{}}}
+async function ecrirePointeur(o){const c=await lirePointeur();await inv("write_text",{path:libPtr(),content:JSON.stringify(Object.assign(c,o),null,1)})}
+/* Anciennes bibliothèques (un seul fichier bibliotheque-prescrire.json par application) : celle de Prescrire, de Prescrire Pro,
+   dans le dossier partagé choisi s'il y en avait un, sinon dans les données de l'application. */
+async function libAnciennes(){const out=[],re=/fr\.prescrire\.(pro|app|bib)/g,re1=/fr\.prescrire\.(pro|app|bib)/;
+  const une=(cfg,data)=>{const p=pjoin(cfg&&cfg.libDir||data,"bibliotheque-prescrire.json");if(!out.includes(p))out.push(p);if(cfg&&cfg.libDir&&!out.partage)out.partage=cfg.libDir};
+  une(CFG,DIRS.data);
+  if(re1.test(DIRS.config))for(const id of["fr.prescrire.pro","fr.prescrire.app"]){const cd=DIRS.config.replace(re,id),dd=DIRS.data.replace(re,id);if(cd===DIRS.config)continue;
+    let c=null;try{c=JSON.parse(await inv("read_text",{path:pjoin(cd,"reglages.json")}))}catch(e){dbg(e)}
+    if(c||await inv("mtime",{path:pjoin(dd,"bibliotheque-prescrire.json")}).catch(()=>null))une(c,dd)}
+  return out}
+/* Premier lancement : l'ancienne bibliothèque est copiée telle quelle dans « Bibliothèque.cazb » ; l'ancien fichier reste en place. */
+async function migrerAncienne(){let n=0,k=0;
+  for(const p of await libAnciennes()){if(REG.migres.includes(p))continue;
+    const txt=await inv("read_text",{path:p}).catch(()=>null);const d=txt!=null&&parseLib(txt);if(!d)continue;
+    const ids=new Set([...BASE,...LOTB].map(x=>x.id));
+    normBase(d.articles).forEach(a=>{if(ids.has(a.id))return;a._f=LIB_DEF;BASE.push(a);n++});
+    normLots(d.lots).forEach(L=>{if(ids.has(L.id))return;L._f=LIB_DEF;LOTB.push(L);n++});
+    if(!REG.mt&&!k)lireReg(d,true);REG.migres.push(p);k++}
+  if(n)LIB_DIRTY.add(LIB_DEF);
+  /* dossier vide et aucune ancienne bibliothèque : bibliothèque de départ */
+  if(!LIB_FILES.size&&!BASE.length&&!LOTB.length&&!k){BASE=baseDef();LOTB=lotbDef();[...BASE,...LOTB].forEach(x=>x._f=LIB_DEF);LIB_DIRTY.add(LIB_DEF)}
+  resnap();
+  if(n)setTimeout(()=>toast(`Votre bibliothèque (${n} fiche${n>1?"s":""}) est désormais rangée dans « ${LIB_DEF} », dans le dossier ${LIB_DIR}. L'ancien fichier est conservé à part.`,8000),1200)}
+async function loadSharedLib(){
+  const c=await lirePointeur();
+  if(c.libDir)LIB_DIR=c.libDir;
+  else{/* la première fois : le dossier partagé que l'une des applications utilisait déjà, sinon Documents/Prescrire/Bibliothèque */
+    LIB_DIR=CFG.libDir||(await libAnciennes()).partage||libDirDef();try{await ecrirePointeur({libDir:LIB_DIR})}catch(e){dbg(e)}}
+  BASE=[];LOTB=[];TOMB=[];LIB_FILES=new Map();LIB_DIRTY=new Set();REG={mt:0,sig:"",migres:[]};resnap();LIB_ERR="";
+  try{await lireDossier(true)}
+  catch(e){/* dossier absent : normal la première fois pour le dossier par défaut ; sinon (disque réseau injoignable), on attend */
+    if(LIB_DIR!==libDirDef()&&await inv("mtime",{path:LIB_DIR}).catch(()=>null)===null){LIB_ERR=String(e);return}}
+  await migrerAncienne();
+  if(LIB_DIRTY.size||regSig()!==REG.sig)await flushBase();
+}
 function libStatus(){
   const el=$("#lb-loc");if(!el)return;
-  if(!T){el.innerHTML=`<span class="hint">Bibliothèque conservée dans ce navigateur · ${BASE.length} articles. Dans l'application Prescrire, elle peut être partagée entre les postes.</span>`;return}
-  const bib=window.PRESCRIRE_MODE==="bib";
-  if(PROJLIB){el.innerHTML=`<span class="dotc ${LIB_ERR?"bad":""}" style="background:var(--accent)"></span><span class="hint" style="flex:1;min-width:0;overflow-wrap:anywhere">${LIB_ERR?"Fichier injoignable : "+esc(LIB_ERR)+" · ":""}<b>Bibliothèque du projet</b> : <b>${esc(PROJLIB)}</b> · ${BASE.length} articles</span><button class="btn" id="lb-unl" title="Revenir à la bibliothèque ${CFG.libDir?"de l'agence":"de ce poste"}">Délier le projet</button>`;
-    $("#lb-unl").onclick=unlinkProjLib;return}
-  el.innerHTML=`<span class="dotc ${LIB_ERR?"bad":""}"></span><span class="hint" style="flex:1;min-width:0;overflow-wrap:anywhere">${LIB_ERR?"Dossier injoignable : "+esc(LIB_ERR)+" · ":""}Bibliothèque ${CFG.libDir?"partagée":"de ce poste"} : <b>${esc(LIB_PATH||"")}</b> · ${BASE.length} articles</span><button class="btn" id="lb-dir">Changer de dossier…</button>${CFG.libDir?'<button class="btn" id="lb-local">Revenir à la bibliothèque de ce poste</button>':""}${bib?"":'<button class="btn" id="lb-pnew" title="Bibliothèque propre au projet ouvert">Nouvelle bibliothèque vide…</button><button class="link" id="lb-plink">relier une bibliothèque existante au projet</button>'}`;
-  $("#lb-dir").onclick=chooseLibDir;{const b=$("#lb-pnew");if(b)b.onclick=openNewProjLib;const k=$("#lb-plink");if(k)k.onclick=linkProjLib}
-  const lo=$("#lb-local");if(lo)lo.onclick=()=>setLibDir(null,"keep");
+  if(!T){el.innerHTML=`<span class="hint">Bibliothèque conservée dans ce navigateur · ${BASE.length} articles. Dans l'application Prescrire, elle est rangée en fichiers .cazb dans un dossier, partageable entre les postes.</span>`;return}
+  const nf=fichiersLib().length,def=DIRS&&LIB_DIR===libDirDef();
+  el.innerHTML=`<span class="dotc ${LIB_ERR?"bad":""}"></span><span class="hint" style="flex:1;min-width:0;overflow-wrap:anywhere">${LIB_ERR?"Dossier injoignable : "+esc(LIB_ERR)+" · ":""}Dossier de la bibliothèque : <b>${esc(LIB_DIR||"")}</b> · ${nf} fichier${nf>1?"s":""} .cazb · ${BASE.length} articles · ${LOTB.length} fiche${LOTB.length>1?"s":""} lot</span><button class="btn" id="lb-dir">Changer de dossier…</button>${def?"":'<button class="btn" id="lb-local">Revenir au dossier par défaut</button>'}`;
+  $("#lb-dir").onclick=chooseLibDir;const lo=$("#lb-local");if(lo)lo.onclick=()=>setLibDir(libDirDef());
 }
 async function chooseLibDir(){
-  const dir=await T.dialog.open({directory:true,multiple:false,title:"Dossier de la bibliothèque partagée"});
-  if(!dir)return;
-  const target=pjoin(dir,"bibliotheque-prescrire.json");
-  const exists=await inv("mtime",{path:target}).catch(()=>null);
-  if(!exists)return setLibDir(dir,"push");
-  const txt=await inv("read_text",{path:target}).catch(()=>"");const d=parseLib(txt)||{articles:[]};
-  openModal("Une bibliothèque existe déjà dans ce dossier",`<p>Le dossier contient une bibliothèque de <b>${(d.articles||[]).length} articles</b>. Votre bibliothèque actuelle en compte ${BASE.length}.</p>`,
-    `<button class="btn" data-m="cancel">Annuler</button><button class="btn" id="ld-merge">Y ajouter mes articles</button><button class="btn primary" id="ld-use">Utiliser celle du dossier</button>`);
-  $("#ld-use").onclick=()=>{closeModal();setLibDir(dir,"use")};
-  $("#ld-merge").onclick=()=>{closeModal();setLibDir(dir,"merge")};
+  const dir=await T.dialog.open({directory:true,multiple:false,title:"Dossier de la bibliothèque (fichiers .cazb)"});
+  if(!dir||dir===LIB_DIR)return;
+  const noms=(await inv("list_dir",{path:dir}).catch(()=>[])||[]).filter(nm=>/\.cazb$/i.test(nm)&&!/^[.~]/.test(nm)),cur=fichiersLib();
+  if(noms.length||!cur.length)return setLibDir(dir);
+  openModal("Dossier sans bibliothèque",`<p>Ce dossier ne contient aucun fichier .cazb. Votre bibliothèque actuelle en compte ${cur.length} (${BASE.length} articles).</p><p class="hint">Copier les fichiers les met en commun dans ce dossier, par exemple sur le serveur de l'agence. Les fichiers actuels restent aussi à leur place.</p>`,
+    `<button class="btn" data-m="cancel">Annuler</button><button class="btn" id="ld-empty">Partir d'un dossier vide</button><button class="btn primary" id="ld-copy">Y copier mes ${cur.length} fichier${cur.length>1?"s":""}</button>`);
+  $("#ld-empty").onclick=()=>{closeModal();setLibDir(dir,true)};
+  $("#ld-copy").onclick=async()=>{closeModal();
+    try{for(const f of cur){const own=propre(f);await inv("write_text",{path:pjoin(dir,f),content:fileDoc({articles:BASE.filter(own),lots:LOTB.filter(own),suppr:[]})})}
+      await inv("write_text",{path:pjoin(dir,LIB_REG),content:JSON.stringify({format:"prescrire-reglages-bibliotheque",version:1,categories:catList(),catsMaj:CATS_MAJ,...(Array.isArray(PHR)?{phrases:PHR,phrMaj:PHR_MAJ}:{}),ordre:ORD,ordMaj:ORD_MAJ,migres:REG.migres},null,1)})}
+    catch(e){return toast("Copie impossible : "+e,6000)}
+    setLibDir(dir,true)};
 }
-async function setLibDir(dir,mode){
-  CFG.libDir=dir||null;try{await inv("write_text",{path:CFG_PATH,content:JSON.stringify(CFG,null,1)})}catch(e){dbg(e)}
-  await loadSharedLib(mode);openLib();
-  toast(dir?"Bibliothèque partagée : "+dir:"Bibliothèque de ce poste.",4000);
+async function setLibDir(dir,reopen){
+  if(sbT){clearTimeout(sbT);await flushBase()}while(FLUSHING)await new Promise(r=>setTimeout(r,50));
+  try{await ecrirePointeur({libDir:dir})}catch(e){return toast("Réglage impossible à enregistrer : "+e,6000)}
+  await loadSharedLib();if(reopen||$("#lb-loc"))openLib();libHints();if(BIB.on)bibRender();
+  toast("Dossier de la bibliothèque : "+dir,4000);
 }
-/* Autres bibliothèques du même dossier (.cazb ou .json, par exemple des fiches partagées ou produites ailleurs) :
-   elles sont lues et réunies à la bibliothèque partagée. Les fiches sans identifiant en reçoivent un stable,
-   tiré du nom du fichier, du lot et du nom de la fiche, pour ne pas être dupliquées à chaque lecture. */
-let EXTRA_MT={},EXTRA_N=0;
-const libHash=t=>{let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
-async function libExtras(force){
-  if(!T||!LIB_PATH||PROJLIB)return 0;const dir=CFG.libDir||DIRS.data;let names;
-  try{names=await inv("list_dir",{path:dir})}catch(e){return 0}
-  const main=LIB_PATH.split(/[\\/]/).pop().toLowerCase();let n=0,cnt=0;
-  for(const nm of names||[]){
-    if(!/\.(cazb|json)$/i.test(nm)||nm.toLowerCase()===main||/^\./.test(nm)||/^(reglages|config)/i.test(nm))continue;
-    const p=pjoin(dir,nm),mt=await inv("mtime",{path:p}).catch(()=>0)||0;
-    const txt=force||EXTRA_MT[p]!==mt?await inv("read_text",{path:p}).catch(()=>null):null;
-    if(txt===null){if(EXTRA_MT[p]===mt&&EXTRA_MT[p+"#n"])cnt++;continue}
-    EXTRA_MT[p]=mt;const d=parseLib(txt);if(!d||!(d.articles||[]).length&&!(d.lots||[]).length){EXTRA_MT[p+"#n"]=0;continue}
-    const A=(d.articles||[]).filter(a=>a&&a.nom).map(a=>a.id?a:Object.assign({},a,{id:"b"+libHash(nm+"|"+(a.lot||"")+"|"+a.nom)}));
-    const L=(d.lots||[]).filter(l=>l&&l.nom).map(l=>l.id?l:Object.assign({},l,{id:"l"+libHash(nm+"|"+l.nom)}));
-    applyMerge(mergeLib({articles:A,lots:L}));EXTRA_MT[p+"#n"]=1;n++;cnt++}
-  EXTRA_N=cnt;return n}
-async function loadSharedLib(mode){
-  LIB_PATH=PROJLIB||pjoin(CFG.libDir||DIRS.data,"bibliotheque-prescrire.json");
-  const txt=await inv("read_text",{path:LIB_PATH}).catch(()=>null);
-  const d=txt?parseLib(txt):null;
-  if(d&&mode!=="push"&&mode!=="merge"){BASE=normBase(d.articles);LOTB=normLots(d.lots);if(Array.isArray(d.categories)&&d.categories.length){CATS=d.categories;CATS_MAJ=d.catsMaj||0}if(Array.isArray(d.phrases)){PHR=d.phrases;PHR_MAJ=d.phrMaj||0}ORD=Array.isArray(d.ordre)?d.ordre:[];ORD_MAJ=d.ordMaj||0;TOMB=[];resnap();LIB_MTIME=await inv("mtime",{path:LIB_PATH}).catch(()=>0)||0;LIB_ERR="";
-    if(await libExtras(true)){resnap();if(!covers(d))await flushBase()}return}
-  if(d&&mode==="merge"){BASE.forEach(a=>{a.maj=a.maj||Date.now();a.par=a.par||ME})}
-  resnap();await flushBase();
-}
-/* Bibliothèque du projet : un fichier de bibliothèque propre au projet (S.projet.biblio), chargé à l'ouverture
-   du projet à la place de celle du poste ou de l'agence ; on y revient en fermant le projet ou en le déliant. */
-let PROJLIB=null,PLSYNC=false;
-async function libSwitch(path){if(sbT){clearTimeout(sbT);await flushBase()}while(FLUSHING)await new Promise(r=>setTimeout(r,50));
-  PROJLIB=path||null;EXTRA_MT={};await loadSharedLib(null);libStatus();if($("#lb-list")){libList();libEdit();addCount()}
-  libHints()}
-async function projLibSync(){if(!T||!DIRS||window.PRESCRIRE_MODE==="bib"||PLSYNC)return;PLSYNC=true;
-  try{const want=S&&S.projet&&S.projet.biblio||null;
-    if(!want){if(PROJLIB){await libSwitch(null);toast("Retour à la bibliothèque "+(CFG.libDir?"de l'agence.":"de ce poste."),3000)}return}
-    if(want===PROJLIB)return;
-    let p=want;if(!await inv("mtime",{path:p}).catch(()=>null)){const near=S.chemin?pjoin(pdir(S.chemin),pbase(want)):null;
-      if(near&&await inv("mtime",{path:near}).catch(()=>null)){p=near;S.projet.biblio=near;save()}else{if(PROJLIB)await libSwitch(null);return projLibMissing(want)}}
-    await libSwitch(p);toast(`Bibliothèque du projet : ${pbase(p)} (${BASE.length} article${BASE.length>1?"s":""}).`,3500)}
-  finally{PLSYNC=false}}
-function projLibMissing(p){openModal("Bibliothèque du projet introuvable",`<p>Ce projet est relié à la bibliothèque <b>${esc(pbase(p))}</b>, mais le fichier n'est plus à cet endroit :</p><p class="hint" style="word-break:break-all">${esc(p)}</p>
-    <p>Le fichier a peut-être été déplacé, ou le disque réseau n'est pas accessible. En attendant, Prescrire utilise la bibliothèque ${CFG.libDir?"de l'agence":"de ce poste"} ; le lien du projet est conservé et rien n'est perdu.</p>`,
-    `<button class="btn" id="pm-unl">Délier le projet</button><span style="flex:1"></span><button class="btn" data-m="cancel">Plus tard</button><button class="btn primary" id="pm-find">Rechercher le fichier…</button>`);
-  $("#pm-find").onclick=async()=>{const f=await T.dialog.open({multiple:false,title:"Bibliothèque du projet",filters:[{name:"Bibliothèque",extensions:["json","cazb"]}]});if(!f)return;closeModal();S.projet.biblio=f;save();projLibSync()};
-  $("#pm-unl").onclick=()=>{closeModal();delete S.projet.biblio;save();toast("Projet délié : il utilise la bibliothèque "+(CFG.libDir?"de l'agence.":"de ce poste."),3500)}}
-/* « Nouvelle bibliothèque vide… » : fichier neuf, relié au projet ouvert */
-function openNewProjLib(){reindex();const used=new Set(),ul=new Set();walkP(S.tree,n=>{const a=baseOf(n);if(a)used.add(a.id)});(function w(a){a.forEach(g=>{if(g.kind==="g"){if(g.blot)ul.add(g.blot);w(g.children)}})})(S.tree);
-  openModal("Nouvelle bibliothèque pour ce projet",`<p>Prescrire crée un fichier de bibliothèque et le relie au projet <b>${esc(S.projet.nom||"")}</b>. À chaque ouverture du projet, c'est elle qui est utilisée ; en le fermant, vous retrouvez la bibliothèque ${CFG.libDir?"de l'agence":"de ce poste"}.</p>
-    <fieldset><legend>Contenu de départ</legend><div class="optrow">
-      <label class="opt"><input type="radio" name="pl-src" value="vide" checked><span><b>Vide</b><small>Aucun article : une bibliothèque ex nihilo</small></span></label>
-      <label class="opt"><input type="radio" name="pl-src" value="proj" ${used.size?"":"disabled"}><span><b>Articles utilisés dans ce projet</b><small>${used.size} article${used.size>1?"s":""}${ul.size?` et ${ul.size} fiche${ul.size>1?"s":""} lot`:""}, copiés</small></span></label></div></fieldset>
-    <p class="hint" style="margin:8px 0 0">Les catégories et les phrases types de la bibliothèque actuelle sont reprises, pour garder le même classement. Les prestations du projet absentes de la nouvelle bibliothèque restent dans le projet ; l'onglet « À ajouter » permet de les y verser au cas par cas.</p>`,
-    `<button class="btn" data-m="cancel">Annuler</button><button class="btn primary" id="pl-go">Choisir l'emplacement…</button>`,{focus:false});
-  $("#pl-go").onclick=async()=>{const proj=$("#m-body").querySelector('input[name="pl-src"]:checked').value==="proj";
-    const path=await T.dialog.save({defaultPath:pjoin(S.chemin?pdir(S.chemin):(LASTDIR||DIRS.documents||""),`Bibliothèque - ${slug(S.projet.nom)}.json`),filters:[{name:"Bibliothèque Prescrire",extensions:["json"]}]});if(!path)return;
-    const now=Date.now(),A=proj?BASE.filter(a=>used.has(a.id)).map(a=>Object.assign(JSON.parse(JSON.stringify(a)),{maj:now})):[],L=proj?LOTB.filter(x=>ul.has(x.id)).map(x=>Object.assign(JSON.parse(JSON.stringify(x)),{maj:now})):[];
-    try{await inv("write_text",{path,content:libDoc({categories:catList(),catsMaj:CATS_MAJ,phrases:PHR,phrMaj:PHR_MAJ,articles:A,lots:L,suppr:[]})})}catch(e){return toast("Création impossible : "+e,6000)}
-    closeModal();S.projet.biblio=path;save();await libSwitch(path);openLib();toast(`Bibliothèque du projet créée : ${pbase(path)}. Enregistrez le projet pour garder le lien.`,5000)}}
-async function linkProjLib(){const f=await T.dialog.open({multiple:false,title:"Relier une bibliothèque à ce projet",filters:[{name:"Bibliothèque",extensions:["json","cazb"]}]});if(!f)return;
-  const d=parseLib(await inv("read_text",{path:f}).catch(()=>"")||"");if(!d)return toast("Ce fichier n'est pas une bibliothèque Prescrire.",4000);
-  S.projet.biblio=f;save();await libSwitch(f);openLib();toast(`Projet relié à ${pbase(f)}. Enregistrez le projet pour garder le lien.`,4500)}
-async function unlinkProjLib(){delete S.projet.biblio;save();await libSwitch(null);openLib();toast("Projet délié : retour à la bibliothèque "+(CFG.libDir?"de l'agence.":"de ce poste."),3500)}
+/* Ancienne « bibliothèque du projet » (fichier relié au projet) : ses fiches sont reprises dans la bibliothèque intégrée au projet,
+   le lien est retiré. Rien n'est versé dans le dossier de la bibliothèque : l'onglet « À ajouter » le propose au cas par cas. */
+async function projLibAncienne(){if(!T||!S||!S.projet||!S.projet.biblio||window.PRESCRIRE_MODE==="bib")return;
+  const want=S.projet.biblio;let p=want;
+  if(!await inv("mtime",{path:p}).catch(()=>null)){const near=S.chemin?pjoin(pdir(S.chemin),pbase(want)):null;if(near&&await inv("mtime",{path:near}).catch(()=>null))p=near;else return}
+  const d=parseLib(await inv("read_text",{path:p}).catch(()=>"")||"");if(!d)return;
+  const B=projBib(),src=pbase(p);let n=0;
+  normBase(d.articles).forEach(a=>{if(!B.articles.some(x=>x.id===a.id)){a.src=src;B.articles.push(a);n++}});
+  normLots(d.lots).forEach(L=>{if(!B.lots.some(x=>x.id===L.id)){L.src=src;B.lots.push(L);n++}});
+  S.projet.biblioAncien=want;delete S.projet.biblio;save();libHints();
+  toast(`La bibliothèque reliée à ce projet (${src}) est reprise dans le projet lui-même${n?` (${n} fiche${n>1?"s":""})`:""}. Onglet « À ajouter » de la Bibliothèque pour verser ses fiches dans vos fichiers .cazb.`,8000)}
+/* « Fichier de la bibliothèque » d'un article ou d'une fiche lot : le changer déplace la fiche d'un fichier .cazb à l'autre */
+function ficSel(id,cur,lot){const F=fichiersLib(),neu=nomFichier(lot||"Bibliothèque");
+  return`<select id="${id}">${[...new Set([...F,cur||LIB_DEF,...(lot&&!F.includes(neu)?[neu]:[])])].map(f=>`<option value="${esc(f)}" ${f===(cur||LIB_DEF)?"selected":""}>${esc(f)}${F.includes(f)?"":" (nouveau fichier)"}</option>`).join("")}<option value="__new">Autre nouveau fichier…</option></select><input type="text" id="${id}-n" hidden placeholder="Nom du nouveau fichier, puis Entrée" style="margin-top:4px;width:100%">`}
+function ficBind(id,x,after){const s=$("#"+id);if(!s)return;const t=$("#"+id+"-n");
+  const go=f=>{if(!f||f===x._f)return;x._f=f;saveBase();after();toast(`Rangée dans « ${f} ».`,2500)};
+  s.onchange=()=>{if(s.value==="__new"){t.hidden=false;t.focus();return}t.hidden=true;go(s.value)};
+  t.onkeydown=e=>{if(e.key==="Enter"){const v=t.value.trim();if(v)go(nomFichier(v.replace(/\.cazb$/i,"")))}else if(e.key==="Escape"){t.hidden=true;s.value=x._f||LIB_DEF}}}
 function libLots(){return[...new Set(BASE.map(a=>a.lot).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fr"))}
 function libTab(t){const mb=$("#m-body");mb.querySelectorAll("[data-lt]").forEach(z=>z.setAttribute("aria-selected",z.dataset.lt===t));
   $("#lb-art").hidden=t!=="art";$("#lb-dbl").hidden=t!=="dbl";$("#lb-lotp").hidden=t!=="lot";$("#lb-add").hidden=t!=="add";if(t==="add")addView();else if(t==="dbl")dblView();else if(t==="lot"){lotbList();lotbEdit()}else{libList();libEdit()}dblCount()}
 function libList(){
   {const c=$("#lb-nart");if(c)c.textContent=BASE.length}
   const sel=$("#lb-lot");if(sel){const lots=libLots();sel.innerHTML=`<option value="">Tous les lots (${BASE.length})</option>`+lots.map(l=>`<option ${l===LIB.lot?"selected":""} value="${esc(l)}">${esc(l)} (${BASE.filter(a=>a.lot===l).length})</option>`).join("")+`<option value="__none" ${LIB.lot==="__none"?"selected":""}>Sans lot</option>`}
+  const fs=$("#lb-fic");if(fs){const F=fichiersLib();if(LIB.fic&&!F.includes(LIB.fic))LIB.fic="";fs.innerHTML=`<option value="">Tous les fichiers (${F.length})</option>`+F.map(f=>`<option ${f===LIB.fic?"selected":""} value="${esc(f)}">${esc(f)} (${BASE.filter(a=>a._f===f).length})</option>`).join("")}
   const words=norm(LIB.q).split(/\s+/).filter(Boolean);
-  const list=BASE.filter(a=>(!LIB.lot||(LIB.lot==="__none"?!a.lot:a.lot===LIB.lot))&&words.every(w=>norm(a.nom+" "+a.desc).includes(w)))
+  const list=BASE.filter(a=>(!LIB.lot||(LIB.lot==="__none"?!a.lot:a.lot===LIB.lot))&&(!LIB.fic||a._f===LIB.fic)&&words.every(w=>norm(a.nom+" "+a.desc).includes(w)))
     .sort((a,b)=>(a.lot||"~").localeCompare(b.lot||"~","fr")||a.nom.localeCompare(b.nom,"fr"));
-  $("#lb-list").innerHTML=list.length?`<table class="lt"><thead><tr><th>Article</th><th>U</th><th class="r">Prix HT</th></tr></thead><tbody>${list.map(a=>`<tr class="it ${a.id===LIB.sel?"on":""}" data-a="${a.id}"><td>${esc(a.nom)}<div class="lotc">${esc(a.lot||"Sans lot")}</div></td><td>${esc(a.u)}</td><td class="r">${prixAge(a)?'<span class="oldp" title="Prix non révisé depuis '+prixAge(a)+' mois">⚠</span> ':""}${nf.format(a.prix)}</td></tr>`).join("")}</tbody></table>`
+  $("#lb-list").innerHTML=list.length?`<table class="lt"><thead><tr><th>Article</th><th>U</th><th class="r">Prix HT</th></tr></thead><tbody>${list.map(a=>`<tr class="it ${a.id===LIB.sel?"on":""}" data-a="${a.id}"><td>${esc(a.nom)}<div class="lotc">${esc(a.lot||"Sans lot")}${T&&a._f&&!LIB.fic?" · "+esc(a._f):""}</div></td><td>${esc(a.u)}</td><td class="r">${prixAge(a)?'<span class="oldp" title="Prix non révisé depuis '+prixAge(a)+' mois">⚠</span> ':""}${nf.format(a.prix)}</td></tr>`).join("")}</tbody></table>`
     :`<div class="empty">Aucun article ne correspond.</div>`;
 }
 function libEdit(){
@@ -5560,6 +5670,7 @@ function libEdit(){
   if(!a){box.innerHTML=`<div class="empty">Sélectionnez un article pour le modifier.<br><br>Pour reprendre vos bordereaux existants, utilisez « Importer depuis Excel » : une colonne Désignation suffit, les colonnes Unité, Prix, Descriptif et Lot sont reconnues si elles existent. Les DPGF exportées par Prescrire s'importent aussi.</div>`;return}
   const usedIn=flatP(S.tree).filter(n=>n.bid===a.id||norm(n.nom)===norm(a.nom)).length;
   box.innerHTML=`<div class="f"><label for="lb-nom">Désignation</label><input type="text" id="lb-nom" value="${esc(a.nom)}"></div>
+    ${libFic()?`<div class="f"><label for="lb-fich">Fichier de la bibliothèque</label>${ficSel("lb-fich",a._f,a.lot)}</div>`:""}
     <div class="f"><label for="lb-lotf">Lot</label><input type="text" id="lb-lotf" value="${esc(a.lot)}" list="lb-lots"><datalist id="lb-lots">${libLots().map(l=>`<option value="${esc(l)}">`).join("")}</datalist></div>
     <div class="grid2"><div class="f"><label for="lb-cat">Catégorie</label><select id="lb-cat">${[...new Set([...catList(),a.cat].filter(Boolean))].map(c=>`<option ${c===a.cat?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
     <div class="grid2"><div class="f"><label for="lb-u">Unité</label><select id="lb-u">${[...new Set([...UNITES,a.u])].map(u=>`<option ${u===a.u?"selected":""}>${esc(u)}</option>`).join("")}</select></div>
@@ -5573,6 +5684,7 @@ function libEdit(){
     <div class="actions"><span style="flex:1"></span><button class="btn danger" id="lb-del">Supprimer l'article</button></div>`;
   const set=(k,v)=>{a[k]=v;saveBase();libList()};
   $("#lb-nom").oninput=e=>set("nom",e.target.value);$("#lb-lotf").oninput=e=>set("lot",e.target.value.trim());
+  ficBind("lb-fich",a,()=>{libList();libEdit()});
   $("#lb-cat").onchange=e=>set("cat",e.target.value);$("#lb-u").onchange=e=>set("u",e.target.value);
   $("#lb-prix").oninput=e=>set("prix",num(e.target.value));$("#lb-desc").oninput=e=>{a.desc=e.target.value;saveBase()};
   {const h=$("#lb-clx");if(h){const o={get:()=>clList(a),set:L=>{a.cls=L},after:()=>saveBase(),struct:()=>saveBase(),redraw:()=>{h.innerHTML=clEdHTML(clList(a),{tpl:true});clEdBind(h,o)}};clEdBind(h,o)}}
@@ -6328,7 +6440,7 @@ function openParams(tab){
         <div><button class="btn" id="ag-reued">Modifier les types…</button>${Array.isArray(A.reuT)?' <button class="link" id="ag-reudef">Rétablir les types proposés par Prescrire</button>':""}</div></div>`}
     default:return`${typeof getTheme!=="function"?"":`<div class="f"><label>Apparence <span class="hint" style="text-transform:none;letter-spacing:0;font-weight:400">· mode clair ou sombre de Prescrire</span></label><div><span class="seg ag-th" role="radiogroup" aria-label="Apparence">${[["auto","Comme l'ordinateur"],["light","Clair"],["dark","Sombre"]].map(([k,l])=>`<button type="button" role="radio" data-th="${k}" aria-checked="${getTheme()===k}">${l}</button>`).join("")}</span></div></div>`}
       <div class="f"><span class="lab">Version</span><div class="par-row"><span>Prescrire ${esc(APP_VERSION.replace(/\.0$/,""))}</span><button class="link" id="ag-new">Nouveautés…</button>${T&&false?'<button class="btn" id="ag-maj">Rechercher une mise à jour</button>':""}</div></div>
-      ${T?`<div class="f"><span class="lab">Bibliothèque d'articles</span><div class="par-row"><span class="hint" style="overflow-wrap:anywhere;min-width:0">${typeof PROJLIB!=="undefined"&&PROJLIB?"Bibliothèque du projet : "+esc(PROJLIB):(CFG.libDir?"Partagée : ":"De ce poste : ")+esc(LIB_PATH||"")}</span><button class="btn" id="ag-lib">Changer de dossier…</button></div></div>`:`<p class="hint" style="margin:0">Dans le navigateur, les réglages et la bibliothèque sont gardés dans ce navigateur. Dans l'application installée, la bibliothèque peut être partagée entre les postes.</p>`}`}};
+      ${T?`<div class="f"><span class="lab">Bibliothèque d'articles</span><div class="par-row"><span class="hint" style="overflow-wrap:anywhere;min-width:0">Dossier des fichiers .cazb : ${esc(LIB_DIR||"")}</span><button class="btn" id="ag-lib">Changer de dossier…</button></div></div>`:`<p class="hint" style="margin:0">Dans le navigateur, les réglages et la bibliothèque sont gardés dans ce navigateur. Dans l'application installée, la bibliothèque est rangée en fichiers .cazb dans un dossier, partageable entre les postes.</p>`}`}};
   const draw=()=>`<div class="par"><nav class="par-nav" role="tablist" aria-orientation="vertical" aria-label="Rubriques des paramètres">${PAR_TABS.map(([k,l])=>`<button type="button" role="tab" data-pt="${k}" aria-selected="${PAR_T===k}">${l}</button>`).join("")}</nav><div class="par-p" role="tabpanel">${pane()}</div></div>`;
   openModal("Paramètres",draw(),`<button class="btn primary" data-m="close">Fermer</button>`,{focus:false});
   const body=$("#m-body");
@@ -6724,7 +6836,7 @@ document.querySelectorAll(".split").forEach(sp=>{
     if(which===1)UI.w1+=d;else UI.w3-=d;clampW();saveUI();layoutCols()});
 });
 window.addEventListener("resize",()=>{clampW();layoutCols()});
-function boot(){homeHide();setTimeout(hReset,0);reindex();recalcAll();renderHead();renderTree();$("#v-lots").setAttribute("aria-pressed",S.view==="lots");$("#v-lieux").setAttribute("aria-pressed",S.view==="lieux");setTab("dash");renderFiche();persist();if(T&&DIRS)setTimeout(projLibSync,0)}
+function boot(){projBibInit();homeHide();setTimeout(hReset,0);reindex();recalcAll();renderHead();renderTree();$("#v-lots").setAttribute("aria-pressed",S.view==="lots");$("#v-lieux").setAttribute("aria-pressed",S.view==="lieux");setTab("dash");renderFiche();persist();if(T&&DIRS)setTimeout(projLibAncienne,0)}
 async function drainPending(){const list=await inv("take_pending").catch(()=>[]);const p=list&&list[list.length-1];if(!p)return;
   if(window.PRESCRIRE_MODE==="bib"){if(/\.(cazb|json)$/i.test(p))bibOpenPath(p);return}
   if(/\.cazb$/i.test(p))return inv("read_text",{path:p}).then(importLibText).catch(e=>toast("Lecture impossible : "+e,6000));
@@ -6753,7 +6865,7 @@ async function initApp(){
   try{
     DIRS=await inv("app_dirs");if(window.PRESCRIRE_MODE==="bib")["config","data"].forEach(k=>{DIRS[k]=DIRS[k].replace(/fr\.prescrire\.bib/g,"fr.prescrire.app")});ME=await inv("whoami");CFG_PATH=pjoin(DIRS.config,"reglages.json");
     CFG=JSON.parse(await inv("read_text",{path:CFG_PATH}).catch(()=>"{}")||"{}");if(CFG.nom)ME=CFG.nom;
-    await loadSharedLib(null);await projLibSync();
+    await loadSharedLib();projBibInit();await projLibAncienne();libHints();if(BIB.on)bibRender(true);
     if(S.chemin)takeLock(S.chemin);
   }catch(e){LIB_ERR=String(e);toast("Bibliothèque injoignable : "+e,8000)}
   setInterval(()=>reloadLib(false),15000);
