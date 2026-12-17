@@ -1,0 +1,25 @@
+# Prescrire
+
+> Logiciel de bureau libre et gratuit (licence GNU GPL v3) pour rédiger les pièces écrites des marchés de travaux : CCTP (cahier des clauses techniques particulières) et DPGF (décomposition du prix global et forfaitaire). Conçu par Casimir Chauvin, architecte maître d'œuvre (DE HMONP), pour les architectes, maîtres d'œuvre, économistes de la construction et bureaux d'études. Interface en français. macOS, Windows 10 et 11 ; essai possible dans le navigateur.
+
+## Ce que fait Prescrire (édition libre, gratuite)
+- Rédaction du CCTP par lots, sous-lots et prestations, à partir d'une bibliothèque d'articles partagée par l'agence, avec les DTU de référence par lot. Export Word (modèle de l'agence) ou PDF.
+- DPGF en Excel tirée de la même source que le CCTP : version maître d'ouvrage avec prix, cadre vierge pour les entreprises avec totaux par formules.
+- Quantités par pièce (surface, périmètre, hauteur) avec formules.
+- Analyse des offres : import des DPGF remplies par les entreprises, comparaison à l'estimation, moins-disant, écarts de plus de 20 % et prix manquants signalés, export Excel.
+- Phases de l'esquisse (ESQ) à la réception (AOR), indices figés et comparables.
+- Projets enregistrés dans des fichiers ouverts (.caz), bibliothèques en .cazb.
+
+## Prescrire BIB
+Gestionnaire gratuit des bibliothèques de l'agence : fiches lots, articles types, prix de référence, repérage des doublons.
+
+## Prescrire Pro (édition payante, prix à déterminer)
+Ajoute la notation des offres, le planning, le suivi administratif et financier, les courriers, les comptes rendus de chantier, la réception des travaux et l'application tablette Prescrire Chantier. Essai gratuit de 30 jours sur demande ; une licence pour 3 postes.
+
+## Pages
+- Accueil : https://prescrire.pro/
+- Logiciel CCTP : https://prescrire.pro/logiciel-cctp/
+- DPGF Excel : https://prescrire.pro/dpgf-excel/
+- Analyse des offres : https://prescrire.pro/analyse-des-offres/
+- Téléchargement : https://prescrire.pro/#telecharger
+- Code source : https://github.com/caschauvin-star/prescrire

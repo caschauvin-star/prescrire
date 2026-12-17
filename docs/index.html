@@ -3,408 +3,114 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prescrire — CCTP, DPGF et suivi de chantier pour maîtres d'œuvre</title>
-  <meta name="description" content="Logiciel gratuit et libre pour rédiger vos CCTP et DPGF, analyser les offres et suivre le chantier. Conçu par un architecte maître d&#x27;œuvre, pour macOS et Windows.">
+  <title>Prescrire — logiciel CCTP et DPGF gratuit pour maîtres d'œuvre</title>
+  <meta name="description" content="Logiciel gratuit et libre pour rédiger vos CCTP et DPGF, analyser les offres et suivre le chantier. Conçu par un architecte maître d'œuvre, pour macOS et Windows.">
   <link rel="canonical" href="https://prescrire.pro/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Prescrire">
   <meta property="og:url" content="https://prescrire.pro/">
-  <meta property="og:title" content="Prescrire — logiciel gratuit de CCTP et DPGF pour maîtres d'œuvre">
-  <meta property="og:description" content="Logiciel gratuit et libre pour rédiger vos CCTP et DPGF, analyser les offres et suivre le chantier. Conçu par un architecte maître d&#x27;œuvre, pour macOS et Windows.">
+  <meta property="og:title" content="Prescrire — logiciel CCTP et DPGF gratuit pour maîtres d'œuvre">
+  <meta property="og:description" content="Logiciel gratuit et libre pour rédiger vos CCTP et DPGF, analyser les offres et suivre le chantier. Conçu par un architecte maître d'œuvre, pour macOS et Windows.">
   <meta property="og:image" content="https://prescrire.pro/captures/partage.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Prescrire", "alternateName": "Prescrire CCTP", "url": "https://prescrire.pro/", "description": "Logiciel gratuit et libre pour rédiger vos CCTP et DPGF, analyser les offres et suivre le chantier. Conçu par un architecte maître d'œuvre, pour macOS et Windows.", "applicationCategory": "BusinessApplication", "applicationSubCategory": "Rédaction de CCTP et DPGF", "operatingSystem": "macOS, Windows", "inLanguage": "fr", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "image": "https://prescrire.pro/captures/tableau-de-bord.jpg", "downloadUrl": "https://github.com/caschauvin-star/prescrire/releases", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment s'échangent les fichiers avec les bureaux d'études et les entreprises ?", "acceptedAnswer": {"@type": "Answer", "text": "Prescrire produit des fichiers Excel avec les formules de sous-totaux par lot et par tranche. Pour l'appel d'offres, vous exportez un cadre de DPGF vierge ; au retour, les bordereaux complétés par les entreprises se réimportent pour l'analyse comparative."}}, {"@type": "Question", "name": "Peut-on travailler à plusieurs sur une même bibliothèque ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Chaque chef de projet enrichit sa copie, puis fusionne ses modifications dans la bibliothèque commune de l'agence."}}, {"@type": "Question", "name": "Mes fichiers resteront-ils lisibles dans dix ans ?", "acceptedAnswer": {"@type": "Answer", "text": "Les formats .caz et .cazb sont des archives structurées et ouvertes. Vos dossiers restent exploitables sans abonnement."}}, {"@type": "Question", "name": "En quoi Prescrire diffère-t-il des logiciels d'économie classiques ?", "acceptedAnswer": {"@type": "Answer", "text": "Prescrire a été conçu par un architecte maître d'œuvre, pour la rédaction du CCTP, les ratios par pièces dès l'esquisse et le suivi financier de chantier."}}]}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Prescrire", "url": "https://prescrire.pro/", "inLanguage": "fr"}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Prescrire", "alternateName": "Prescrire CCTP", "url": "https://prescrire.pro/", "description": "Logiciel gratuit et libre pour rédiger vos CCTP et DPGF, analyser les offres et suivre le chantier. Conçu par un architecte maître d'œuvre, pour macOS et Windows.", "applicationCategory": "BusinessApplication", "applicationSubCategory": "Rédaction de CCTP et DPGF", "operatingSystem": "macOS, Windows 10, Windows 11", "softwareVersion": "0.19.12", "inLanguage": "fr", "isAccessibleForFree": true, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "image": "https://prescrire.pro/captures/tableau-de-bord.jpg", "screenshot": "https://prescrire.pro/captures/cctp.jpg", "downloadUrl": "https://prescrire.pro/#telecharger", "author": {"@type": "Person", "name": "Casimir Chauvin", "jobTitle": "Architecte maître d'œuvre"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle différence entre l'édition libre et Prescrire Pro ?", "acceptedAnswer": {"@type": "Answer", "text": "L'édition libre, gratuite, couvre la rédaction du CCTP, la DPGF, la bibliothèque, les exports et l'analyse des offres. Prescrire Pro ajoute la notation des offres, le suivi du chantier et la réception ; il s'essaie gratuitement pendant 30 jours."}}, {"@type": "Question", "name": "Comment s'échangent les fichiers avec les bureaux d'études et les entreprises ?", "acceptedAnswer": {"@type": "Answer", "text": "Prescrire produit des fichiers Excel avec les formules de sous-totaux par lot et par tranche. Pour l'appel d'offres, vous exportez un cadre de DPGF vierge ; au retour, les DPGF remplies par les entreprises se réimportent pour l'analyse des offres. Les bureaux d'études reçoivent le CCTP en Word ou en PDF et la DPGF en Excel."}}, {"@type": "Question", "name": "Peut-on travailler à plusieurs sur une même bibliothèque ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Chaque chef de projet enrichit sa copie, puis fusionne ses modifications dans la bibliothèque commune de l'agence."}}, {"@type": "Question", "name": "Mes fichiers resteront-ils lisibles dans dix ans ?", "acceptedAnswer": {"@type": "Answer", "text": "Les formats .caz et .cazb sont des archives structurées et ouvertes. Vos dossiers restent exploitables sans abonnement."}}, {"@type": "Question", "name": "En quoi Prescrire diffère-t-il des logiciels d'économie classiques ?", "acceptedAnswer": {"@type": "Answer", "text": "Prescrire a été conçu par un architecte maître d'œuvre, autour des pièces écrites : le CCTP et la DPGF viennent d'une même source, les quantités se saisissent par pièce dès l'esquisse, et l'édition libre est gratuite, sans abonnement."}}]}]</script>
   <link rel="icon" type="image/png" sizes="32x32" href="icone-32.png">
   <link rel="icon" type="image/png" sizes="128x128" href="icone-128.png">
   <link rel="apple-touch-icon" href="icone-128.png">
   <link rel="preload" href="fonts/archivo-narrow-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <style>
-    /* Polices hébergées sur le site (licence SIL OFL, voir fonts/) : aucune requête vers Google */
-    @font-face { font-family: "Archivo"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/archivo-latin-400-normal.woff2") format("woff2"); }
-    @font-face { font-family: "Archivo"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/archivo-latin-500-normal.woff2") format("woff2"); }
-    @font-face { font-family: "Archivo"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/archivo-latin-600-normal.woff2") format("woff2"); }
-    @font-face { font-family: "Archivo"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/archivo-latin-700-normal.woff2") format("woff2"); }
-    @font-face { font-family: "Archivo"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/archivo-latin-800-normal.woff2") format("woff2"); }
-    @font-face { font-family: "Archivo Narrow"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/archivo-narrow-latin-500-normal.woff2") format("woff2"); }
-    @font-face { font-family: "Archivo Narrow"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/archivo-narrow-latin-600-normal.woff2") format("woff2"); }
-    @font-face { font-family: "Archivo Narrow"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/archivo-narrow-latin-700-normal.woff2") format("woff2"); }
-    @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
-    @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
-    @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/jetbrains-mono-latin-600-normal.woff2") format("woff2"); }
-    :root {
-      --bleu: #0050c8;
-      --bleu-fonce: #003ea1;
-      --bleu-clair: #e8f0fe;
-      --violet: #6b3fa0;
-      --violet-clair: #f3ecfb;
-      --encre: #1b2430;
-      --gris: #526071;
-      --gris-doux: #7a8899;
-      --fond: #e9ecef;
-      --surface: #f3f5f7;
-      --carte: #ffffff;
-      --bord: #d5dce4;
-      --ok: #1f8a4c;
-      --ok-clair: #e3f4ea;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: "Archivo", system-ui, sans-serif;
-      font-size: 16px;
-      line-height: 1.55;
-      color: var(--encre);
-      background: var(--fond);
-      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--bleu); }
-    .conteneur { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-    .narrow { font-family: "Archivo Narrow", "Archivo", sans-serif; }
-    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
-    .etiquette {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
-      color: var(--bleu);
-    }
-    .etiquette.violet { color: var(--violet); }
-    h1, h2, h3 { font-family: "Archivo Narrow", "Archivo", sans-serif; letter-spacing: -.01em; }
-    h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.1; font-weight: 700; margin: 10px 0 14px; }
-    h3 { font-size: 1.25rem; font-weight: 700; margin: 0 0 8px; line-height: 1.2; }
-    .lead { color: var(--gris); font-size: 1.1rem; max-width: 760px; margin: 0; }
-
-    /* Boutons */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      padding: 14px 24px; border-radius: 8px; font-weight: 600; font-size: 1rem;
-      text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: background .15s, border-color .15s;
-    }
-    .btn-primaire { background: var(--bleu); color: #fff; box-shadow: 0 2px 6px rgba(0, 80, 200, .25); }
-    .btn-primaire:hover { background: var(--bleu-fonce); }
-    .btn-contour { background: #fff; color: var(--bleu); border-color: var(--bleu); }
-    .btn-contour:hover { background: var(--bleu-clair); }
-    .btn-gris { background: var(--surface); color: var(--encre); border: 1px solid var(--bord); }
-    .btn-gris:hover { border-color: var(--bleu); color: var(--bleu); }
-    .btn-violet { background: var(--violet); color: #fff; box-shadow: 0 2px 6px rgba(107,63,160,.25); }
-    .btn-violet:hover { background: #553082; }
-    .btn-violet-contour { background: #fff; color: var(--violet); border-color: var(--violet); }
-    .btn-violet-contour:hover { background: var(--violet-clair); }
-    .bib-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 28px; }
-    .fenetre-barre.violet { background: var(--violet); border-bottom-color: #553082; }
-    .fenetre-barre.violet .fenetre-titre { color: #fff; }
-    .fenetre-barre.violet .pastilles i { background: rgba(255,255,255,.55); }
-    .bib-attente { min-height: 440px; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--violet-clair); padding: 40px; }
-    .bib-attente p { max-width: 460px; color: var(--violet); margin: 0; font-size: .98rem; }
-
-    /* En-tête */
-    header.haut { background: rgba(243,245,247,.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--bord); position: sticky; top: 0; z-index: 10; }
-    header.haut .conteneur { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-    .marque { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--encre); }
-    .marque .ico { width: 36px; height: 36px; display: block; flex: none; }
-    .marque b { font-family: "Archivo Narrow", sans-serif; font-size: 1.35rem; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
-    .marque small { display: block; font-size: 11px; color: var(--gris); font-weight: 400; letter-spacing: .03em; margin-top: -4px; }
-    nav.menu a { color: var(--gris); text-decoration: none; font-weight: 500; margin-left: 26px; font-size: .95rem; }
-    nav.menu a:hover { color: var(--bleu); }
-
-    /* Accueil */
-    .accueil { padding: 72px 0 56px; text-align: center; background-color: var(--fond); background-image: linear-gradient(to right, rgba(27,36,48,.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(27,36,48,.04) 1px, transparent 1px); background-size: 32px 32px; }
-    .accueil h1 {
-      font-size: clamp(2.6rem, 5.4vw, 4.2rem); line-height: 1.02; font-weight: 700; margin: 18px auto 20px; max-width: 980px;
-    }
-    .accueil .lead { margin: 0 auto 34px; font-size: 1.2rem; }
-    .actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-    .puces { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
-    .puce {
-      font-family: "JetBrains Mono", monospace; font-size: 12px; padding: 5px 12px; border-radius: 999px;
-      background: #fff; border: 1px solid var(--bord); color: var(--encre); box-shadow: 0 1px 2px rgba(0,0,0,.05);
-    }
-
-    /* Fenêtre de l'application */
-    .fenetre-zone { padding: 0 0 80px; }
-    .fenetre-zone .conteneur { max-width: 1440px; }
-    .fenetre {
-      background: #fff; border: 1px solid #c7d0db; border-radius: 14px; overflow: hidden;
-      box-shadow: 0 24px 60px rgba(20, 30, 50, .18), 0 2px 6px rgba(20,30,50,.06);
-    }
-    .fenetre-barre {
-      display: flex; align-items: center; gap: 14px; padding: 11px 16px;
-      background: var(--surface); border-bottom: 1px solid var(--bord);
-    }
-    .pastilles { display: inline-flex; gap: 7px; }
-    .pastilles i { width: 12px; height: 12px; border-radius: 50%; display: block; }
-    .pastilles i:nth-child(1) { background: #f16b5f; }
-    .pastilles i:nth-child(2) { background: #f5b93d; }
-    .pastilles i:nth-child(3) { background: #46c26b; }
-    .fenetre-titre { font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: var(--gris); }
-    .fenetre-app { display: block; width: 100%; height: 900px; border: 0; background: #fff; min-width: 1120px; }
-    .fenetre-scroll { overflow-x: auto; }
-    @media (max-width: 1100px) { .fenetre-app { height: 760px; } }
-    .fenetre-note { text-align: center; color: var(--gris); font-size: .92rem; margin: 16px 0 0; }
-
-    /* Sections */
-    .bloc { padding: 88px 0; }
-    .bloc.surface { background: var(--surface); border-top: 1px solid var(--bord); border-bottom: 1px solid var(--bord); }
-    .bloc.blanc { background: #fff; }
-    .bloc.centre { text-align: center; }
-    .bloc.centre .lead { margin: 0 auto; }
-    .entete { margin-bottom: 48px; }
-
-    /* Cartes */
-    .grille3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
-    .grille4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
-    .carte {
-      background: var(--surface); border: 1px solid var(--bord); border-radius: 12px; padding: 28px;
-      display: flex; flex-direction: column; transition: border-color .15s, box-shadow .15s;
-    }
-    .carte:hover { border-color: rgba(0,80,200,.6); box-shadow: 0 6px 18px rgba(20,30,50,.08); }
-    .carte p { color: var(--gris); margin: 0; font-size: .97rem; }
-    .icone {
-      width: 46px; height: 46px; border-radius: 10px; background: #fff; color: var(--bleu); border: 1px solid var(--bord);
-      box-shadow: 0 1px 2px rgba(0,0,0,.06);
-      display: inline-flex; align-items: center; justify-content: center; margin-bottom: 18px;
-    }
-    .icone svg { width: 22px; height: 22px; }
-    .icone.violet { color: var(--violet); }
-    ul.coches { list-style: none; padding: 0; margin: 18px 0 0; border-top: 1px solid var(--bord); padding-top: 16px; }
-    ul.coches li { display: flex; gap: 10px; margin-bottom: 9px; font-size: .95rem; color: var(--encre); }
-    ul.coches li::before { content: "✓"; color: var(--bleu); font-weight: 800; flex: none; }
-    ul.coches.violet li::before { color: var(--violet); }
-    .tag {
-      display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 600;
-      padding: 3px 9px; border-radius: 4px; background: var(--bleu-clair); color: var(--bleu); margin-bottom: 14px; align-self: flex-start;
-    }
-    .tag.vert { background: var(--ok-clair); color: var(--ok); }
-    .tag.gris { background: #e6eaee; color: var(--gris); }
-
-    /* Cycle MOP */
-    .mop { background: #fff; border: 1px solid var(--bord); border-radius: 12px; padding: 28px; }
-    .mop-onglets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
-    .mop-btn {
-      font-family: "Archivo", sans-serif; font-weight: 600; font-size: 15px; padding: 14px 8px; line-height: 1.25;
-      border-radius: 8px; border: 1px solid var(--bord); background: #fff; color: var(--encre); cursor: pointer;
-    }
-    .mop-btn:hover { border-color: var(--bleu); }
-    .mop-btn.actif { background: var(--bleu); color: #fff; border-color: var(--bleu); box-shadow: 0 2px 6px rgba(0, 80, 200, .25); }
-    .mop-btn small { display: block; font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 500; opacity: .75; margin-top: 3px; }
-    .livrables + .livrables { margin-top: 14px; }
-    .livrables.avenir { background: #f7f8fa; border-style: dashed; }
-    .livrables.avenir li { color: var(--gris); font-weight: 400; }
-    .livrables[hidden] { display: none; }
-    .mop-detail { display: grid; grid-template-columns: 1.6fr 1fr; gap: 26px; background: var(--surface); border-radius: 10px; padding: 26px; }
-    .mop-detail h3 { font-size: 1.5rem; margin-top: 10px; }
-    .mop-detail p { color: var(--gris); margin: 0; }
-    .livrables { background: #fff; border: 1px solid var(--bord); border-radius: 10px; padding: 18px 20px; }
-    .livrables .etiquette { color: var(--gris); font-size: 11px; }
-    .livrables ul { margin: 12px 0 0; padding: 0; list-style: none; }
-    .livrables li { padding: 7px 0; border-bottom: 1px solid var(--bord); font-weight: 500; }
-    .livrables li:last-child { border-bottom: 0; }
-    @media (max-width: 900px) {
-      .mop-onglets { grid-template-columns: repeat(2, 1fr); }
-      .mop-detail { grid-template-columns: 1fr; }
-    }
-
-    /* BIB */
-    .bib-carte { background: #fff; border: 1px solid var(--bord); border-radius: 14px; padding: 36px; box-shadow: 0 10px 30px rgba(20,30,50,.08); }
-    .bib-carte .etiquette { color: var(--violet); }
-    .bib-carte h2 { color: var(--encre); }
-    .bib-carte .lead { color: var(--gris); }
-    .bib-liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 26px; }
-    .bib-item { background: var(--violet-clair); border: 1px solid #dccdf0; border-radius: 10px; padding: 18px; }
-    .bib-item h3 { color: var(--violet); font-size: 1.1rem; }
-    .bib-item p { margin: 0; color: var(--gris); font-size: .94rem; }
-
-    /* Tarifs */
-    .tarifs { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 24px; margin-top: 8px; text-align: left; }
-    .tarif { background: #fff; border: 1px solid var(--bord); border-radius: 12px; padding: 32px; display: flex; flex-direction: column; box-shadow: 0 2px 8px rgba(20,30,50,.05); }
-    .tarif.mis-en-avant { border: 2px solid var(--bleu); box-shadow: 0 10px 30px rgba(0, 80, 200, .12); }
-    .tarif .prix { font-family: "Archivo Narrow", sans-serif; font-size: 3rem; font-weight: 700; line-height: 1; margin: 14px 0 6px; }
-    .tarif .prix.bleu { color: var(--bleu); }
-    .tarif .prix small { font-family: "Archivo", sans-serif; font-size: 1rem; font-weight: 500; color: var(--gris); margin-left: 6px; }
-    .tarif .btn { margin-top: auto; }
-    .tarif p.sous { color: var(--gris); margin: 0 0 18px; }
-
-    /* FAQ */
-    details.faq { background: #fff; border: 1px solid var(--bord); border-radius: 10px; padding: 18px 22px; margin-bottom: 12px; max-width: 860px; margin-left: auto; margin-right: auto; }
-    details.faq summary { cursor: pointer; font-family: "Archivo Narrow", sans-serif; font-weight: 700; font-size: 1.2rem; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-    details.faq summary::after { content: "+"; color: var(--bleu); font-family: "JetBrains Mono", monospace; font-size: 1.4rem; line-height: 1; }
-    details.faq[open] summary::after { content: "−"; }
-    details.faq p { color: var(--gris); margin: 12px 0 4px; }
-
-    /* Contact */
-    .appel {
-      background: var(--bleu); color: #fff; border-radius: 16px; padding: 56px 40px; text-align: center;
-    }
-    .appel h2 { color: #fff; margin-top: 0; }
-    .appel p { color: #dce8ff; max-width: 680px; margin: 0 auto 26px; font-size: 1.1rem; }
-    .appel .btn-contour { border-color: #fff; color: #fff; background: transparent; }
-    .appel .btn-contour:hover { background: rgba(255,255,255,.12); }
-    .appel .btn-blanc { background: #fff; color: var(--bleu); }
-    .appel .btn-blanc:hover { background: #eef4ff; }
-
-    /* Galerie — carrousel large */
-    .carousel { position: relative; max-width: 1200px; margin: 0 auto; }
-    .car-viewport { overflow-x: auto; overflow-y: hidden; border-radius: 14px; border: 1px solid var(--bord); background: #fff; box-shadow: 0 18px 50px rgba(20,30,50,.14); scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none; }
-    .car-viewport::-webkit-scrollbar { display: none; }
-    .car-track { display: flex; }
-    .cslide { position: relative; flex: 0 0 100%; min-width: 100%; margin: 0; scroll-snap-align: start; box-sizing: border-box; }
-    .cslide img { display: block; width: 100%; height: auto; cursor: zoom-in; background: var(--surface); }
-    .cslide figcaption { padding: 16px 20px; font-size: .98rem; color: var(--gris); border-top: 1px solid var(--bord); background: #fff; }
-    .shot-pro { position: absolute; top: 14px; left: 14px; z-index: 2; font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: var(--bleu); padding: 4px 10px; border-radius: 5px; box-shadow: 0 2px 6px rgba(0,80,200,.3); }
-    .car-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--bord); background: rgba(255,255,255,.95); color: var(--encre); font-size: 1.5rem; line-height: 1; cursor: pointer; box-shadow: 0 4px 14px rgba(20,30,50,.18); display: flex; align-items: center; justify-content: center; transition: background .15s, color .15s; }
-    .car-btn:hover { background: var(--bleu); color: #fff; border-color: var(--bleu); }
-    .car-prev { left: -22px; } .car-next { right: -22px; }
-    .car-dots { display: flex; justify-content: center; gap: 9px; margin-top: 22px; flex-wrap: wrap; }
-    .car-dot { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: var(--bord); cursor: pointer; transition: background .15s, transform .15s; }
-    .car-dot.actif { background: var(--bleu); transform: scale(1.3); }
-    .car-compteur { text-align: center; color: var(--gris-doux); font-size: .85rem; margin-top: 10px; font-family: "JetBrains Mono", monospace; }
-    @media (max-width: 1260px) { .car-prev { left: 8px; } .car-next { right: 8px; } }
-    .shot-lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(15,20,30,.85); display: flex; align-items: center; justify-content: center; padding: 28px; cursor: zoom-out; }
-    .shot-lightbox[hidden] { display: none; }
-    .shot-lightbox figure { margin: 0; max-width: 1200px; width: 100%; }
-    .shot-lightbox img { display: block; width: 100%; height: auto; max-height: 82vh; object-fit: contain; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
-    .shot-lightbox figcaption { color: #e9ecf1; text-align: center; margin-top: 14px; font-size: .95rem; }
-
-    /* Prescrire Pro */
-    #pro .entete { text-align: center; }
-    #pro .entete .lead { margin: 0 auto; }
-    .pro-c { background: #fff; border: 1px solid var(--bord); border-radius: 12px; padding: 28px; box-shadow: 0 2px 8px rgba(20,30,50,.05); display: flex; flex-direction: column; }
-    .pro-c p { color: var(--gris); margin: 0; font-size: .95rem; }
-    .pro-c h3 { font-size: 1.32rem; }
-    .pro-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-    .pro-ic { width: 44px; height: 44px; border-radius: 10px; background: var(--bleu-clair); color: var(--bleu); display: flex; align-items: center; justify-content: center; }
-    .pro-ic svg { width: 22px; height: 22px; }
-    .pro-ph { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: .08em; color: var(--gris); background: #e6eaee; padding: 3px 8px; border-radius: 5px; }
-    .pro-c ul.coches { margin-top: 16px; }
-    .pro-cta { margin-top: 40px; background: var(--bleu-clair); border: 1px solid #c4d6f7; border-radius: 12px; padding: 28px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
-    .pro-cta h3 { font-size: 1.5rem; margin: 0 0 10px; }
-    .pro-cta .txt { flex: 1 1 520px; }
-    .pro-puces { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pro-puces span { font-size: 14px; font-weight: 500; color: var(--bleu-fonce); background: #fff; border: 1px solid #c4d6f7; padding: 4px 12px; border-radius: 999px; }
-    .pro-cta .acts { display: flex; flex-wrap: wrap; gap: 12px; }
-    .pro-cta .btn { font-family: inherit; }
-    .pro-cta p.sous { color: var(--gris); margin: 0 0 14px; }
-    .lb-nav { position: fixed; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: var(--encre); font-size: 30px; line-height: 1; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.35); z-index: 101; }
-    .lb-nav:hover { background: #fff; }
-    .lb-prev { left: 18px; } .lb-next { right: 18px; }
-    .lb-nav[hidden] { display: none; }
-    .lb-n { display: block; font-family: "JetBrains Mono", monospace; font-size: 12px; color: #b8c2cf; margin-top: 6px; }
-
-    footer.bas { background: var(--surface); border-top: 1px solid var(--bord); padding: 36px 0; color: var(--gris); font-size: .92rem; }
-    footer.bas .conteneur { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
-    footer.bas a { color: var(--gris); }
-
-    @media (max-width: 760px) {
-      nav.menu { display: none; }
-      .accueil { padding-top: 48px; }
-      .bloc { padding: 60px 0; }
-      .appel { padding: 40px 22px; }
-    }
-    /* Menu sur téléphone */
-    .menu-bouton {
-      display: none; font: inherit; font-weight: 600; font-size: .95rem; color: var(--encre);
-      background: #fff; border: 1px solid var(--bord); border-radius: 8px; padding: 9px 14px; cursor: pointer;
-    }
-    .menu-bouton[aria-expanded="true"] { border-color: var(--bleu); color: var(--bleu); }
-
-    /* Captures du carrousel : un bouton par image */
-    .cslide-zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
-
-    /* Essai : remplacé par une capture sur petit écran */
-    .essai-petit-ecran { display: none; }
-    figure.essai-petit-ecran { margin: 0; background: #fff; border: 1px solid var(--bord); border-radius: 12px; overflow: hidden; }
-    figure.essai-petit-ecran img { display: block; width: 100%; height: auto; }
-    figure.essai-petit-ecran figcaption { padding: 14px 16px; color: var(--gris); font-size: .95rem; border-top: 1px solid var(--bord); }
-    .bib-note { color: var(--gris); text-align: center; margin: 24px auto 0; max-width: 460px; }
-
-    /* Prix de Prescrire Pro pas encore fixé : texte courant plutôt qu'un gros prix */
-    .tarif .prix.prix-attente { font-family: "Archivo", sans-serif; font-size: 1.15rem; font-weight: 600; line-height: 1.4; color: var(--gris); margin: 14px 0 10px; }
-
-    /* Contour visible pour la navigation au clavier */
-    :focus-visible { outline: 3px solid var(--bleu); outline-offset: 3px; border-radius: 4px; }
-    .btn:focus-visible { border-radius: 8px; }
-    .appel :focus-visible, .shot-lightbox :focus-visible { outline-color: #fff; }
-    .shot-lightbox:focus-visible { outline: none; }
-    .cslide-zoom:focus-visible { outline-offset: -4px; }
-
-    @media (max-width: 760px) {
-      header.haut .conteneur { position: relative; gap: 10px; }
-      .marque { margin-right: auto; }
-      .menu-bouton { display: block; order: 2; }
-      nav.menu.ouvert {
-        display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0;
-        background: #fff; border-bottom: 1px solid var(--bord); box-shadow: 0 12px 24px rgba(20,30,50,.12); padding: 8px 0;
-      }
-      nav.menu.ouvert a { margin: 0; padding: 13px 24px; font-size: 1.05rem; color: var(--encre); }
-      .fenetre-scroll { display: none; }
-      .essai-petit-ecran { display: block; }
-      .fenetre-note { display: none; }
-      .bib-actions a[href="#bib-essai"] { display: none; }
-    }
-    @media (max-width: 420px) {
-      .marque small { display: none; }
-      header.haut .btn-primaire { padding: 9px 14px !important; }
-    }
-
-    /* Réglage « réduire les animations » du visiteur */
-    @media (prefers-reduced-motion: reduce) {
-      html, .car-viewport { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; animation: none !important; }
-    }
-  </style>
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
+  <a class="aller-contenu" href="#contenu">Aller au contenu</a>
 
   <header class="haut">
     <div class="conteneur">
-      <a class="marque" href="#accueil">
-        <img class="ico" src="icone-128.png" alt="" width="36" height="36">
-        <span>
-          <b>Prescrire</b>
-          <small>Économie &amp; maîtrise d'œuvre</small>
-        </span>
-      </a>
+      <a class="marque" href="./"><img src="icone-128.png" alt="" width="36" height="36"><b>Prescrire</b></a>
       <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
-      <nav class="menu" id="menu-principal" aria-label="Sections de la page">
-        <a href="#piliers">Fonctionnalités</a>
-        <a href="#cycle">Phases</a>
-        <a href="#apercu">Aperçu</a>
+      <nav class="menu" id="menu-principal" aria-label="Menu principal">
+        <a href="logiciel-cctp/">CCTP</a>
+        <a href="dpgf-excel/">DPGF</a>
+        <a href="analyse-des-offres/">Analyse des offres</a>
+        <span class="sep" aria-hidden="true"></span>
         <a href="#bib">Prescrire BIB</a>
         <a href="#pro">Prescrire Pro</a>
-        <a href="#tarifs">Licence</a>
+        <a href="#tarifs">Tarifs</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a class="btn btn-primaire" href="#telecharger" style="padding:10px 18px;font-size:.95rem;">Télécharger</a>
+      <a class="btn btn-primaire btn-petit" href="#telecharger">Télécharger</a>
     </div>
   </header>
 
-  <main>
+  <main id="contenu">
 
-    <section id="accueil" class="accueil">
-      <div class="conteneur">
-        <span class="etiquette">Logiciel de CCTP et DPGF, conçu par et pour des maîtres d'œuvre</span>
-        <h1>Rédigez vos CCTP, chiffrez vos DPGF et pilotez vos chantiers.</h1>
-        <p class="lead">
-          Un flux continu et structuré, de l'esquisse (ESQ) à la réception des travaux (AOR), sans ressaisie entre descriptif écrit, quantitatif par pièces et estimation, puis, avec Prescrire Pro, jusqu'au suivi financier du chantier.
-        </p>
-        <div class="actions">
-          <a class="btn btn-primaire" href="#telecharger">Télécharger pour macOS / Windows</a>
-          <a class="btn btn-contour" href="#essai">Tester dans le navigateur</a>
+    <section id="accueil" class="une quadrille">
+      <div class="conteneur grille">
+        <div>
+          <p class="accroche">Logiciel de CCTP et DPGF, conçu par et pour des maîtres d'œuvre</p>
+          <h1>Rédigez vos CCTP, chiffrez vos DPGF et pilotez vos chantiers.</h1>
+          <p class="chapo">Le descriptif, les quantités par pièce et l'estimation viennent d'une seule source. Le CCTP et la DPGF restent cohérents, de l'esquisse à la réception des travaux.</p>
+          <div class="actions">
+            <a class="btn btn-primaire" href="#telecharger">Télécharger gratuitement</a>
+            <a class="btn btn-contour seulement-grand-ecran" href="#essai">Essayer dans le navigateur</a>
+          </div>
+          <ul class="faits">
+            <li>Gratuit et libre (GPL v3)</li>
+            <li>macOS et Windows</li>
+            <li>Fichiers ouverts, sans abonnement</li>
+          </ul>
         </div>
-        <div class="puces">
-          <span class="puce">Licence GNU GPL v3</span>
-          <span class="puce">Version libre gratuite</span>
-          <span class="puce">Fichiers .caz ouverts</span>
-        </div>
+
+        <figure class="passage" style="margin:0" aria-labelledby="passage-note">
+          <div class="feuille feuille-cctp" aria-hidden="true">
+            <div class="feuille-corps">
+              <p class="cctp-lot">Lot 04 : Plâtrerie – Isolation</p>
+              <div class="cctp-art">
+                <span class="num"><span class="surligne">04.2.1</span></span>
+                <div>
+                  <p class="cctp-t">Faux plafond plaque de plâtre sur ossature</p>
+                  <p>Plaques BA13 vissées sur ossature métallique suspendue, selon le NF DTU 25.41.</p>
+                  <ol>
+                    <li>Préalables : contrôle des réservations des autres lots.</li>
+                    <li>Limites de prestation : peinture au lot 06.</li>
+                  </ol>
+                  <p><span class="cctp-loc">Cuisine (RDC)</span> <span class="cctp-loc">Séjour (RDC)</span></p>
+                </div>
+              </div>
+            </div>
+            <dl class="cartouche">
+              <div><dt>Projet</dt><dd>Maison de ville</dd></div>
+              <div><dt>Pièce</dt><dd>CCTP</dd></div>
+              <div><dt>Phase</dt><dd>DCE</dd></div>
+              <div><dt>Indice</dt><dd>A</dd></div>
+            </dl>
+          </div>
+          <div class="feuille feuille-dpgf tableur" aria-hidden="true">
+            <div class="tableur-defile">
+              <table>
+                <thead><tr><th>N°</th><th>Désignation</th><th>Qté</th><th>Total HT</th></tr></thead>
+                <tbody>
+                  <tr class="surligne"><td>04.2.1</td><td>Faux plafond plaque de plâtre</td><td class="n">38,50 m²</td><td class="n">1 771,00</td></tr>
+                  <tr><td>04.2.2</td><td>Isolant en plénum</td><td class="n">38,50 m²</td><td class="n">712,25</td></tr>
+                  <tr class="total"><td></td><td colspan="2">Total lot 04 HT</td><td class="n">2 483,25</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <figcaption class="passage-note" id="passage-note"><strong>Une seule source, deux documents.</strong> La prestation 04.2.1 est décrite dans le CCTP et chiffrée dans la DPGF : modifiez-la une fois, les deux suivent.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section id="essai" class="fenetre-zone">
+    <section id="essai" class="essai">
       <div class="conteneur">
+        <div class="essai-tete">
+          <h2>Essayez Prescrire dans votre navigateur</h2>
+          <p>L'application complète, sans rien installer, avec un projet d'exemple. Vos essais restent sur votre ordinateur.</p>
+        </div>
         <div class="fenetre-scroll">
           <div class="fenetre">
             <div class="fenetre-barre">
@@ -416,122 +122,162 @@
         </div>
         <figure class="essai-petit-ecran">
           <img src="captures/web/cctp.webp" width="1200" height="712" alt="Rédaction du CCTP dans Prescrire : l'arbre des lots, la fiche de prestation et l'aperçu du CCTP." loading="lazy">
-          <figcaption>L'essai dans le navigateur s'affiche sur un écran d'ordinateur : Prescrire présente trois colonnes côte à côte. Ouvrez cette page sur votre ordinateur pour l'essayer.</figcaption>
+          <figcaption>L'essai s'affiche sur un écran d'ordinateur : Prescrire présente trois colonnes côte à côte. Ouvrez cette page sur votre ordinateur pour l'essayer.</figcaption>
         </figure>
-        <p class="fenetre-note">Essai complet dans votre navigateur. Vos projets restent sur votre ordinateur : pensez à exporter votre fichier <span class="mono">.caz</span>.</p>
+        <p class="fenetre-note">Pour garder un projet commencé ici, exportez votre fichier <span class="mono">.caz</span> avant de fermer la page.</p>
       </div>
     </section>
 
-    <section id="piliers" class="bloc blanc">
+    <section id="pieces" class="bloc blanc">
       <div class="conteneur">
         <div class="entete">
-          <span class="etiquette">Architecture fonctionnelle</span>
-          <h2>Trois piliers pour supprimer la double saisie</h2>
-          <p class="lead">Prescrire relie chaque article du descriptif à ses métrés, à son prix unitaire et à son suivi sur chantier.</p>
+          <h2>Les pièces de votre dossier, tirées d'une même source</h2>
+          <p class="chapo">Chaque prestation est décrite une fois. Prescrire en tire le CCTP, la DPGF et, au retour des entreprises, l'analyse des offres.</p>
         </div>
-        <div class="grille3">
-          <article class="carte">
-            <span class="icone" aria-hidden="true">
-              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            </span>
-            <h3>CCTP et DPGF synchronisés</h3>
-            <p>Structure par lots, sous-lots, tranches fermes ou optionnelles (TF / TO), prestations supplémentaires (PSE) et variantes.</p>
-            <ul class="coches">
-              <li>Clauses préalables et limites de prestation avec phrases types</li>
-              <li>Workflow : en rédaction, à relire, validée, à réviser</li>
-              <li>Numérotation cohérente entre pièces écrites et bordereaux</li>
-            </ul>
+        <div class="bordereau">
+          <article class="piece bleu">
+            <h3 class="piece-nom">CCTP<small>Cahier des clauses techniques particulières</small></h3>
+            <div class="piece-corps">
+              <p>Rédigé lot par lot, à partir des articles de la bibliothèque de votre agence.</p>
+              <ul>
+                <li>Lots, sous-lots, tranche ferme et tranches optionnelles, PSE et variantes.</li>
+                <li>Clauses en alinéas (préalables, exécution, limites de prestation) et DTU de référence par lot.</li>
+                <li>État de chaque prestation : en rédaction, à relire, validée, à réviser.</li>
+              </ul>
+              <a class="piece-lien" href="logiciel-cctp/">Rédiger un CCTP avec Prescrire</a>
+            </div>
+            <p class="piece-format">Word, PDF</p>
           </article>
-          <article class="carte">
-            <span class="icone" aria-hidden="true">
-              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
-            </span>
-            <h3>Métrés par pièces</h3>
-            <p>Surfaces (S), périmètres (P) et hauteurs (H) saisis une seule fois, par niveau et par local.</p>
-            <ul class="coches">
-              <li>Formules paramétriques : S, P × H, déductions d'ouvertures</li>
-              <li>Recalcul sur tous les lots quand le plan change</li>
-              <li>Localisations générées dans le CCTP</li>
-            </ul>
+          <article class="piece vert">
+            <h3 class="piece-nom">DPGF<small>Décomposition du prix global et forfaitaire</small></h3>
+            <div class="piece-corps">
+              <p>La même numérotation que le CCTP, en deux versions.</p>
+              <ul>
+                <li>Avec vos prix unitaires et votre estimation, pour le maître d'ouvrage.</li>
+                <li>Cadre vierge pour les entreprises, totaux calculés par formules Excel.</li>
+                <li>Sous-totaux par lot et par tranche, récapitulatif HT, TVA et TTC.</li>
+              </ul>
+              <a class="piece-lien" href="dpgf-excel/">La DPGF Excel en détail</a>
+            </div>
+            <p class="piece-format">Excel</p>
           </article>
-          <article class="carte">
-            <span class="icone" aria-hidden="true">
-              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-            </span>
-            <h3>De l'ACT à l'AOR</h3>
-            <p>Exploitez le DCE pendant la passation des marchés, puis, avec <a href="#pro">Prescrire Pro</a>, jusqu'à la levée des réserves.</p>
-            <ul class="coches">
-              <li><a href="analyse-des-offres/">Analyse comparative des offres</a> et détection des écarts</li>
-              <li>Planning, avenants et situations mensuelles (Pro)</li>
-              <li>Comptes rendus, PV de réception et listes de réserves (Pro)</li>
-            </ul>
+          <article class="piece vert">
+            <h3 class="piece-nom">Analyse des offres<small>Comparatif des entreprises</small></h3>
+            <div class="piece-corps">
+              <p>Les DPGF remplies par les entreprises se réimportent et se comparent à votre estimation.</p>
+              <ul>
+                <li>Moins-disant par lot, écarts de plus de 20 % et prix manquants signalés.</li>
+                <li>Export Excel avec une feuille par lot.</li>
+              </ul>
+              <a class="piece-lien" href="analyse-des-offres/">Analyser les offres avec Prescrire</a>
+            </div>
+            <p class="piece-format">Excel</p>
+          </article>
+          <article class="piece">
+            <h3 class="piece-nom">Liste d'arbitrage<small>Pour le maître d'ouvrage</small></h3>
+            <div class="piece-corps">
+              <p>Les prestations dont la finition reste à choisir, réunies en une liste à faire valider.</p>
+            </div>
+            <p class="piece-format"></p>
+          </article>
+          <article class="piece">
+            <h3 class="piece-nom">Fichier du projet<small>Archive ouverte</small></h3>
+            <div class="piece-corps">
+              <p>Tout le projet tient dans un fichier ouvert, lisible sans abonnement, aujourd'hui comme dans dix ans.</p>
+            </div>
+            <p class="piece-format">.caz</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="cycle" class="bloc surface">
+    <section id="metres" class="bloc surface">
+      <div class="conteneur metres">
+        <div>
+          <h2 class="titre-section">Des quantités par pièce, saisies une seule fois</h2>
+          <p class="chapo">Surfaces, périmètres et hauteurs se saisissent par niveau et par pièce. Les quantités de toutes les prestations en découlent.</p>
+          <ul class="faits" style="display:block">
+            <li>Formules : <span class="mono">S</span>, <span class="mono">P*H</span>, ouvertures déduites</li>
+            <li>Recalcul dans tous les lots quand le plan change</li>
+            <li>Pièces citées dans le CCTP : « Cuisine (RDC) »</li>
+          </ul>
+        </div>
+        <figure style="margin:0">
+          <div class="feuille tableur">
+            <div class="barre-formule" aria-hidden="true"><span class="cellule">Murs</span><span class="fx">=P*H-4</span></div>
+            <div class="tableur-defile" tabindex="0" role="region" aria-label="Tableau défilant">
+              <table>
+                <caption class="legende" style="caption-side:bottom;text-align:left;padding:8px 10px">Exemple : surface des murs, ouvertures (4 m²) déduites.</caption>
+                <thead><tr><th>Pièce</th><th>S (m²)</th><th>P (m)</th><th>H (m)</th><th>Murs (m²)</th></tr></thead>
+                <tbody>
+                  <tr class="lot"><td colspan="5">Rez-de-chaussée</td></tr>
+                  <tr><td>Cuisine</td><td class="n">12,40</td><td class="n">14,20</td><td class="n">2,50</td><td class="n">31,50</td></tr>
+                  <tr><td>Séjour</td><td class="n">26,10</td><td class="n">21,60</td><td class="n">2,50</td><td class="n">50,00</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="cycle" class="bloc blanc">
       <div class="conteneur">
         <div class="entete">
-          <span class="etiquette">Continuité de la donnée · Loi MOP</span>
-          <h2>Chaque phase d'opération, dans Prescrire</h2>
-          <p class="lead">Choisissez une phase pour voir ce que Prescrire vous apporte, dans l'édition libre et dans Prescrire Pro.</p>
+          <h2>Chaque phase de l'opération, dans Prescrire</h2>
+          <p class="chapo">De l'esquisse à la réception, le même fichier s'enrichit. Choisissez une phase pour voir ce que fait l'édition libre et ce qu'ajoute Prescrire Pro.</p>
         </div>
-        <div class="mop">
-          <div class="mop-onglets" id="mopOnglets">
-            <button class="mop-btn actif" data-phase="conception" type="button" aria-pressed="true">Conception<small>ESQ · APS · APD · PRO</small></button>
-            <button class="mop-btn" data-phase="consultation" type="button" aria-pressed="false">Consultation<small>DCE · ACT</small></button>
-            <button class="mop-btn" data-phase="chantier" type="button" aria-pressed="false">Chantier<small>EXE · DET</small></button>
-            <button class="mop-btn" data-phase="reception" type="button" aria-pressed="false">Réception<small>AOR</small></button>
+        <div class="frise" role="group" aria-label="Phases de l'opération">
+          <button class="mop-btn actif" data-phase="conception" type="button" aria-pressed="true">Conception<small>ESQ, APS, APD, PRO</small></button>
+          <button class="mop-btn" data-phase="consultation" type="button" aria-pressed="false">Consultation<small>DCE, ACT</small></button>
+          <button class="mop-btn" data-phase="chantier" type="button" aria-pressed="false">Chantier<small>EXE, DET</small></button>
+          <button class="mop-btn" data-phase="reception" type="button" aria-pressed="false">Réception<small>AOR</small></button>
+        </div>
+        <div class="mop-detail" aria-live="polite">
+          <div>
+            <h3 id="mopTitre">Concevoir, décrire et estimer</h3>
+            <p id="mopTexte">De l'esquisse au projet, le même fichier s'enrichit : lots et prestations se structurent, le descriptif se rédige à partir de la bibliothèque de l'agence et l'estimation se met à jour à chaque saisie.</p>
+            <ul class="mop-liens" id="mopLiens"><li><a href="logiciel-cctp/">Rédiger un CCTP avec Prescrire</a></li></ul>
           </div>
-          <div class="mop-detail" aria-live="polite">
-            <div>
-              <span class="tag" id="mopTag">ESQ · APS · APD · PRO</span>
-              <h3 id="mopTitre">Concevoir, décrire et estimer</h3>
-              <p id="mopTexte">De l'esquisse au projet, le même fichier s'enrichit : lots et prestations se structurent, le descriptif se rédige à partir de la bibliothèque de l'agence et l'estimation se met à jour à chaque saisie.</p>
+          <div>
+            <div class="livrables">
+              <h4>Version libre 0.19.12</h4>
+              <ul id="mopLibreListe"></ul>
             </div>
-            <div>
-              <div class="livrables" id="mopLibre">
-                <span class="tag vert">Version libre 0.19.12</span>
-                <ul id="mopLibreListe"></ul>
-              </div>
-              <div class="livrables avenir" id="mopAvenir">
-                <span class="tag">Prescrire Pro</span>
-                <ul id="mopAvenirListe"></ul>
-              </div>
+            <div class="livrables avenir" id="mopAvenir">
+              <h4>Avec Prescrire Pro</h4>
+              <ul id="mopAvenirListe"></ul>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="bib" class="bloc surface">
+    <section id="bib" class="bloc bib">
       <div class="conteneur">
-        <div class="bib-carte">
-          <span class="etiquette">Application compagnon incluse</span>
+        <div class="entete">
           <h2>Prescrire BIB, la bibliothèque de votre agence</h2>
-          <p class="lead">Ne repartez plus d'un ancien projet copié-collé à la hâte. Prescrire BIB gère vos fiches lots, vos articles types et vos prix de référence.</p>
-          <div class="bib-liste">
-            <div class="bib-item">
-              <h3>Fiches lots et veille DTU</h3>
-              <p>Normes NF, DTU et Eurocodes par lot, avec la date de dernière vérification.</p>
-            </div>
-            <div class="bib-item">
-              <h3>Détection des doublons</h3>
-              <p>Lors de l'enrichissement depuis un projet terminé, les articles redondants sont repérés.</p>
-            </div>
-            <div class="bib-item">
-              <h3>Fichiers .cazb</h3>
-              <p>Les bibliothèques s'ouvrent par double-clic dans BIB et s'échangent entre collègues comme un fichier ordinaire.</p>
-            </div>
+          <p class="chapo">Ne repartez plus d'un ancien projet copié-collé à la hâte. Prescrire BIB, gratuit lui aussi, gère vos fiches lots, vos articles types et vos prix de référence.</p>
+        </div>
+        <div class="bib-liste">
+          <div>
+            <h3>Fiches lots et veille DTU</h3>
+            <p>Normes NF, DTU et Eurocodes par lot, avec la date de dernière vérification.</p>
           </div>
-          <div class="bib-actions">
-            <a class="btn btn-violet" href="https://github.com/caschauvin-star/prescrire/releases">Télécharger Prescrire BIB</a>
-            <a class="btn btn-violet-contour" href="#bib-essai">Tester dans le navigateur</a>
+          <div>
+            <h3>Doublons repérés</h3>
+            <p>Quand vous enrichissez la bibliothèque depuis un projet terminé, les articles redondants sont signalés.</p>
+          </div>
+          <div>
+            <h3>Fichiers .cazb</h3>
+            <p>Une bibliothèque s'ouvre par double-clic et s'échange entre collègues comme un fichier ordinaire.</p>
           </div>
         </div>
-
-        <div id="bib-essai" class="fenetre-scroll" style="margin-top:28px">
+        <div class="actions">
+          <a class="btn btn-violet" href="https://github.com/caschauvin-star/prescrire/releases">Télécharger Prescrire BIB</a>
+          <a class="btn btn-violet-contour seulement-grand-ecran" href="#bib-essai">Essayer dans le navigateur</a>
+        </div>
+        <div id="bib-essai" class="fenetre-scroll" style="margin-top:32px">
           <div class="fenetre">
             <div class="fenetre-barre violet">
               <span class="pastilles" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -540,68 +286,37 @@
             <iframe class="fenetre-app" data-src="essai/bib.html" title="Prescrire BIB, gestionnaire de bibliothèques de fiches" loading="lazy"></iframe>
           </div>
         </div>
-        <p class="essai-petit-ecran bib-note">L'essai de Prescrire BIB s'affiche sur un écran d'ordinateur. Ouvrez cette page sur votre ordinateur pour l'essayer.</p>
-      </div>
-    </section>
-
-    <section id="exports" class="bloc blanc">
-      <div class="conteneur">
-        <div class="entete centre">
-          <span class="etiquette">Livrables et formats ouverts</span>
-          <h2>Des documents prêts pour vos MOA et vos entreprises</h2>
-        </div>
-        <div class="grille4">
-          <article class="carte">
-            <span class="tag">.DOCX / .PDF</span>
-            <h3>CCTP prêt à publier</h3>
-            <p>Mise en page soignée, sommaire automatique, export par lot ou par tranche. <a href="logiciel-cctp/">Rédiger un CCTP avec Prescrire</a></p>
-          </article>
-          <article class="carte">
-            <span class="tag vert">.XLSX</span>
-            <h3>DPGF en Excel</h3>
-            <p>Formules préservées : version estimative pour le maître d'ouvrage, cadre vierge pour le DCE. <a href="dpgf-excel/">La DPGF Excel en détail</a></p>
-          </article>
-          <article class="carte">
-            <span class="tag gris">ARBITRAGE</span>
-            <h3>Liste d'arbitrage</h3>
-            <p>Les prestations dont la finition est à choisir, réunies en une liste à faire valider par le maître d'ouvrage.</p>
-          </article>
-          <article class="carte">
-            <span class="tag gris">.CAZ / .CAZB</span>
-            <h3>Formats ouverts</h3>
-            <p>Aucune rétention propriétaire : vos archives restent lisibles sur le long terme.</p>
-          </article>
-        </div>
+        <p class="essai-petit-ecran bib-note">L'essai de Prescrire BIB s'affiche sur un écran d'ordinateur.</p>
       </div>
     </section>
 
     <section id="apercu" class="bloc surface">
       <div class="conteneur">
-        <div class="entete centre">
-          <span class="etiquette">L'application en images</span>
-          <h2>Un aperçu de Prescrire, de la rédaction au chantier</h2>
-          <p class="lead">De la rédaction du CCTP et de la DPGF jusqu'au suivi financier du chantier et à la réception : un aperçu des écrans de Prescrire.</p>
+        <div class="entete">
+          <h2>Prescrire en images</h2>
+          <p class="chapo">De la rédaction du CCTP jusqu'à la réception des travaux. Cliquez sur une capture pour l'agrandir.</p>
         </div>
         <div class="carousel">
-          <button class="car-btn car-prev" type="button" aria-label="Précédent" onclick="carGo(-1)">‹</button>
+          <button class="car-btn car-prev" type="button" aria-label="Capture précédente" onclick="carGo(-1)">‹</button>
           <div class="car-viewport"><div class="car-track" id="car-track">
-            <figure class="cslide"><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/tableau-de-bord.jpg','Tableau de bord : estimation, avancement de la rédaction, répartition par lot et meilleures offres, d\'un coup d\'œil.')" aria-label="Agrandir la capture"><img src="captures/web/tableau-de-bord.webp" width="1200" height="712" alt="Tableau de bord — estimation, avancement et répartition." loading="eager"></button><figcaption>Tableau de bord — estimation, avancement et répartition.</figcaption></figure>
-            <figure class="cslide"><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/cctp.jpg','Rédaction du CCTP : l\'arbre des lots, la fiche de prestation et l\'aperçu du CCTP mis à jour en direct.')" aria-label="Agrandir la capture"><img src="captures/web/cctp.webp" width="1200" height="712" alt="Rédaction du CCTP — les trois colonnes, aperçu en direct." loading="lazy"></button><figcaption>Rédaction du CCTP — les trois colonnes, aperçu en direct.</figcaption></figure>
-            <figure class="cslide"><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/dpgf.jpg','DPGF : récapitulatif par lot, sous-totaux de TVA par taux, total HT et TTC, base et PSE.')" aria-label="Agrandir la capture"><img src="captures/web/dpgf.webp" width="1200" height="712" alt="DPGF — récapitulatif, TVA par taux, HT et TTC." loading="lazy"></button><figcaption>DPGF — récapitulatif, TVA par taux, HT et TTC.</figcaption></figure>
-            <figure class="cslide"><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/offres.jpg','Analyse des offres : comparatif des entreprises, écarts à l\'estimation, moins-disant et prix manquants, lot par lot.')" aria-label="Agrandir la capture"><img src="captures/web/offres.webp" width="1200" height="712" alt="Analyse des offres — écarts et moins-disant par lot." loading="lazy"></button><figcaption>Analyse des offres — écarts et moins-disant par lot.</figcaption></figure>
-            <figure class="cslide"><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/sombre.jpg','Mode sombre : la même interface, reposante pour les longues séances de rédaction.')" aria-label="Agrandir la capture"><img src="captures/web/sombre.webp" width="1200" height="712" alt="Mode sombre, au choix." loading="lazy"></button><figcaption>Mode sombre, au choix.</figcaption></figure>
-            <figure class="cslide"><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/aide.jpg','Aide intégrée et visite guidée pour prendre l\'outil en main rapidement.')" aria-label="Agrandir la capture"><img src="captures/web/aide.webp" width="1200" height="712" alt="Aide intégrée et visite guidée." loading="lazy"></button><figcaption>Aide intégrée et visite guidée.</figcaption></figure>
-            <figure class="cslide"><span class="shot-pro">Pro</span><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/calendrier.jpg','Planning des travaux : enchaînement des lots en diagramme de Gantt, calé sur les jours ouvrés, avec le planning réel, export Excel et PDF A3.')" aria-label="Agrandir la capture"><img src="captures/web/calendrier.webp" width="1200" height="712" alt="Planning — enchaînement des lots, jours ouvrés, prévu et réel." loading="lazy"></button><figcaption>Planning — enchaînement des lots, jours ouvrés, prévu et réel.</figcaption></figure>
-            <figure class="cslide"><span class="shot-pro">Pro</span><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/suivi-financier.jpg','Situations de travaux : avancement par prestation, état d\'acompte, délais de visa et de paiement, historique et compte du lot.')" aria-label="Agrandir la capture"><img src="captures/web/suivi-financier.webp" width="1200" height="712" alt="Suivi financier — situations de travaux, lot par lot." loading="lazy"></button><figcaption>Suivi financier — situations de travaux, lot par lot.</figcaption></figure>
-            <figure class="cslide"><span class="shot-pro">Pro</span><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/comptes-rendus-chantier.jpg','Comptes rendus de chantier : présences et diffusion, points à suivre par lot, reprise des points non levés, marché du lot.')" aria-label="Agrandir la capture"><img src="captures/web/comptes-rendus-chantier.webp" width="1200" height="712" alt="Comptes rendus — présences, diffusion et points à suivre." loading="lazy"></button><figcaption>Comptes rendus — présences, diffusion et points à suivre.</figcaption></figure>
-            <figure class="cslide"><span class="shot-pro">Pro</span><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/reception.jpg','Réception des travaux : synthèse des lots, opérations préalables, réserves et formulaires EXE4 à EXE9 pour les marchés publics.')" aria-label="Agrandir la capture"><img src="captures/web/reception.webp" width="1200" height="712" alt="Réception — synthèse, réserves et procédure CCAG (EXE)." loading="lazy"></button><figcaption>Réception — synthèse, réserves et procédure CCAG (EXE).</figcaption></figure>
+            <figure class="cslide"><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/tableau-de-bord.jpg','Tableau de bord : estimation, avancement de la rédaction, répartition par lot et meilleures offres, d\'un coup d\'œil.')" aria-label="Agrandir : tableau de bord"><img src="captures/web/tableau-de-bord.webp" width="1200" height="712" alt="Tableau de bord de Prescrire : estimation, avancement et répartition par lot." loading="lazy"></button><figcaption>Tableau de bord : estimation, avancement de la rédaction et répartition par lot.</figcaption></figure>
+            <figure class="cslide"><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/cctp.jpg','Rédaction du CCTP : l\'arbre des lots, la fiche de prestation et l\'aperçu du CCTP mis à jour en direct.')" aria-label="Agrandir : rédaction du CCTP"><img src="captures/web/cctp.webp" width="1200" height="712" alt="Rédaction du CCTP : arbre des lots, fiche de prestation et aperçu en direct." loading="lazy"></button><figcaption>Rédaction du CCTP : l'arbre des lots, la fiche de prestation et l'aperçu en direct.</figcaption></figure>
+            <figure class="cslide"><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/dpgf.jpg','DPGF : récapitulatif par lot, sous-totaux de TVA par taux, total HT et TTC, base et PSE.')" aria-label="Agrandir : DPGF"><img src="captures/web/dpgf.webp" width="1200" height="712" alt="DPGF : récapitulatif par lot, TVA par taux, HT et TTC." loading="lazy"></button><figcaption>DPGF : récapitulatif par lot, TVA par taux, HT et TTC.</figcaption></figure>
+            <figure class="cslide"><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/offres.jpg','Analyse des offres : comparatif des entreprises, écarts à l\'estimation, moins-disant et prix manquants, lot par lot.')" aria-label="Agrandir : analyse des offres"><img src="captures/web/offres.webp" width="1200" height="712" alt="Analyse des offres : écarts à l'estimation et moins-disant par lot." loading="lazy"></button><figcaption>Analyse des offres : écarts à l'estimation et moins-disant par lot.</figcaption></figure>
+            <figure class="cslide"><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/sombre.jpg','Mode sombre : la même interface, reposante pour les longues séances de rédaction.')" aria-label="Agrandir : mode sombre"><img src="captures/web/sombre.webp" width="1200" height="712" alt="Prescrire en mode sombre." loading="lazy"></button><figcaption>Mode sombre, au choix.</figcaption></figure>
+            <figure class="cslide"><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/aide.jpg','Aide intégrée et visite guidée pour prendre l\'outil en main rapidement.')" aria-label="Agrandir : aide intégrée"><img src="captures/web/aide.webp" width="1200" height="712" alt="Aide intégrée et visite guidée de Prescrire." loading="lazy"></button><figcaption>Aide intégrée et visite guidée.</figcaption></figure>
+            <figure class="cslide"><span class="shot-pro">Pro</span><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/calendrier.jpg','Planning des travaux : enchaînement des lots en diagramme de Gantt, calé sur les jours ouvrés, avec le planning réel, export Excel et PDF A3.')" aria-label="Agrandir : planning des travaux"><img src="captures/web/calendrier.webp" width="1200" height="712" alt="Planning des travaux : enchaînement des lots, jours ouvrés, prévu et réel." loading="lazy"></button><figcaption>Planning : enchaînement des lots, jours ouvrés, prévu et réel.</figcaption></figure>
+            <figure class="cslide"><span class="shot-pro">Pro</span><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/suivi-financier.jpg','Situations de travaux : avancement par prestation, état d\'acompte, délais de visa et de paiement, historique et compte du lot.')" aria-label="Agrandir : suivi financier"><img src="captures/web/suivi-financier.webp" width="1200" height="712" alt="Suivi financier : situations de travaux, lot par lot." loading="lazy"></button><figcaption>Suivi financier : situations de travaux, lot par lot.</figcaption></figure>
+            <figure class="cslide"><span class="shot-pro">Pro</span><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/comptes-rendus-chantier.jpg','Comptes rendus de chantier : présences et diffusion, points à suivre par lot, reprise des points non levés, marché du lot.')" aria-label="Agrandir : comptes rendus de chantier"><img src="captures/web/comptes-rendus-chantier.webp" width="1200" height="712" alt="Comptes rendus de chantier : présences, diffusion et points à suivre." loading="lazy"></button><figcaption>Comptes rendus : présences, diffusion et points à suivre.</figcaption></figure>
+            <figure class="cslide"><span class="shot-pro">Pro</span><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/reception.jpg','Réception des travaux : synthèse des lots, opérations préalables, réserves et formulaires EXE4 à EXE9 pour les marchés publics.')" aria-label="Agrandir : réception des travaux"><img src="captures/web/reception.webp" width="1200" height="712" alt="Réception des travaux : synthèse, réserves et procédure CCAG." loading="lazy"></button><figcaption>Réception : synthèse, réserves et formulaires EXE des marchés publics.</figcaption></figure>
           </div></div>
-          <button class="car-btn car-next" type="button" aria-label="Suivant" onclick="carGo(1)">›</button>
+          <button class="car-btn car-next" type="button" aria-label="Capture suivante" onclick="carGo(1)">›</button>
           <div class="car-dots" id="car-dots"></div>
           <div class="car-compteur" id="car-compteur"></div>
         </div>
       </div>
       <div id="shot-lightbox" class="shot-lightbox" onclick="fermerShot()" role="dialog" aria-modal="true" aria-label="Capture agrandie" tabindex="-1" hidden>
+        <button class="lb-fermer" type="button" onclick="event.stopPropagation();fermerShot()">Fermer</button>
         <button id="lb-prev" class="lb-nav lb-prev" type="button" aria-label="Image précédente" onclick="event.stopPropagation();lbGo(-1)" hidden>‹</button>
         <button id="lb-next" class="lb-nav lb-next" type="button" aria-label="Image suivante" onclick="event.stopPropagation();lbGo(1)" hidden>›</button>
         <figure>
@@ -613,76 +328,28 @@
 
     <section id="pro" class="bloc blanc">
       <div class="conteneur">
-        <div class="entete centre">
-          <span class="etiquette">Édition professionnelle</span>
-          <h2>Prescrire Pro, pilotez vos projets de A à Z</h2>
-          <p class="lead">Tout ce que fait l'édition libre, plus les outils pour noter les offres, conduire le chantier et le réceptionner, avec les documents prêts à envoyer aux entreprises et au maître d'ouvrage.</p>
+        <div class="entete">
+          <h2>Prescrire Pro, du marché à la réception</h2>
+          <p class="chapo">Toute l'édition libre, plus les outils pour noter les offres, conduire le chantier et le réceptionner, avec les documents prêts à envoyer aux entreprises et au maître d'ouvrage.</p>
         </div>
-        <div class="grille3">
-          <article class="pro-c">
-            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><span class="pro-ph">ACT</span></div>
-            <h3>Notation des offres</h3>
-            <p>Notez et classez les offres selon vos critères, puis publiez le rapport d'analyse.</p>
-            <ul class="coches"><li>Grille de critères pondérés (prix, valeur technique, délai…), modèles réutilisables</li><li>Offres écartées avec leur motif, proposition d'attribution par lot</li><li>Rapport d'analyse en Word, PDF ou Excel ; contrats de marché par lot</li></ul>
-          </article>
-          <article class="pro-c">
-            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h5M10 17h7"/></svg></span><span class="pro-ph">EXE · DET</span></div>
-            <h3>Planning des travaux</h3>
-            <p>Le calendrier se calcule à partir des durées et des enchaînements entre lots.</p>
-            <ul class="coches"><li>Diagramme de Gantt calé sur les jours ouvrés</li><li>Jours fériés et congés de chantier sautés</li><li>Planning prévu et réel, export Excel et PDF A3</li></ul>
-          </article>
-          <article class="pro-c">
-            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M17 7.5A6 6 0 1 0 17 16.5M4 10.5h9M4 13.5h9"/></svg></span><span class="pro-ph">DET</span></div>
-            <h3>Suivi administratif et financier</h3>
-            <p>Les marchés figés, puis chaque euro payé, lot par lot, jusqu'au solde.</p>
-            <ul class="coches"><li>Avenants en Word ou PDF, avance forfaitaire, sous-traitants (DC4)</li><li>Situations avec délais de visa et de paiement, intérêts moratoires, pénalités</li><li>Décompte général par lot et de toute l'opération, retenue de garantie</li></ul>
-          </article>
-          <article class="pro-c">
-            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="pro-ph">DET</span></div>
-            <h3>Courriers et démarches</h3>
-            <p>Les courriers du chantier pré-remplis avec les données du marché.</p>
-            <ul class="coches"><li>Ordres de service qui recalculent les délais et les pénalités</li><li>Mises en demeure, réclamations suivies avec leur délai de réponse</li><li>Registre numéroté par lot, démarches administratives à suivre</li></ul>
-          </article>
-          <article class="pro-c">
-            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/></svg></span><span class="pro-ph">DET</span></div>
-            <h3>Comptes rendus de chantier</h3>
-            <p>Préparer et diffuser le compte rendu de chaque réunion de chantier.</p>
-            <ul class="coches"><li>Présences, observations par lot, échéances, photos</li><li>Reprise automatique des points non levés</li><li>Météo remplie d'après l'adresse du chantier</li></ul>
-          </article>
-          <article class="pro-c">
-            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></span><span class="pro-ph">AOR</span></div>
-            <h3>Réception des travaux</h3>
-            <p>Des opérations préalables à la fin de la garantie de parfait achèvement.</p>
-            <ul class="coches"><li>Formulaires EXE4 à EXE9 (public), convocation et PV (privé)</li><li>Réserves de toute l'opération, filtres par lot, lieu et état</li><li>Levée d'un clic, mise en demeure préparée si besoin</li></ul>
-          </article>
-          <article class="pro-c">
-            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 18h2"/></svg></span><span class="pro-ph">SUR PLACE</span></div>
-            <h3>Tablette de chantier</h3>
-            <p>L'application Prescrire Chantier sur iPad ou iPhone, reliée au projet par un QR code.</p>
-            <ul class="coches"><li>Compte rendu, levées, présences et photos, même sans réseau</li><li>Notes, descriptif et intervenants consultables sur place</li><li>Tout revient dans le projet au bureau, automatiquement</li></ul>
-          </article>
-          <article class="pro-c">
-            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></span><span class="pro-ph">TOUTES PHASES</span></div>
-            <h3>Envoi et rapport de projet</h3>
-            <p>Les documents partent sans quitter Prescrire.</p>
-            <ul class="coches"><li>Bouton Envoyer : le PDF joint dans Outlook ou Mail, destinataires repris de l'annuaire</li><li>Rapport de projet en PDF ou Word, rubriques dans l'ordre voulu</li><li>Chaque envoi noté dans le journal du projet</li></ul>
-          </article>
-          <article class="pro-c">
-            <div class="pro-hd"><span class="pro-ic" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6M3 21h18"/></svg></span><span class="pro-ph">AGENCE</span></div>
-            <h3>Aux couleurs de l'agence</h3>
-            <p>Des documents qui ressemblent aux vôtres, et un projet partagé sans risque.</p>
-            <ul class="coches"><li>Modèles Word de l'agence, signature scannée, ID-affaire</li><li>Journal : qui a modifié quoi, et quand</li><li>Projet ouvert par un collègue : lecture seule, mise à jour en direct</li></ul>
-          </article>
+        <div class="pro-registre">
+          <div class="pro-ligne"><span class="pro-phase">ACT</span><div><h3>Notation des offres</h3><p>Grille de critères pondérés (prix, valeur technique, délai…), offres écartées avec leur motif, proposition d'attribution et rapport d'analyse en Word, PDF ou Excel.</p></div></div>
+          <div class="pro-ligne"><span class="pro-phase">EXE, DET</span><div><h3>Planning des travaux</h3><p>Diagramme de Gantt calé sur les jours ouvrés, jours fériés et congés de chantier sautés, planning prévu et réel, export Excel et PDF A3.</p></div></div>
+          <div class="pro-ligne"><span class="pro-phase">DET</span><div><h3>Suivi administratif et financier</h3><p>Marchés figés, avenants, sous-traitants (DC4), situations avec délais de visa et de paiement, pénalités, décompte général et retenue de garantie.</p></div></div>
+          <div class="pro-ligne"><span class="pro-phase">DET</span><div><h3>Courriers et démarches</h3><p>Ordres de service qui recalculent les délais, mises en demeure, réclamations suivies, registre numéroté par lot.</p></div></div>
+          <div class="pro-ligne"><span class="pro-phase">DET</span><div><h3>Comptes rendus de chantier</h3><p>Présences, observations par lot, échéances et photos ; les points non levés sont repris d'une réunion à l'autre.</p></div></div>
+          <div class="pro-ligne"><span class="pro-phase">AOR</span><div><h3>Réception des travaux</h3><p>Formulaires EXE4 à EXE9 en marché public, convocation et PV en marché privé, réserves filtrées par lot, lieu et état, levée d'un clic.</p></div></div>
+          <div class="pro-ligne"><span class="pro-phase">Chantier</span><div><h3>Tablette de chantier</h3><p>Prescrire Chantier sur iPad ou iPhone, relié au projet par un QR code : compte rendu, levées et photos, même sans réseau.</p></div></div>
+          <div class="pro-ligne"><span class="pro-phase">Agence</span><div><h3>Envoi, rapport et modèles</h3><p>PDF joint dans Outlook ou Mail, rapport de projet en PDF ou Word, modèles Word de l'agence, journal des modifications.</p></div></div>
         </div>
-        <div class="pro-cta">
-          <div class="txt">
+        <div class="pro-essai">
+          <div>
             <h3>Essayez Prescrire Pro gratuitement pendant 30 jours</h3>
-            <p class="sous">L'essai se fait sur demande : écrivez à l'auteur, il vous envoie le logiciel et une clé d'essai.</p>
-            <div class="pro-puces"><span>30 jours d'essai complet</span><span>Sans carte bancaire</span><span>Vos projets .caz s'ouvrent tels quels</span></div>
+            <p>L'essai se fait sur demande : écrivez à l'auteur, il vous envoie le logiciel et une clé d'essai. Sans carte bancaire, et vos projets .caz s'ouvrent tels quels.</p>
           </div>
-          <div class="acts">
+          <div class="actions">
             <a class="btn btn-primaire lien-essai" href="#contact">Demander un essai</a>
-            <button class="btn btn-contour" type="button" onclick="ouvrirPro(0)">Voir les écrans</button>
+            <button class="btn btn-contour" type="button" onclick="ouvrirPro(0)">Voir les écrans de Pro</button>
           </div>
         </div>
       </div>
@@ -690,31 +357,28 @@
 
     <section id="tarifs" class="bloc surface">
       <div class="conteneur">
-        <div class="entete centre">
-          <span class="etiquette">Transparence et licence</span>
-          <h2>Un logiciel libre, sans enfermement propriétaire</h2>
-          <p class="lead">Le cœur de Prescrire et de Prescrire BIB est publié sous licence GNU GPL v3.</p>
+        <div class="entete">
+          <h2>Un logiciel libre, sans enfermement</h2>
+          <p class="chapo">Le cœur de Prescrire et de Prescrire BIB est publié sous licence GNU GPL v3 : le code est public et vos fichiers restent les vôtres.</p>
         </div>
         <div class="tarifs">
-          <div class="tarif mis-en-avant">
-            <span class="tag vert" style="align-self:flex-start">GNU GPL v3</span>
+          <div class="tarif libre">
             <h3>Édition libre</h3>
-            <div class="prix bleu">0 €<small>sans limitation</small></div>
-            <p class="sous">Toutes les fonctions de rédaction, de bibliothèque et d'export, pour un usage indépendant ou en agence.</p>
-            <ul class="coches">
+            <div class="prix">0 €<small>sans limitation</small></div>
+            <p>Toutes les fonctions de rédaction, de bibliothèque, d'export et d'analyse des offres, pour un usage indépendant ou en agence.</p>
+            <ul>
               <li>Code source ouvert sous licence GNU GPL v3</li>
-              <li>Nombre illimité de projets, de lots et de postes</li>
-              <li>Prescrire BIB inclus avec une bibliothèque de démarrage</li>
-              <li>Exports Word, PDF, Excel DPGF et .caz</li>
+              <li>Projets, lots et postes en nombre illimité</li>
+              <li>Prescrire BIB inclus, avec une bibliothèque de démarrage</li>
+              <li>Exports Word, PDF, DPGF Excel et .caz</li>
             </ul>
             <a class="btn btn-primaire" href="#telecharger">Télécharger l'édition libre</a>
           </div>
-          <div class="tarif">
-            <span class="tag" style="align-self:flex-start">Édition professionnelle</span>
+          <div class="tarif pro">
             <h3>Prescrire Pro</h3>
-            <div class="prix prix-attente">Prix à déterminer</div>
-            <p class="sous">Toute l'édition libre, plus la notation des offres, le chantier et la réception, pour les marchés publics comme privés. <a href="#pro">Voir le détail des fonctions</a>.</p>
-            <ul class="coches">
+            <div class="prix attente">Prix à déterminer</div>
+            <p>Toute l'édition libre, plus la notation des offres, le chantier et la réception, pour les marchés publics comme privés. <a href="#pro">Voir les fonctions</a>.</p>
+            <ul>
               <li>Essai gratuit de 30 jours, sur demande par e-mail</li>
               <li>Une licence pour 3 postes</li>
               <li>12 mois de mises à jour inclus, puis abonnement SAV</li>
@@ -727,74 +391,66 @@
 
     <section id="telecharger" class="bloc blanc">
       <div class="conteneur">
-        <div class="entete centre">
-          <span class="etiquette">Téléchargement</span>
+        <div class="entete">
           <h2>Installez Prescrire en quelques minutes</h2>
-          <p class="lead">Version 0.19.12. Aucune connaissance en programmation n'est nécessaire.</p>
+          <p class="chapo">Version 0.19.12. Aucune connaissance en programmation n'est nécessaire.</p>
         </div>
-        <div class="grille3">
-          <article class="carte">
-            <span class="icone" aria-hidden="true">
-              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
-            </span>
-            <h3>Prescrire</h3>
-            <p>L'application principale, pour macOS ou Windows 10 et 11. Gratuite : une commande à 0 €, sans carte bancaire, vous donne votre clé et le lien de téléchargement.</p>
-            <a class="btn btn-primaire" style="margin-top:auto" href="https://prescrire-licences.cas-chauvin.workers.dev/telecharger?src=site">Télécharger gratuitement</a>
-          </article>
-          <article class="carte">
-            <span class="icone violet" aria-hidden="true">
-              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
-            </span>
-            <h3>Prescrire BIB</h3>
-            <p>Le gestionnaire de bibliothèques de fiches, gratuit, pour macOS ou Windows.</p>
-            <a class="btn btn-gris" style="margin-top:auto" href="https://github.com/caschauvin-star/prescrire/releases">Page des versions</a>
-          </article>
-          <article class="carte">
-            <span class="icone" aria-hidden="true">
-              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
-            </span>
-            <h3>Code source</h3>
-            <p>Le code est public, sous licence GNU GPL v3.</p>
-            <a class="btn btn-gris" style="margin-top:auto" href="https://github.com/caschauvin-star/prescrire">Voir le dépôt</a>
-          </article>
+        <div class="telechargements">
+          <div class="telechargement">
+            <div><h3>Prescrire</h3><p>L'application principale, pour macOS ou Windows 10 et 11. Une commande à 0 €, sans carte bancaire, vous donne votre clé et le lien de téléchargement.</p></div>
+            <a class="btn btn-primaire" href="https://prescrire-licences.cas-chauvin.workers.dev/telecharger?src=site">Télécharger gratuitement</a>
+          </div>
+          <div class="telechargement">
+            <div><h3>Prescrire BIB</h3><p>Le gestionnaire de bibliothèques de fiches, gratuit, pour macOS ou Windows.</p></div>
+            <a class="btn btn-gris" href="https://github.com/caschauvin-star/prescrire/releases">Télécharger Prescrire BIB</a>
+          </div>
+          <div class="telechargement">
+            <div><h3>Code source</h3><p>Le code est public, sous licence GNU GPL v3.</p></div>
+            <a class="btn btn-gris" href="https://github.com/caschauvin-star/prescrire">Voir le dépôt GitHub</a>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="faq" class="bloc surface">
       <div class="conteneur">
-        <div class="entete centre">
-          <span class="etiquette">Questions pratiques</span>
-          <h2>Foire aux questions des maîtres d'œuvre</h2>
+        <div class="entete">
+          <h2>Questions fréquentes des maîtres d'œuvre</h2>
         </div>
-        <details class="faq" open>
-          <summary>Comment s'échangent les fichiers avec les bureaux d'études et les entreprises ?</summary>
-          <p>Prescrire produit des fichiers Excel avec les formules de sous-totaux par lot et par tranche. Pour l'appel d'offres, vous exportez un cadre de DPGF vierge ; au retour, les bordereaux complétés par les entreprises se réimportent pour l'analyse comparative.</p>
-        </details>
-        <details class="faq">
-          <summary>Peut-on travailler à plusieurs sur une même bibliothèque ?</summary>
-          <p>Oui. Chaque chef de projet enrichit sa copie, puis fusionne ses modifications dans la bibliothèque commune de l'agence.</p>
-        </details>
-        <details class="faq">
-          <summary>Mes fichiers resteront-ils lisibles dans dix ans ?</summary>
-          <p>Les formats .caz et .cazb sont des archives structurées et ouvertes. Vos dossiers restent exploitables sans abonnement.</p>
-        </details>
-        <details class="faq">
-          <summary>En quoi Prescrire diffère-t-il des logiciels d'économie classiques ?</summary>
-          <p>Prescrire a été conçu par un architecte maître d'œuvre, pour la rédaction du CCTP, les ratios par pièces dès l'esquisse et le suivi financier de chantier.</p>
-        </details>
+        <div class="faq">
+          <details open>
+            <summary>Quelle différence entre l'édition libre et Prescrire Pro ?</summary>
+            <p>L'édition libre, gratuite, couvre la rédaction du CCTP, la DPGF, la bibliothèque, les exports et l'analyse des offres. Prescrire Pro ajoute la notation des offres, le suivi du chantier et la réception ; il s'essaie gratuitement pendant 30 jours.</p>
+          </details>
+          <details>
+            <summary>Comment s'échangent les fichiers avec les bureaux d'études et les entreprises ?</summary>
+            <p>Prescrire produit des fichiers Excel avec les formules de sous-totaux par lot et par tranche. Pour l'appel d'offres, vous exportez un cadre de DPGF vierge ; au retour, les DPGF remplies par les entreprises se réimportent pour l'analyse des offres. Les bureaux d'études reçoivent le CCTP en Word ou en PDF et la DPGF en Excel.</p>
+          </details>
+          <details>
+            <summary>Peut-on travailler à plusieurs sur une même bibliothèque ?</summary>
+            <p>Oui. Chaque chef de projet enrichit sa copie, puis fusionne ses modifications dans la bibliothèque commune de l'agence.</p>
+          </details>
+          <details>
+            <summary>Mes fichiers resteront-ils lisibles dans dix ans ?</summary>
+            <p>Les formats .caz et .cazb sont des archives structurées et ouvertes. Vos dossiers restent exploitables sans abonnement.</p>
+          </details>
+          <details>
+            <summary>En quoi Prescrire diffère-t-il des logiciels d'économie classiques ?</summary>
+            <p>Prescrire a été conçu par un architecte maître d'œuvre, autour des pièces écrites : le CCTP et la DPGF viennent d'une même source, les quantités se saisissent par pièce dès l'esquisse, et l'édition libre est gratuite, sans abonnement.</p>
+          </details>
+        </div>
       </div>
     </section>
 
-    <section id="contact" class="bloc">
+    <section id="contact" class="sombre">
       <div class="conteneur">
-        <div class="appel">
+        <div>
           <h2>Vous êtes maître d'œuvre, économiste ou bureau d'études ?</h2>
-          <p>Nous cherchons des testeurs, en priorité dans le Rhône (69) et l'Isère (38). Essayez la version libre ou demandez une démo de 20 minutes.</p>
-          <div class="actions">
-            <a class="btn btn-blanc" id="lien-contact" href="#">Écrire à l'auteur</a>
-            <a class="btn btn-contour" href="#essai">Essayer dans le navigateur</a>
-          </div>
+          <p>Prescrire cherche des testeurs, en priorité dans le Rhône (69) et l'Isère (38). Essayez l'édition libre ou demandez une démonstration de 20 minutes.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-blanc" id="lien-contact" href="#contact">Écrire à l'auteur</a>
+          <a class="btn btn-contour seulement-grand-ecran" href="#essai">Essayer dans le navigateur</a>
         </div>
       </div>
     </section>
@@ -803,131 +459,180 @@
 
   <footer class="bas">
     <div class="conteneur">
-      <span>Prescrire est un logiciel libre (GPL v3) développé par Casimir Chauvin, architecte maître d'œuvre (DE HMONP).</span>
-      <span>
-        <a href="https://github.com/caschauvin-star/prescrire">GitHub</a> ·
-        <a href="#faq">FAQ</a> ·
-        <a href="logiciel-cctp/">Logiciel CCTP</a> ·
-        <a href="dpgf-excel/">DPGF Excel</a> ·
-        <a href="analyse-des-offres/">Analyse des offres</a>
-      </span>
+      <div class="bas-grille">
+        <div>
+          <h2>Prescrire</h2>
+          <p>Logiciel libre (GPL v3) de rédaction de CCTP et de DPGF, pour macOS et Windows.</p>
+          <p>Développé par Casimir Chauvin, architecte maître d'œuvre (DE HMONP).</p>
+        </div>
+        <nav aria-label="Le logiciel">
+          <h2>Le logiciel</h2>
+          <ul>
+            <li><a href="logiciel-cctp/">Logiciel CCTP</a></li>
+            <li><a href="dpgf-excel/">DPGF Excel</a></li>
+            <li><a href="analyse-des-offres/">Analyse des offres</a></li>
+            <li><a href="#bib">Prescrire BIB</a></li>
+            <li><a href="#pro">Prescrire Pro</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Démarrer">
+          <h2>Démarrer</h2>
+          <ul>
+            <li><a href="#essai">Essayer dans le navigateur</a></li>
+            <li><a href="#telecharger">Télécharger</a></li>
+            <li><a href="#tarifs">Tarifs et licence</a></li>
+            <li><a href="#faq">Questions fréquentes</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Le projet">
+          <h2>Le projet</h2>
+          <ul>
+            <li><a href="https://github.com/caschauvin-star/prescrire">Code source sur GitHub</a></li>
+            <li><a href="https://github.com/caschauvin-star/prescrire/releases">Notes de version</a></li>
+            <li><a href="#contact">Écrire à l'auteur</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="bas-fin">Prescrire est distribué sous licence GNU GPL v3. Les exemples chiffrés de ce site sont fictifs.</p>
     </div>
   </footer>
 
   <script>
-    // Carrousel de la galerie (défilement natif avec accroche)
-    var carIdx=0;
-    function carVp(){return document.querySelector(".car-viewport");}
-    function carCount(){return document.querySelectorAll("#car-track .cslide").length;}
-    function carW(){return carVp().clientWidth;}
-    function carDots(){
-      var dots=document.querySelectorAll("#car-dots .car-dot");
-      dots.forEach(function(d,i){d.classList.toggle("actif",i===carIdx);});
-      var c=document.getElementById("car-compteur");if(c)c.textContent=(carIdx+1)+" / "+carCount();
-    }
-    function carSet(i){var n=carCount();carIdx=(i%n+n)%n;var sl=document.querySelectorAll("#car-track .cslide")[carIdx];carVp().scrollTo({left:sl?sl.offsetLeft:carIdx*carW(),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});carDots();}
-    function carGo(step){carSet(carIdx+step);}
-    (function(){
-      var n=carCount(),dd=document.getElementById("car-dots");
-      if(dd){for(var i=0;i<n;i++){var b=document.createElement("button");b.className="car-dot";b.type="button";b.setAttribute("aria-label","Vue "+(i+1));(function(k){b.onclick=function(){carSet(k);};})(i);dd.appendChild(b);}}
-      var vp=carVp(),tmr=null;
-      vp.addEventListener("scroll",function(){if(tmr)clearTimeout(tmr);tmr=setTimeout(function(){var sls=document.querySelectorAll("#car-track .cslide"),best=0,bd=1e9;sls.forEach(function(x,i){var d=Math.abs(x.offsetLeft-vp.scrollLeft);if(d<bd){bd=d;best=i;}});carIdx=best;carDots();},90);});
-      window.addEventListener("keydown",function(e){if(document.getElementById("shot-lightbox").hidden){if(e.key==="ArrowLeft")carGo(-1);if(e.key==="ArrowRight")carGo(1);}});
-      window.addEventListener("resize",function(){var sl=document.querySelectorAll("#car-track .cslide")[carIdx];if(sl)vp.scrollLeft=sl.offsetLeft;});
-      carDots();
-    })();
-  </script>
-
-  <script>
-    // Galerie : ouverture/fermeture de l'agrandissement
-    var PRO_SHOTS=[
-      ["captures/pro-tableau-de-bord.jpg","Tableau de bord en chantier : marchés et avenants, avancement, fin des travaux, prochaine réunion et tout ce qui est à faire."],
-      ["captures/notation.jpg","Notation des offres : classement général et classement par lot selon la grille de critères pondérés."],
-      ["captures/calendrier.jpg","Planning des travaux : enchaînement des lots en diagramme de Gantt, jours ouvrés, planning prévu et réel."],
-      ["captures/suivi-financier.jpg","Situations de travaux : avancement par prestation, état d'acompte, délais de visa et de paiement, compte du lot."],
-      ["captures/decompte.jpg","Synthèse des décomptes : courbe des dépenses, montants définitifs, acomptes, retenues et soldes de tous les lots."],
-      ["captures/courriers.jpg","Courriers : ordres de service et courriers du lot, registre et délai contractuel recalculé."],
-      ["captures/comptes-rendus-chantier.jpg","Comptes rendus de chantier : présences et diffusion, points à suivre, marché du lot."],
-      ["captures/reception.jpg","Réception des travaux : synthèse des lots, opérations préalables communes, réserves et levées."],
-      ["captures/reserves.jpg","Toutes les réserves de l'opération, avec filtres par état, lot et lieu, et la liste à emporter pour la visite."],
-      ["captures/envoyer.jpg","Envoyer : destinataires repris de l'annuaire, message prêt, PDF joint dans Outlook ou Mail."],
-      ["captures/rapport.jpg","Rapport de projet : titre, période et rubriques à remettre dans l'ordre voulu, en PDF ou en Word."],
-      ["captures/pdf-cr-chantier.jpg","PDF produit : compte rendu de chantier, présences et observations lot par lot."],
-      ["captures/pdf-cr-reunion.jpg","PDF produit : compte rendu de réunion, ordre du jour, développement, décisions et actions."],
-      ["captures/pdf-courrier.jpg","PDF produit : ordre de service, avec les cadres de signature."],
-      ["captures/pdf-rapport.jpg","PDF produit : rapport de projet, opération, intervenants, indices, estimation et offres."],
-      ["captures/pdf-exe6.jpg","PDF produit : formulaire EXE6, décision de réception d'un marché public, rempli par Prescrire."]
-    ],LB=-1;
-    function lbShow(){var x=PRO_SHOTS[LB],b=document.getElementById("shot-lightbox"),im=document.getElementById("shot-lightbox-img");im.src=x[0];im.alt=x[1];
-      var c=document.getElementById("shot-lightbox-cap");c.textContent=x[1];var n=document.createElement("span");n.className="lb-n";n.textContent=(LB+1)+" / "+PRO_SHOTS.length;c.appendChild(n);
-      document.getElementById("lb-prev").hidden=document.getElementById("lb-next").hidden=false;b.hidden=false;}
-    var lbRetour=null;
-    function lbFocus(){lbRetour=document.activeElement;document.getElementById("shot-lightbox").focus();}
-    function ouvrirPro(i){LB=i;lbShow();lbFocus();}
-    function lbGo(d){if(LB<0)return;LB=(LB+d+PRO_SHOTS.length)%PRO_SHOTS.length;lbShow();}
-    window.addEventListener("keydown",function(e){if(LB<0||document.getElementById("shot-lightbox").hidden)return;if(e.key==="ArrowLeft")lbGo(-1);if(e.key==="ArrowRight")lbGo(1);});
-    function ouvrirShot(src,cap){LB=-1;document.getElementById("lb-prev").hidden=document.getElementById("lb-next").hidden=true;var b=document.getElementById("shot-lightbox");document.getElementById("shot-lightbox-img").src=src;document.getElementById("shot-lightbox-img").alt=cap;document.getElementById("shot-lightbox-cap").textContent=cap;b.hidden=false;lbFocus();}
-    function fermerShot(){var b=document.getElementById("shot-lightbox");if(b.hidden)return;b.hidden=true;LB=-1;if(lbRetour&&lbRetour.focus)lbRetour.focus();lbRetour=null;}
-    window.addEventListener("keydown",function(e){if(e.key==="Escape")fermerShot();});
-  </script>
-
-  <script>
-    // Adresse de contact assemblée à l'exécution pour échapper aux robots qui lisent le HTML
-    (function(){var u="cas.chauvin",d=["gmail","com"].join(".");var m="mailto:"+u+String.fromCharCode(64)+d;var a=document.getElementById("lien-contact");if(a)a.href=m;document.querySelectorAll(".lien-essai").forEach(function(e){e.href=m+"?subject="+encodeURIComponent("Demande d'essai de Prescrire Pro")+"&body="+encodeURIComponent("Bonjour,\n\nJe souhaite essayer Prescrire Pro pendant 30 jours.\n\nNom et agence :\nSystème (Mac ou Windows) :\n");});})();
-  </script>
-
-  <script>
-    // Phases : chaque bouton affiche les fonctions utiles à la phase, dans l'édition libre et dans Prescrire Pro
-    const phases = {
-      conception: { tag: "ESQ · APS · APD · PRO", titre: "Concevoir, décrire et estimer",
-        texte: "De l'esquisse au projet, le même fichier s'enrichit : lots et prestations se structurent, le descriptif se rédige à partir de la bibliothèque de l'agence et l'estimation se met à jour à chaque saisie.",
-        libre: ["Lots, sous-lots et prestations rangés par glisser-déposer, numérotation automatique", "Fiche prestation reliée à la bibliothèque de l'agence, descriptif en clauses et DTU de référence", "Lieux par niveau avec surface, périmètre et hauteur ; quantités par formules, ventilées par pièce", "Estimation HT, TVA et TTC ; tableau de bord avec ratio au m² et état de la rédaction", "Phases et indices : chaque changement de phase fige l'indice en cours, et deux indices se comparent prestation par prestation", "Comptes rendus de réunion et notes, avec le suivi des actions", "Rapport de projet en PDF, à remettre au maître d'ouvrage"],
-        avenir: ["Rapport de projet aussi en Word, avec le planning, les avenants et les situations", "Envoi par e-mail des documents, PDF joint"] },
-      consultation: { tag: "DCE · ACT", titre: "Consulter les entreprises et analyser les offres",
-        texte: "Le CCTP et la DPGF viennent de la même source et restent cohérents. Les offres remises par les entreprises se comparent ensuite à l'estimation, lot par lot.",
-        libre: ["CCTP en Word ou en PDF, avec le modèle Word de l'agence (page de garde, en-têtes, styles)", "DPGF en Excel : version maître d'ouvrage avec prix, version entreprises à prix unitaires vides et totaux par formules", "Tranche ferme et tranches optionnelles, PSE chiffrées à part, variantes", "Check-list à valider avant publication", "Analyse des offres : import des DPGF remplies, moins-disant, écarts à l'estimation et prix manquants signalés, export Excel"],
-        avenir: ["Notation des offres selon une grille de critères pondérés, rapport d'analyse en Word, PDF ou Excel", "Contrats de marché par lot, en Word ou en PDF"] },
-      chantier: { tag: "EXE · DET", titre: "Suivre le chantier",
-        texte: "L'édition libre fait vivre le CCTP et la DPGF pendant le chantier, par phases et indices. Le pilotage du chantier lui-même (délais, argent, réunions, courriers) relève de Prescrire Pro.",
-        libre: ["Phases EXE et DET, avec un nouvel indice à chaque mise à jour du dossier", "Comparaison de deux indices : prestations ajoutées, supprimées ou modifiées, avec l'écart de prix"],
-        avenir: ["Planning : durées en jours ouvrés, enchaînements entre lots, jours fériés et congés de chantier ; export Excel et PDF", "Suivi financier : marchés figés par lot, avenants, situations de travaux et états d'acompte", "Courriers et ordres de service, démarches administratives", "Comptes rendus de chantier, aussi sur tablette avec Prescrire Chantier"] },
-      reception: { tag: "AOR", titre: "Réceptionner les travaux",
-        texte: "L'édition libre conserve l'historique complet des dossiers de l'opération, jusqu'à la phase AOR. La réception elle-même et le décompte final relèvent de Prescrire Pro.",
-        libre: ["Phase AOR et historique des indices de l'opération, de l'esquisse à la réception"],
-        avenir: ["Réserves relevées lot par lot, suivi de leur levée jusqu'à la fin de la garantie de parfait achèvement", "Procès-verbaux de réception et de levée des réserves, formulaires EXE4 à EXE9 en marché public", "Décompte général par lot et de toute l'opération"] }
-    };
-    const boutons = document.querySelectorAll('.mop-btn');
-    const liste = function (id, items) { document.getElementById(id).innerHTML = items.map(function (i) { return '<li>' + i + '</li>'; }).join(''); };
-    function afficherPhase(cle) {
-      const p = phases[cle];
-      boutons.forEach(function (x) { const on = x.dataset.phase === cle; x.classList.toggle('actif', on); x.setAttribute('aria-pressed', on); });
-      document.getElementById('mopTag').textContent = p.tag;
-      document.getElementById('mopTitre').textContent = p.titre;
-      document.getElementById('mopTexte').textContent = p.texte;
-      liste('mopLibreListe', p.libre);
-      liste('mopAvenirListe', p.avenir);
-      document.getElementById('mopAvenir').hidden = !p.avenir.length;
-    }
-    boutons.forEach(function (b) { b.addEventListener('click', function () { afficherPhase(b.dataset.phase); }); });
-    afficherPhase('conception');
-  </script>
-  <script>
-    // Menu sur téléphone : ouvrir, fermer avec Échap ou en choisissant une section
-    (function(){
-      var b=document.querySelector(".menu-bouton"),m=document.getElementById("menu-principal");
-      function regler(o){m.classList.toggle("ouvert",o);b.setAttribute("aria-expanded",o);}
-      b.addEventListener("click",function(){regler(!m.classList.contains("ouvert"));});
-      m.addEventListener("click",function(e){if(e.target.closest("a"))regler(false);});
-      document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.classList.contains("ouvert")){regler(false);b.focus();}});
+    // Menu sur téléphone : ouvrir, fermer avec Échap ou en choisissant un lien
+    (function () {
+      var b = document.querySelector(".menu-bouton"), m = document.getElementById("menu-principal");
+      function regler(o) { m.classList.toggle("ouvert", o); b.setAttribute("aria-expanded", o); }
+      b.addEventListener("click", function () { regler(!m.classList.contains("ouvert")); });
+      m.addEventListener("click", function (e) { if (e.target.closest("a")) regler(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && m.classList.contains("ouvert")) { regler(false); b.focus(); } });
     })();
 
     // Essais dans le navigateur : chargés seulement sur un écran assez large pour les afficher
-    (function(){
-      var large=matchMedia("(min-width: 761px)");
-      function charger(){if(!large.matches)return;document.querySelectorAll("iframe[data-src]").forEach(function(f){f.src=f.dataset.src;f.removeAttribute("data-src");});}
+    (function () {
+      var large = matchMedia("(min-width: 761px)");
+      function charger() { if (!large.matches) return; document.querySelectorAll("iframe[data-src]").forEach(function (f) { f.src = f.dataset.src; f.removeAttribute("data-src"); }); }
       charger();
-      if(large.addEventListener)large.addEventListener("change",charger);
+      if (large.addEventListener) large.addEventListener("change", charger);
     })();
+
+    // Adresse de contact assemblée à l'exécution pour échapper aux robots qui lisent le HTML
+    (function () {
+      var u = "cas.chauvin", d = ["gmail", "com"].join("."), m = "mailto:" + u + String.fromCharCode(64) + d;
+      document.querySelectorAll("#lien-contact, .lien-contact").forEach(function (a) { a.href = m; });
+      document.querySelectorAll(".lien-essai").forEach(function (e) { e.href = m + "?subject=" + encodeURIComponent("Demande d'essai de Prescrire Pro") + "&body=" + encodeURIComponent("Bonjour,\n\nJe souhaite essayer Prescrire Pro pendant 30 jours.\n\nNom et agence :\nSystème (Mac ou Windows) :\n"); });
+    })();
+
+    // Phases : chaque bouton affiche les fonctions utiles à la phase, dans l'édition libre et dans Prescrire Pro
+    (function () {
+      var phases = {
+        conception: { titre: "Concevoir, décrire et estimer",
+          liens: [["logiciel-cctp/", "Rédiger un CCTP avec Prescrire"]],
+          texte: "De l'esquisse au projet, le même fichier s'enrichit : lots et prestations se structurent, le descriptif se rédige à partir de la bibliothèque de l'agence et l'estimation se met à jour à chaque saisie.",
+          libre: ["Lots, sous-lots et prestations rangés par glisser-déposer, numérotation automatique", "Fiche prestation reliée à la bibliothèque de l'agence, descriptif en clauses et DTU de référence", "Lieux par niveau avec surface, périmètre et hauteur ; quantités par formules, ventilées par pièce", "Estimation HT, TVA et TTC ; tableau de bord avec ratio au m² et état de la rédaction", "Phases et indices : chaque changement de phase fige l'indice en cours, et deux indices se comparent prestation par prestation", "Comptes rendus de réunion et notes, avec le suivi des actions", "Rapport de projet en PDF, à remettre au maître d'ouvrage"],
+          avenir: ["Rapport de projet aussi en Word, avec le planning, les avenants et les situations", "Envoi par e-mail des documents, PDF joint"] },
+        consultation: { titre: "Consulter les entreprises et analyser les offres",
+          liens: [["dpgf-excel/", "La DPGF Excel en détail"], ["analyse-des-offres/", "Analyser les offres des entreprises"]],
+          texte: "Le CCTP et la DPGF viennent de la même source et restent cohérents. Les offres remises par les entreprises se comparent ensuite à l'estimation, lot par lot.",
+          libre: ["CCTP en Word ou en PDF, avec le modèle Word de l'agence (page de garde, en-têtes, styles)", "DPGF en Excel : version maître d'ouvrage avec prix, version entreprises à prix unitaires vides et totaux par formules", "Tranche ferme et tranches optionnelles, PSE chiffrées à part, variantes", "Check-list à valider avant publication", "Analyse des offres : import des DPGF remplies, moins-disant, écarts à l'estimation et prix manquants signalés, export Excel"],
+          avenir: ["Notation des offres selon une grille de critères pondérés, rapport d'analyse en Word, PDF ou Excel", "Contrats de marché par lot, en Word ou en PDF"] },
+        chantier: { titre: "Suivre le chantier",
+          liens: [["#pro", "Le suivi de chantier dans Prescrire Pro"]],
+          texte: "L'édition libre fait vivre le CCTP et la DPGF pendant le chantier, par phases et indices. Le pilotage du chantier lui-même (délais, argent, réunions, courriers) relève de Prescrire Pro.",
+          libre: ["Phases EXE et DET, avec un nouvel indice à chaque mise à jour du dossier", "Comparaison de deux indices : prestations ajoutées, supprimées ou modifiées, avec l'écart de prix"],
+          avenir: ["Planning : durées en jours ouvrés, enchaînements entre lots, jours fériés et congés de chantier ; export Excel et PDF", "Suivi financier : marchés figés par lot, avenants, situations de travaux et états d'acompte", "Courriers et ordres de service, démarches administratives", "Comptes rendus de chantier, aussi sur tablette avec Prescrire Chantier"] },
+        reception: { titre: "Réceptionner les travaux",
+          liens: [["#pro", "La réception dans Prescrire Pro"]],
+          texte: "L'édition libre conserve l'historique complet des dossiers de l'opération, jusqu'à la phase AOR. La réception elle-même et le décompte final relèvent de Prescrire Pro.",
+          libre: ["Phase AOR et historique des indices de l'opération, de l'esquisse à la réception"],
+          avenir: ["Réserves relevées lot par lot, suivi de leur levée jusqu'à la fin de la garantie de parfait achèvement", "Procès-verbaux de réception et de levée des réserves, formulaires EXE4 à EXE9 en marché public", "Décompte général par lot et de toute l'opération"] }
+      };
+      var boutons = document.querySelectorAll(".mop-btn");
+      function remplir(id, items) {
+        var ul = document.getElementById(id); ul.textContent = "";
+        items.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+      }
+      function afficher(cle) {
+        var p = phases[cle];
+        boutons.forEach(function (x) { var on = x.dataset.phase === cle; x.classList.toggle("actif", on); x.setAttribute("aria-pressed", on); });
+        document.getElementById("mopTitre").textContent = p.titre;
+        document.getElementById("mopTexte").textContent = p.texte;
+        remplir("mopLibreListe", p.libre);
+        remplir("mopAvenirListe", p.avenir);
+        var ul = document.getElementById("mopLiens"); ul.textContent = "";
+        p.liens.forEach(function (l) { var li = document.createElement("li"), a = document.createElement("a"); a.href = l[0]; a.textContent = l[1]; li.appendChild(a); ul.appendChild(li); });
+        document.getElementById("mopAvenir").hidden = !p.avenir.length;
+      }
+      boutons.forEach(function (b) { b.addEventListener("click", function () { afficher(b.dataset.phase); }); });
+      afficher("conception");
+    })();
+
+    // Carrousel des captures (défilement natif avec accroche)
+    var carIdx = 0;
+    function carVp() { return document.querySelector(".car-viewport"); }
+    function carSlides() { return document.querySelectorAll("#car-track .cslide"); }
+    function carDots() {
+      document.querySelectorAll("#car-dots .car-dot").forEach(function (d, i) { d.classList.toggle("actif", i === carIdx); d.setAttribute("aria-current", i === carIdx ? "true" : "false"); });
+      document.getElementById("car-compteur").textContent = (carIdx + 1) + " / " + carSlides().length;
+    }
+    function carSet(i) {
+      var n = carSlides().length; carIdx = (i % n + n) % n;
+      carVp().scrollTo({ left: carSlides()[carIdx].offsetLeft, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      carDots();
+    }
+    function carGo(step) { carSet(carIdx + step); }
+    (function () {
+      var dd = document.getElementById("car-dots"), vp = carVp(), tmr = null;
+      carSlides().forEach(function (_, k) { var b = document.createElement("button"); b.className = "car-dot"; b.type = "button"; b.setAttribute("aria-label", "Capture " + (k + 1)); b.onclick = function () { carSet(k); }; dd.appendChild(b); });
+      vp.addEventListener("scroll", function () { clearTimeout(tmr); tmr = setTimeout(function () { var best = 0, bd = 1e9; carSlides().forEach(function (x, i) { var d = Math.abs(x.offsetLeft - vp.scrollLeft); if (d < bd) { bd = d; best = i; } }); carIdx = best; carDots(); }, 90); });
+      window.addEventListener("resize", function () { vp.scrollLeft = carSlides()[carIdx].offsetLeft; });
+      carDots();
+    })();
+
+    // Agrandissement des captures (et défilement des écrans de Prescrire Pro)
+    var PRO_SHOTS = [
+      ["captures/pro-tableau-de-bord.jpg", "Tableau de bord en chantier : marchés et avenants, avancement, fin des travaux, prochaine réunion et tout ce qui est à faire."],
+      ["captures/notation.jpg", "Notation des offres : classement général et classement par lot selon la grille de critères pondérés."],
+      ["captures/calendrier.jpg", "Planning des travaux : enchaînement des lots en diagramme de Gantt, jours ouvrés, planning prévu et réel."],
+      ["captures/suivi-financier.jpg", "Situations de travaux : avancement par prestation, état d'acompte, délais de visa et de paiement, compte du lot."],
+      ["captures/decompte.jpg", "Synthèse des décomptes : courbe des dépenses, montants définitifs, acomptes, retenues et soldes de tous les lots."],
+      ["captures/courriers.jpg", "Courriers : ordres de service et courriers du lot, registre et délai contractuel recalculé."],
+      ["captures/comptes-rendus-chantier.jpg", "Comptes rendus de chantier : présences et diffusion, points à suivre, marché du lot."],
+      ["captures/reception.jpg", "Réception des travaux : synthèse des lots, opérations préalables communes, réserves et levées."],
+      ["captures/reserves.jpg", "Toutes les réserves de l'opération, avec filtres par état, lot et lieu, et la liste à emporter pour la visite."],
+      ["captures/envoyer.jpg", "Envoyer : destinataires repris de l'annuaire, message prêt, PDF joint dans Outlook ou Mail."],
+      ["captures/rapport.jpg", "Rapport de projet : titre, période et rubriques à remettre dans l'ordre voulu, en PDF ou en Word."],
+      ["captures/pdf-cr-chantier.jpg", "PDF produit : compte rendu de chantier, présences et observations lot par lot."],
+      ["captures/pdf-cr-reunion.jpg", "PDF produit : compte rendu de réunion, ordre du jour, développement, décisions et actions."],
+      ["captures/pdf-courrier.jpg", "PDF produit : ordre de service, avec les cadres de signature."],
+      ["captures/pdf-rapport.jpg", "PDF produit : rapport de projet, opération, intervenants, indices, estimation et offres."],
+      ["captures/pdf-exe6.jpg", "PDF produit : formulaire EXE6, décision de réception d'un marché public, rempli par Prescrire."]
+    ], LB = -1, lbRetour = null;
+    function lbBoite() { return document.getElementById("shot-lightbox"); }
+    function lbAfficher(src, cap, compteur) {
+      var im = document.getElementById("shot-lightbox-img"), c = document.getElementById("shot-lightbox-cap");
+      im.src = src; im.alt = ""; c.textContent = cap;
+      if (compteur) { var n = document.createElement("span"); n.className = "lb-n"; n.textContent = compteur; c.appendChild(n); }
+      document.getElementById("lb-prev").hidden = document.getElementById("lb-next").hidden = !compteur;
+      if (lbBoite().hidden) { lbRetour = document.activeElement; lbBoite().hidden = false; document.body.classList.add("lb-ouverte"); lbBoite().focus(); }
+    }
+    function lbShow() { lbAfficher(PRO_SHOTS[LB][0], PRO_SHOTS[LB][1], (LB + 1) + " / " + PRO_SHOTS.length); }
+    function ouvrirPro(i) { LB = i; lbShow(); }
+    function lbGo(d) { if (LB < 0) return; LB = (LB + d + PRO_SHOTS.length) % PRO_SHOTS.length; lbShow(); }
+    function ouvrirShot(src, cap) { LB = -1; lbAfficher(src, cap, ""); }
+    function fermerShot() { if (lbBoite().hidden) return; lbBoite().hidden = true; document.body.classList.remove("lb-ouverte"); LB = -1; if (lbRetour && lbRetour.focus) lbRetour.focus(); lbRetour = null; }
+    window.addEventListener("keydown", function (e) {
+      if (!lbBoite().hidden) {
+        if (e.key === "Escape") fermerShot();
+        if (e.key === "Tab") {
+          var f = Array.prototype.filter.call(lbBoite().querySelectorAll("button"), function (x) { return !x.hidden; });
+          var i = f.indexOf(document.activeElement);
+          e.preventDefault();
+          f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+        }
+        if (LB >= 0 && e.key === "ArrowLeft") lbGo(-1);
+        if (LB >= 0 && e.key === "ArrowRight") lbGo(1);
+      }
+    });
   </script>
 </body>
 </html>
