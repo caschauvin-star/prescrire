@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /chantier/
 
 Sitemap: https://prescrire.pro/sitemap.xml

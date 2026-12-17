@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="../icone-128.png">
   <link rel="preload" href="../fonts/archivo-narrow-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../pages.css">
+  <link rel="stylesheet" href="../site.css">
   <script type="application/ld+json">
   [{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
     {"@type":"ListItem","position":1,"name":"Accueil","item":"https://prescrire.pro/"},
@@ -32,22 +32,28 @@
 </head>
 <body>
 
+  <a class="aller-contenu" href="#contenu">Aller au contenu</a>
+
   <header class="haut">
     <div class="conteneur">
       <a class="marque" href="../"><img src="../icone-128.png" alt="" width="36" height="36"><b>Prescrire</b></a>
       <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
-      <nav class="menu" id="menu-principal" aria-label="Pages">
-        <a href="../">Accueil</a>
-        <a href="../logiciel-cctp/">Logiciel CCTP</a>
-        <a href="../dpgf-excel/">DPGF Excel</a>
+      <nav class="menu" id="menu-principal" aria-label="Menu principal">
+        <a href="../logiciel-cctp/">CCTP</a>
+        <a href="../dpgf-excel/">DPGF</a>
         <a href="../analyse-des-offres/" aria-current="page">Analyse des offres</a>
+        <span class="sep" aria-hidden="true"></span>
+        <a href="../#bib">Prescrire BIB</a>
+        <a href="../#pro">Prescrire Pro</a>
+        <a href="../#tarifs">Tarifs</a>
+        <a href="../#faq">FAQ</a>
       </nav>
       <a class="btn btn-primaire btn-petit" href="../#telecharger">Télécharger</a>
     </div>
   </header>
 
-  <main>
-    <section class="ouverture">
+  <main id="contenu">
+    <section class="ouverture quadrille">
       <div class="conteneur">
         <p class="fil"><a href="../">Accueil</a> / <span aria-current="page">Analyse des offres</span></p>
         <div class="grille">
@@ -56,14 +62,14 @@
             <p class="chapo">Importez les DPGF remplies : Prescrire les rapproche de votre estimation lot par lot, désigne le moins-disant et signale les écarts et les prix manquants.</p>
             <div class="actions">
               <a class="btn btn-primaire" href="https://prescrire-licences.cas-chauvin.workers.dev/telecharger?src=site">Télécharger gratuitement</a>
-              <a class="btn btn-contour" href="../#essai">Essayer dans le navigateur</a>
+              <a class="btn btn-contour seulement-grand-ecran" href="../#essai">Essayer dans le navigateur</a>
             </div>
             <p class="gratuit">Gratuit et libre (GPL v3), pour macOS et Windows.</p>
           </div>
 
           <figure style="margin:0">
             <div class="feuille tableur">
-              <div class="tableur-defile">
+              <div class="tableur-defile" tabindex="0" role="region" aria-label="Tableau défilant">
                 <table>
                   <caption class="legende" style="caption-side:bottom;text-align:left;padding:8px 10px">Exemple de comparatif, montants HT. En vert : le moins-disant de chaque lot.</caption>
                   <thead><tr><th>Lot</th><th>Estimation</th><th>Entreprise A</th><th>Entreprise B</th><th>Entreprise C</th></tr></thead>
@@ -162,7 +168,7 @@
       </div>
     </div>
 
-    <section class="appel">
+    <section class="sombre">
       <div class="conteneur">
         <div>
           <h2>Analysez vos prochaines offres avec Prescrire</h2>
@@ -170,7 +176,7 @@
         </div>
         <div class="actions">
           <a class="btn btn-primaire" href="https://prescrire-licences.cas-chauvin.workers.dev/telecharger?src=site">Télécharger gratuitement</a>
-          <a class="btn btn-contour" href="../#essai">Essayer dans le navigateur</a>
+          <a class="btn btn-contour seulement-grand-ecran" href="../#essai">Essayer dans le navigateur</a>
         </div>
       </div>
     </section>
@@ -178,8 +184,41 @@
 
   <footer class="bas">
     <div class="conteneur">
-      <span>Prescrire est un logiciel libre (GPL v3) développé par Casimir Chauvin, architecte maître d'œuvre (DE HMONP).</span>
-      <nav aria-label="Pied de page"><a href="../">Accueil</a><a href="../logiciel-cctp/">Logiciel CCTP</a><a href="../dpgf-excel/">DPGF Excel</a><a href="../analyse-des-offres/">Analyse des offres</a><a href="https://github.com/caschauvin-star/prescrire">GitHub</a></nav>
+      <div class="bas-grille">
+        <div>
+          <h2>Prescrire</h2>
+          <p>Logiciel libre (GPL v3) de rédaction de CCTP et de DPGF, pour macOS et Windows.</p>
+          <p>Développé par Casimir Chauvin, architecte maître d'œuvre (DE HMONP).</p>
+        </div>
+        <nav aria-label="Le logiciel">
+          <h2>Le logiciel</h2>
+          <ul>
+            <li><a href="../logiciel-cctp/">Logiciel CCTP</a></li>
+            <li><a href="../dpgf-excel/">DPGF Excel</a></li>
+            <li><a href="../analyse-des-offres/">Analyse des offres</a></li>
+            <li><a href="../#bib">Prescrire BIB</a></li>
+            <li><a href="../#pro">Prescrire Pro</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Démarrer">
+          <h2>Démarrer</h2>
+          <ul>
+            <li><a href="../#essai">Essayer dans le navigateur</a></li>
+            <li><a href="../#telecharger">Télécharger</a></li>
+            <li><a href="../#tarifs">Tarifs et licence</a></li>
+            <li><a href="../#faq">Questions fréquentes</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Le projet">
+          <h2>Le projet</h2>
+          <ul>
+            <li><a href="https://github.com/caschauvin-star/prescrire">Code source sur GitHub</a></li>
+            <li><a href="https://github.com/caschauvin-star/prescrire/releases">Notes de version</a></li>
+            <li><a href="../#contact">Écrire à l'auteur</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="bas-fin">Prescrire est distribué sous licence GNU GPL v3. Les exemples chiffrés de ce site sont fictifs.</p>
     </div>
   </footer>
 
@@ -189,6 +228,7 @@
       var b = document.querySelector(".menu-bouton"), m = document.getElementById("menu-principal");
       function regler(o) { m.classList.toggle("ouvert", o); b.setAttribute("aria-expanded", o); }
       b.addEventListener("click", function () { regler(!m.classList.contains("ouvert")); });
+      m.addEventListener("click", function (e) { if (e.target.closest("a")) regler(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && m.classList.contains("ouvert")) { regler(false); b.focus(); } });
     })();
   </script>
