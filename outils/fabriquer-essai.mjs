@@ -1,6 +1,6 @@
-// Essai dans le navigateur du site (docs/index.html) : remplace les deux
-// applications intégrées (Prescrire et Prescrire BIB) par la version de
-// src/index.html, et met à jour les numéros de version affichés sur le site.
+// Essai dans le navigateur du site : écrit les deux applications (Prescrire et
+// Prescrire BIB) dans docs/essai/ à partir de src/index.html, et met à jour les
+// numéros de version affichés sur docs/index.html.
 // Utilisation : node outils/fabriquer-essai.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -29,16 +29,14 @@ bib = bib.slice(0, i) +
   `\n<script>window.PRESCRIRE_MODE="bib";window.BIB_LOGO="data:image/png;base64,${b64("logo_128.png")}";</script>` +
   `\n<link rel="icon" href="data:image/png;base64,${b64("logo_64.png")}">\n` + bib.slice(i);
 
-const attr = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
+// Les deux applications sont des fichiers à part (docs/essai/), chargées par
+// <iframe src> : la page d'accueil reste légère et rapide pour Google.
+// noindex : ces pages d'application ne doivent pas apparaître dans Google.
+const noindex = h => h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">');
+writeFileSync(join(racine, "docs", "essai", "prescrire.html"), noindex(app));
+writeFileSync(join(racine, "docs", "essai", "bib.html"), noindex(bib));
 const pageF = join(racine, "docs", "index.html");
 let page = readFileSync(pageF, "utf8");
-const cadre = (titre, html) => {
-  const re = new RegExp(`(<iframe class="fenetre-app" srcdoc=")[^"]*(" title="${titre})`);
-  if (!re.test(page)) throw new Error("docs/index.html : cadre introuvable : " + titre);
-  page = page.replace(re, (_, a, b) => a + attr(html) + b);
-};
-cadre("Prescrire, application", app);
-cadre("Prescrire BIB,", bib);
 
 // Numéros de version affichés sur le site
 page = page.replace(/Prescrire [0-9.]+ — essai dans le navigateur/, `Prescrire ${version} — essai dans le navigateur`)
