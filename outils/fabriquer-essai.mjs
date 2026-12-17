@@ -41,6 +41,7 @@ let page = readFileSync(pageF, "utf8");
 // Numéros de version affichés sur le site
 page = page.replace(/Prescrire [0-9.]+ — essai dans le navigateur/, `Prescrire ${version} — essai dans le navigateur`)
   .replace(/Version libre [0-9.]+</, `Version libre ${version}<`)
-  .replace(/Version [0-9.]+\. Aucune connaissance/, `Version ${version}. Aucune connaissance`);
+  .replace(/Version [0-9.]+\. Aucune connaissance/, `Version ${version}. Aucune connaissance`)
+  .replace(/"softwareVersion": "[0-9.]+"/, `"softwareVersion": "${version}"`);
 writeFileSync(pageF, page);
 console.log(`docs/index.html : essai en version ${version}`);
