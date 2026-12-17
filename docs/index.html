@@ -20,10 +20,21 @@
   <link rel="icon" type="image/png" sizes="32x32" href="icone-32.png">
   <link rel="icon" type="image/png" sizes="128x128" href="icone-128.png">
   <link rel="apple-touch-icon" href="icone-128.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Archivo:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/archivo-narrow-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    /* Polices hébergées sur le site (licence SIL OFL, voir fonts/) : aucune requête vers Google */
+    @font-face { font-family: "Archivo"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/archivo-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Archivo"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/archivo-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Archivo"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/archivo-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Archivo"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/archivo-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Archivo"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/archivo-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Archivo Narrow"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/archivo-narrow-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Archivo Narrow"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/archivo-narrow-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Archivo Narrow"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/archivo-narrow-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/jetbrains-mono-latin-600-normal.woff2") format("woff2"); }
     :root {
       --bleu: #0050c8;
       --bleu-fonce: #003ea1;
@@ -293,6 +304,57 @@
       .bloc { padding: 60px 0; }
       .appel { padding: 40px 22px; }
     }
+    /* Menu sur téléphone */
+    .menu-bouton {
+      display: none; font: inherit; font-weight: 600; font-size: .95rem; color: var(--encre);
+      background: #fff; border: 1px solid var(--bord); border-radius: 8px; padding: 9px 14px; cursor: pointer;
+    }
+    .menu-bouton[aria-expanded="true"] { border-color: var(--bleu); color: var(--bleu); }
+
+    /* Captures du carrousel : un bouton par image */
+    .cslide-zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+
+    /* Essai : remplacé par une capture sur petit écran */
+    .essai-petit-ecran { display: none; }
+    figure.essai-petit-ecran { margin: 0; background: #fff; border: 1px solid var(--bord); border-radius: 12px; overflow: hidden; }
+    figure.essai-petit-ecran img { display: block; width: 100%; height: auto; }
+    figure.essai-petit-ecran figcaption { padding: 14px 16px; color: var(--gris); font-size: .95rem; border-top: 1px solid var(--bord); }
+    .bib-note { color: var(--gris); text-align: center; margin: 24px auto 0; max-width: 460px; }
+
+    /* Prix de Prescrire Pro pas encore fixé : texte courant plutôt qu'un gros prix */
+    .tarif .prix.prix-attente { font-family: "Archivo", sans-serif; font-size: 1.15rem; font-weight: 600; line-height: 1.4; color: var(--gris); margin: 14px 0 10px; }
+
+    /* Contour visible pour la navigation au clavier */
+    :focus-visible { outline: 3px solid var(--bleu); outline-offset: 3px; border-radius: 4px; }
+    .btn:focus-visible { border-radius: 8px; }
+    .appel :focus-visible, .shot-lightbox :focus-visible { outline-color: #fff; }
+    .shot-lightbox:focus-visible { outline: none; }
+    .cslide-zoom:focus-visible { outline-offset: -4px; }
+
+    @media (max-width: 760px) {
+      header.haut .conteneur { position: relative; gap: 10px; }
+      .marque { margin-right: auto; }
+      .menu-bouton { display: block; order: 2; }
+      nav.menu.ouvert {
+        display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0;
+        background: #fff; border-bottom: 1px solid var(--bord); box-shadow: 0 12px 24px rgba(20,30,50,.12); padding: 8px 0;
+      }
+      nav.menu.ouvert a { margin: 0; padding: 13px 24px; font-size: 1.05rem; color: var(--encre); }
+      .fenetre-scroll { display: none; }
+      .essai-petit-ecran { display: block; }
+      .fenetre-note { display: none; }
+      .bib-actions a[href="#bib-essai"] { display: none; }
+    }
+    @media (max-width: 420px) {
+      .marque small { display: none; }
+      header.haut .btn-primaire { padding: 9px 14px !important; }
+    }
+
+    /* Réglage « réduire les animations » du visiteur */
+    @media (prefers-reduced-motion: reduce) {
+      html, .car-viewport { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -306,7 +368,8 @@
           <small>Économie &amp; maîtrise d'œuvre</small>
         </span>
       </a>
-      <nav class="menu">
+      <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <nav class="menu" id="menu-principal" aria-label="Sections de la page">
         <a href="#piliers">Fonctionnalités</a>
         <a href="#cycle">Phases</a>
         <a href="#apercu">Aperçu</a>
@@ -346,11 +409,15 @@
           <div class="fenetre">
             <div class="fenetre-barre">
               <span class="pastilles" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="fenetre-titre">Prescrire 0.19.11 — essai dans le navigateur</span>
+              <span class="fenetre-titre">Prescrire 0.19.12 — essai dans le navigateur</span>
             </div>
-            <iframe class="fenetre-app" src="essai/prescrire.html" title="Prescrire, application de rédaction de CCTP et DPGF" loading="lazy"></iframe>
+            <iframe class="fenetre-app" data-src="essai/prescrire.html" title="Prescrire, application de rédaction de CCTP et DPGF" loading="lazy"></iframe>
           </div>
         </div>
+        <figure class="essai-petit-ecran">
+          <img src="captures/web/cctp.webp" width="1200" height="712" alt="Rédaction du CCTP dans Prescrire : l'arbre des lots, la fiche de prestation et l'aperçu du CCTP." loading="lazy">
+          <figcaption>L'essai dans le navigateur s'affiche sur un écran d'ordinateur : Prescrire présente trois colonnes côte à côte. Ouvrez cette page sur votre ordinateur pour l'essayer.</figcaption>
+        </figure>
         <p class="fenetre-note">Essai complet dans votre navigateur. Vos projets restent sur votre ordinateur : pensez à exporter votre fichier <span class="mono">.caz</span>.</p>
       </div>
     </section>
@@ -425,7 +492,7 @@
             </div>
             <div>
               <div class="livrables" id="mopLibre">
-                <span class="tag vert">Version libre 0.19.11</span>
+                <span class="tag vert">Version libre 0.19.12</span>
                 <ul id="mopLibreListe"></ul>
               </div>
               <div class="livrables avenir" id="mopAvenir">
@@ -470,9 +537,10 @@
               <span class="pastilles" aria-hidden="true"><i></i><i></i><i></i></span>
               <span class="fenetre-titre">Prescrire BIB — essai dans le navigateur</span>
             </div>
-            <iframe class="fenetre-app" src="essai/bib.html" title="Prescrire BIB, gestionnaire de bibliothèques de fiches" loading="lazy"></iframe>
+            <iframe class="fenetre-app" data-src="essai/bib.html" title="Prescrire BIB, gestionnaire de bibliothèques de fiches" loading="lazy"></iframe>
           </div>
         </div>
+        <p class="essai-petit-ecran bib-note">L'essai de Prescrire BIB s'affiche sur un écran d'ordinateur. Ouvrez cette page sur votre ordinateur pour l'essayer.</p>
       </div>
     </section>
 
@@ -517,23 +585,23 @@
         <div class="carousel">
           <button class="car-btn car-prev" type="button" aria-label="Précédent" onclick="carGo(-1)">‹</button>
           <div class="car-viewport"><div class="car-track" id="car-track">
-            <figure class="cslide"><img src="captures/web/tableau-de-bord.webp" width="1200" height="712" alt="Tableau de bord — estimation, avancement et répartition." loading="eager" onclick="ouvrirShot('captures/tableau-de-bord.jpg','Tableau de bord : estimation, avancement de la rédaction, répartition par lot et meilleures offres, d\'un coup d\'œil.')"><figcaption>Tableau de bord — estimation, avancement et répartition.</figcaption></figure>
-            <figure class="cslide"><img src="captures/web/cctp.webp" width="1200" height="712" alt="Rédaction du CCTP — les trois colonnes, aperçu en direct." loading="lazy" onclick="ouvrirShot('captures/cctp.jpg','Rédaction du CCTP : l\'arbre des lots, la fiche de prestation et l\'aperçu du CCTP mis à jour en direct.')"><figcaption>Rédaction du CCTP — les trois colonnes, aperçu en direct.</figcaption></figure>
-            <figure class="cslide"><img src="captures/web/dpgf.webp" width="1200" height="712" alt="DPGF — récapitulatif, TVA par taux, HT et TTC." loading="lazy" onclick="ouvrirShot('captures/dpgf.jpg','DPGF : récapitulatif par lot, sous-totaux de TVA par taux, total HT et TTC, base et PSE.')"><figcaption>DPGF — récapitulatif, TVA par taux, HT et TTC.</figcaption></figure>
-            <figure class="cslide"><img src="captures/web/offres.webp" width="1200" height="712" alt="Analyse des offres — écarts et moins-disant par lot." loading="lazy" onclick="ouvrirShot('captures/offres.jpg','Analyse des offres : comparatif des entreprises, écarts à l\'estimation, moins-disant et prix manquants, lot par lot.')"><figcaption>Analyse des offres — écarts et moins-disant par lot.</figcaption></figure>
-            <figure class="cslide"><img src="captures/web/sombre.webp" width="1200" height="712" alt="Mode sombre, au choix." loading="lazy" onclick="ouvrirShot('captures/sombre.jpg','Mode sombre : la même interface, reposante pour les longues séances de rédaction.')"><figcaption>Mode sombre, au choix.</figcaption></figure>
-            <figure class="cslide"><img src="captures/web/aide.webp" width="1200" height="712" alt="Aide intégrée et visite guidée." loading="lazy" onclick="ouvrirShot('captures/aide.jpg','Aide intégrée et visite guidée pour prendre l\'outil en main rapidement.')"><figcaption>Aide intégrée et visite guidée.</figcaption></figure>
-            <figure class="cslide"><span class="shot-pro">Pro</span><img src="captures/web/calendrier.webp" width="1200" height="712" alt="Planning — enchaînement des lots, jours ouvrés, prévu et réel." loading="lazy" onclick="ouvrirShot('captures/calendrier.jpg','Planning des travaux : enchaînement des lots en diagramme de Gantt, calé sur les jours ouvrés, avec le planning réel, export Excel et PDF A3.')"><figcaption>Planning — enchaînement des lots, jours ouvrés, prévu et réel.</figcaption></figure>
-            <figure class="cslide"><span class="shot-pro">Pro</span><img src="captures/web/suivi-financier.webp" width="1200" height="712" alt="Suivi financier — situations de travaux, lot par lot." loading="lazy" onclick="ouvrirShot('captures/suivi-financier.jpg','Situations de travaux : avancement par prestation, état d\'acompte, délais de visa et de paiement, historique et compte du lot.')"><figcaption>Suivi financier — situations de travaux, lot par lot.</figcaption></figure>
-            <figure class="cslide"><span class="shot-pro">Pro</span><img src="captures/web/comptes-rendus-chantier.webp" width="1200" height="712" alt="Comptes rendus — présences, diffusion et points à suivre." loading="lazy" onclick="ouvrirShot('captures/comptes-rendus-chantier.jpg','Comptes rendus de chantier : présences et diffusion, points à suivre par lot, reprise des points non levés, marché du lot.')"><figcaption>Comptes rendus — présences, diffusion et points à suivre.</figcaption></figure>
-            <figure class="cslide"><span class="shot-pro">Pro</span><img src="captures/web/reception.webp" width="1200" height="712" alt="Réception — synthèse, réserves et procédure CCAG (EXE)." loading="lazy" onclick="ouvrirShot('captures/reception.jpg','Réception des travaux : synthèse des lots, opérations préalables, réserves et formulaires EXE4 à EXE9 pour les marchés publics.')"><figcaption>Réception — synthèse, réserves et procédure CCAG (EXE).</figcaption></figure>
+            <figure class="cslide"><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/tableau-de-bord.jpg','Tableau de bord : estimation, avancement de la rédaction, répartition par lot et meilleures offres, d\'un coup d\'œil.')" aria-label="Agrandir la capture"><img src="captures/web/tableau-de-bord.webp" width="1200" height="712" alt="Tableau de bord — estimation, avancement et répartition." loading="eager"></button><figcaption>Tableau de bord — estimation, avancement et répartition.</figcaption></figure>
+            <figure class="cslide"><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/cctp.jpg','Rédaction du CCTP : l\'arbre des lots, la fiche de prestation et l\'aperçu du CCTP mis à jour en direct.')" aria-label="Agrandir la capture"><img src="captures/web/cctp.webp" width="1200" height="712" alt="Rédaction du CCTP — les trois colonnes, aperçu en direct." loading="lazy"></button><figcaption>Rédaction du CCTP — les trois colonnes, aperçu en direct.</figcaption></figure>
+            <figure class="cslide"><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/dpgf.jpg','DPGF : récapitulatif par lot, sous-totaux de TVA par taux, total HT et TTC, base et PSE.')" aria-label="Agrandir la capture"><img src="captures/web/dpgf.webp" width="1200" height="712" alt="DPGF — récapitulatif, TVA par taux, HT et TTC." loading="lazy"></button><figcaption>DPGF — récapitulatif, TVA par taux, HT et TTC.</figcaption></figure>
+            <figure class="cslide"><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/offres.jpg','Analyse des offres : comparatif des entreprises, écarts à l\'estimation, moins-disant et prix manquants, lot par lot.')" aria-label="Agrandir la capture"><img src="captures/web/offres.webp" width="1200" height="712" alt="Analyse des offres — écarts et moins-disant par lot." loading="lazy"></button><figcaption>Analyse des offres — écarts et moins-disant par lot.</figcaption></figure>
+            <figure class="cslide"><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/sombre.jpg','Mode sombre : la même interface, reposante pour les longues séances de rédaction.')" aria-label="Agrandir la capture"><img src="captures/web/sombre.webp" width="1200" height="712" alt="Mode sombre, au choix." loading="lazy"></button><figcaption>Mode sombre, au choix.</figcaption></figure>
+            <figure class="cslide"><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/aide.jpg','Aide intégrée et visite guidée pour prendre l\'outil en main rapidement.')" aria-label="Agrandir la capture"><img src="captures/web/aide.webp" width="1200" height="712" alt="Aide intégrée et visite guidée." loading="lazy"></button><figcaption>Aide intégrée et visite guidée.</figcaption></figure>
+            <figure class="cslide"><span class="shot-pro">Pro</span><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/calendrier.jpg','Planning des travaux : enchaînement des lots en diagramme de Gantt, calé sur les jours ouvrés, avec le planning réel, export Excel et PDF A3.')" aria-label="Agrandir la capture"><img src="captures/web/calendrier.webp" width="1200" height="712" alt="Planning — enchaînement des lots, jours ouvrés, prévu et réel." loading="lazy"></button><figcaption>Planning — enchaînement des lots, jours ouvrés, prévu et réel.</figcaption></figure>
+            <figure class="cslide"><span class="shot-pro">Pro</span><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/suivi-financier.jpg','Situations de travaux : avancement par prestation, état d\'acompte, délais de visa et de paiement, historique et compte du lot.')" aria-label="Agrandir la capture"><img src="captures/web/suivi-financier.webp" width="1200" height="712" alt="Suivi financier — situations de travaux, lot par lot." loading="lazy"></button><figcaption>Suivi financier — situations de travaux, lot par lot.</figcaption></figure>
+            <figure class="cslide"><span class="shot-pro">Pro</span><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/comptes-rendus-chantier.jpg','Comptes rendus de chantier : présences et diffusion, points à suivre par lot, reprise des points non levés, marché du lot.')" aria-label="Agrandir la capture"><img src="captures/web/comptes-rendus-chantier.webp" width="1200" height="712" alt="Comptes rendus — présences, diffusion et points à suivre." loading="lazy"></button><figcaption>Comptes rendus — présences, diffusion et points à suivre.</figcaption></figure>
+            <figure class="cslide"><span class="shot-pro">Pro</span><button class="cslide-zoom" type="button" onclick="ouvrirShot('captures/reception.jpg','Réception des travaux : synthèse des lots, opérations préalables, réserves et formulaires EXE4 à EXE9 pour les marchés publics.')" aria-label="Agrandir la capture"><img src="captures/web/reception.webp" width="1200" height="712" alt="Réception — synthèse, réserves et procédure CCAG (EXE)." loading="lazy"></button><figcaption>Réception — synthèse, réserves et procédure CCAG (EXE).</figcaption></figure>
           </div></div>
           <button class="car-btn car-next" type="button" aria-label="Suivant" onclick="carGo(1)">›</button>
           <div class="car-dots" id="car-dots"></div>
           <div class="car-compteur" id="car-compteur"></div>
         </div>
       </div>
-      <div id="shot-lightbox" class="shot-lightbox" onclick="fermerShot()" hidden>
+      <div id="shot-lightbox" class="shot-lightbox" onclick="fermerShot()" role="dialog" aria-modal="true" aria-label="Capture agrandie" tabindex="-1" hidden>
         <button id="lb-prev" class="lb-nav lb-prev" type="button" aria-label="Image précédente" onclick="event.stopPropagation();lbGo(-1)" hidden>‹</button>
         <button id="lb-next" class="lb-nav lb-next" type="button" aria-label="Image suivante" onclick="event.stopPropagation();lbGo(1)" hidden>›</button>
         <figure>
@@ -644,7 +712,7 @@
           <div class="tarif">
             <span class="tag" style="align-self:flex-start">Édition professionnelle</span>
             <h3>Prescrire Pro</h3>
-            <div class="prix">Prix à déterminer</div>
+            <div class="prix prix-attente">Prix à déterminer</div>
             <p class="sous">Toute l'édition libre, plus la notation des offres, le chantier et la réception, pour les marchés publics comme privés. <a href="#pro">Voir le détail des fonctions</a>.</p>
             <ul class="coches">
               <li>Essai gratuit de 30 jours, sur demande par e-mail</li>
@@ -662,7 +730,7 @@
         <div class="entete centre">
           <span class="etiquette">Téléchargement</span>
           <h2>Installez Prescrire en quelques minutes</h2>
-          <p class="lead">Version 0.19.11. Aucune connaissance en programmation n'est nécessaire.</p>
+          <p class="lead">Version 0.19.12. Aucune connaissance en programmation n'est nécessaire.</p>
         </div>
         <div class="grille3">
           <article class="carte">
@@ -754,7 +822,7 @@
       dots.forEach(function(d,i){d.classList.toggle("actif",i===carIdx);});
       var c=document.getElementById("car-compteur");if(c)c.textContent=(carIdx+1)+" / "+carCount();
     }
-    function carSet(i){var n=carCount();carIdx=(i%n+n)%n;var sl=document.querySelectorAll("#car-track .cslide")[carIdx];carVp().scrollTo({left:sl?sl.offsetLeft:carIdx*carW(),behavior:"smooth"});carDots();}
+    function carSet(i){var n=carCount();carIdx=(i%n+n)%n;var sl=document.querySelectorAll("#car-track .cslide")[carIdx];carVp().scrollTo({left:sl?sl.offsetLeft:carIdx*carW(),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});carDots();}
     function carGo(step){carSet(carIdx+step);}
     (function(){
       var n=carCount(),dd=document.getElementById("car-dots");
@@ -790,11 +858,13 @@
     function lbShow(){var x=PRO_SHOTS[LB],b=document.getElementById("shot-lightbox"),im=document.getElementById("shot-lightbox-img");im.src=x[0];im.alt=x[1];
       var c=document.getElementById("shot-lightbox-cap");c.textContent=x[1];var n=document.createElement("span");n.className="lb-n";n.textContent=(LB+1)+" / "+PRO_SHOTS.length;c.appendChild(n);
       document.getElementById("lb-prev").hidden=document.getElementById("lb-next").hidden=false;b.hidden=false;}
-    function ouvrirPro(i){LB=i;lbShow();}
+    var lbRetour=null;
+    function lbFocus(){lbRetour=document.activeElement;document.getElementById("shot-lightbox").focus();}
+    function ouvrirPro(i){LB=i;lbShow();lbFocus();}
     function lbGo(d){if(LB<0)return;LB=(LB+d+PRO_SHOTS.length)%PRO_SHOTS.length;lbShow();}
     window.addEventListener("keydown",function(e){if(LB<0||document.getElementById("shot-lightbox").hidden)return;if(e.key==="ArrowLeft")lbGo(-1);if(e.key==="ArrowRight")lbGo(1);});
-    function ouvrirShot(src,cap){LB=-1;document.getElementById("lb-prev").hidden=document.getElementById("lb-next").hidden=true;var b=document.getElementById("shot-lightbox");document.getElementById("shot-lightbox-img").src=src;document.getElementById("shot-lightbox-img").alt=cap;document.getElementById("shot-lightbox-cap").textContent=cap;b.hidden=false;}
-    function fermerShot(){document.getElementById("shot-lightbox").hidden=true;LB=-1;}
+    function ouvrirShot(src,cap){LB=-1;document.getElementById("lb-prev").hidden=document.getElementById("lb-next").hidden=true;var b=document.getElementById("shot-lightbox");document.getElementById("shot-lightbox-img").src=src;document.getElementById("shot-lightbox-img").alt=cap;document.getElementById("shot-lightbox-cap").textContent=cap;b.hidden=false;lbFocus();}
+    function fermerShot(){var b=document.getElementById("shot-lightbox");if(b.hidden)return;b.hidden=true;LB=-1;if(lbRetour&&lbRetour.focus)lbRetour.focus();lbRetour=null;}
     window.addEventListener("keydown",function(e){if(e.key==="Escape")fermerShot();});
   </script>
 
@@ -837,6 +907,24 @@
     }
     boutons.forEach(function (b) { b.addEventListener('click', function () { afficherPhase(b.dataset.phase); }); });
     afficherPhase('conception');
+  </script>
+  <script>
+    // Menu sur téléphone : ouvrir, fermer avec Échap ou en choisissant une section
+    (function(){
+      var b=document.querySelector(".menu-bouton"),m=document.getElementById("menu-principal");
+      function regler(o){m.classList.toggle("ouvert",o);b.setAttribute("aria-expanded",o);}
+      b.addEventListener("click",function(){regler(!m.classList.contains("ouvert"));});
+      m.addEventListener("click",function(e){if(e.target.closest("a"))regler(false);});
+      document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.classList.contains("ouvert")){regler(false);b.focus();}});
+    })();
+
+    // Essais dans le navigateur : chargés seulement sur un écran assez large pour les afficher
+    (function(){
+      var large=matchMedia("(min-width: 761px)");
+      function charger(){if(!large.matches)return;document.querySelectorAll("iframe[data-src]").forEach(function(f){f.src=f.dataset.src;f.removeAttribute("data-src");});}
+      charger();
+      if(large.addEventListener)large.addEventListener("change",charger);
+    })();
   </script>
 </body>
 </html>
