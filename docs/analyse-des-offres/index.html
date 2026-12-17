@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analyse des offres de travaux, lot par lot | Prescrire</title>
+  <meta name="description" content="Importez les DPGF remplies, comparez-les à votre estimation lot par lot, repérez le moins-disant et les prix manquants. Logiciel gratuit, export Excel.">
+  <link rel="canonical" href="https://prescrire.pro/analyse-des-offres/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Prescrire">
+  <meta property="og:url" content="https://prescrire.pro/analyse-des-offres/">
+  <meta property="og:title" content="Analyse des offres de travaux : comparer les DPGF à l'estimation">
+  <meta property="og:description" content="Importez les DPGF remplies, comparez-les à votre estimation lot par lot, repérez le moins-disant et les prix manquants.">
+  <meta property="og:image" content="https://prescrire.pro/captures/partage.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../icone-32.png">
+  <link rel="apple-touch-icon" href="../icone-128.png">
+  <link rel="preload" href="../fonts/archivo-narrow-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../pages.css">
+  <script type="application/ld+json">
+  [{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Accueil","item":"https://prescrire.pro/"},
+    {"@type":"ListItem","position":2,"name":"Analyse des offres","item":"https://prescrire.pro/analyse-des-offres/"}]},
+   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"Quels fichiers peut-on importer ?","acceptedAnswer":{"@type":"Answer","text":"Les DPGF au format Excel exportées par Prescrire dans leur version pour les entreprises, puis remplies par celles-ci. La structure et la numérotation sont celles de votre projet, ce qui permet de rapprocher chaque prix de la bonne prestation."}},
+    {"@type":"Question","name":"Que faire d'une offre très inférieure à l'estimation ?","acceptedAnswer":{"@type":"Answer","text":"Un écart important sous l'estimation peut signaler une erreur ou une offre anormalement basse. En marché public, l'acheteur doit demander des précisions à l'entreprise avant de pouvoir rejeter une offre pour ce motif."}},
+    {"@type":"Question","name":"Peut-on noter les offres selon plusieurs critères ?","acceptedAnswer":{"@type":"Answer","text":"Oui, avec Prescrire Pro : grille de critères pondérés (prix, valeur technique, délai…), classement par lot, offres écartées avec leur motif et rapport d'analyse en Word, PDF ou Excel."}},
+    {"@type":"Question","name":"L'analyse des offres est-elle gratuite ?","acceptedAnswer":{"@type":"Answer","text":"Oui. L'import des DPGF, la comparaison avec l'estimation, le moins-disant, les écarts et l'export Excel font partie de l'édition libre, gratuite. La notation multicritère relève de Prescrire Pro."}}]}]
+  </script>
+</head>
+<body>
+
+  <header class="haut">
+    <div class="conteneur">
+      <a class="marque" href="../"><img src="../icone-128.png" alt="" width="36" height="36"><b>Prescrire</b></a>
+      <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <nav class="menu" id="menu-principal" aria-label="Pages">
+        <a href="../">Accueil</a>
+        <a href="../logiciel-cctp/">Logiciel CCTP</a>
+        <a href="../dpgf-excel/">DPGF Excel</a>
+        <a href="../analyse-des-offres/" aria-current="page">Analyse des offres</a>
+      </nav>
+      <a class="btn btn-primaire btn-petit" href="../#telecharger">Télécharger</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="ouverture">
+      <div class="conteneur">
+        <p class="fil"><a href="../">Accueil</a> / <span aria-current="page">Analyse des offres</span></p>
+        <div class="grille">
+          <div>
+            <h1>Comparez les offres des entreprises à votre estimation</h1>
+            <p class="chapo">Importez les DPGF remplies : Prescrire les rapproche de votre estimation lot par lot, désigne le moins-disant et signale les écarts et les prix manquants.</p>
+            <div class="actions">
+              <a class="btn btn-primaire" href="https://prescrire-licences.cas-chauvin.workers.dev/telecharger?src=site">Télécharger gratuitement</a>
+              <a class="btn btn-contour" href="../#essai">Essayer dans le navigateur</a>
+            </div>
+            <p class="gratuit">Gratuit et libre (GPL v3), pour macOS et Windows.</p>
+          </div>
+
+          <figure style="margin:0">
+            <div class="feuille tableur">
+              <div class="tableur-defile">
+                <table>
+                  <caption class="legende" style="caption-side:bottom;text-align:left;padding:8px 10px">Exemple de comparatif, montants HT. En vert : le moins-disant de chaque lot.</caption>
+                  <thead><tr><th>Lot</th><th>Estimation</th><th>Entreprise A</th><th>Entreprise B</th><th>Entreprise C</th></tr></thead>
+                  <tbody>
+                    <tr><td>01 Démolition</td><td class="n">3 178,20</td>
+                      <td class="n marque-min">2 996,53<br><small class="ecart-bas">−5,7 %</small></td>
+                      <td class="n">3 420,00<br><small class="ecart-haut">+7,6 %</small></td>
+                      <td class="n">3 050,00<br><small class="ecart-bas">−4,0 %</small></td></tr>
+                    <tr><td>04 Plâtrerie</td><td class="n">7 705,10</td>
+                      <td class="n">8 120,00<br><small class="ecart-haut">+5,4 %</small></td>
+                      <td class="n marque-min">7 380,00<br><small class="ecart-bas">−4,2 %</small></td>
+                      <td class="n marque-alerte">Prix manquant<br><small class="ecart-haut">04.2.2</small></td></tr>
+                    <tr><td>06 Peinture</td><td class="n">5 928,00</td>
+                      <td class="n">6 410,00<br><small class="ecart-haut">+8,1 %</small></td>
+                      <td class="n marque-min">5 495,00<br><small class="ecart-bas">−7,3 %</small></td>
+                      <td class="n">5 760,00<br><small class="ecart-bas">−2,8 %</small></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <dl class="cartouche">
+                <div><dt>Projet</dt><dd>Réhabilitation d'une maison de ville</dd></div>
+                <div><dt>Pièce</dt><dd>Analyse des offres</dd></div>
+                <div><dt>Phase</dt><dd>ACT</dd></div>
+                <div><dt>Indice</dt><dd>A</dd></div>
+              </dl>
+            </div>
+            <p class="legende">Un prix manquant est signalé avec la prestation concernée, ici 04.2.2.</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="corps">
+      <div class="conteneur grille">
+        <nav class="sommaire" aria-label="Sommaire">
+          <p>Sur cette page</p>
+          <ol>
+            <li><a href="#methode">Analyser les offres en 4 étapes</a></li>
+            <li><a href="#ecarts">Lire les écarts</a></li>
+            <li><a href="#export">L'export Excel</a></li>
+            <li><a href="#notation">Notation multicritère (Pro)</a></li>
+            <li><a href="#faq">Questions fréquentes</a></li>
+          </ol>
+        </nav>
+
+        <article class="texte">
+          <h2 id="methode">Analyser les offres en 4 étapes</h2>
+          <p>Après la consultation, le maître d'œuvre compare les offres reçues et propose une entreprise par lot au maître d'ouvrage. Recopier les bordereaux de chaque entreprise dans un tableur prend du temps et laisse passer des erreurs. Dans Prescrire :</p>
+          <ol class="etapes">
+            <li><strong>Envoyer la DPGF vierge.</strong> Les entreprises reçoivent la <a href="../dpgf-excel/">DPGF Excel</a> version entreprises, avec la numérotation de votre CCTP.</li>
+            <li><strong>Importer les DPGF remplies.</strong> Chaque prix est rapproché de la prestation correspondante de votre projet.</li>
+            <li><strong>Comparer.</strong> Pour chaque lot : le montant de chaque entreprise, l'écart à votre estimation et le moins-disant.</li>
+            <li><strong>Exporter.</strong> Le comparatif part en Excel, avec une feuille par lot, pour le rapport au maître d'ouvrage.</li>
+          </ol>
+
+          <figure class="capture">
+            <img src="../captures/web/offres.webp" width="1200" height="712" alt="Analyse des offres dans Prescrire : comparatif des entreprises, écarts à l'estimation et moins-disant par lot." loading="lazy">
+            <figcaption>Le comparatif des entreprises : écarts à l'estimation, moins-disant et prix manquants, lot par lot.</figcaption>
+          </figure>
+
+          <h2 id="ecarts">Lire les écarts</h2>
+          <p>Prescrire compare chaque prix à votre estimation, ligne par ligne, et signale en couleur les écarts de plus de 20 %, au-dessus comme en dessous. Un écart n'est pas une erreur en soi : il invite à regarder de plus près.</p>
+          <ul>
+            <li><strong>Une offre nettement au-dessus</strong> : la prestation a peut-être été mal comprise, ou le descriptif laisse une ambiguïté à lever.</li>
+            <li><strong>Une offre nettement en dessous</strong> : une prestation oubliée, une erreur de quantité, ou une offre anormalement basse. En marché public, l'acheteur doit demander des précisions à l'entreprise avant de pouvoir écarter une offre pour ce motif.</li>
+            <li><strong>Un prix manquant</strong> : l'offre est incomplète pour ce lot. Prescrire indique la prestation concernée, pour que vous puissiez interroger l'entreprise.</li>
+          </ul>
+
+          <h2 id="export">L'export Excel</h2>
+          <p>Le comparatif s'exporte en Excel, avec une feuille par lot : il se joint tel quel au rapport d'analyse, ou se retravaille dans votre propre tableur.</p>
+
+          <h2 id="notation">Notation multicritère (Pro)</h2>
+          <p>Le prix n'est pas toujours le seul critère. Avec Prescrire Pro, l'édition payante :</p>
+          <ul>
+            <li>grille de critères pondérés (prix, valeur technique, délai…) et modèles réutilisables ;</li>
+            <li>classement général et classement par lot ;</li>
+            <li>offres écartées avec leur motif, proposition d'attribution par lot ;</li>
+            <li>rapport d'analyse en Word, PDF ou Excel, contrats de marché par lot.</li>
+          </ul>
+          <div class="note"><p>Prescrire Pro s'essaie gratuitement pendant 30 jours, sur demande. <a href="../#pro">Voir Prescrire Pro</a>.</p></div>
+
+          <h2 id="faq">Questions fréquentes</h2>
+          <div class="faq">
+            <details><summary>Quels fichiers peut-on importer ?</summary><p>Les DPGF au format Excel exportées par Prescrire dans leur version pour les entreprises, puis remplies par celles-ci. La structure et la numérotation sont celles de votre projet, ce qui permet de rapprocher chaque prix de la bonne prestation.</p></details>
+            <details><summary>Que faire d'une offre très inférieure à l'estimation ?</summary><p>Un écart important sous l'estimation peut signaler une erreur ou une offre anormalement basse. En marché public, l'acheteur doit demander des précisions à l'entreprise avant de pouvoir rejeter une offre pour ce motif.</p></details>
+            <details><summary>Peut-on noter les offres selon plusieurs critères ?</summary><p>Oui, avec Prescrire Pro : grille de critères pondérés (prix, valeur technique, délai…), classement par lot, offres écartées avec leur motif et rapport d'analyse en Word, PDF ou Excel.</p></details>
+            <details><summary>L'analyse des offres est-elle gratuite ?</summary><p>Oui. L'import des DPGF, la comparaison avec l'estimation, le moins-disant, les écarts et l'export Excel font partie de l'édition libre, gratuite. La notation multicritère relève de Prescrire Pro.</p></details>
+          </div>
+
+          <h2>À lire aussi</h2>
+          <ul class="voisins">
+            <li><a href="../logiciel-cctp/"><strong>Logiciel CCTP</strong><span>Rédigez le CCTP lot par lot, à partir de la bibliothèque de l'agence.</span></a></li>
+            <li><a href="../dpgf-excel/"><strong>DPGF Excel</strong><span>Une version avec prix pour le maître d'ouvrage, un cadre vierge pour les entreprises.</span></a></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <section class="appel">
+      <div class="conteneur">
+        <div>
+          <h2>Analysez vos prochaines offres avec Prescrire</h2>
+          <p>Gratuit, pour macOS et Windows. De la DPGF vierge au comparatif, sans recopier un seul prix.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primaire" href="https://prescrire-licences.cas-chauvin.workers.dev/telecharger?src=site">Télécharger gratuitement</a>
+          <a class="btn btn-contour" href="../#essai">Essayer dans le navigateur</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bas">
+    <div class="conteneur">
+      <span>Prescrire est un logiciel libre (GPL v3) développé par Casimir Chauvin, architecte maître d'œuvre (DE HMONP).</span>
+      <nav aria-label="Pied de page"><a href="../">Accueil</a><a href="../logiciel-cctp/">Logiciel CCTP</a><a href="../dpgf-excel/">DPGF Excel</a><a href="../analyse-des-offres/">Analyse des offres</a><a href="https://github.com/caschauvin-star/prescrire">GitHub</a></nav>
+    </div>
+  </footer>
+
+  <script>
+    // Menu sur téléphone : ouvrir, fermer avec Échap ou en choisissant une page
+    (function () {
+      var b = document.querySelector(".menu-bouton"), m = document.getElementById("menu-principal");
+      function regler(o) { m.classList.toggle("ouvert", o); b.setAttribute("aria-expanded", o); }
+      b.addEventListener("click", function () { regler(!m.classList.contains("ouvert")); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && m.classList.contains("ouvert")) { regler(false); b.focus(); } });
+    })();
+  </script>
+</body>
+</html>
