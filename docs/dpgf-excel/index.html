@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DPGF Excel avec formules, tirée du CCTP | Prescrire</title>
+  <meta name="description" content="DPGF en Excel tirée du CCTP : avec prix pour le maître d'ouvrage, vierge avec formules pour les entreprises. Logiciel gratuit, macOS et Windows.">
+  <link rel="canonical" href="https://prescrire.pro/dpgf-excel/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Prescrire">
+  <meta property="og:url" content="https://prescrire.pro/dpgf-excel/">
+  <meta property="og:title" content="DPGF Excel avec formules, générée depuis le CCTP">
+  <meta property="og:description" content="Une version avec prix pour le maître d'ouvrage, un cadre vierge avec formules pour les entreprises.">
+  <meta property="og:image" content="https://prescrire.pro/captures/partage.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../icone-32.png">
+  <link rel="apple-touch-icon" href="../icone-128.png">
+  <link rel="preload" href="../fonts/archivo-narrow-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../pages.css">
+  <script type="application/ld+json">
+  [{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Accueil","item":"https://prescrire.pro/"},
+    {"@type":"ListItem","position":2,"name":"DPGF Excel","item":"https://prescrire.pro/dpgf-excel/"}]},
+   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"Quelle différence entre DPGF et DQE ?","acceptedAnswer":{"@type":"Answer","text":"La DPGF accompagne un marché à prix global et forfaitaire : les quantités sont indicatives et l'entreprise s'engage sur un prix total. Le DQE, détail quantitatif estimatif, accompagne un marché à prix unitaires : on paie les quantités réellement exécutées."}},
+    {"@type":"Question","name":"Les formules sont-elles conservées dans le fichier Excel ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Dans la version pour les entreprises, les prix unitaires sont vides et les totaux sont des formules Excel : quantité × prix unitaire, sous-totaux par lot et par tranche, puis récapitulatif."}},
+    {"@type":"Question","name":"Peut-on réimporter les DPGF remplies par les entreprises ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Les DPGF complétées se réimportent dans Prescrire pour l'analyse des offres : comparaison avec l'estimation, moins-disant et écarts signalés lot par lot."}},
+    {"@type":"Question","name":"La DPGF suit-elle les modifications du CCTP ?","acceptedAnswer":{"@type":"Answer","text":"Oui. CCTP et DPGF viennent de la même source dans Prescrire : une prestation ajoutée ou supprimée l'est dans les deux documents, avec la même numérotation."}}]}]
+  </script>
+</head>
+<body>
+
+  <header class="haut">
+    <div class="conteneur">
+      <a class="marque" href="../"><img src="../icone-128.png" alt="" width="36" height="36"><b>Prescrire</b></a>
+      <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <nav class="menu" id="menu-principal" aria-label="Pages">
+        <a href="../">Accueil</a>
+        <a href="../logiciel-cctp/">Logiciel CCTP</a>
+        <a href="../dpgf-excel/" aria-current="page">DPGF Excel</a>
+        <a href="../analyse-des-offres/">Analyse des offres</a>
+      </nav>
+      <a class="btn btn-primaire btn-petit" href="../#telecharger">Télécharger</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="ouverture">
+      <div class="conteneur">
+        <p class="fil"><a href="../">Accueil</a> / <span aria-current="page">DPGF Excel</span></p>
+        <div class="grille">
+          <div>
+            <h1>La DPGF en Excel, tirée de votre CCTP</h1>
+            <p class="chapo">Une même DPGF, deux fichiers : avec vos prix pour le maître d'ouvrage, et un cadre vierge pour les entreprises, dont les totaux se calculent tout seuls.</p>
+            <div class="actions">
+              <a class="btn btn-primaire" href="https://prescrire-licences.cas-chauvin.workers.dev/telecharger?src=site">Télécharger gratuitement</a>
+              <a class="btn btn-contour" href="../#essai">Essayer dans le navigateur</a>
+            </div>
+            <p class="gratuit">Gratuit et libre (GPL v3), pour macOS et Windows.</p>
+          </div>
+
+          <figure style="margin:0">
+            <div class="bascule" role="group" aria-label="Version de la DPGF">
+              <button type="button" data-version="moa" aria-pressed="true">Maître d'ouvrage</button>
+              <button type="button" data-version="ent" aria-pressed="false">Entreprises</button>
+            </div>
+            <div class="feuille tableur">
+              <div class="barre-formule" aria-hidden="true"><span class="cellule">F3</span><span class="fx" id="fx">1 771,00</span></div>
+              <div class="tableur-defile">
+                <table id="dpgf">
+                  <caption class="legende" style="caption-side:bottom;text-align:left;padding:0 10px 8px">Exemple de DPGF, lot 04. Quantités en m².</caption>
+                  <thead><tr><th>N°</th><th>Désignation</th><th>U</th><th>Qté</th><th>PU HT</th><th>Total HT</th></tr></thead>
+                  <tbody>
+                    <tr class="lot"><td>04</td><td colspan="5">Plâtrerie – Isolation</td></tr>
+                    <tr><td>04.2.1</td><td>Faux plafond plaque de plâtre</td><td>m²</td><td class="n">38,50</td><td class="n" data-pu="46,00">46,00</td><td class="n" data-total="1 771,00">1 771,00</td></tr>
+                    <tr><td>04.2.2</td><td>Isolant en plénum</td><td>m²</td><td class="n">38,50</td><td class="n" data-pu="18,50">18,50</td><td class="n" data-total="712,25">712,25</td></tr>
+                    <tr><td>04.3.1</td><td>Cloison 72/48</td><td>m²</td><td class="n">24,30</td><td class="n" data-pu="52,00">52,00</td><td class="n" data-total="1 263,60">1 263,60</td></tr>
+                    <tr class="total"><td></td><td colspan="4">Total lot 04 HT</td><td class="n" data-total="3 746,85">3 746,85</td></tr>
+                    <tr><td></td><td colspan="4">TVA 10 %</td><td class="n" data-total="374,69">374,69</td></tr>
+                    <tr><td></td><td colspan="4">Total lot 04 TTC</td><td class="n" data-total="4 121,54">4 121,54</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <dl class="cartouche">
+                <div><dt>Projet</dt><dd>Réhabilitation d'une maison de ville</dd></div>
+                <div><dt>Pièce</dt><dd>DPGF</dd></div>
+                <div><dt>Phase</dt><dd>DCE</dd></div>
+                <div><dt>Indice</dt><dd>A</dd></div>
+              </dl>
+            </div>
+            <figcaption class="legende" id="legende-version">Version maître d'ouvrage : vos prix unitaires et votre estimation.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="corps">
+      <div class="conteneur grille">
+        <nav class="sommaire" aria-label="Sommaire">
+          <p>Sur cette page</p>
+          <ol>
+            <li><a href="#definition">Qu'est-ce qu'une DPGF ?</a></li>
+            <li><a href="#deux-versions">Deux versions d'un même fichier</a></li>
+            <li><a href="#quantites">Des quantités par pièce</a></li>
+            <li><a href="#tranches">Tranches, PSE et TVA</a></li>
+            <li><a href="#retour">Le retour des entreprises</a></li>
+            <li><a href="#faq">Questions fréquentes</a></li>
+          </ol>
+        </nav>
+
+        <article class="texte">
+          <h2 id="definition">Qu'est-ce qu'une DPGF ?</h2>
+          <p>La <strong>DPGF</strong>, décomposition du prix global et forfaitaire, est le bordereau où chaque entreprise détaille son prix, prestation par prestation, en reprenant la structure du <a href="../logiciel-cctp/">CCTP</a>. Elle accompagne un marché à prix global et forfaitaire : les quantités sont données à titre indicatif, et l'entreprise s'engage sur le prix total.</p>
+          <p>Le maître d'œuvre la prépare deux fois : une fois pour son estimation, une fois vierge pour le dossier de consultation. Tenir ces deux fichiers à jour avec le CCTP, à la main, est une source d'erreurs fréquente.</p>
+
+          <h2 id="deux-versions">Deux versions d'un même fichier</h2>
+          <p>Prescrire exporte la DPGF en Excel depuis le projet, dans la même numérotation que le CCTP :</p>
+          <dl>
+            <dt>Version maître d'ouvrage</dt>
+            <dd>Avec vos prix unitaires et votre estimation, par lot et au total.</dd>
+            <dt>Version entreprises</dt>
+            <dd>Prix unitaires vides, totaux en formules Excel : quantité × prix unitaire, sous-totaux par lot et par tranche, puis récapitulatif. L'entreprise n'a qu'à saisir ses prix.</dd>
+          </dl>
+
+          <figure class="capture">
+            <img src="../captures/web/dpgf.webp" width="1200" height="712" alt="DPGF dans Prescrire : récapitulatif par lot, sous-totaux de TVA par taux, total HT et TTC." loading="lazy">
+            <figcaption>Le récapitulatif de la DPGF : totaux par lot, TVA par taux, HT et TTC.</figcaption>
+          </figure>
+
+          <h2 id="quantites">Des quantités par pièce</h2>
+          <p>Les quantités viennent des pièces du projet : surface, périmètre et hauteur, saisis une seule fois par niveau et par pièce. Une formule comme <span class="mono">P*H-4</span> donne la surface des murs d'une pièce, ouvertures déduites. Si le plan change, les quantités se recalculent dans tous les lots.</p>
+
+          <h2 id="tranches">Tranches, PSE et TVA</h2>
+          <ul>
+            <li><strong>Tranche ferme et tranches optionnelles</strong>, présentées séparément dans la DPGF, avec leurs sous-totaux.</li>
+            <li><strong>Prestations supplémentaires éventuelles (PSE)</strong>, chiffrées à part du montant de base.</li>
+            <li><strong>Récapitulatif HT, TVA et TTC</strong>, avec un sous-total par taux de TVA.</li>
+          </ul>
+
+          <h2 id="retour">Le retour des entreprises</h2>
+          <p>Les DPGF remplies par les entreprises se réimportent dans Prescrire. Elles sont comparées à votre estimation, lot par lot, avec le moins-disant et les écarts signalés. Voir l'<a href="../analyse-des-offres/">analyse des offres</a>.</p>
+          <div class="note"><p>Conseil : envoyez toujours la version entreprises. Les formules évitent les erreurs d'addition, fréquentes dans les bordereaux recopiés à la main.</p></div>
+
+          <h2 id="faq">Questions fréquentes</h2>
+          <div class="faq">
+            <details><summary>Quelle différence entre DPGF et DQE ?</summary><p>La DPGF accompagne un marché à prix global et forfaitaire : les quantités sont indicatives et l'entreprise s'engage sur un prix total. Le DQE, détail quantitatif estimatif, accompagne un marché à prix unitaires : on paie les quantités réellement exécutées.</p></details>
+            <details><summary>Les formules sont-elles conservées dans le fichier Excel ?</summary><p>Oui. Dans la version pour les entreprises, les prix unitaires sont vides et les totaux sont des formules Excel : quantité × prix unitaire, sous-totaux par lot et par tranche, puis récapitulatif.</p></details>
+            <details><summary>Peut-on réimporter les DPGF remplies par les entreprises ?</summary><p>Oui. Les DPGF complétées se réimportent dans Prescrire pour l'analyse des offres : comparaison avec l'estimation, moins-disant et écarts signalés lot par lot.</p></details>
+            <details><summary>La DPGF suit-elle les modifications du CCTP ?</summary><p>Oui. CCTP et DPGF viennent de la même source dans Prescrire : une prestation ajoutée ou supprimée l'est dans les deux documents, avec la même numérotation.</p></details>
+          </div>
+
+          <h2>À lire aussi</h2>
+          <ul class="voisins">
+            <li><a href="../logiciel-cctp/"><strong>Logiciel CCTP</strong><span>Rédigez le CCTP lot par lot, à partir de la bibliothèque de l'agence.</span></a></li>
+            <li><a href="../analyse-des-offres/"><strong>Analyse des offres</strong><span>Importez les DPGF remplies et comparez-les à votre estimation.</span></a></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <section class="appel">
+      <div class="conteneur">
+        <div>
+          <h2>Préparez votre prochaine DPGF avec Prescrire</h2>
+          <p>Gratuit, pour macOS et Windows. Le CCTP et la DPGF restent cohérents, du premier indice au dernier.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primaire" href="https://prescrire-licences.cas-chauvin.workers.dev/telecharger?src=site">Télécharger gratuitement</a>
+          <a class="btn btn-contour" href="../#essai">Essayer dans le navigateur</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bas">
+    <div class="conteneur">
+      <span>Prescrire est un logiciel libre (GPL v3) développé par Casimir Chauvin, architecte maître d'œuvre (DE HMONP).</span>
+      <nav aria-label="Pied de page"><a href="../">Accueil</a><a href="../logiciel-cctp/">Logiciel CCTP</a><a href="../dpgf-excel/">DPGF Excel</a><a href="../analyse-des-offres/">Analyse des offres</a><a href="https://github.com/caschauvin-star/prescrire">GitHub</a></nav>
+    </div>
+  </footer>
+
+  <script>
+    // Bascule entre la version maître d'ouvrage (avec prix) et la version entreprises (prix vides, formules)
+    (function () {
+      var boutons = document.querySelectorAll('.bascule button');
+      var fx = document.getElementById('fx');
+      var legende = document.getElementById('legende-version');
+      function montrer(v) {
+        var ent = v === 'ent';
+        boutons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.version === v)); });
+        document.querySelectorAll('#dpgf td[data-pu]').forEach(function (td) {
+          td.textContent = ent ? '' : td.dataset.pu;
+          td.classList.toggle('vide', ent);
+        });
+        document.querySelectorAll('#dpgf td[data-total]').forEach(function (td) {
+          td.textContent = ent ? '0,00' : td.dataset.total;
+        });
+        fx.textContent = ent ? '=D3*E3' : '1 771,00';
+        legende.textContent = ent
+          ? "Version entreprises : prix unitaires à remplir, totaux calculés par formules Excel."
+          : "Version maître d'ouvrage : vos prix unitaires et votre estimation.";
+      }
+      boutons.forEach(function (b) { b.addEventListener('click', function () { montrer(b.dataset.version); }); });
+    })();
+  </script>
+  <script>
+    // Menu sur téléphone : ouvrir, fermer avec Échap ou en choisissant une page
+    (function () {
+      var b = document.querySelector(".menu-bouton"), m = document.getElementById("menu-principal");
+      function regler(o) { m.classList.toggle("ouvert", o); b.setAttribute("aria-expanded", o); }
+      b.addEventListener("click", function () { regler(!m.classList.contains("ouvert")); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && m.classList.contains("ouvert")) { regler(false); b.focus(); } });
+    })();
+  </script>
+</body>
+</html>
