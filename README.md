@@ -95,7 +95,7 @@ Les projets `.caz` peuvent aussi être rangés sur le serveur : un fichier cach�
 
 ## Organisation du code
 
-- `src/` : l'interface (HTML et JavaScript), avec ses polices et ses modules Excel (ExcelJS) et Word (JSZip) intégrés.
+- `src/` : l'interface (HTML et JavaScript), avec ses polices et ses modules Excel (ExcelJS), Word (JSZip) et PDF (pdfmake pour écrire, pdf.js pour lire un CCTP importé) intégrés.
 
   `src/index.html` est **fabriqué** à partir de la source commune à Prescrire et à ses modules complémentaires, tenue par l'auteur : le code propre aux modules complémentaires en est retiré, et un contrôle automatique vérifie qu'il n'en reste rien. Ne le modifiez donc pas à la main dans une branche de travail durable : une modification proposée ici (*pull request*) est bienvenue, elle sera reportée dans la source commune puis le fichier sera refabriqué.
 - `src-tauri/` : la coquille de bureau en Rust ([Tauri 2](https://tauri.app)) : fenêtre, fichiers, dialogues, association des fichiers `.caz` (Prescrire) et `.cazb` (Prescrire BIB).
