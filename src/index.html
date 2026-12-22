@@ -601,6 +601,18 @@ kbd{font-family:var(--f-body);font-size:11.5px;border:1px solid var(--line);bord
 .imptree{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:var(--soft)}
 .imptree label{display:flex;gap:8px;align-items:center;padding:2px 0;cursor:pointer;font-size:13px}
 .imptree .n{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+.cc-top{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.cc-list{max-height:48vh;overflow:auto;border:1px solid var(--line);border-radius:6px;background:var(--soft)}
+.cc-r{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border-bottom:1px solid var(--line)}
+.cc-r:last-child{border-bottom:0}
+.cc-r>select{flex:none;width:150px;font-size:12.5px;border:1px solid var(--line);border-radius:4px;padding:3px 6px;background:var(--paper)}
+.cc-r.off .cc-t{opacity:.45}
+.cc-t{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center}
+.cc-t input{flex:1;min-width:180px;font-size:13px;font-weight:600;border:1px solid transparent;border-radius:4px;padding:3px 6px;background:transparent}
+.cc-t input:hover,.cc-t input:focus{border-color:var(--line);background:var(--paper)}
+.cc-t .n{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);order:-1}
+.cc-t .cc-u{font-size:11.5px;padding:0 6px;border-radius:9px;background:var(--line)}
+.cc-t small{flex-basis:100%;color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .par{display:grid;grid-template-columns:180px minmax(0,1fr);gap:18px;min-height:400px}
 .par-nav{display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--line);padding-right:12px}
 .par-nav button{text-align:left;padding:7px 10px;border-radius:6px;background:none;border:0;color:inherit;font:inherit;font-size:13.5px;cursor:pointer}
@@ -1420,7 +1432,7 @@ body.pil-solo header.top,body.pil-solo #upd{display:none!important}
         <button class="btn primary" id="b-presta">+ Prestation</button>
         <span class="addm"><button class="btn" id="b-add" aria-haspopup="menu" aria-expanded="false" title="Ajouter un lot ou un sous-lot">+ Lot, sous-lot <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
           <span class="addm-l" role="menu" hidden><button class="mi" role="menuitem" id="b-lot">Lot</button><button class="mi" role="menuitem" id="b-slot">Sous-lot</button><button class="mi" role="menuitem" id="b-tr">Tranche optionnelle</button></span></span>
-        <button class="btn" id="b-implots" title="Importer des lots, sous-lots ou prestations d'un autre projet (.caz), ou des fiches prestation (.cazb, .json)" aria-label="Importer des lots d'un autre projet ou des fiches prestation" style="display:inline-flex;align-items:center;padding:4px 7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7.5 9.5L12 14l4.5-4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></button>
+        <button class="btn" id="b-implots" title="Importer des lots, sous-lots ou prestations d'un autre projet (.caz), des fiches prestation (.cazb, .json) ou un CCTP existant (Word .docx ou PDF)" aria-label="Importer des lots d'un autre projet, des fiches prestation ou un CCTP Word ou PDF" style="display:inline-flex;align-items:center;padding:4px 7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7.5 9.5L12 14l4.5-4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></button>
       </div>
       <div class="tree-stat" id="tree-stat" aria-label="Avancement de la rédaction"></div>
       <div class="tree-filter" id="tree-filter" hidden></div>
@@ -1491,7 +1503,7 @@ const ordIdx=k=>{const i=ORD.indexOf(k);return i<0?1e9:i};
 const slKey=(lot,sl)=>norm(lot||"")+"\u203a"+norm(sl||"");
 function saveOrd(){ORD_MAJ=Date.now();saveBase()}
 const phrList=()=>Array.isArray(PHR)?PHR:PHRASES_DEF;
-const APP_VERSION="0.19.12",GITHUB_REPO="caschauvin-star/prescrire";
+const APP_VERSION="0.19.13",GITHUB_REPO="caschauvin-star/prescrire";
 /* Copie gratuite et signal d'utilisation.
    - Clé gratuite : obtenue par une commande Creem à 0 € (site ou bouton ci-dessous), saisie une fois.
      Elle n'ouvre ni ne ferme rien : Prescrire libre fonctionne entièrement sans elle.
@@ -1786,7 +1798,7 @@ function bibStart(){BIB.on=true;document.body.classList.add("bib-mode");document
   d.innerHTML=`<header class="bib-h"><img src="${window.BIB_LOGO||""}" alt="" class="bib-logo"><div class="bib-tt"><b>Prescrire <span>BIB</span></b><small id="bib-src"></small></div>
       <nav class="bib-tabs" role="tablist"><button role="tab" data-bt="fic">Fiches</button><button role="tab" data-bt="dbl">Doublons <span class="cnt" id="lb-ndbl"></span></button></nav><span style="flex:1"></span>
       <button class="btn" id="bib-new" title="Commencer une bibliothèque vide, enregistrée dans un fichier à part">Nouvelle bibliothèque vide…</button><button class="btn" id="bib-open" title="Travailler sur un fichier de bibliothèque à part, sans toucher au dossier de la bibliothèque">Ouvrir un fichier…</button><button class="btn primary" id="bib-save" hidden>Enregistrer</button><button class="btn" id="bib-home" hidden>Revenir au dossier de la bibliothèque</button>
-      <span class="bib-sep"></span><button class="btn" id="bib-imp" title="Fiches ou bibliothèque (.cazb ou .json), bordereau (.xlsx)">Importer…</button><button class="btn" id="bib-xlsx">Excel</button><button class="btn" id="bib-json" title="Enregistrer une copie de la bibliothèque (.cazb)">Exporter</button></header>
+      <span class="bib-sep"></span><button class="btn" id="bib-imp" title="Fiches ou bibliothèque (.cazb ou .json), bordereau (.xlsx), CCTP existant (Word .docx ou PDF)">Importer…</button><button class="btn" id="bib-xlsx">Excel</button><button class="btn" id="bib-json" title="Enregistrer une copie de la bibliothèque (.cazb)">Exporter</button></header>
     <div class="bib-b" id="bib-fic"><div class="bib-col" id="bcol1"><button class="vbar" data-bunfold="1" title="Afficher la colonne"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span>Bibliothèque</span></button><div class="bib-w"><aside class="bib-fl" id="bib-fl" aria-label="Fichiers de la bibliothèque"></aside><main class="bib-c" id="bib-c"></main></div></div><div class="split" data-bsplit="1" role="separator" aria-orientation="vertical" aria-label="Largeur de la fiche" tabindex="0"></div><div class="bib-col" id="bcol2"><button class="vbar" data-bunfold="2" title="Afficher la colonne"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span>Fiche</span></button><section class="bib-r" id="bib-r"></section></div><div class="split" data-bsplit="2" role="separator" aria-orientation="vertical" aria-label="Largeur de l'aperçu" tabindex="0"></div><div class="bib-col" id="bcol3"><button class="vbar" data-bunfold="3" title="Afficher la colonne"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Aperçu du CCTP</span></button><section class="bib-p" id="bib-p" aria-label="Aperçu du CCTP"></section></div></div>
     <div class="bib-d" id="bib-dbl" hidden><div class="dbl" id="lb-dbl"></div></div>`;
   d.querySelectorAll("[data-bt]").forEach(b=>b.onclick=()=>{BIB.tab=b.dataset.bt;bibRender()});
@@ -1798,7 +1810,7 @@ function bibStart(){BIB.on=true;document.body.classList.add("bib-mode");document
   new MutationObserver(()=>requestAnimationFrame(()=>$("#bib-r").querySelectorAll("textarea").forEach(grow))).observe($("#bib-r"),{childList:true,subtree:true});
   window.addEventListener("resize",()=>$("#bib-r").querySelectorAll("textarea").forEach(grow));
   $("#bib-open").onclick=bibOpenFile;$("#bib-new").onclick=bibNewEmpty;$("#bib-save").onclick=()=>bibSaveFile();$("#bib-home").onclick=()=>bibHome();
-  $("#bib-imp").onclick=()=>pickFile(".cazb,.json,.xlsx",f=>{if(/\.xlsx$/i.test(f.name))importLibXlsx(f).then(()=>bibRender()).catch(err=>toast("Import impossible : "+(err&&err.message||err)));else{const r=new FileReader();r.onload=()=>{importLibText(r.result);bibRender()};r.readAsText(f)}});
+  $("#bib-imp").onclick=()=>pickFile(".cazb,.json,.xlsx,.docx,.pdf",f=>{if(/\.(docx|pdf)$/i.test(f.name))return cctpOpen(f,"bib");if(/\.xlsx$/i.test(f.name))importLibXlsx(f).then(()=>bibRender()).catch(err=>toast("Import impossible : "+(err&&err.message||err)));else{const r=new FileReader();r.onload=()=>{importLibText(r.result);bibRender()};r.readAsText(f)}});
   $("#bib-xlsx").onclick=()=>bibXlsx().catch(err=>toast("Export impossible : "+(err&&err.message||err)));
   $("#bib-json").onclick=()=>saveFile(`${BIB.file?BIB.file.name.replace(/\.(json|cazb)$/i,""):"Bibliothèque Prescrire "+today().replace(/\//g,"-")}.cazb`,new Blob([bibDoc()],{type:"application/json"}));
   window.addEventListener("storage",e=>{if(e.key===KEY_B&&!BIB.file){const x=parseLib(e.newValue||"");if(x){applyMerge(mergeLib(x));bibRender(true)}}});
@@ -2682,7 +2694,7 @@ treeEl.addEventListener("drop",e=>{
   dragId=null;commit();renderFiche();
 });
 /* Import de lots, sous-lots ou prestations d'un autre projet (.caz) */
-$("#b-implots").onclick=()=>pickFile(".caz,.cazb,.json",file=>{const r=new FileReader();r.onload=()=>openImportLots(r.result,file.name);r.readAsText(file)});
+$("#b-implots").onclick=()=>pickFile(".caz,.cazb,.json,.docx,.pdf",file=>{if(/\.(docx|pdf)$/i.test(file.name))return cctpOpen(file,"projet");const r=new FileReader();r.onload=()=>openImportLots(r.result,file.name);r.readAsText(file)});
 function openImportLots(text,fname){
   let d;try{d=JSON.parse(text)}catch(e){return toast("Ce fichier n'est pas un projet ni une fiche Prescrire lisible.")}
   if(d&&(Array.isArray(d)||d.format==="prescrire-fiches"||d.format==="prescrire-bibliotheque"||(!d.tree&&!d.projet&&Array.isArray(d.articles))))return openImportFiches(d,fname);
@@ -2747,6 +2759,203 @@ function openImportFiches(d,fname){
     if(toLib)saveBase();
     closeModal();reindex();recalcAll();select(made[0].id,true);
     toast(`${made.length} prestation${made.length>1?"s":""} importée${made.length>1?"s":""}${inSel?" dans "+IDX[tg.id].nr:""}${addedLib?` · ${addedLib} fiche${addedLib>1?"s":""} ajoutée${addedLib>1?"s":""} à la bibliothèque`:""}. Les quantités et la localisation sont à saisir.`,5000)};
+}
+/* Import d'un CCTP existant, Word (.docx) ou PDF (libre #30). Le texte est lu sur l'ordinateur (rien n'est envoyé),
+   découpé en lots, sous-lots, articles et généralités, puis relu dans une fenêtre où chaque titre peut changer de rôle.
+   Le lecteur PDF (pdf.js) n'est chargé qu'au premier PDF ouvert. */
+/* modules livrés avec l'application (dossier vendor) ; sinon, page ouverte seule dans un navigateur : depuis internet */
+const PDFJS_SRC=document.querySelector('script[src^="vendor/"]')?"vendor/pdf.min.js":"https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js";
+let PDFJS_P=null;
+function pdfjsGet(){
+  if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);
+  return PDFJS_P||(PDFJS_P=new Promise((ok,ko)=>{const s=document.createElement("script");s.src=PDFJS_SRC;
+    s.onload=()=>{const L=window.pdfjsLib;if(!L)return ko(new Error("lecteur PDF indisponible"));L.GlobalWorkerOptions.workerSrc=PDFJS_SRC.replace(/pdf\.min\.js$/,"pdf.worker.min.js");ok(L)};
+    s.onerror=()=>{PDFJS_P=null;ko(new Error(T?"lecteur PDF absent de l'installation":"lecteur PDF non chargé (connexion internet requise)"))};document.head.appendChild(s)}))}
+const cctpRoman=n=>{let r="";[[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]].forEach(([v,s])=>{while(n>=v){r+=s;n-=v}});return r};
+/* Word : une ligne par paragraphe, avec son niveau de titre (styles « Titre n » / « Heading n » ou niveau hiérarchique),
+   la numérotation automatique recalculée et les tableaux mis à plat (une ligne par rangée). */
+async function cctpDocx(file){
+  if(!needLib("JSZip"))return null;
+  const z=await JSZip.loadAsync(await file.arrayBuffer());
+  const X=async p=>{const f=z.file(p);return f?new DOMParser().parseFromString(await f.async("string"),"application/xml"):null};
+  const doc=await X("word/document.xml");if(!doc)throw new Error("ce fichier Word ne contient pas de texte lisible");
+  const sty=await X("word/styles.xml"),numx=await X("word/numbering.xml");
+  const kid=(e,n)=>e?[...e.childNodes].find(c=>c.localName===n):null,att=(e,n)=>e?e.getAttribute("w:"+n):null;
+  const on=e=>!!e&&!/^(0|false|off)$/i.test(att(e,"val")||"");
+  /* styles : niveau de titre, gras, numérotation, table des matières */
+  const ST={};
+  if(sty)[...sty.getElementsByTagName("w:style")].forEach(s=>{const id=att(s,"styleId"),nm=att(kid(s,"name"),"val")||"",pp=kid(s,"pPr"),rp=kid(s,"rPr"),ol=att(kid(pp,"outlineLvl"),"val"),np=kid(pp,"numPr");
+    const m=/^(?:heading|titre|title)\s*(\d)$/i.exec(nm.trim());
+    ST[id]={nm,base:att(kid(s,"basedOn"),"val"),lvl:ol!=null&&+ol<9?+ol+1:m?+m[1]:null,b:rp?(kid(rp,"b")?on(kid(rp,"b")):null):null,
+      num:np?{id:att(kid(np,"numId"),"val"),il:+(att(kid(np,"ilvl"),"val")||0)}:null,toc:/^(toc|tm|table des mati)/i.test(nm)||/^(toc|tm)\s?\d/i.test(id||"")}});
+  const sv=(id,k,d=0)=>{const s=ST[id];if(!s||d>8)return null;return s[k]!=null?s[k]:sv(s.base,k,d+1)};
+  /* numérotation automatique */
+  const ABS={},NUMS={},CNT={};
+  if(numx){[...numx.getElementsByTagName("w:abstractNum")].forEach(a=>{const L={};[...a.getElementsByTagName("w:lvl")].forEach(l=>{L[+att(l,"ilvl")]={f:att(kid(l,"numFmt"),"val")||"decimal",t:att(kid(l,"lvlText"),"val")||"",s:+(att(kid(l,"start"),"val")||1)}});ABS[att(a,"abstractNumId")]=L});
+    [...numx.getElementsByTagName("w:num")].forEach(n=>{NUMS[att(n,"numId")]=att(kid(n,"abstractNumId"),"val")})}
+  const numTxt=(id,il)=>{const a=NUMS[id],L=ABS[a];if(!L||!L[il])return"";const c=CNT[a]||(CNT[a]=[]);c[il]=c[il]==null?L[il].s:c[il]+1;for(let k=il+1;k<9;k++)c[k]=null;
+    if(L[il].f==="bullet")return"- ";if(L[il].f==="none")return"";
+    const t=L[il].t.replace(/%(\d)/g,(_,d)=>{const k=+d-1,lv=L[k]||{},v=c[k]==null?(lv.s||1):c[k];return lv.f==="upperLetter"?String.fromCharCode(64+v):lv.f==="lowerLetter"?String.fromCharCode(96+v):lv.f==="upperRoman"?cctpRoman(v):lv.f==="lowerRoman"?cctpRoman(v).toLowerCase():String(v)});
+    return t.trim()?t.trim()+" ":""};
+  const txtOf=p=>{let t="",tot=0,bold=0;const sb=sv(att(kid(kid(p,"pPr"),"pStyle"),"val"),"b");
+    [...p.getElementsByTagName("w:r")].forEach(r=>{let s="";[...r.childNodes].forEach(c=>{if(c.localName==="t")s+=c.textContent;else if(c.localName==="tab")s+=" ";else if(c.localName==="br"||c.localName==="cr")s+="\n"});
+      if(!s)return;t+=s;const n=s.replace(/\s/g,"").length;tot+=n;const rb=kid(kid(r,"rPr"),"b");if(rb?on(rb):sb)bold+=n});
+    return{t,b:tot>0&&bold===tot}};
+  const out=[];
+  const para=p=>{const pp=kid(p,"pPr"),sid=att(kid(pp,"pStyle"),"val");if(sv(sid,"toc"))return;
+    const ol=att(kid(pp,"outlineLvl"),"val"),np=kid(pp,"numPr")||null,nm=np?{id:att(kid(np,"numId"),"val"),il:+(att(kid(np,"ilvl"),"val")||0)}:sv(sid,"num");
+    let{t,b}=txtOf(p);const pre=nm&&nm.id&&nm.id!=="0"?numTxt(nm.id,nm.il):"";
+    t=t.replace(/[ \t\u00a0]+/g," ").trim();if(!t)return;
+    const lvl=ol!=null&&+ol<9?+ol+1:sv(sid,"lvl");
+    t.split("\n").map(x=>x.trim()).filter(Boolean).forEach((x,k)=>out.push({t:(k?"":pre)+x,h:k?0:lvl||0,b:b,li:pre==="- "}))};
+  const walk=e=>[...e.childNodes].forEach(c=>{
+    if(c.localName==="p")para(c);
+    else if(c.localName==="tbl")[...c.childNodes].filter(r=>r.localName==="tr").forEach(r=>{const cells=[...r.childNodes].filter(x=>x.localName==="tc"||x.localName==="sdt").map(tc=>[...tc.getElementsByTagName("w:p")].map(p=>txtOf(p).t.replace(/\s+/g," ").trim()).filter(Boolean).join(" ")).filter(Boolean);
+      if(cells.length)out.push({t:cells.join(" | "),h:0,b:false,li:false})});
+    else if(c.localName==="sdt"){const sc=kid(c,"sdtContent");if(sc)walk(sc)}
+    else if(c.localName==="customXml"||c.localName==="smartTag")walk(c)});
+  const body=doc.getElementsByTagName("w:body")[0];if(body)walk(body);
+  return out}
+/* PDF : le texte de chaque page est regroupé en lignes, puis en paragraphes ; les en-têtes et pieds de page répétés
+   sont retirés ; les titres sont repérés à leur taille de caractère (plus grande que le texte courant). */
+async function cctpPdf(file){
+  const L=await pdfjsGet(),pdf=await L.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,disableFontFace:true,useSystemFonts:false}).promise;
+  const pages=[];
+  for(let p=1;p<=pdf.numPages;p++){
+    const pg=await pdf.getPage(p),vp=pg.getViewport({scale:1}),tc=await pg.getTextContent();
+    try{await pg.getOperatorList()}catch(e){dbg(e)} /* charge les polices : leur nom dit si le texte est en gras */
+    const fb={},bold=fn=>{if(fb[fn]!=null)return fb[fn];let n="";try{const f=pg.commonObjs.get(fn);n=f&&(f.name||f.loadedName)||""}catch(e){n=""}return fb[fn]=/bold|black|heavy|semibold|demi|gras/i.test(n+" "+((tc.styles[fn]||{}).fontFamily||""))};
+    const it=tc.items.filter(i=>i.str!=null&&i.str!=="").map(i=>({s:i.str,x:i.transform[4],y:i.transform[5],h:Math.abs(i.transform[3])||Math.hypot(i.transform[2],i.transform[3])||i.height||10,w:i.width||0,b:bold(i.fontName)}));
+    it.sort((a,b)=>b.y-a.y||a.x-b.x);
+    const lines=[];
+    it.forEach(i=>{const l=lines[lines.length-1];if(l&&Math.abs(l.y-i.y)<Math.max(2,Math.min(l.h,i.h)*0.45))l.it.push(i);else lines.push({y:i.y,h:i.h,it:[i]})});
+    lines.forEach(l=>{l.it.sort((a,b)=>a.x-b.x);let t="",xr=null,hs=0,n=0,nb=0,hmax=0;
+      l.it.forEach(i=>{if(xr!=null&&i.x-xr>i.h*0.18&&!/\s$/.test(t)&&!/^\s/.test(i.s))t+=" ";t+=i.s;xr=i.x+i.w;const k=i.s.replace(/\s/g,"").length;if(k){hs+=i.h*k;n+=k;if(i.b)nb+=k;hmax=Math.max(hmax,i.h)}});
+      Object.assign(l,{t:t.replace(/\s+/g," ").trim(),x:l.it[0].x,xr:xr||0,sz:n?Math.round(hs/n*2)/2:l.h,b:n>0&&nb===n,ph:vp.height,pw:vp.width,pg:p});delete l.it});
+    pages.push(lines.filter(l=>l.t))}
+  /* en-têtes et pieds de page : même texte (aux numéros près) en haut ou en bas de la plupart des pages */
+  const key=l=>norm(l.t).replace(/\d+/g,"#"),edge=l=>l.y>l.ph*0.9||l.y<l.ph*0.08,cnt={};
+  pages.forEach(P=>{new Set(P.filter(edge).map(key)).forEach(k=>cnt[k]=(cnt[k]||0)+1)});
+  const rep=k=>pages.length>=3&&cnt[k]>=Math.max(2,pages.length*0.5);
+  const all=[];pages.forEach(P=>P.forEach(l=>{if(edge(l)&&(rep(key(l))||/^(page\s*)?#(\s*(\/|sur)\s*#)?$/.test(key(l))))return;all.push(l)}));
+  /* taille du texte courant : la plus fréquente */
+  const fq={};all.forEach(l=>fq[l.sz]=(fq[l.sz]||0)+l.t.length);
+  const body=+Object.keys(fq).sort((a,b)=>fq[b]-fq[a])[0]||10;
+  const big=[...new Set(all.filter(l=>l.sz>=body*1.12&&l.t.length<=160).map(l=>l.sz))].sort((a,b)=>b-a);
+  const right={};all.forEach(l=>right[l.pg]=Math.max(right[l.pg]||0,l.xr));
+  const out=[];let prev=null;
+  all.forEach(l=>{const h=l.sz>=body*1.12&&l.t.length<=160?big.indexOf(l.sz)+1:0,li=/^[-–•·▪●■◦*]\s/.test(l.t);
+    const cont=prev&&!h&&!prev.h&&!li&&!/^(\d+[.)]|[a-z][.)])\s/.test(l.t)&&prev.xr>=right[prev.pg]*0.85&&!/[:;]$/.test(prev.t)&&
+      (l.pg===prev.pg?prev.y-l.y<=Math.max(l.h,prev.h)*1.6:!/[.!?]$/.test(prev.t));
+    if(cont){const o=out[out.length-1];o.t=/[a-zà-ÿ]-$/i.test(o.t)?o.t+l.t:o.t+" "+l.t;o.b=o.b&&l.b}
+    else out.push({t:l.t.replace(/^[–•·▪●■◦*]\s/,"- "),h,b:l.b,li});
+    prev=Object.assign({},l,{h})});
+  return out}
+/* Lecture de la structure : titres numérotés (« 3.2.1 Bloc-porte »), « LOT 03 – Menuiseries », styles de titre ;
+   les titres sans sous-titre deviennent des articles, les autres des sous-lots ; les généralités vont au lot. */
+const CCTP_GEN=/g[ée]n[ée]ralit|prescriptions? (g[ée]n[ée]rales?|communes?|techniques g)|dispositions g[ée]n|clauses (g[ée]n|communes?)|^objet|pr[ée]ambule|pr[ée]sentation|consistance|normes|dtu|documents? de r[ée]f|r[ée]glement|textes? de r[ée]f|^(r[ée]f[ée]rences|r[ée]ception|essais|garanties?|[ée]chantillons|contr[ôo]les|nettoyage|hygi[èe]ne|s[ée]curit[ée]|protection|coordination|limites? de prestation|[ée]tendue des travaux|connaissance des lieux)/i;
+const CCTP_DTU=/^(normes|dtu|documents? de r[ée]f|textes? de r[ée]f|r[ée]f[ée]rences|r[ée]glementation)|normes et (dtu|r[èe]gles)/i;
+const CCTP_CONT=/^(description|d[ée]signation|nature|d[ée]tail|consistance)s? (des )?(ouvrages|travaux|prestations)|^ouvrages$|^travaux$|^prestations$/i;
+function cctpUnit(titre,lines){
+  const m=/[(\[]\s*(m²|m2|m³|m3|ml|m|u|u\.|ens\.?|forfait|ft|kg|h)\s*[)\]]\s*$/i.exec(titre);if(m)return normU(m[1]);
+  for(const l of lines){const x=/\b(?:unit[ée](?: de (?:mesure|compte|paiement|r[èe]glement))?|u\.?)\s*[:=]\s*(m²|m2|m³|m3|ml|m\.?l\.?|m|u|unit[ée]|ens(?:emble)?\.?|forfait|ft|kg|h|heure)(?![\wÀ-ÿ²³])/i.exec(l);if(x)return normU(x[1].replace(/\./g,""))}
+  return""}
+function cctpAnalyse(L,fname){
+  const N=/^(?:art(?:icle|\.)?\s+)?((?:\d{1,2}[.)]){0,5}\d{1,2})[.)]?\s*[-–—:]?\s+(\S.*)$/i,LOTR=/^lot\s*(?:n[°o.]?\s*)?(\d{1,3}[a-z]?(?:\.\d{1,2})?)\s*[-–—:.]?\s*(.*)$/i;
+  const up=s=>{const l=s.replace(/[^A-Za-zÀ-ÿ]/g,"");return l.length>3&&l===l.toUpperCase()},cap=s=>up(s)?s.charAt(0)+s.slice(1).toLowerCase():s;
+  const toc=/(\.\s?){4,}\s*\d+\s*$|\t\d+\s*$/;
+  const rows=[];
+  L.forEach(x=>{let t=x.t.trim();if(!t||toc.test(t))return;
+    let lvl=0,nr="",lot=false,titre=t;
+    const ml=LOTR.exec(t);
+    if(ml&&t.length<=120&&(x.h||x.b||up(t)||ml[2]==="")){lot=true;lvl=x.h||1;nr=ml[1];titre=cap(ml[2].trim())||t}
+    else if(!x.li){const m=N.exec(t);
+      const n0=m?m[1].replace(/[.)]$/,""):"";
+      if(m&&t.length<=150&&/^[A-ZÀ-Ý«"]/.test(m[2])&&(x.h||x.b||up(m[2])||/[.)]/.test(n0)&&!/[.;,:]$/.test(t)&&m[2].length<=110)){nr=n0;lvl=nr.split(/[.)]/).length;titre=m[2].trim()}
+      else if(x.h&&t.length<=160)lvl=x.h}
+    rows.push({t,titre,lvl,nr,lot,b:x.b})});
+  const blocks=[],pre={titre:"Début du document",lvl:0,body:[],type:"ign",pre:true};
+  let cur=pre;rows.forEach(r=>{if(r.lvl){cur={titre:r.titre,nr:r.nr,lvl:r.lvl,lot:r.lot,body:[],type:""};blocks.push(cur)}else cur.body.push(r.t)});
+  /* nom du lot proposé : un titre « LOT … » unique, sinon le plus grand titre du début, sinon le nom du fichier */
+  const lots=blocks.filter(b=>b.lot);
+  let nom=(fname||"").replace(/\.(docx|pdf)$/i,"").replace(/[_]+/g," ").trim();
+  const one=lots.length===1?lots[0]:null,lotHead=L.slice(0,40).filter(x=>x.h||x.b||up(x.t)).map(x=>/\blot\s*(?:n[°o.]?\s*)?\d{1,3}[a-z]?\b.*$/i.exec(x.t.trim())).find(m=>m&&LOTR.exec(m[0])[2]);
+  if(one)nom=one.titre;else if(!lots.length&&lotHead)nom=lotHead[0].trim();
+  nom=cap(nom.replace(LOTR,(m,n,r)=>r?r.trim():m).replace(/^[-–—:.\s]+/,"").trim()||nom);
+  /* titres avant le premier titre numéroté : page de garde */
+  const firstNum=blocks.findIndex(b=>b.nr&&!b.lot);
+  blocks.forEach((b,i)=>{
+    if(b.lot){b.type=lots.length>1?"lot":"ign";return}
+    if(firstNum>0&&i<firstNum&&!b.nr){b.type="ign";return}
+    let leaf=true;for(let j=i+1;j<blocks.length&&blocks[j].lvl>b.lvl&&!blocks[j].lot;j++){leaf=false;break}
+    b.type=leaf?"art":"sl";
+    if(!leaf&&CCTP_CONT.test(b.titre)&&!b.body.length)b.type="ign"});
+  /* généralités : la section et tout ce qu'elle contient */
+  for(let i=0;i<blocks.length;i++){const b=blocks[i];if(b.type==="ign"||b.type==="lot"||!CCTP_GEN.test(b.titre))continue;
+    if(b.type==="art"&&blocks.slice(0,i).some(z=>z.type==="art"&&z.lvl<=b.lvl))continue; /* « Essais » au milieu des articles reste un article */
+    b.type="gen";for(let j=i+1;j<blocks.length&&blocks[j].lvl>b.lvl&&!blocks[j].lot;j++)blocks[j].type="gen"}
+  blocks.forEach(b=>{if(b.type==="art")b.u=cctpUnit(b.titre,b.body)});
+  if(pre.body.length)blocks.unshift(pre);
+  return{nom,blocks,multi:lots.length>1}}
+/* Construit les lots (au format du projet) à partir des blocs relus */
+function cctpTree(B,nom){
+  const lots=[];let lot=null,stack=[],art=null;
+  const root=()=>{if(!lot){lot=grp(nom||"Lot importé",[]);lot.dtu="";lots.push(lot)}return lot};
+  const par=lvl=>{while(stack.length&&stack[stack.length-1].lvl>=lvl)stack.pop();return stack.length?stack[stack.length-1].g:root()};
+  const add=(a,b,t)=>a?a+(t||"\n\n")+b:b;
+  B.forEach(b=>{const txt=b.body.join("\n").trim();
+    if(b.type==="ign")return;
+    if(b.type==="lot"){lot=grp(b.titre,[],txt);lot.dtu="";lots.push(lot);stack=[];art=null;return}
+    if(art&&b.lvl<=art.lvl)art=null;
+    if(b.type==="sl"){const g=grp(b.titre,[],txt);g.dtu="";par(b.lvl).children.push(g);stack.push({lvl:b.lvl,g});art=null;return}
+    if(b.type==="art"){const n=newPresta({nom:b.titre,desc:b.u?b.body.filter(l=>!/^unit[ée](?: de \S+)?\s*[:=]\s*\S{1,9}$/i.test(l.trim())).join("\n").trim():txt,u:b.u||"U",qte:""});par(b.lvl).children.push(n);art={n,lvl:b.lvl};return}
+    if(b.type==="suite"&&art){art.n.desc=add(art.n.desc,b.titre+(txt?"\n"+txt:""));return}
+    const g=par(b.lvl);
+    if(CCTP_DTU.test(b.titre))g.dtu=add(g.dtu,txt||b.titre,"\n");
+    else if(txt)g.intro=add(g.intro,b.pre?txt:b.titre.toUpperCase()+"\n"+txt)});
+  return lots}
+const CCTP_TY=[["lot","Lot"],["sl","Sous-lot"],["art","Article"],["gen","Généralités du lot"],["suite","Suite de l'article"],["ign","Ignorer"]];
+async function cctpOpen(file,dest){
+  let L;try{toast("Lecture de « "+file.name+" »…",1500);L=/\.pdf$/i.test(file.name)?await cctpPdf(file):await cctpDocx(file)}
+  catch(e){return toast("Lecture impossible : "+(e&&e.message||e),6000)}
+  if(!L)return;
+  if(!L.length)return toast(/\.pdf$/i.test(file.name)?"Ce PDF ne contient pas de texte (document scanné ?) : il faudrait d'abord le passer dans un logiciel de reconnaissance de caractères.":"Ce document Word est vide.",7000);
+  const A=cctpAnalyse(L,file.name),B=A.blocks;if(!B.length)return toast("Aucun titre trouvé dans ce document.",5000);
+  if(dest==="projet")reindex();
+  const tg=dest==="projet"?targetGroup():null,lotSel=tg?rootOf(tg.id):null;
+  const lvls=[...new Set(B.filter(b=>!b.pre).map(b=>b.lvl))].sort((a,b)=>a-b),dep=lv=>Math.max(0,lvls.indexOf(lv));
+  const opt=v=>CCTP_TY.map(([k,t])=>`<option value="${k}"${k===v?" selected":""}>${t}</option>`).join("");
+  const prev=b=>{const t=b.body.join(" ");return t?esc(t.length>160?t.slice(0,160)+"…":t):""};
+  openModal("Importer un CCTP",`<p style="margin:0">Depuis « ${esc(file.name)} ». Prescrire a repéré ${B.filter(b=>!b.pre).length} titres. Vérifiez le rôle de chacun : les <b>articles</b> deviennent des prestations (le texte qui suit le titre devient leur descriptif), les <b>généralités</b> vont aux clauses générales du lot (les normes et DTU dans leur rubrique).</p>
+    <div class="cc-top"><label class="f" style="margin:0;flex:1">Nom du lot <input id="cc-nom" value="${esc(A.nom)}" ${A.multi?"disabled title=\"Le document contient plusieurs lots : chaque titre « Lot » en crée un.\"":""}></label>
+      <label class="f" style="margin:0">Tous les titres de niveau <select id="cc-lv">${lvls.map((v,i)=>`<option value="${v}">${i+1}</option>`).join("")}</select></label>
+      <label class="f" style="margin:0">deviennent <select id="cc-lt">${opt("")}</select></label><button class="btn" id="cc-ap" style="align-self:flex-end">Appliquer</button></div>
+    <div class="cc-list" id="cc-list">${B.map((b,i)=>`<div class="cc-r${b.type==="ign"?" off":""}" style="padding-left:${8+dep(b.lvl)*16}px"><select data-cc="${i}" aria-label="Rôle du titre">${opt(b.type)}</select><div class="cc-t"><input data-ct="${i}" value="${esc(b.titre)}" aria-label="Titre"${b.pre?" disabled":""}>${b.nr?`<span class="n">${esc(b.nr)}</span>`:""}${b.u?`<span class="cc-u">${esc(b.u)}</span>`:""}${b.body.length?`<small title="${esc(b.body.join("\n").slice(0,1500))}">${prev(b)}</small>`:""}</div></div>`).join("")}</div>
+    ${dest==="projet"?`<fieldset><legend>Destination</legend><div class="optrow">
+      <label class="opt"><input type="radio" name="cc-dest" value="end" ${lotSel?"":"checked"}><span><b>À la fin du projet</b><small>Le CCTP devient un nouveau lot</small></span></label>
+      ${lotSel?`<label class="opt"><input type="radio" name="cc-dest" value="in" checked><span><b>Dans le lot ${esc(IDX[lotSel.id].nr+" "+lotSel.nom)}</b><small>Les articles s'ajoutent à ce lot</small></span></label>`:""}</div></fieldset>`:`<p class="hint" style="margin:0">Les articles s'ajoutent à la bibliothèque, rangés dans leur lot et sous-lot ; un article de même nom est mis à jour.</p>`}`,
+    `<span class="x-sum" id="cc-sum"></span><button class="btn" data-m="cancel">Annuler</button><button class="btn primary" id="cc-go">Importer</button>`,{focus:false,wide:true,...(dest==="lib"?{onClose:()=>openLib()}:{})});
+  const body=$("#m-body");
+  const sum=()=>{const c={};B.forEach(b=>c[b.type]=(c[b.type]||0)+1);const nl=c.lot||((c.art||c.sl||c.gen)?1:0),pl=(n,s,p)=>n+" "+(n>1?p:s);
+    $("#cc-sum").textContent=[pl(nl,"lot","lots"),c.sl?pl(c.sl,"sous-lot","sous-lots"):"",pl(c.art||0,"article","articles")].filter(Boolean).join(" · ");$("#cc-go").disabled=!c.art&&!c.gen};
+  body.onchange=e=>{const i=e.target.dataset.cc;if(i!=null){B[+i].type=e.target.value;e.target.closest(".cc-r").classList.toggle("off",e.target.value==="ign");sum()}};
+  body.oninput=e=>{const i=e.target.dataset.ct;if(i!=null)B[+i].titre=e.target.value};
+  $("#cc-ap").onclick=()=>{const lv=+$("#cc-lv").value,ty=$("#cc-lt").value;B.forEach((b,i)=>{if(b.lvl!==lv||b.pre)return;b.type=ty;const s=body.querySelector(`[data-cc="${i}"]`);s.value=ty;s.closest(".cc-r").classList.toggle("off",ty==="ign")});sum()};
+  sum();
+  $("#cc-go").onclick=()=>{
+    const nom=($("#cc-nom").value||"").trim()||"Lot importé",lots=cctpTree(B,nom);
+    let np=0;lots.forEach(l=>walkAll(l,z=>{if(z.kind==="p")np++}));
+    if(dest!=="projet"){
+      const arts=[],LS=lots.map(l=>({id:uid(),nom:l.nom,dtu:l.dtu||"",intro:l.intro||"",verif:0}));
+      lots.forEach(l=>(function w(a,sl){a.forEach(n=>{if(n.kind==="g")w(n.children,n.nom);else arts.push({nom:n.nom,lot:l.nom,u:n.u,desc:n.desc,...(sl?{sl}:{})})})})(l.children,""));
+      importLibText(JSON.stringify({articles:arts,lots:LS.filter(x=>x.dtu||x.intro)}));closeModal();
+      if(dest==="bib")bibRender();
+      return}
+    const inLot=(body.querySelector('input[name="cc-dest"]:checked')||{}).value==="in"&&lotSel;
+    if(inLot){lots.forEach(l=>{lotSel.children.push(...l.children);["intro","dtu"].forEach(k=>{if(l[k])lotSel[k]=lotSel[k]?lotSel[k]+"\n\n"+l[k]:l[k]})});S.open[lotSel.id]=true}
+    else{S.tree.push(...lots);lots.forEach(l=>S.open[l.id]=true)}
+    closeModal();reindex();recalcAll();const first=inLot?lotSel:lots[0];if(first)select(first.id,true);renderTree();renderFiche();renderOut();save();
+    toast(`${np} article${np>1?"s":""} importé${np>1?"s":""}${inLot?" dans le lot "+IDX[lotSel.id].nr:` dans ${lots.length} lot${lots.length>1?"s":""}`}. Les prix, quantités et la localisation sont à saisir.`,5000)};
 }
 function walkAll(n,fn){fn(n);if(n.kind==="g")n.children.forEach(c=>walkAll(c,fn))}
 function targetGroup(){if(!S.sel||!IDX[S.sel])return null;const x=IDX[S.sel];return x.n.kind==="g"?x.n:x.parent}
@@ -5239,9 +5448,10 @@ const FAQ=[
  ["Le sommaire du CCTP Word est vide.","Il se met à jour à l'ouverture dans Word. Sinon : clic droit sur le sommaire, puis « Mettre à jour les champs »."],
  ["Comment réutiliser un lot bien rédigé dans un autre projet ?","Dans sa fiche, l'icône de partage propose « Enregistrer le lot… ». Dans l'autre projet, le bouton « Importer des lots d'un autre projet », dans l'arbre, le reprend."],
  ["Comment mettre directement dans mon projet une fiche prestation reçue ?","Le bouton « Importer des lots d'un autre projet », dans l'arbre, accepte aussi les fiches (.cazb, .json) : cochez les fiches, choisissez le lot de destination, et elles deviennent des prestations du projet."],
+ ["Comment reprendre un CCTP existant (Word ou PDF) ?","Le bouton « Importer des lots d'un autre projet », dans l'arbre, accepte aussi un CCTP Word (.docx) ou PDF ; « Importer » dans la bibliothèque aussi. Prescrire repère les titres et propose un rôle pour chacun : lot, sous-lot, article (le texte qui suit devient le descriptif, l'unité est reprise si elle est écrite), généralités du lot (les normes et DTU vont dans leur rubrique), suite de l'article précédent ou ignorer. Corrigez si besoin, titre par titre ou pour tout un niveau, puis importez. Un PDF scanné (une image, sans texte) ne peut pas être lu. Le fichier reste sur votre ordinateur."],
  ["Comment proposer une amélioration ou signaler un problème ?","L'ampoule en haut à droite ouvre la page des suggestions du projet sur GitHub."]];
 let HELP_SEC="debut";
-const HELP_MAP={"Publier":"publier","Avant de publier":"publier","Modèle Word":"publier","Projet":"projet","Nouveau projet":"projet","Lieux du projet":"quantites","Bibliothèque d'articles":"biblio","Agence":"agence","Paramètres":"parametres","Types de réunion par défaut":"parametres","Coefficient sur les prix":"prix","Importer des lots d'un autre projet":"rediger","Partager la fiche":"biblio","Partager le lot":"rediger","Partager le sous-lot":"rediger"};
+const HELP_MAP={"Publier":"publier","Avant de publier":"publier","Modèle Word":"publier","Projet":"projet","Nouveau projet":"projet","Lieux du projet":"quantites","Bibliothèque d'articles":"biblio","Agence":"agence","Paramètres":"parametres","Types de réunion par défaut":"parametres","Coefficient sur les prix":"prix","Importer des lots d'un autre projet":"rediger","Importer un CCTP":"rediger","Partager la fiche":"biblio","Partager le lot":"rediger","Partager le sous-lot":"rediger"};
 const helpFor=t=>t==="Aide"?"":HELP_MAP[t]||"";
 const HELP_BACK={"Publier":()=>openExport(),"Projet":()=>openProjet(),"Agence":()=>openAgence(),"Paramètres":()=>openParams(),"Types de réunion par défaut":()=>openReuTypes(true),"Lieux du projet":()=>openLieux(),"Bibliothèque d'articles":()=>openLib()};
 const helpBtn=sec=>`<button class="hq" data-help="${sec}" title="Aide" aria-label="Aide">?</button>`;
@@ -5452,7 +5662,7 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#lx
 const LIB={q:"",lot:"",sel:null,lq:"",lsel:null,fic:""};
 function openLib(){
   openModal("Bibliothèque d'articles","",`
-    <button class="btn" id="lb-imp">Importer depuis Excel…</button><button class="btn" id="lb-exp">Exporter en Excel</button>
+    <button class="btn" id="lb-imp" title="Bordereau Excel (.xlsx) ou CCTP existant (Word .docx ou PDF)">Importer (Excel, CCTP)…</button><button class="btn" id="lb-exp">Exporter en Excel</button>
     <span class="sep" style="width:1px;align-self:stretch;background:var(--line)"></span>
     <button class="btn" id="lb-save">Sauvegarder la bibliothèque</button><button class="btn" id="lb-load" title="Fiche partagée, recueil de fiches ou sauvegarde de bibliothèque">Importer des fiches ou une sauvegarde…</button>
     <span style="flex:1"></span><button class="btn primary" data-m="close">Fermer</button>`,{wide:true,focus:false,onClose:()=>{renderFiche()}});
@@ -5468,7 +5678,7 @@ function openLib(){
   {const f=$("#lb-fic");if(f)f.onchange=e=>{LIB.fic=e.target.value;libList()}}
   $("#lb-new").onclick=()=>{const a={id:uid(),nom:"Nouvel article",lot:LIB.lot==="__none"?"":LIB.lot||"",cat:catList()[0],u:"U",prix:0,desc:""};if(libFic()&&LIB.fic)a._f=LIB.fic;BASE.unshift(a);saveBase();LIB.sel=a.id;LIB.q="";$("#lb-q").value="";libList();libEdit();const i=$("#lb-nom");i.focus();i.select()};
   $("#lb-list").onclick=e=>{const tr=e.target.closest("tr[data-a]");if(!tr)return;LIB.sel=tr.dataset.a;libList();libEdit()};
-  $("#lb-imp").onclick=()=>pickFile(".xlsx",f=>importLibXlsx(f).catch(err=>toast("Import impossible : "+(err&&err.message||err))));
+  $("#lb-imp").onclick=()=>pickFile(".xlsx,.docx,.pdf",f=>/\.(docx|pdf)$/i.test(f.name)?cctpOpen(f,"lib"):importLibXlsx(f).catch(err=>toast("Import impossible : "+(err&&err.message||err))));
   $("#lb-exp").onclick=()=>exportLibXlsx().catch(err=>toast("Export impossible : "+(err&&err.message||err)));
   $("#lb-save").onclick=()=>saveFile(`Bibliothèque Prescrire ${today().replace(/\//g,"-")}.cazb`,new Blob([JSON.stringify({format:"prescrire-bibliotheque",version:10,categories:catList(),articles:BASE,lots:LOTB},sansF,1)],{type:"application/json"}));
   $("#lb-load").onclick=()=>pickFile(".cazb,.json",f=>{const r=new FileReader();r.onload=()=>{importLibText(r.result);libList();libEdit()};r.readAsText(f)});
@@ -6576,6 +6786,7 @@ function aboutHTML(){
       <button class="link" id="ab-more" aria-expanded="false" aria-controls="ab-clip">Lire plus</button></section></div>`;
 }
 const CHANGES=[
+ ["0.19.13","20 décembre 2026",["Import d'un CCTP existant, Word (.docx) ou PDF : le bouton d'import de la colonne des lots et « Importer » de la bibliothèque le lisent, repèrent lots, sous-lots, articles (descriptif et unité) et généralités du lot (normes et DTU dans leur rubrique). Une fenêtre de relecture permet de changer le rôle de chaque titre, ou de tout un niveau, avant l'import. Le fichier est lu sur l'ordinateur ; un PDF scanné, sans texte, ne peut pas être lu.","Bibliothèque (BIB) : dans « Doublons », le bouton « Fusionner » reste visible en bas de la fenêtre, seule la comparaison défile."]],
  ["0.19.12","15 décembre 2026",["Descriptif : les formules de quantité acceptent la multiplication sans signe (2S, PH-8) et le X majuscule, et signalent une division par zéro.","Fiabilité : les petites erreurs internes ignorées sont désormais consignées pour le diagnostic, et du code inutilisé a été retiré."]],
  ["0.19.11","14 décembre 2026",["Publier en deux étapes : d'abord la pièce (CCTP, DPGF, tableau des choix, dossier de consultation complet), puis le format proposé pour cette pièce.","Dossier de consultation complet : le fichier Prescrire Offre à la racine, puis un sous-dossier par lot, avec son CCTP en PDF et sa DPGF en Excel, version entreprises, sans récapitulatif. Autre format : Prescrire Offre seul.","Publier : nouveau document « Dossier de consultation (Prescrire Offre) ». Un fichier .html unique, sans les prix de l'estimation, à envoyer aux entreprises : elles l'ouvrent dans leur navigateur sans rien installer, s'identifient, choisissent leurs lots, saisissent leurs prix et renvoient le fichier complété. Date limite de remise, e-mail de réception et PDF joints (RC, CCAP, plans) se règlent dans la fenêtre et restent gardés dans le projet.","Prescrire Offre : questions des entreprises et additif. Les réponses de l'architecte, communes à toutes les entreprises, sont publiées dans le dossier, à côté des lignes concernées. Une nouvelle publication après un changement devient un additif numéroté : l'entreprise retrouve ses prix déjà saisis, et les lignes modifiées ou nouvelles sont signalées. L'entreprise peut aussi envoyer ses questions par e-mail avant de remettre son offre."]],
  ["0.19.10","14 décembre 2026",["Nouvelle fenêtre Paramètres (menu Données, au-dessus d'Agence), avec ses rubriques à gauche : Moi (nom et initiales), Relances et rappels, Publication (check-liste), Numérotation (types de réunion par défaut, proposés dans chaque nouveau projet) et Application (version, dossier de la bibliothèque). La fenêtre Agence ne garde que l'identité de l'agence : coordonnées et logo.","Fiche lot : le repère « Conforme à la fiche lot de la bibliothèque » se met à jour quand la fiche est modifiée dans la bibliothèque (fenêtre Bibliothèque ou bibliothèque partagée par un autre poste) ; il signalait toujours la fiche comme conforme."]],
